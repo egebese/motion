@@ -22,14 +22,14 @@ const stage = createStage($('viewport'), $('scene'), $('overlay'));
 const roomy = () => !matchMedia('(max-width: 680px)').matches;
 stage.show.side = roomy();
 
-const keys = ['baseline', 'guarded'], names = ['Deney 06', 'Deney 08'];
+const keys = ['baseline', 'guarded'], names = ['Study 06', 'Study 08'];
 const letters = 'AB', readings = ['a', 'b'], nothing = [];
 const weakShare = .02, nearShare = .8, fullShare = .999;
 const resultFormat = 'motion.tracking/1';
 const methodNames = ['guard', 'projection', 'overload', 'refused'];
 // The unplanned force acts on samples `start` up to, not including, `stop`.
 const usual = Object.freeze({kick: 0, substeps: 16, start: 45, stop: 51});
-const motors = ['kalça', 'diz', 'bilek'], sides = ['arka', 'ön'];
+const motors = ['hip', 'knee', 'ankle'], sides = ['rear', 'front'];
 const capOf = strength => [limits.hip, limits.knee, limits.ankle].map(limit => limit * strength);
 
 // Every measured quantity. `gate` rows are Study 05's tracking gates, `guard`
@@ -39,118 +39,117 @@ const share = ({normal: [rear, front]}) => rear + front > 0 ? Math.min(rear, fro
 const gate = (key, name, unit, limit, digits, tip, rail = false) =>
   ({key, name, unit, limit, digits, tip, rail, gate: true, peak: run => run.metrics[key], now: (run, t) => run.frames[t][key]});
 const measures = [
-  gate('hipMm', 'Kalça konumu', 'mm', 30, 1, 'Simüle kalçanın planlanan kalçaya uzaklığı'),
-  gate('driftMm', 'Bilek kayması', 'mm', 10, 1, 'Bileğin ayak hedefinden yatay uzaklığı; kötü ayak'),
-  gate('pitchDeg', 'Gövde eğimi', '°', 5, 2, 'Gövdenin dikeyden sapması; yönsüz'),
-  gate('jointDeg', 'Eklem açısı', '°', 10, 2, 'Altı eklemde planlanan açıdan en büyük sapma'),
-  gate('angleExcessDeg', 'Açı sınırı aşımı', '°', 1, 2, 'Diz ve bilek açı sınırlarının en büyük aşımı'),
-  gate('railMm', 'Ray izleme hatası', 'mm', 10, 1, 'Bel rayında planlanan kaymadan sapma; yalnız kayar gövde', true),
-  gate('penetrationMm', 'Zemine gömülme', 'mm', 3, 2, 'Topuk ya da burun yastığının platforma girmesi'),
-  {key: 'lossMs', name: 'Temas kaybı', unit: 'ms', limit: 10, digits: 1,
-    tip: 'Bir ayağın normal kuvvetinin toplamın %2’sinin altında kaldığı (ya da iki ayağın yüksüz olduğu) en uzun kesintisiz süre',
+  gate('hipMm', 'Hip position', 'mm', 30, 1, 'Distance of the simulated hip from the planned hip'),
+  gate('driftMm', 'Ankle drift', 'mm', 10, 1, 'Horizontal distance of the ankle from its foot target; worse foot'),
+  gate('pitchDeg', 'Torso tilt', '°', 5, 2, 'Deviation of the torso from vertical; unsigned'),
+  gate('jointDeg', 'Joint angle', '°', 10, 2, 'Largest deviation from the planned angle over the six joints'),
+  gate('angleExcessDeg', 'Range excess', '°', 1, 2, 'Largest excess beyond the knee and ankle angle limits'),
+  gate('railMm', 'Rail tracking error', 'mm', 10, 1, 'Deviation from the planned travel on the waist rail; sliding body only', true),
+  gate('penetrationMm', 'Pad penetration', 'mm', 3, 2, 'Depth to which a heel or toe pad sinks into the platform'),
+  {key: 'lossMs', name: 'Contact loss', unit: 'ms', limit: 10, digits: 1,
+    tip: 'Longest unbroken time that one foot’s normal force stays below 2% of the total (or that both feet are unloaded)',
     peak: run => run.metrics.longestLossMs},
-  {key: 'accel', name: 'Ray ivmesi', short: 'ivme', unit: 'm/s²', limit: 5, digits: 1, rail: true, guard: true, bare: true,
-    tip: 'Her fizik adımında ölçülen ray ivmesinin büyüklüğü, tek adımlık tepeler dâhil. Anlık değer, bu örneğe gelen 60 Hz aralığındaki adımların tepesidir',
+  {key: 'accel', name: 'Rail acceleration', short: 'accel', unit: 'm/s²', limit: 5, digits: 1, rail: true, guard: true, bare: true,
+    tip: 'Magnitude of the rail acceleration measured at every physics step, single-step spikes included. The value now is the peak over the steps of the 60 Hz interval that ends at this sample',
     peak: run => run.metrics.railAccelMps2, now: (run, t) => run.surge[t]},
-  {key: 'speed', name: 'Ray hızı', short: 'hız', unit: 'm/s', limit: .75, digits: 3, rail: true, guard: true, bare: true,
-    tip: 'Her fizik adımında ölçülen ray hızının büyüklüğü', peak: run => run.metrics.railSpeedMps},
-  {key: 'travel', name: 'Ray yolu', short: 'yol', unit: 'mm', limit: 180, digits: 1, rail: true, guard: true,
-    tip: 'Üst gövdenin ray ortasından uzaklığı', peak: run => 1000 * run.metrics.railTravelM,
+  {key: 'speed', name: 'Rail speed', short: 'speed', unit: 'm/s', limit: .75, digits: 3, rail: true, guard: true, bare: true,
+    tip: 'Magnitude of the rail speed measured at every physics step', peak: run => run.metrics.railSpeedMps},
+  {key: 'travel', name: 'Rail travel', short: 'travel', unit: 'mm', limit: 180, digits: 1, rail: true, guard: true,
+    tip: 'Distance of the upper body from the middle of the rail', peak: run => 1000 * run.metrics.railTravelM,
     now: (run, t) => 1000 * Math.abs(run.frames[t].pose.carriage)},
-  {key: 'use', name: 'Motor kullanımı', unit: '%', digits: 0, span: 100, full: 100 * fullShare, info: true,
-    tip: 'Uygulanan tork ya da ray kuvvetinin motor sınırına en yüksek oranı; sınırda kırpılır. Anlık değer 60 Hz örnektedir, 2 s tepesi her fizik adımını kapsar',
+  {key: 'use', name: 'Motor use', unit: '%', digits: 0, span: 100, full: 100 * fullShare, info: true,
+    tip: 'Highest ratio of an applied torque or the rail force to its motor limit; clipped at the limit. The value now is at the 60 Hz sample, the 2 s peak covers every physics step',
     peak: run => 100 * run.metrics.peakUtilization, now: (run, t) => 100 * run.use[t]},
-  {key: 'saturated', name: 'Sınırda geçen adım', unit: 'adım', digits: 0, info: true,
-    tip: 'En az bir motorun sınırında kırpıldığı fizik adımlarının sayısı; kesintisiz olması gerekmez', peak: run => run.metrics.saturatedSteps},
-  {key: 'share', name: 'Zayıf ayağın payı', unit: '%', digits: 1, floor: 100 * weakShare, span: 50, info: true,
-    tip: 'Zayıf ayağın toplam normal kuvvetteki payı. Hata sayılan, %2’nin altında 10 ms’yi aşan kesintisiz kayıptır',
+  {key: 'saturated', name: 'Saturated steps', unit: 'steps', digits: 0, info: true,
+    tip: 'Number of physics steps in which at least one motor was clipped at its limit; they need not be consecutive', peak: run => run.metrics.saturatedSteps},
+  {key: 'share', name: 'Weak-foot share', unit: '%', digits: 1, floor: 100 * weakShare, span: 50, info: true,
+    tip: 'The weaker foot’s share of the total normal force. What counts as a failure is an unbroken loss below 2% for more than 10 ms',
     peak: run => 100 * run.metrics.minShare, now: (run, t) => 100 * share(run.frames[t])},
-  {key: 'liftMm', name: 'Ayak kalkışı', unit: 'mm', digits: 1, info: true, tip: 'Topuk ve burun açıklığının küçüğü, kötü ayakta',
+  {key: 'liftMm', name: 'Foot lift', unit: 'mm', digits: 1, info: true, tip: 'The smaller of the heel and toe gaps, on the worse foot',
     peak: run => run.metrics.liftMm, now: (run, t) => run.frames[t].liftMm},
-  {key: 'estimate', name: 'Kestirilen kuvvet', unit: 'N', digits: 1, info: true,
-    tip: 'Denetleyicinin momentum dengesinden, kuvveti ölçtükten sonra kestirdiği beklenmeyen yatay kuvvetin tepesi. Deney kuvveti denetleyiciye verilmez',
+  {key: 'estimate', name: 'Estimated force', unit: 'N', digits: 1, info: true,
+    tip: 'Peak of the unexpected horizontal force that the controller estimates from the momentum balance, after it has measured the force. The experiment force is not given to the controller',
     peak: run => run.metrics.forceEstimateN},
-  {key: 'over', name: 'İvme sınırını aşan adım', unit: 'adım', digits: 0, rail: true, info: true,
-    tip: 'Ray ivmesinin 5 m/s² sınırını aştığı fizik adımlarının sayısı; kesintisiz olması gerekmez', peak: run => run.overSteps},
-  {key: 'corrections', name: 'Ray müdahalesi', unit: 'kez', digits: 0, rail: true, info: true,
-    tip: 'Korumalı denetleyicinin ray komutuna müdahale sayısı', peak: run => run.metrics.corrections},
+  {key: 'over', name: 'Over the accel limit', unit: 'steps', digits: 0, rail: true, info: true,
+    tip: 'Number of physics steps in which the rail acceleration exceeded its 5 m/s² limit; they need not be consecutive', peak: run => run.overSteps},
+  {key: 'corrections', name: 'Rail interventions', unit: '×', digits: 0, rail: true, info: true,
+    tip: 'Number of times the guarded controller intervened in the rail command', peak: run => run.metrics.corrections},
 ];
 const tracked = measures.filter(m => m.gate), guards = measures.filter(m => m.guard);
 const surge = guards[0];
 // The six leg motors over time, one row each: the only chart that is not a curve.
-const heat = {key: 'heat', name: 'Eklem torkları · eklem eklem'};
-const local = n => String(n).replace('.', ',');
+const heat = {key: 'heat', name: 'Joint torques · joint by joint'};
 // A force exactly as requested: 22.5 N is not shown as 23 N.
-const force = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${local(Math.abs(n))} N`;
+const force = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} N`;
 const windowOf = ({start, stop}, fps = 60) => `${fmt(start / fps)}–${fmt(stop / fps)} s`;
-const ticksOf = ({start, stop}) => `${start}. örnekten ${stop}. örneğe kadar`;
+const ticksOf = ({start, stop}) => `sample ${start} to sample ${stop}`;
 // Millimetres read as metres once a failed run has left the plan.
 function amount(value, {unit, digits, bare}, plain = bare) {
   if (!Number.isFinite(value)) return '—';
-  if (unit === '%') return `%${fmt(value, digits)}`;
+  if (unit === '%') return `${fmt(value, digits)}%`;
   if (unit === 'mm' && value >= 1000) return `${fmt(value / 1000, 2)} m`;
   return plain ? fmt(value, digits) : `${fmt(value, digits)} ${unit}`;
 }
-const boundOf = m => m.limit !== undefined ? `≤ ${local(m.limit)}${m.bare ? '' : ` ${m.unit}`}` : m.floor !== undefined ? `≥ %${m.floor}` : 'bilgi';
+const boundOf = m => m.limit !== undefined ? `≤ ${m.limit}${m.bare ? '' : ` ${m.unit}`}` : m.floor !== undefined ? `≥ ${m.floor}%` : 'info';
 
 // Labels describe the request, never what this study makes of it: the plan and
 // the simulation decide that on every run. The group names state how the frozen
 // Study 06 answered the same request.
 const weak = [{thigh: .41, shin: .425, kneeMax: 121}, {thigh: .475, shin: .49, kneeMax: 109}, {thigh: .535, shin: .555, kneeMax: 90}];
 const groups = [
-  {name: 'Aşırı yük · Deney 06 kalmıştı', examples: [
-    {key: 'slider120', name: 'Uzun kayar gövde · varsayılan program · +120 N', program: {}, experiment: {kick: 120}},
-    {key: 'rigid120', name: 'Kısa rijit gövde · tam tork · +120 N', program: {objective: 'motion', strength: 1, rig: 0}, experiment: {kick: 120}},
+  {name: 'Overload · Study 06 failed', examples: [
+    {key: 'slider120', name: 'Tall sliding body · default program · +120 N', program: {}, experiment: {kick: 120}},
+    {key: 'rigid120', name: 'Short rigid body · full torque · +120 N', program: {objective: 'motion', strength: 1, rig: 0}, experiment: {kick: 120}},
   ]},
-  {name: 'Plan reddi · Deney 06 benzetmemişti', examples: [
-    {key: 'partial', name: 'Kısmi plan · uzun rijit gövde, tam tork', program: {objective: 'motion', strength: 1, rig: 2}},
-    {key: 'partialPush', name: 'Kısmi plan · 58 cm adım, +37 N itme, 72 kg',
+  {name: 'Plan refusal · Study 06 did not simulate', examples: [
+    {key: 'partial', name: 'Partial plan · tall rigid body, full torque', program: {objective: 'motion', strength: 1, rig: 2}},
+    {key: 'partialPush', name: 'Partial plan · 58 cm stride, +37 N push, 72 kg',
       program: {objective: 'motion', rig: 2, stride: .58, rise: .075, strength: 1, push: 37, mass: 72, bodies: weak}},
-    {key: 'point', name: 'Nokta taban · kısa kayar gövde, 32 cm düz adım',
+    {key: 'point', name: 'Point sole · short sliding body, 32 cm level stride',
       program: {objective: 'carriage', rig: 0, stride: .32, rise: 0, sole: 0, strength: 1}},
-    {key: 'payload', name: 'Değişken yük · itme pencereleri ve 8 kg yük',
+    {key: 'payload', name: 'Changing payload · push windows and an 8 kg payload',
       program: {objective: 'carriage', rig: 0, stride: .38, rise: .04, push: 0,
         bodies: [{thigh: .42, shin: .40, kneeMax: 118}, {thigh: .46, shin: .51, kneeMax: 100}, {thigh: .56, shin: .53, kneeMax: 85}],
         events: [{from: 28, to: 66, push: 80, payload: 8}, {from: 58, to: 92, push: -55}]}},
-    {key: 'friction', name: 'Sürtünme · kaygan zemin, μ 0,06', program: {mu: .06}},
-    {key: 'unavailable', name: 'Başlangıç yolu · 24 cm basamak', program: {rise: .24}},
+    {key: 'friction', name: 'Friction · slippery ground, μ 0.06', program: {mu: .06}},
+    {key: 'unavailable', name: 'Baseline path · 24 cm rise', program: {rise: .24}},
   ]},
-  {name: 'Kuvvet zamanı ve yönü', examples: [
-    {key: 'early', name: 'Erken · +45 N, 0,37–0,43 s', program: {}, experiment: {kick: 45, start: 22, stop: 26}},
-    {key: 'late', name: 'Geç · −22,5 N, 1,22–1,35 s', program: {}, experiment: {kick: -22.5, start: 73, stop: 81}},
-    {key: 'long', name: 'Uzun · +20 N, 0,93–1,08 s', program: {}, experiment: {kick: 20, start: 56, stop: 65}},
-    {key: 'reverse', name: 'Ters yön · −120 N', program: {}, experiment: {kick: -120}},
-    {key: 'partialKick', name: 'Reddedilmiş planda kuvvet · kısmi plan, +30 N',
+  {name: 'Force timing and direction', examples: [
+    {key: 'early', name: 'Early · +45 N, 0.37–0.43 s', program: {}, experiment: {kick: 45, start: 22, stop: 26}},
+    {key: 'late', name: 'Late · −22.5 N, 1.22–1.35 s', program: {}, experiment: {kick: -22.5, start: 73, stop: 81}},
+    {key: 'long', name: 'Long · +20 N, 0.93–1.08 s', program: {}, experiment: {kick: 20, start: 56, stop: 65}},
+    {key: 'reverse', name: 'Reverse direction · −120 N', program: {}, experiment: {kick: -120}},
+    {key: 'partialKick', name: 'Force on a refused plan · partial plan, +30 N',
       program: {objective: 'motion', strength: 1, rig: 2}, experiment: {kick: 30}},
   ]},
-  {name: 'Temel', examples: [
-    {key: 'default', name: 'Varsayılan program · kuvvetsiz', program: {}},
+  {name: 'Basic', examples: [
+    {key: 'default', name: 'Default program · no force', program: {}},
   ]},
 ];
 const examples = groups.flatMap(group => group.examples);
 // Why a plan was, or still is, not simulated: [headline, sentence].
 const reasons = {
-  unavailable: ['Başlangıç yolu yok', 'Seçilen iskeletin kinematik sınırları çelişiyor; Deney 03 bir başlangıç yolu kuramıyor.'],
-  friction: ['Sürtünme yetersiz', 'Planlı itme sürtünme sınırını aşıyor; Deney 03 planı reddetti.'],
-  noCandidate: ['Uygun yükseklik yok', 'Deney 03, izinli pay içinde tutulabilen bir kalça yüksekliği bulamadı.'],
-  rate: ['Hız sınırı', 'Deney 03, hız sınırı içinde süren bir kalça yolu bulamadı.'],
-  carriage: ['Ray yolu bulunamadı', 'Deney 03 doğrulanmış bir ray yolu bulamadı.'],
-  partial: ['Plan kısmi', 'Deney 03 planı ters dinamik sınamasını her karede geçmiyor.'],
-  unscored: ['Plan sınanmadı', 'Deney 03 planının ivmeleri sınanamadı.'],
-  payloadChange: ['Değişken yük', 'Taşınan yük hareket sırasında değişiyor.'],
-  point: ['Nokta taban', 'Taban boyu sıfır: topuk ve burun yastığı tek noktada.'],
-  ankle: ['Bilek bandı yok', 'İzdüşüm için erişilebilir bir bilek torku bandı bulunamadı.'],
-  support: ['Destek kurulamadı', 'Yalnızca yerçekimini taşıyan en kaba yaklaşım bile ayaklara dağıtılamadı.'],
+  unavailable: ['No baseline path', 'The kinematic limits of the selected skeleton conflict; Study 03 cannot build a baseline path.'],
+  friction: ['Insufficient friction', 'The planned push exceeds the friction limit; Study 03 refused the plan.'],
+  noCandidate: ['No feasible height', 'Study 03 found no hip height that can be held within the allowed budget.'],
+  rate: ['Speed limit', 'Study 03 found no hip path that stays within the speed limit.'],
+  carriage: ['No rail path found', 'Study 03 found no verified rail path.'],
+  partial: ['Partial plan', 'The Study 03 plan does not pass the inverse-dynamics check on every frame.'],
+  unscored: ['Plan not checked', 'The accelerations of the Study 03 plan could not be checked.'],
+  payloadChange: ['Changing payload', 'The carried payload changes during the motion.'],
+  point: ['Point sole', 'The sole length is zero: the heel pad and the toe pad are at one point.'],
+  ankle: ['No ankle band', 'No reachable ankle-torque band was found for the projection.'],
+  support: ['Support not established', 'Even the coarsest approximation, which carries gravity alone, could not be distributed over the feet.'],
 };
-const reasonOf = key => reasons[key] ?? [key, 'Bu istek için yürütülebilir bir plan yok.'];
+const reasonOf = key => reasons[key] ?? [key, 'There is no executable plan for this request.'];
 // How this study ran the request: [name, lower-case tag, sentence].
 const methods = {
-  guard: ['Korumalı', 'korumalı', 'Deney 06’nın korumalı denetleyicisi, değiştirilmeden.'],
-  projection: ['İzdüşüm', 'izdüşüm',
-    'Motor komutu sınırlı bir iç kaydırmayla, ters dinamik kestirimi gevşetilerek kuruldu. Beden, motor sınırları ve fiziksel sınamalar değişmedi.'],
-  overload: ['Aşırı yük duruşu', 'aşırı yük duruşu',
-    'Plan ön diz ve bilekten uzun süre sınıra yakın tork istiyor: önleyici gövde eğimi ve yük aktarımı. Gerçek denemeden önce, kuvvetsiz ön denemeyle seçildi.'],
-  refused: ['Yürütülmedi', 'reddedildi', 'Benzetim yapılmadı.'],
+  guard: ['Guarded', 'guarded', 'Study 06’s guarded controller, unchanged.'],
+  projection: ['Projection', 'projection',
+    'The motor command was built with a bounded internal shift and a relaxed inverse-dynamics estimate. The body, the motor limits and the physical checks are unchanged.'],
+  overload: ['Overload posture', 'overload posture',
+    'The plan asks the front knee and ankle for near-limit torque over a long interval: a proactive torso lean and load transfer. Selected before the real trial, with a force-free preview.'],
+  refused: ['Not executed', 'refused', 'No simulation was run.'],
 };
 
 let program = {}, resolved = validated(program), experiment = {...usual};
@@ -168,8 +167,8 @@ const focus = () => current?.pair[inspected] ? inspected : current?.pair[0] ? 0 
 const split = () => Boolean(stage.show.side && current?.pair[0] && current?.pair[1]);
 // Letters of the drawn slots whose simulated body leaves the planned framing.
 const leavers = () => [0, 1].filter(i => stage.leaves[i] && (split() || i === focus())).map(i => letters[i]);
-const stampOf = t => `K${frameName(t)}`;
-const tagOf = c => `${c.result.rig.name} · ${c.railed ? 'kayar gövde' : 'rijit gövde'}`;
+const stampOf = t => `F${frameName(t)}`;
+const tagOf = c => `${c.result.rig.name} · ${c.railed ? 'sliding body' : 'rigid body'}`;
 function notice(message, bad = false) {
   text('notice', message); $('notice').classList.toggle('bad', bad);
 }
@@ -191,7 +190,7 @@ function setState(state) {
 // 60 Hz interval of steps (t−1)·substeps … t·substeps−1, so `surge[t]` is the
 // largest magnitude measured on the way to it.
 function reject(why) {
-  throw new Error(`Beklenmeyen sonuç biçimi: ${why}.`);
+  throw new Error(`Unexpected result format: ${why}.`);
 }
 function intake(trial, key, {railed, n, steps, substeps, caps}) {
   if (!trial || !Array.isArray(trial.frames) || trial.frames.length !== n || !trial.metrics) reject(key);
@@ -226,18 +225,18 @@ function intake(trial, key, {railed, n, steps, substeps, caps}) {
   return run;
 }
 function digest(result, baseline) {
-  if (!result || typeof result !== 'object') reject('nesne yok');
+  if (!result || typeof result !== 'object') reject('no object');
   const {program: o, experiment: e, rig, reference, fps, method} = result;
-  if (!o || typeof o !== 'object' || !e || typeof e !== 'object' || !rig) reject('program ya da deney eksik');
+  if (!o || typeof o !== 'object' || !e || typeof e !== 'object' || !rig) reject('program or experiment missing');
   if (reference != null && !Array.isArray(reference)) reject('reference');
   if (!methodNames.includes(method)) reject('method');
   if (result.reason != null && typeof result.reason !== 'string') reject('reason');
   if (result.previousReason != null && typeof result.previousReason !== 'string') reject('previousReason');
   // A request is either refused, with a reason and no trial, or executed.
   const reason = result.reason || null, previous = result.previousReason || null;
-  if (Boolean(reason) !== (method === 'refused')) reject('method ile reason çelişiyor');
-  if (!(fps > 0) || ![8, 16, 32].includes(e.substeps)) reject('fps ya da substeps');
-  if (!Number.isInteger(e.start) || !Number.isInteger(e.stop) || !Number.isFinite(e.kick)) reject('kuvvet penceresi');
+  if (Boolean(reason) !== (method === 'refused')) reject('method and reason conflict');
+  if (!(fps > 0) || ![8, 16, 32].includes(e.substeps)) reject('fps or substeps');
+  if (!Number.isInteger(e.start) || !Number.isInteger(e.stop) || !Number.isFinite(e.kick)) reject('force window');
   const railed = o.objective === 'carriage';
   // Study 06 on the same request: a refusal, a trial, or a failure of the comparison itself.
   const base = baseline?.error ? {state: 'error', error: baseline.error}
@@ -252,8 +251,8 @@ function digest(result, baseline) {
   }
   if (base.state === 'ran') {
     try {
-      if (n < 2 || baseline.reference?.length !== n) reject('Deney 06 planı');
-      c.pair[0] = intake(baseline.guarded, 'Deney 06', shape);
+      if (n < 2 || baseline.reference?.length !== n) reject('Study 06 plan');
+      c.pair[0] = intake(baseline.guarded, 'Study 06', shape);
     } catch (err) { c.base = {state: 'error', error: err.message}; }
   }
   // Two independent sources for one fact: what Study 06 decided about this plan.
@@ -266,7 +265,7 @@ function pause() {
   if (playing !== null) cancelAnimationFrame(playing);
   playing = null;
   $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Oynat');
+  $('play').setAttribute('aria-label', $('play').title = 'Play');
   text('fps', '');
 }
 function seek(t) {
@@ -285,13 +284,13 @@ function tick(now) {
   }
   playing = requestAnimationFrame(tick);
 }
-$('fps').title = 'Saniyede çizilen farklı örnek sayısı; kayıt daima 60 Hz';
+$('fps').title = 'Number of distinct samples drawn per second; the recording is always 60 Hz';
 $('play').onclick = () => {
   if (!current || current.n < 2) return;
   if (playing !== null) return pause();
   clock = frame; draws = 0; lastTick = periodStart = performance.now();
   $('play').classList.add('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label', $('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('prev').onclick = () => seek(frame - 1);
@@ -331,7 +330,7 @@ const peakOf = (spec, run) => spec.peak(run), nowOf = (spec, run) => spec.now(ru
 for (const m of measures) {
   if (m.limit === undefined) continue;
   const dt = document.createElement('dt'), dd = document.createElement('dd');
-  dt.textContent = `${m.name} ≤ ${local(m.limit)} ${m.unit}`; dd.textContent = `${m.tip}.`;
+  dt.textContent = `${m.name} ≤ ${m.limit} ${m.unit}`; dd.textContent = `${m.tip}.`;
   $('thresholds').append(dt, dd);
 }
 // One row per motor kind, one cell per leg, and the rail motor on a row of its own.
@@ -347,7 +346,7 @@ const loadRows = motors.map(name => {
 });
 const railRow = (() => {
   const tr = $('loads').tBodies[0].insertRow(), th = document.createElement('th'), cell = tr.insertCell();
-  th.scope = 'row'; th.textContent = 'Ray motoru'; th.title = 'Üst gövdeyi bel rayında süren motorun kuvveti; yalnız kayar gövde'; tr.prepend(th);
+  th.scope = 'row'; th.textContent = 'Rail motor'; th.title = 'Force of the motor that drives the upper body along the waist rail; sliding body only'; tr.prepend(th);
   cell.colSpan = 2;
   const cap = tr.insertCell();
   cap.textContent = `±${railLimit} N`;
@@ -371,8 +370,8 @@ function offer() {
 $('quantity').onchange = e => { quantity = e.target.value === heat.key ? heat : measures.find(m => m.key === e.target.value); plot(); };
 
 // --- Frame ---------------------------------------------------------------------
-const unsimulated = (c, i) => i ? ['Benzetim yapılmadı', reasonOf(c.reason)[0]]
-  : c.base.state === 'refused' ? ['Benzetim yapılmadı', `Plan reddi · ${reasonOf(c.base.reason)[0]}`] : ['Karşılaştırma yok', c.base.error];
+const unsimulated = (c, i) => i ? ['Not simulated', reasonOf(c.reason)[0]]
+  : c.base.state === 'refused' ? ['Not simulated', `Plan refusal · ${reasonOf(c.base.reason)[0]}`] : ['No comparison', c.base.error];
 function showFrame() {
   const c = current, n = c?.n ?? 0, pair = c?.pair ?? nothing, main = focus();
   for (const id of ['prev', 'play', 'next', 'scrub']) $(id).disabled = n < 2;
@@ -391,16 +390,16 @@ function showFrame() {
       const row = run.frames[frame], lost = run.failed[frame], out = run.out[frame];
       const late = run.first !== null && frame >= run.first;
       kind = lost.length || out.length || late ? 'bad' : '';
-      state = lost.length ? `Eşik dışı · ${lost.slice(0, 2).map(g => g.name).join(', ')}${lost.length > 2 ? ` +${lost.length - 2}` : ''}`
-        : out.length ? `Ray sınırı dışı · ${out.map(g => `${g.short} ${amount(g.now(run, frame), g, false)}`).join(', ')}`
-        : late ? `Sınırlar içinde · ${stampOf(run.first)} örneğinde kaldı`
-        : run.weak[frame] ? 'Sınırlar içinde · temas zayıf' : 'Sınırlar içinde';
-      note = `Kalça ${amount(row.hipMm, measures[0])} · Eğim ${fmt(row.pitchDeg, 1)}° · Motor %${fmt(100 * run.use[frame], 0)}`;
+      state = lost.length ? `Over threshold · ${lost.slice(0, 2).map(g => g.name).join(', ')}${lost.length > 2 ? ` +${lost.length - 2}` : ''}`
+        : out.length ? `Over rail limit · ${out.map(g => `${g.short} ${amount(g.now(run, frame), g, false)}`).join(', ')}`
+        : late ? `Within limits · failed at sample ${stampOf(run.first)}`
+        : run.weak[frame] ? 'Within limits · weak contact' : 'Within limits';
+      note = `Hip ${amount(row.hipMm, measures[0])} · Tilt ${fmt(row.pitchDeg, 1)}° · Motor ${fmt(100 * run.use[frame], 0)}%`;
     }
     text(id + 'State', state); $(id + 'State').className = `reading ${kind}`; text(id + 'Note', note);
     $(id + 'Reading').classList.toggle('off', Boolean(run) && !split() && i !== main);
   });
-  if (n) $('scrub').setAttribute('aria-valuetext', `Örnek ${frame}, ${fmt(frame / c.fps)} s. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
+  if (n) $('scrub').setAttribute('aria-valuetext', `Sample ${frame}, ${fmt(frame / c.fps)} s. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
   fill(nowRows, nowOf);
   const run = pair[main], row = run?.frames[frame];
   text('loadsOf', run ? `${letters[main]} · ${names[main]} · ${stampOf(frame)}` : '');
@@ -411,13 +410,13 @@ function showFrame() {
   });
   railRow.tr.hidden = Boolean(c && !c.railed);
   load(railRow.gauge, row && c.railed ? row.railN : NaN, railLimit, 'N');
-  text('contact', row ? `${letters[main]} · normal arka ${fmt(row.normal[0], 0)} N · ön ${fmt(row.normal[1], 0)} N${
-    row.kickN ? ` · beklenmeyen kuvvet ${force(row.kickN)}` : ''}` : '');
+  text('contact', row ? `${letters[main]} · normal rear ${fmt(row.normal[0], 0)} N · front ${fmt(row.normal[1], 0)} N${
+    row.kickN ? ` · unexpected force ${force(row.kickN)}` : ''}` : '');
   $('contact').classList.toggle('bad', Boolean(row?.kickN));
   if (run) {
     const at = run.marks.indexOf(frame), lost = [...run.failed[frame], ...run.out[frame]];
-    text('failAt', at < 0 ? `${run.marks.length} işaretli örnek` : `${at + 1} / ${run.marks.length} · ${
-      lost.map(g => g.name).join(', ') || 'alt adımda aşıldı'}`);
+    text('failAt', at < 0 ? `${run.marks.length} marked sample${run.marks.length === 1 ? '' : 's'}` : `${at + 1} / ${run.marks.length} · ${
+      lost.map(g => g.name).join(', ') || 'exceeded on a substep'}`);
   }
   stage.seek(n ? frame : 0, main);
   drawLens();
@@ -453,8 +452,8 @@ function resizeLens() {
 function drawLens() {
   const c = current, slot = focus(), run = c?.pair[slot], row = run?.frames[frame];
   const plan = c?.plan?.[frame] ?? null;
-  text('lensOf', row ? `${letters[slot]} · ${stampOf(frame)}` : plan ? 'Yalnız plan' : '');
-  text('lensNote', !c ? '' : row ? lensNote(c, row) : `Benzetim yapılmadı: tork ve temas ölçümü yok.${plan ? ' Çizilen yalnızca Deney 03 planıdır.' : ' Gösterilecek plan da yok.'}`);
+  text('lensOf', row ? `${letters[slot]} · ${stampOf(frame)}` : plan ? 'Plan only' : '');
+  text('lensNote', !c ? '' : row ? lensNote(c, row) : `Not simulated: there are no torque or contact measurements.${plan ? ' Only the Study 03 plan is drawn.' : ' There is no plan to show either.'}`);
   if (!lensed || !lw || !lh) return;
   l2.clearRect(0, 0, lw, lh);
   const pose = row?.pose ?? plan;
@@ -547,7 +546,7 @@ function drawLens() {
     const [bx, by] = at(base);
     l2.beginPath(); l2.arc(bx, by, 3, 0, 2 * Math.PI);
     l2.fillStyle = paper; l2.fill(); l2.strokeStyle = lost ? red : ink; l2.lineWidth = 1.8; l2.stroke();
-    write(lost ? `temas yok · ${fmt(normal, 0)} N` : `${fmt(normal, 0)} N`, Math.min(lw - side, Math.max(side, bx)), at([0, i * rise])[1] + 13,
+    write(lost ? `no contact · ${fmt(normal, 0)} N` : `${fmt(normal, 0)} N`, Math.min(lw - side, Math.max(side, bx)), at([0, i * rise])[1] + 13,
       lost ? red : ink, 'center');
   });
   if (row.kickN) {
@@ -563,7 +562,7 @@ function drawLens() {
     l2.beginPath(); l2.arc(sx, sy, 3.5, 0, 2 * Math.PI); l2.fillStyle = paper; l2.fill();
     l2.strokeStyle = colours.trials[slot]; l2.lineWidth = 2; l2.stroke();
     const [tx, ty] = at(carried(pose, u, torsoTop));
-    write(`ray ${signed(row.railN, 0)}`, tx, ty - 9, toneOf(part), 'center');
+    write(`rail ${signed(row.railN, 0)}`, tx, ty - 9, toneOf(part), 'center');
   }
   // How the weight is split between the feet; the ticks are the 2% contact rule.
   const barLeft = side, barWidth = lw - 2 * side, barTop = lh - 12, part = total > 0 ? row.normal[0] / total : 0;
@@ -577,19 +576,19 @@ function drawLens() {
   l2.fillStyle = red;
   for (const edge of [weakShare, 1 - weakShare]) l2.fillRect(barLeft + barWidth * edge - .5, barTop - 2, 1, 10);
   const lost = !(total > 0) || part < weakShare || part > 1 - weakShare;
-  write(total > 0 ? `arka %${fmt(100 * part, 0)}` : 'temas yok', barLeft, barTop - 9, lost ? red : dim);
-  if (total > 0) write(`ön %${fmt(100 * (1 - part), 0)}`, barLeft + barWidth, barTop - 9, lost ? red : dim, 'right');
+  write(total > 0 ? `rear ${fmt(100 * part, 0)}%` : 'no contact', barLeft, barTop - 9, lost ? red : dim);
+  if (total > 0) write(`front ${fmt(100 * (1 - part), 0)}%`, barLeft + barWidth, barTop - 9, lost ? red : dim, 'right');
 }
 // The same reading in words, for the caption under the lens.
 function lensNote(c, row) {
   const loads = row.torques.map((torque, j) => [`${sides[Math.floor(j / 3)]} ${motors[j % 3]}`, Math.abs(torque) / c.caps[j % 3]]);
-  if (c.railed) loads.push(['ray motoru', Math.abs(row.railN) / railLimit]);
+  if (c.railed) loads.push(['rail motor', Math.abs(row.railN) / railLimit]);
   const atLimit = loads.filter(([, part]) => part >= fullShare).map(([name]) => name);
   const [busiest, part] = loads.reduce((a, b) => b[1] > a[1] ? b : a);
   const total = row.normal[0] + row.normal[1], rear = total > 0 ? 100 * row.normal[0] / total : 0;
-  return `${atLimit.length ? `Sınırda: ${atLimit.join(', ')}` : `En yüklü motor: ${busiest} %${fmt(100 * part, 0)}`} · ${
-    total > 0 ? `yük arka %${fmt(rear, 0)}, ön %${fmt(100 - rear, 0)}${share(row) < weakShare ? ' · bir ayak %2’nin altında' : ''}` : 'iki ayak da yüksüz'}${
-    row.kickN ? ` · beklenmeyen kuvvet ${force(row.kickN)}` : ''}`;
+  return `${atLimit.length ? `At limit: ${atLimit.join(', ')}` : `Most loaded motor: ${busiest} ${fmt(100 * part, 0)}%`} · ${
+    total > 0 ? `load rear ${fmt(rear, 0)}%, front ${fmt(100 - rear, 0)}%${share(row) < weakShare ? ' · one foot below 2%' : ''}` : 'both feet unloaded'}${
+    row.kickN ? ` · unexpected force ${force(row.kickN)}` : ''}`;
 }
 $('lensToggle').onclick = () => {
   lensed = !lensed;
@@ -690,8 +689,8 @@ function surges(c, x, x0, x1, top, bottom) {
     g2.stroke();
   }
   g2.restore();
-  const peaks = `tepe ${[0, 1].filter(slot => pair[slot]).map(slot => `${letters[slot]} ${fmt(pair[slot].peak, 1)}`).join(' · ')}`;
-  caption(x1 - x0 < 440 ? `İvme m/s² · ${peaks}` : `Ray ivmesi · m/s² · her fizik adımı, ${c.hz} Hz · ${peaks}`, x0 + 6, top + 7);
+  const peaks = `peak ${[0, 1].filter(slot => pair[slot]).map(slot => `${letters[slot]} ${fmt(pair[slot].peak, 1)}`).join(' · ')}`;
+  caption(x1 - x0 < 440 ? `Accel m/s² · ${peaks}` : `Rail acceleration · m/s² · every physics step, ${c.hz} Hz · ${peaks}`, x0 + 6, top + 7);
 }
 function tracks(c, x, x0, x1, top, base) {
   const q = quantity, {pair, n} = c, slots = drawn(c), main = focus();
@@ -713,7 +712,7 @@ function tracks(c, x, x0, x1, top, base) {
     g2.strokeStyle = g2.fillStyle = red;
     g2.setLineDash([5, 4]); g2.lineWidth = 1.3; rule(x0, y(bound), x1, y(bound));
     g2.setLineDash([]);
-    if (y(bound) - top > 13 && base - y(bound) > 11) g2.fillText(`${local(bound)} ${q.unit}`, x0 - 7, y(bound));
+    if (y(bound) - top > 13 && base - y(bound) > 11) g2.fillText(`${bound} ${q.unit}`, x0 - 7, y(bound));
   }
   g2.save();
   g2.beginPath(); g2.rect(x0 - 2, top - 3, x1 - x0 + 4, base - top + 6); g2.clip();
@@ -739,19 +738,19 @@ function tracks(c, x, x0, x1, top, base) {
     g2.beginPath(); g2.arc(x(frame), y(value), slot === main ? 4 : 3, 0, 2 * Math.PI);
     g2.fillStyle = paper; g2.fill(); g2.strokeStyle = colours.trials[slot]; g2.lineWidth = 2; g2.stroke();
   }
-  caption(x1 - x0 < 440 ? q.name : `${q.name} · 60 Hz örnekler`, x0 + 6, top + 7);
+  caption(x1 - x0 < 440 ? q.name : `${q.name} · 60 Hz samples`, x0 + 6, top + 7);
 }
 // One row per motor of the inspected trial: the darker the cell, the larger the
 // share of the motor's limit at that sample; amber past 80%, violet at the limit.
 function heats(c, x, x0, x1, top, base) {
   const main = focus(), run = c.pair[main], {n} = c;
   const rows = [0, 1].flatMap(side => motors.map((name, j) => [`${sides[side]} ${name}`, t => Math.abs(run.frames[t].torques[3 * side + j]) / c.caps[j]]));
-  if (c.railed) rows.push(['ray', t => Math.abs(run.frames[t].railN) / railLimit]);
+  if (c.railed) rows.push(['rail', t => Math.abs(run.frames[t].railN) / railLimit]);
   const tall = (base - top) / rows.length, half = (x1 - x0) / (n - 1) / 2;
   g2.font = '600 9px ui-monospace, monospace';
   rows.forEach(([name, shareAt], i) => {
     const y = top + i * tall;
-    g2.textAlign = 'right'; g2.fillStyle = dim; g2.fillText(name, x0 - 7, y + tall / 2);
+    g2.textAlign = 'right'; g2.fillStyle = dim; g2.fillText(name, x0 - 7, y + tall / 2, x0 - 9);
     for (let t = 0; t < n; t++) {
       const part = Math.min(1, shareAt(t)), from = Math.max(x0, x(t) - half), to = Math.min(x1, x(t) + half);
       g2.fillStyle = part >= fullShare ? fullInk : part >= nearShare ? warm : `rgba(0, 103, 94, ${.08 + .8 * part})`;
@@ -763,15 +762,15 @@ function heats(c, x, x0, x1, top, base) {
 function plot() {
   g2.clearRect(0, 0, gw, gh);
   const c = current, shown = simulated();
-  text('plotName', !shown ? '' : `${c.railed ? 'Ray ivmesi ve ' : ''}${quantity === heat ? `eklem torkları · ${letters[focus()]}` : 'izleme'}`.replace(/^./, first => first.toUpperCase()));
+  text('plotName', !shown ? '' : `${c.railed ? 'Rail acceleration and ' : ''}${quantity === heat ? `joint torques · ${letters[focus()]}` : 'tracking'}`.replace(/^./, first => first.toUpperCase()));
   $('axis').hidden = !(shown && c.railed);
   $('windowKey').hidden = !(shown && c.result.experiment.kick);
   if (!shown || !gw) return;
   const {n, pair} = c, x0 = pad.left, x1 = gw - pad.right, main = focus(), other = 1 - main;
   const x = t => x0 + (x1 - x0) * t / (n - 1);
-  const lanes = [[main, 'iz'], [main, 'temas'], [main, 'tork']];
-  if (c.railed) lanes.push([main, 'ray']);
-  if (pair[other]) lanes.push([other, 'iz']);
+  const lanes = [[main, 'track'], [main, 'contact'], [main, 'torque']];
+  if (c.railed) lanes.push([main, 'rail']);
+  if (pair[other]) lanes.push([other, 'track']);
   const pitch = 11, top = 12, lanesTop = gh - 1 - pitch * lanes.length, base = lanesTop - 8;
   const cut = Math.round(top + (base - top) * .5);
   g2.lineCap = g2.lineJoin = 'round';
@@ -790,19 +789,19 @@ function plot() {
   const half = (x1 - x0) / (n - 1) / 2;
   g2.font = '600 10px ui-monospace, monospace';
   lanes.forEach(([slot, kind], i) => {
-    const run = pair[slot], lane = lanesTop + pitch * i, tall = slot === main ? 8 : 6, rail = kind === 'ray';
+    const run = pair[slot], lane = lanesTop + pitch * i, tall = slot === main ? 8 : 6, rail = kind === 'rail';
     g2.fillStyle = colours.trials[slot]; g2.textAlign = 'right';
-    g2.fillText(`${letters[slot]} ${kind}`, x0 - 7, lane + tall / 2);
+    g2.fillText(`${letters[slot]} ${kind}`, x0 - 7, lane + tall / 2, x0 - 9);
     for (let t = rail ? 1 : 0; t < n; t++) {
       // A sample stands for itself; a rail verdict for the steps leading to it.
       const from = rail ? x(t - 1) : Math.max(x0, x(t) - half), to = rail ? x(t) : Math.min(x1, x(t) + half);
-      g2.fillStyle = kind === 'iz' ? run.failed[t].length ? hot : fine
-        : kind === 'temas' ? run.weak[t] ? warm : fine
-        : kind === 'tork' ? run.use[t] >= fullShare ? fullInk : run.use[t] >= nearShare ? warm : fine
+      g2.fillStyle = kind === 'track' ? run.failed[t].length ? hot : fine
+        : kind === 'contact' ? run.weak[t] ? warm : fine
+        : kind === 'torque' ? run.use[t] >= fullShare ? fullInk : run.use[t] >= nearShare ? warm : fine
         : run.out[t].length ? hot : fine;
       g2.fillRect(from, lane, to - from + .5, tall);
     }
-    if (kind === 'iz' && run.first !== null) { g2.fillStyle = ink; g2.fillRect(x(run.first) - 1, lane - 1, 2, tall + 2); }
+    if (kind === 'track' && run.first !== null) { g2.fillStyle = ink; g2.fillRect(x(run.first) - 1, lane - 1, 2, tall + 2); }
   });
   g2.strokeStyle = ink; g2.lineWidth = 1; rule(x(frame), top - 5, x(frame), gh - 1);
 }
@@ -843,22 +842,22 @@ const breachesOf = run => run.breaches.map(g => `${g.short} ${amount(g.peak(run)
 // only say which of its two halves the measured extremes put out of bounds.
 function outcome(run) {
   const m = run.metrics;
-  if (m.strictPass) return current.railed ? 'izleme eşikleri ve ray sınırları her adımda içinde' : 'izleme eşikleri her adımda içinde';
+  if (m.strictPass) return current.railed ? 'tracking thresholds and rail limits met at every step' : 'tracking thresholds met at every step';
   const parts = [];
-  if (!m.pass) parts.push(run.first === null ? 'izleme eşiği aşıldı' : `ilk izleme hatası ${stampOf(run.first)} · ${fmt(run.first / current.fps)} s`);
-  if (run.breaches.length) parts.push(`${m.pass ? 'plan izlendi ama ' : ''}ray sınırı aşıldı: ${breachesOf(run)}`);
-  return parts.join('; ') || 'gerçek geçiş ölçütü sağlanmadı';
+  if (!m.pass) parts.push(run.first === null ? 'a tracking threshold was exceeded' : `first tracking failure ${stampOf(run.first)} · ${fmt(run.first / current.fps)} s`);
+  if (run.breaches.length) parts.push(`${m.pass ? 'the plan was tracked but ' : ''}a rail limit was exceeded: ${breachesOf(run)}`);
+  return parts.join('; ') || 'the strict-pass criterion was not met';
 }
 // The headline over the three facts: what the old study did and what this one measured.
 function summary(c) {
   const [a, b] = c.pair;
   const before = a ? (a.metrics.strictPass ? 'pass' : 'fail') : c.base.state === 'refused' || c.previous ? 'refused' : 'unknown';
-  if (!b) return before === 'pass' || before === 'fail' ? 'Yalnız Deney 06 yürüttü' : before === 'refused' ? 'Hâlâ reddediliyor' : 'Reddedildi';
+  if (!b) return before === 'pass' || before === 'fail' ? 'Only Study 06 executed' : before === 'refused' ? 'Still refused' : 'Refused';
   const passed = b.metrics.strictPass;
-  return before === 'refused' ? passed ? 'Reddedilen plan izlendi' : 'Plan işlendi, izleme kaldı'
-    : before === 'fail' ? passed ? 'Deney 06 kaldı, Deney 08 geçti' : 'İkisi de kaldı'
-    : before === 'pass' ? passed ? 'İkisi de geçti' : 'Yalnız Deney 06 geçti'
-    : passed ? 'İzleme geçti' : 'İzleme kaldı';
+  return before === 'refused' ? passed ? 'Refused plan tracked' : 'Plan processed, tracking failed'
+    : before === 'fail' ? passed ? 'Study 06 failed, Study 08 passed' : 'Both failed'
+    : before === 'pass' ? passed ? 'Both passed' : 'Only Study 06 passed'
+    : passed ? 'Tracking passed' : 'Tracking failed';
 }
 function report() {
   const c = current, shown = simulated();
@@ -868,7 +867,7 @@ function report() {
   $('mismatch').hidden = !c?.mismatch;
   fill(peakRows, peakOf);
   if (!c) {
-    text('verdict', document.body.dataset.state === 'pending' ? 'Çalıştırılıyor…' : 'Sonuç yok');
+    text('verdict', document.body.dataset.state === 'pending' ? 'Running…' : 'No result');
     for (const id of ['tag', 'radius', 'units', 'explain', 'stamp', 'bMethod']) text(id, '');
     $('radius').className = '';
     return;
@@ -881,75 +880,75 @@ function report() {
   text('verdict', summary(c));
   text('bMethod', method[1]);
   // 1 · what the frozen plan gate said, 2 · what this study did with it, 3 · what physics measured.
-  step('stepPlan', was ? 'was' : 'ok', was ? `Reddetmişti · ${was[0]}` : 'Kabul etmişti',
-    was ? `${was[1]} Deney 06 bu isteği benzetmemişti.` : 'Plan, Deney 03’ün ters dinamik sınamasını her karede geçiyor.');
-  step('stepMethod', c.method, still ? `Hâlâ reddediliyor · ${still[0]}` : method[0], `${still ? `${still[1]} ` : ''}${method[2]}${
-    refitted ? ' Başvuru eğrisi, programın yükseklik payı içinde yeniden kuruldu; hata bu eğriye göre ölçülür.' : ''}`);
+  step('stepPlan', was ? 'was' : 'ok', was ? `Had refused · ${was[0]}` : 'Had accepted',
+    was ? `${was[1]} Study 06 did not simulate this request.` : 'The plan passes Study 03’s inverse-dynamics check on every frame.');
+  step('stepMethod', c.method, still ? `Still refused · ${still[0]}` : method[0], `${still ? `${still[1]} ` : ''}${method[2]}${
+    refitted ? ' The reference curve was rebuilt within the program’s height budget; error is measured against this curve.' : ''}`);
   step('stepPhysics', !b ? 'none' : b.metrics.strictPass ? 'pass' : 'fail',
-    !b ? 'Ölçülmedi' : b.metrics.strictPass ? 'Geçti' : `Kaldı${failedAt(b)}`,
-    !b ? 'Benzetim yapılmadığı için fiziksel sonuç yok: ne geçti ne kaldı.' : `${outcome(b)[0].toUpperCase()}${outcome(b).slice(1)}.`);
+    !b ? 'Not measured' : b.metrics.strictPass ? 'Passed' : `Failed${failedAt(b)}`,
+    !b ? 'No simulation was run, so there is no physical outcome: neither a pass nor a failure.' : `${outcome(b)[0].toUpperCase()}${outcome(b).slice(1)}.`);
   // The headline follows the inspected trial; a refusal is neither a pass nor a fall.
-  text('radius', run ? run.metrics.strictPass ? 'Geçti' : 'Kaldı' : still[0]);
+  text('radius', run ? run.metrics.strictPass ? 'Passed' : 'Failed' : still[0]);
   $('radius').className = !run ? 'refused' : run.metrics.strictPass ? '' : 'bad';
-  text('units', run ? `${letters[main]} · ${names[main]}${main ? ` · ${method[1]}` : ''} · ${outcome(run)}` : 'Deney 08 · plan reddi · benzetim yapılmadı');
+  text('units', run ? `${letters[main]} · ${names[main]}${main ? ` · ${method[1]}` : ''} · ${outcome(run)}` : 'Study 08 · plan refusal · not simulated');
   mark('baselinePlan', base.state === 'error' ? 'none' : base.state === 'refused' ? 'refused' : true,
-    base.state === 'error' ? 'Bilinmiyor' : base.state === 'refused' ? `Ret · ${reasonOf(base.reason)[0]}` : 'Kabul');
-  mark('guardedPlan', still ? 'refused' : true, still ? `Ret · ${still[0]}` : was ? 'İşlendi' : 'Kabul');
+    base.state === 'error' ? 'Unknown' : base.state === 'refused' ? `Refused · ${reasonOf(base.reason)[0]}` : 'Accepted');
+  mark('guardedPlan', still ? 'refused' : true, still ? `Refused · ${still[0]}` : was ? 'Processed' : 'Accepted');
   pair.forEach((item, i) => {
     const key = keys[i];
     if (!item) {
       for (const part of ['Track', 'Rail']) mark(key + part, 'none', '—');
-      return mark(key + 'Strict', 'none', i || base.state !== 'error' ? 'Ölçülmedi' : 'Yok');
+      return mark(key + 'Strict', 'none', i || base.state !== 'error' ? 'Not measured' : 'None');
     }
     const {pass, strictPass} = item.metrics;
-    mark(key + 'Track', pass, pass ? 'Geçti' : `Kaldı${failedAt(item)}`);
-    mark(key + 'Rail', !item.breaches.length, item.breaches.length ? `Aşıldı · ${item.breaches.map(g => g.short).join(', ')}` : 'Sınır içinde');
-    mark(key + 'Strict', strictPass, strictPass ? 'Geçti' : 'Kaldı');
+    mark(key + 'Track', pass, pass ? 'Passed' : `Failed${failedAt(item)}`);
+    mark(key + 'Rail', !item.breaches.length, item.breaches.length ? `Exceeded · ${item.breaches.map(g => g.short).join(', ')}` : 'Within limits');
+    mark(key + 'Strict', strictPass, strictPass ? 'Passed' : 'Failed');
   });
   $('railVerdict').hidden = !c.railed;
   // The steps above tell this study's side; what is left is the comparison and the force.
-  text('explain', `${a ? `A · Deney 06, aynı istekte: ${outcome(a)}.` : base.state === 'refused' ? 'A · Deney 06 bu isteği benzetmedi; karşılaştırılacak bir hareketi yok.'
-    : `Deney 06 karşılaştırması çalışmadı: ${base.error}`} ${
-    !shown ? '' : e.kick ? `Beklenmeyen kuvvet ${force(e.kick)}, ${windowOf(e, fps)} (${ticksOf(e)}); plan ve denetleyici bunu önceden bilmez.` : 'Beklenmeyen kuvvet yok.'}`);
-  if (c.mismatch) text('mismatch', `Uyuşmazlık: Deney 08 önceki kararı “${c.previous ? reasonOf(c.previous)[0] : 'kabul'}” olarak bildiriyor, dondurulmuş Deney 06 ise şimdi “${
-    base.state === 'refused' ? reasonOf(base.reason)[0] : 'kabul'}” diyor.`);
+  text('explain', `${a ? `A · Study 06, on the same request: ${outcome(a)}.` : base.state === 'refused' ? 'A · Study 06 did not simulate this request; it has no motion to compare.'
+    : `The Study 06 comparison did not run: ${base.error}`} ${
+    !shown ? '' : e.kick ? `Unexpected force ${force(e.kick)}, ${windowOf(e, fps)} (${ticksOf(e)}); the plan and the controller do not know it in advance.` : 'No unexpected force.'}`);
+  if (c.mismatch) text('mismatch', `Mismatch: Study 08 reports the earlier decision as “${c.previous ? reasonOf(c.previous)[0] : 'accepted'}”, while the frozen Study 06 now says “${
+    base.state === 'refused' ? reasonOf(base.reason)[0] : 'accepted'}”.`);
   // `proposal` describes the reference and the internal motor command of a projected plan.
   if (proposal && typeof proposal === 'object') {
-    if (Number.isFinite(proposal.attachment)) cost('Başvuru eğrisi', refitted ? 'yeni · pay içinde' : 'Deney 03 eğrisi',
-      'Deney 03’ün bu istek için bir eğrisi varsa o kullanılır. Yoksa kalça yüksekliği, programın kendi yükseklik payı içinde yeniden kurulur; izleme hatası çizilen bu eğriye göre ölçülür').id = 'curve';
-    if (Number.isFinite(proposal.projected)) cost('Yaklaşık kare', `${proposal.projected} / ${c.n}`,
-      'Motor komutunun ters dinamik karşılığı bulunamadığı için en yakın karşılanabilir isteğin, o da yoksa yalnız yerçekimi dengesinin kullanıldığı kare sayısı. Bu yaklaşımlar fiziğe yazılmaz; yalnız motor komutunu kurar').id = 'projected';
-    if (Number.isFinite(proposal.peakMm)) cost('İç yatay pay · tepe', `${fmt(proposal.peakMm, 1)} mm`,
-      'Denetleyicinin iç komutundaki yatay kaydırmanın en büyük değeri. Köke uygulanan bir kuvvet ya da durumun yeniden yazılması değildir; hata yine özgün plana göre ölçülür');
-    if (Number.isFinite(proposal.width)) cost('İzleme tüpü', `${fmt(1000 * proposal.width, 1)} mm`, 'İç komutun planın çevresinde kalmak zorunda olduğu yatay genişlik');
-    if (Number.isFinite(proposal.lean)) cost('Eğim oranı', `${fmt(proposal.lean, 3)} rad/m`, 'İç komutta yatay kaydırma başına gövde eğimi');
+    if (Number.isFinite(proposal.attachment)) cost('Reference curve', refitted ? 'new · within budget' : 'Study 03 curve',
+      'If Study 03 has a curve for this request, that curve is used. Otherwise the hip height is rebuilt within the program’s own height budget; tracking error is measured against this drawn curve').id = 'curve';
+    if (Number.isFinite(proposal.projected)) cost('Approximated frames', `${proposal.projected} / ${c.n}`,
+      'Number of frames on which the motor command had no inverse-dynamics counterpart, so the nearest feasible request was used or, failing that, gravity balance alone. These approximations are not written into the physics; they only build the motor command').id = 'projected';
+    if (Number.isFinite(proposal.peakMm)) cost('Internal horizontal shift · peak', `${fmt(proposal.peakMm, 1)} mm`,
+      'Largest horizontal shift in the controller’s internal command. It is not a force applied to the root or a rewrite of the state; error is still measured against the original plan');
+    if (Number.isFinite(proposal.width)) cost('Tracking tube', `${fmt(1000 * proposal.width, 1)} mm`, 'Horizontal width around the plan within which the internal command has to stay');
+    if (Number.isFinite(proposal.lean)) cost('Lean ratio', `${fmt(proposal.lean, 3)} rad/m`, 'Torso lean per unit of horizontal shift in the internal command');
   }
-  if (b && typeof preflight?.strictPass === 'boolean') cost('Kuvvetsiz ön deneme', `${preflight.strictPass ? 'geçti' : 'kaldı'}${
-    result.previews > 1 ? ` · ${result.previews} aday` : ''}`,
-    'Denetim, aynı programın beklenmeyen kuvvet olmadan yapılan ön denemeleriyle, gerçek deneme görülmeden seçilir. Hiçbir aday geçmezse ilk aday yürütülür ve burada “kaldı” yazar. Ön denemenin geçmesi gerçek denemenin geçtiği anlamına gelmez').id = 'preflight';
-  if (shown) cost('Fizik adımı', `${fmt(1000 / c.hz, 3)} ms · ${c.hz} Hz · ${c.steps} adım`,
-    'İvme her fizik adımında ölçülür; pozlar, torklar ve anlık değerler 60 Hz örneklerdedir');
-  if (result.engine) cost('Fizik kitaplığı', `MuJoCo ${result.engine}`);
-  cost('Deney 06 karşılaştırması', base.state === 'ran' ? 'aynı istekle benzetildi' : base.state === 'refused' ? 'plan reddi' : 'çalışmadı',
-    'A sütunu, dondurulmuş Deney 06 kodunun aynı program ve aynı deney ayarlarıyla bu tarayıcıda yeniden çalıştırılmasıdır');
+  if (b && typeof preflight?.strictPass === 'boolean') cost('Force-free preview', `${preflight.strictPass ? 'passed' : 'failed'}${
+    result.previews > 1 ? ` · ${result.previews} candidates` : ''}`,
+    'The control is selected from previews of the same program run without the unexpected force, before the real trial is seen. If no candidate passes, the first candidate is executed and this reads “failed”. A passing preview does not mean that the real trial passes').id = 'preflight';
+  if (shown) cost('Physics step', `${fmt(1000 / c.hz, 3)} ms · ${c.hz} Hz · ${c.steps} steps`,
+    'Acceleration is measured at every physics step; poses, torques and the values now are at 60 Hz samples');
+  if (result.engine) cost('Physics library', `MuJoCo ${result.engine}`);
+  cost('Study 06 comparison', base.state === 'ran' ? 'simulated on the same request' : base.state === 'refused' ? 'plan refusal' : 'did not run',
+    'Column A is the frozen Study 06 code run again in this browser with the same program and the same experiment settings');
   pair.forEach((item, i) => {
     if (!item) return;
-    if (item.first !== null) jump(`${letters[i]} · ilk izleme hatası`, item.first, i);
-    if (item.firstOver !== null) jump(`${letters[i]} · ilk ray ivmesi aşımı`, item.firstOver, i);
-    if (item.firstFull >= 0) jump(`${letters[i]} · bir motor ilk kez sınırda`, item.firstFull, i);
+    if (item.first !== null) jump(`${letters[i]} · first tracking failure`, item.first, i);
+    if (item.firstOver !== null) jump(`${letters[i]} · first rail acceleration breach`, item.firstOver, i);
+    if (item.firstFull >= 0) jump(`${letters[i]} · a motor first at its limit`, item.firstFull, i);
   });
-  if (shown && e.kick) jump(`Beklenmeyen kuvvet başlıyor · ${force(e.kick)}`, Math.min(e.start, c.n - 1));
+  if (shown && e.kick) jump(`Unexpected force starts · ${force(e.kick)}`, Math.min(e.start, c.n - 1));
   $('hops').hidden = !run?.marks.length;
   if (!shown) {
-    text('stamp', `Benzetim yapılmadı · ${still[0]}${c.plan ? ' · yalnız plan' : ''}`);
+    text('stamp', `Not simulated · ${still[0]}${c.plan ? ' · plan only' : ''}`);
     $('stamp').className = 'refused';
     return;
   }
-  const word = item => item.metrics.strictPass ? 'geçti' : 'kaldı';
+  const word = item => item.metrics.strictPass ? 'passed' : 'failed';
   const out = stage.show.fit ? [] : leavers();
-  const leaving = out.length ? ` · ${out.join(' ve ')} plan çerçevesinin dışına çıkıyor` : '';
-  text('stamp', split() ? `A · ${names[0]} ${word(a)}  |  B · ${names[1]} ${word(b)} · sıfırlama yok${leaving}`
-    : `${letters[main]} · ${names[main]} ${word(run)} · sıfırlama yok${leaving}`);
+  const leaving = out.length ? ` · ${out.join(' and ')} ${out.length > 1 ? 'leave' : 'leaves'} the plan frame` : '';
+  text('stamp', split() ? `A · ${names[0]} ${word(a)}  |  B · ${names[1]} ${word(b)} · no resets${leaving}`
+    : `${letters[main]} · ${names[main]} ${word(run)} · no resets${leaving}`);
   $('stamp').className = (split() ? a.metrics.strictPass && b.metrics.strictPass : run.metrics.strictPass) ? '' : 'bad';
 }
 function hop(direction) {
@@ -996,9 +995,9 @@ function spawn() {
     const again = requested;
     drop();
     if (again) solve();
-    else fail(`Hesaplama işçisi durdu${event.message ? `: ${event.message}` : ''}. Bir ayarı değiştirerek yeniden deneyin.`);
+    else fail(`The compute worker stopped${event.message ? `: ${event.message}` : ''}. Change a setting to try again.`);
   };
-  worker.onmessageerror = () => { drop(); fail('Sonuç iş parçacığından okunamadı.'); };
+  worker.onmessageerror = () => { drop(); fail('The result could not be read from the worker thread.'); };
 }
 function drop() {
   worker?.terminate(); worker = null; solving = false; clearTimeout(impatient);
@@ -1007,7 +1006,7 @@ function solve() {
   if (!requested || solving) return;
   requested = false;
   try { if (!worker) spawn(); }
-  catch (err) { return fail(`Hesaplama başlatılamadı: ${err.message}`); }
+  catch (err) { return fail(`The computation could not be started: ${err.message}`); }
   solving = true; sent = performance.now();
   worker.postMessage({id: revision, program, experiment});
 }
@@ -1018,9 +1017,9 @@ function supersede() {
 function request() {
   pause(); revision++; requested = true;
   setState('pending');
-  $('solveTime').classList.add('busy'); text('solveTime', 'Çalıştırılıyor…');
-  notice(current ? 'Önceki sonuç soluk gösteriliyor · yeniden çalıştırılıyor…' : 'MuJoCo yükleniyor · program çalıştırılıyor…');
-  if (!current) text('verdict', 'Çalıştırılıyor…');
+  $('solveTime').classList.add('busy'); text('solveTime', 'Running…');
+  notice(current ? 'Previous result shown dimmed · running again…' : 'Loading MuJoCo · running the program…');
+  if (!current) text('verdict', 'Running…');
   if (solving) {
     clearTimeout(impatient);
     impatient = setTimeout(supersede, Math.max(0, patience - (performance.now() - sent)));
@@ -1031,7 +1030,7 @@ function request() {
 function fail(message) {
   current = null;
   setState('error');
-  $('solveTime').classList.remove('busy'); text('solveTime', 'Çalıştırılamadı');
+  $('solveTime').classList.remove('busy'); text('solveTime', 'Could not run');
   compose();
   notice(message, true);
 }
@@ -1048,8 +1047,8 @@ function receive({data}) {
   setState(current.reason ? 'refused' : 'ready');
   notice('');
   $('solveTime').classList.remove('busy');
-  text('solveTime', `${current.reason ? 'Plan' : 'Deney 08'} ${lasted(data.ms)}`);
-  $('solveTime').title = `Arka planda run() süresi: Deney 03 planı, yöntem seçimi ve MuJoCo denemeleri; ilk çağrıda WASM yüklemesi dâhil. Deney 06 karşılaştırmasıyla birlikte ${lasted(data.total)}.`;
+  text('solveTime', `${current.reason ? 'Plan' : 'Study 08'} ${lasted(data.ms)}`);
+  $('solveTime').title = `Time of run() in the background: the Study 03 plan, method selection and the MuJoCo trials; the first call includes loading the WASM. With the Study 06 comparison, ${lasted(data.total)}.`;
   compose();
 }
 
@@ -1069,20 +1068,20 @@ for (const group of groups) {
 }
 function sync() {
   const objective = program.objective ?? 'carriage', {kick, substeps, start, stop} = experiment, o = resolved, rig = o.bodies[o.rig];
-  const timing = `${windowOf(experiment)} arasında, ${ticksOf(experiment)}`;
+  const timing = `${windowOf(experiment)}, ${ticksOf(experiment)}`;
   for (const button of $('solver').children) button.setAttribute('aria-pressed', button.value === objective);
   tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === o.rig));
   $('examples').value = preset;
   $('kick').value = kick; $('kickValue').value = force(kick);
-  $('kick').setAttribute('aria-valuetext', kick ? `${force(kick)}, ${kick > 0 ? 'ileri' : 'geri'}, ${timing}` : 'Beklenmeyen kuvvet yok');
+  $('kick').setAttribute('aria-valuetext', kick ? `${force(kick)}, ${kick > 0 ? 'forward' : 'backward'}, ${timing}` : 'No unexpected force');
   for (const button of $('kicks').children) button.setAttribute('aria-pressed', Number(button.value) === kick);
   $('start').value = start; $('stop').value = stop;
   text('kickWindow', windowOf(experiment));
   $('window').classList.toggle('idle', kick === 0);
   $('substeps').value = substeps;
-  text('programNote', `${rig.name} iskelet · uyluk ${fmt(rig.thigh, 3)} m · kaval ${fmt(rig.shin, 3)} m · diz ≤ ${local(rig.kneeMax)}° · kütle ${local(o.mass)} kg${
-    o.payload ? ` + ${local(o.payload)} kg yük` : ''} · adım ${fmt(o.stride)} m · yükselti ${fmt(1000 * o.rise, 0)} mm · taban ${fmt(1000 * o.sole, 0)} mm · sürtünme μ ${local(o.mu)} · tork çarpanı ${fmt(o.strength)}× · planlı itme ${signed(o.push, 0)} N${
-    o.events.length ? ` + ${o.events.length} olay` : ''}. Planlı itme plana dâhildir; beklenmeyen kuvvet değildir.`);
+  text('programNote', `${rig.name} skeleton · thigh ${fmt(rig.thigh, 3)} m · shin ${fmt(rig.shin, 3)} m · knee ≤ ${rig.kneeMax}° · mass ${o.mass} kg${
+    o.payload ? ` + ${o.payload} kg payload` : ''} · stride ${fmt(o.stride)} m · rise ${fmt(1000 * o.rise, 0)} mm · sole ${fmt(1000 * o.sole, 0)} mm · friction μ ${o.mu} · torque multiplier ${fmt(o.strength)}× · planned push ${signed(o.push, 0)} N${
+    o.events.length ? ` + ${o.events.length} event${o.events.length === 1 ? '' : 's'}` : ''}. The planned push is part of the plan; it is not the unexpected force.`);
 }
 // A control edits one field of the program as written; omitted fields stay omitted.
 function edit(key, value) {
@@ -1093,13 +1092,13 @@ function edit(key, value) {
   sync(); request();
 }
 function checked(next) {
-  if (!next || typeof next !== 'object' || Array.isArray(next)) throw new TypeError('experiment: nesne bekleniyor.');
+  if (!next || typeof next !== 'object' || Array.isArray(next)) throw new TypeError('experiment: an object is expected.');
   const {kick, substeps, start, stop} = {...usual, ...next};
-  if (!Number.isFinite(kick) || Math.abs(kick) > 300) throw new RangeError('kick: −300 ile 300 N arasında sayı bekleniyor.');
+  if (!Number.isFinite(kick) || Math.abs(kick) > 300) throw new RangeError('kick: a number between −300 and 300 N is expected.');
   if (!Number.isInteger(start) || !Number.isInteger(stop) || start < 0 || stop > 120 || start >= stop) {
-    throw new RangeError('Kuvvet penceresi: başlangıç ve bitiş 0–120 arasında tam sayı örnek olmalı; başlangıç bitişten küçük (bitiş hariç).');
+    throw new RangeError('Force window: start and end must be integer samples between 0 and 120; start less than end (end excluded).');
   }
-  if (![8, 16, 32].includes(substeps)) throw new RangeError('substeps: 8, 16 veya 32 olmalı.');
+  if (![8, 16, 32].includes(substeps)) throw new RangeError('substeps: must be 8, 16 or 32.');
   return {kick, substeps, start, stop};
 }
 function vary(next) {
@@ -1132,7 +1131,7 @@ stage.onview = () => {
 $('camera').onchange = e => stage.orbit(...angles[e.target.value]);
 $('home').onclick = () => { stage.show.fit = false; stage.view.zoom = 1; stage.orbit(...angles.quarter); compose(); };
 $('fit').onclick = () => { stage.show.fit = !stage.show.fit; stage.view.zoom = 1; stage.reframe(); compose(); };
-if (!stage.webgl) text('cameraTip', 'WebGL 2 yok · Çizgi görünümü');
+if (!stage.webgl) text('cameraTip', 'No WebGL 2 · Line view');
 
 // --- Program documents -------------------------------------------------------------
 const pretty = record => Object.keys(record).length ? format(record) : '{}';
@@ -1141,11 +1140,11 @@ const pretty = record => Object.keys(record).length ? format(record) : '{}';
 function parse(source) {
   let data;
   try { data = JSON.parse(source); }
-  catch { throw new Error('JSON okunamadı. Tırnakları, virgülleri ve parantezleri kontrol edin.'); }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Program bir JSON nesnesi olmalı.');
+  catch { throw new Error('The JSON could not be read. Check the quotes, commas and brackets.'); }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The program must be a JSON object.');
   let next = data, settings = null;
   if (typeof data.format === 'string') {
-    if (!data.program || typeof data.program !== 'object' || Array.isArray(data.program)) throw new Error('Bu dosyada program yok.');
+    if (!data.program || typeof data.program !== 'object' || Array.isArray(data.program)) throw new Error('This file contains no program.');
     next = data.program;
     if ([resultFormat, 'motion.guard/1', 'motion.forward/1'].includes(data.format) && data.experiment) settings = checked(data.experiment);
   }
@@ -1185,19 +1184,19 @@ $('file').onchange = async () => {
   $('file').value = '';
   if (!file) return;
   try {
-    if (file.size > 32 * 1024 * 1024) throw new Error('Dosya 32 MB sınırını aşıyor.');
+    if (file.size > 32 * 1024 * 1024) throw new Error('The file exceeds the 32 MB limit.');
     const parsed = parse(await file.text());
     $('data').value = pretty(parsed.program); $('data').scrollTop = 0;
     opened = parsed.experiment;
     text('invalid', '');
-    text('storage', `${file.name} okundu. Uygulanınca yeniden çalıştırılır${
-      opened ? `; deney ayarları: ${force(opened.kick)}, ${opened.substeps} alt adım, kuvvet penceresi ${ticksOf(opened)}` : ''}.`);
+    text('storage', `${file.name} was read. It runs again when applied${
+      opened ? `; experiment settings: ${force(opened.kick)}, ${opened.substeps} substeps, force window ${ticksOf(opened)}` : ''}.`);
   } catch (err) { text('storage', ''); text('invalid', err.message); }
 };
 $('download').onclick = () => {
   try {
     download('motion-tracking-program.json', pretty(parse($('data').value).program));
-    text('storage', 'Program indirildi.');
+    text('storage', 'Program downloaded.');
   } catch (err) { text('invalid', err.message); }
 };
 // Only the result on screen, and only while it answers the current request.
@@ -1206,7 +1205,7 @@ $('exportResult').onclick = () => {
   download('motion-tracking-result.json', JSON.stringify({format: resultFormat,
     units: 'm, rad, N, N·m; errors in mm and degrees; accel in m/s² per physics step', basis: 'X-forward Y-up Z-right',
     ...current.result}, (_, value) => ArrayBuffer.isView(value) ? Array.from(value) : value));
-  text('storage', 'Ekrandaki sonuç indirildi.');
+  text('storage', 'The result on screen was downloaded.');
 };
 $('reset').onclick = () => {
   frame = 60; inspected = 1; quantity = measures[0]; full = false; lensed = true;
@@ -1233,7 +1232,7 @@ const wanted = new URLSearchParams(location.search).get('example');
 const opening = examples.find(example => example.key === wanted) ?? examples[0];
 frameLens();
 if (wanted !== null && opening.key !== wanted) {
-  sync(); setState('error'); compose(); notice(`Bilinmeyen örnek: ${wanted}`, true);
+  sync(); setState('error'); compose(); notice(`Unknown example: ${wanted}`, true);
 } else {
   compose();
   apply(opening.program, {...usual, ...opening.experiment}, opening.key);

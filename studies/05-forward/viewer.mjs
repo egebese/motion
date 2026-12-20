@@ -17,9 +17,9 @@ const stage = createStage($('viewport'), $('scene'), $('overlay'));
 // nominal PD + inverse-dynamics feedforward; `feedback` adds contact-load
 // feedback from the previous foot reactions and, on the rail, an optional bias.
 const kinds = {
-  baseline: {name: 'Yalnız PD', brief: 'Yalnız PD', short: 'PD'},
-  feedback: {name: 'PD + ileri besleme + temas geri beslemesi', brief: 'Temas geri beslemeli', short: 'Temas'},
-  direct: {name: 'PD + ileri besleme', brief: 'İleri besleme', short: 'İB'},
+  baseline: {name: 'PD only', brief: 'PD only', short: 'PD'},
+  feedback: {name: 'PD + feedforward + contact feedback', brief: 'Contact feedback', short: 'FB'},
+  direct: {name: 'PD + feedforward', brief: 'Feedforward', short: 'FF'},
 };
 const letters = 'AB', readings = ['a', 'b'];
 const kickSpan = [45, 51];                 // samples: from 45 up to, not including, 51
@@ -30,15 +30,15 @@ const usual = Object.freeze({kick: 0, substeps: 16});
 
 // The pass gates, as study.mjs applies them on every physics substep.
 const gates = [
-  {key: 'hipMm', name: 'Kalça konumu', unit: 'mm', limit: 30, digits: 1, tip: 'Simüle kalçanın planlanan kalçaya uzaklığı'},
-  {key: 'driftMm', name: 'Bilek kayması', unit: 'mm', limit: 10, digits: 1, tip: 'Bileğin ayak hedefinden yatay uzaklığı; kötü ayak'},
-  {key: 'pitchDeg', name: 'Gövde eğimi', unit: '°', limit: 5, digits: 2, tip: 'Gövdenin dikeyden sapması; yönsüz'},
-  {key: 'jointDeg', name: 'Eklem açısı', unit: '°', limit: 10, digits: 2, tip: 'Altı eklemde planlanan açıdan en büyük sapma'},
-  {key: 'angleExcessDeg', name: 'Açı sınırı aşımı', unit: '°', limit: 1, digits: 2, tip: 'Diz ve bilek açı sınırlarının en büyük aşımı'},
-  {key: 'railMm', name: 'Ray konumu', unit: 'mm', limit: 10, digits: 1, rail: true, tip: 'Bel rayında planlanan kaymadan sapma; yalnız kayar gövde'},
-  {key: 'penetrationMm', name: 'Zemine gömülme', unit: 'mm', limit: 3, digits: 2, tip: 'Topuk ya da burun yastığının platforma girmesi'},
+  {key: 'hipMm', name: 'Hip position', unit: 'mm', limit: 30, digits: 1, tip: 'Distance of the simulated hip from the planned hip'},
+  {key: 'driftMm', name: 'Ankle drift', unit: 'mm', limit: 10, digits: 1, tip: 'Horizontal distance of the ankle from its foot target; worse foot'},
+  {key: 'pitchDeg', name: 'Torso tilt', unit: '°', limit: 5, digits: 2, tip: 'Deviation of the torso from vertical; unsigned'},
+  {key: 'jointDeg', name: 'Joint angle', unit: '°', limit: 10, digits: 2, tip: 'Largest deviation from the planned angle over the six joints'},
+  {key: 'angleExcessDeg', name: 'Range excess', unit: '°', limit: 1, digits: 2, tip: 'Largest excess beyond the knee and ankle angle limits'},
+  {key: 'railMm', name: 'Rail position', unit: 'mm', limit: 10, digits: 1, rail: true, tip: 'Deviation from the planned travel on the waist rail; sliding body only'},
+  {key: 'penetrationMm', name: 'Pad penetration', unit: 'mm', limit: 3, digits: 2, tip: 'Depth to which a heel or toe pad sinks into the platform'},
 ];
-const lossTip = 'Bir ayağın normal kuvvetinin toplamın %2’sinin altında kaldığı (ya da iki ayağın yüksüz olduğu) en uzun kesintisiz süre';
+const lossTip = 'Longest unbroken time for which one foot’s normal force stays below 2% of the total (or both feet are unloaded)';
 const share = ({normal: [rear, front]}) => rear + front > 0 ? Math.min(rear, front) / (rear + front) : 0;
 function use(row) {
   let peak = current.railed ? Math.abs(row.railN) / railCap : 0;
@@ -50,55 +50,55 @@ function amount(value, {unit, digits}) {
   if (!Number.isFinite(value)) return '—';
   return unit === 'mm' && value >= 1000 ? `${fmt(value / 1000, 2)} m` : `${fmt(value, digits)} ${unit}`;
 }
-const percent = (value, digits = 0) => Number.isFinite(value) ? `%${fmt(100 * value, digits)}` : '—';
+const percent = (value, digits = 0) => Number.isFinite(value) ? `${fmt(100 * value, digits)}%` : '—';
 const lift = {unit: 'mm', digits: 1};
 const peakSpecs = [
   ...gates.map(g => ({...g, value: m => m[g.key], show: v => amount(v, g), bad: v => v > g.limit, bound: () => `≤ ${g.limit} ${g.unit}`})),
-  {name: 'Temas kaybı', tip: lossTip, value: m => m.longestLossMs, show: v => amount(v, {unit: 'ms', digits: 1}), bad: v => v > lossLimit, bound: () => `≤ ${lossLimit} ms`},
-  {info: true, name: 'En düşük temas payı', tip: 'Zayıf ayağın toplam normal kuvvetteki en düşük payı', value: m => m.minShare, show: v => percent(v, 1), bound: () => 'bilgi'},
-  {info: true, name: 'Ayak kalkışı', tip: 'Topuk ve burun açıklığının küçüğü, kötü ayakta', value: m => m.liftMm, show: v => amount(v, lift), bound: () => 'bilgi'},
-  {info: true, name: 'Motor kullanımı', tip: 'Uygulanan tork ya da ray kuvvetinin sınırına en yüksek oranı', value: m => m.peakUtilization, show: v => percent(v), bound: () => 'kırpılır'},
-  {info: true, name: 'Doymuş alt adım', tip: 'En az bir motorun sınırına dayandığı fizik adımları', value: m => m.saturatedSteps, show: String, bound: m => `/ ${m.steps}`},
-  {info: true, name: 'Temassız alt adım', tip: 'Bir ayağın payının %2’nin altında olduğu fizik adımları; kesintisiz olması gerekmez', value: m => m.lostSteps, show: String, bound: m => `/ ${m.steps}`},
+  {name: 'Contact loss', tip: lossTip, value: m => m.longestLossMs, show: v => amount(v, {unit: 'ms', digits: 1}), bad: v => v > lossLimit, bound: () => `≤ ${lossLimit} ms`},
+  {info: true, name: 'Min contact share', tip: 'Lowest share of the weaker foot in the total normal force', value: m => m.minShare, show: v => percent(v, 1), bound: () => 'info'},
+  {info: true, name: 'Foot lift', tip: 'Smaller of the heel and toe clearances, on the worse foot', value: m => m.liftMm, show: v => amount(v, lift), bound: () => 'info'},
+  {info: true, name: 'Motor use', tip: 'Highest ratio of an applied torque or rail force to its limit', value: m => m.peakUtilization, show: v => percent(v), bound: () => 'clipped'},
+  {info: true, name: 'Saturated steps', tip: 'Physics steps on which at least one motor sits at its limit', value: m => m.saturatedSteps, show: String, bound: m => `/ ${m.steps}`},
+  {info: true, name: 'No-contact steps', tip: 'Physics steps on which one foot’s share is below 2%; they need not be consecutive', value: m => m.lostSteps, show: String, bound: m => `/ ${m.steps}`},
 ];
 const nowSpecs = [
   ...gates.map(g => ({...g, value: row => row[g.key], show: v => amount(v, g), bad: v => v > g.limit, bound: () => `≤ ${g.limit} ${g.unit}`})),
-  {name: 'Zayıf ayağın payı', tip: 'Anlık pay. Hata sayılan, %2’nin altında 10 ms’yi aşan kesintisiz kayıptır', value: share, show: v => percent(v, 1), weak: v => v < weakShare, bound: () => '≥ %2'},
-  {info: true, name: 'Ayak kalkışı', tip: 'Topuk ve burun açıklığının küçüğü, kötü ayakta', value: row => row.liftMm, show: v => amount(v, lift), bound: () => 'bilgi'},
-  {info: true, name: 'Motor kullanımı', tip: 'Uygulanan tork ya da ray kuvvetinin sınırına en yüksek oranı', value: use, show: v => percent(v), bound: () => 'kırpılır'},
+  {name: 'Weak-foot share', tip: 'Instantaneous share. What counts as a failure is an unbroken loss below 2% that lasts more than 10 ms', value: share, show: v => percent(v, 1), weak: v => v < weakShare, bound: () => '≥ 2%'},
+  {info: true, name: 'Foot lift', tip: 'Smaller of the heel and toe clearances, on the worse foot', value: row => row.liftMm, show: v => amount(v, lift), bound: () => 'info'},
+  {info: true, name: 'Motor use', tip: 'Highest ratio of an applied torque or rail force to its limit', value: use, show: v => percent(v), bound: () => 'clipped'},
 ];
 // What the chart can plot: every gate, then the informative quantities.
 const quantities = [
   ...gates.map(g => ({...g, at: row => row[g.key]})),
-  {key: 'share', name: 'Zayıf ayağın temas payı', unit: '%', digits: 1, floor: 100 * weakShare, span: 50, at: row => 100 * share(row)},
-  {key: 'liftMm', name: 'Ayak kalkışı', unit: 'mm', digits: 1, least: 1, at: row => row.liftMm},
-  {key: 'use', name: 'Motor kullanımı', unit: '%', digits: 0, limit: 100, soft: true, at: row => 100 * use(row)},
+  {key: 'share', name: 'Weak-foot contact share', unit: '%', digits: 1, floor: 100 * weakShare, span: 50, at: row => 100 * share(row)},
+  {key: 'liftMm', name: 'Foot lift', unit: 'mm', digits: 1, least: 1, at: row => row.liftMm},
+  {key: 'use', name: 'Motor use', unit: '%', digits: 0, limit: 100, soft: true, at: row => 100 * use(row)},
 ];
 // Labels describe the request, never the outcome: the simulation decides that.
 const examples = [
-  {key: 'default', name: 'Varsayılan · kayar gövde', program: {}},
-  {key: 'kick', name: 'Varsayılan · +120 N beklenmeyen kuvvet', program: {}, experiment: {kick: 120}},
-  {key: 'kickBack', name: 'Varsayılan · −120 N beklenmeyen kuvvet', program: {}, experiment: {kick: -120}},
-  {key: 'fine', name: 'Varsayılan · 32 alt adım', program: {}, experiment: {substeps: 32}},
-  {key: 'rigid', name: 'Rijit gövde · Kısa iskelet, tork çarpanı 1', program: {objective: 'motion', rig: 0, strength: 1}},
-  {key: 'rigidDefault', name: 'Rijit gövde · varsayılan program', program: {objective: 'motion'}},
-  {key: 'slip', name: 'Kayar gövde · kaygan zemin, μ 0,06', program: {objective: 'carriage', mu: .06}},
-  {key: 'point', name: 'Nokta taban · Kısa iskelet, düz zemin, taban boyu 0', program: {objective: 'carriage', strength: 1, rig: 0, stride: .32, rise: 0, sole: 0}},
-  {key: 'carry', name: 'Yük alma · kare 40’tan sonra 12 kg', program: {offset: .24, events: [{from: 40, to: 120, payload: 12}]}},
+  {key: 'default', name: 'Default · sliding body', program: {}},
+  {key: 'kick', name: 'Default · +120 N unexpected force', program: {}, experiment: {kick: 120}},
+  {key: 'kickBack', name: 'Default · −120 N unexpected force', program: {}, experiment: {kick: -120}},
+  {key: 'fine', name: 'Default · 32 substeps', program: {}, experiment: {substeps: 32}},
+  {key: 'rigid', name: 'Rigid body · Short skeleton, torque multiplier 1', program: {objective: 'motion', rig: 0, strength: 1}},
+  {key: 'rigidDefault', name: 'Rigid body · default program', program: {objective: 'motion'}},
+  {key: 'slip', name: 'Sliding body · slippery ground, μ 0.06', program: {objective: 'carriage', mu: .06}},
+  {key: 'point', name: 'Point sole · Short skeleton, flat ground, sole length 0', program: {objective: 'carriage', strength: 1, rig: 0, stride: .32, rise: 0, sole: 0}},
+  {key: 'carry', name: 'Payload pickup · 12 kg after frame 40', program: {offset: .24, events: [{from: 40, to: 120, payload: 12}]}},
 ];
 // Why no simulation was run: [headline, sentence].
 const reasons = {
-  unavailable: ['Başlangıç yolu yok', 'Seçilen iskeletin kinematik sınırları çelişiyor; Deney 03 bir başlangıç yolu kuramıyor.'],
-  friction: ['Sürtünme yetersiz', 'Planlı itme sürtünme sınırını aşıyor; Deney 03 planı reddetti.'],
-  noCandidate: ['Uygun yükseklik yok', 'Deney 03, izinli pay içinde tutulabilen bir kalça yüksekliği bulamadı.'],
-  rate: ['Hız sınırı', 'Deney 03, hız sınırı içinde süren bir kalça yolu bulamadı.'],
-  carriage: ['Ray yolu bulunamadı', 'Deney 03 doğrulanmış bir ray yolu bulamadı.'],
-  partial: ['Plan kısmi', 'Deney 03 planı ters dinamik sınamasını her karede geçmiyor. Kısmi plan ileri benzetime verilmez.'],
-  unscored: ['Plan sınanmadı', 'Deney 03 planının ivmeleri sınanamadı. Kabul edilmemiş plan benzetilmez.'],
-  payloadChange: ['Değişken yük', 'Taşınan yük hareket sırasında değişiyor. Bu model yalnız sabit yükü benzetir.'],
-  point: ['Nokta taban', 'Taban boyu sıfır. Topuk ve burun yastığı olmayan nokta temas benzetilmez.'],
+  unavailable: ['No starting path', 'The kinematic limits of the selected skeleton conflict; Study 03 cannot build a starting path.'],
+  friction: ['Insufficient friction', 'The planned push exceeds the friction limit; Study 03 refused the plan.'],
+  noCandidate: ['No feasible height', 'Study 03 found no hip height that can be held within the allowed margin.'],
+  rate: ['Rate limit', 'Study 03 found no hip path that stays within the rate limit.'],
+  carriage: ['No rail path found', 'Study 03 found no verified rail path.'],
+  partial: ['Partial plan', 'The Study 03 plan does not pass the inverse-dynamics test on every frame. A partial plan is not simulated forward.'],
+  unscored: ['Plan not tested', 'The accelerations of the Study 03 plan could not be tested. A plan that was not accepted is not simulated.'],
+  payloadChange: ['Changing payload', 'The carried payload changes during the motion. This model simulates a constant payload only.'],
+  point: ['Point sole', 'The sole length is zero. A point contact without heel and toe pads is not simulated.'],
 };
-const reasonOf = key => reasons[key] ?? [key, 'Deney 03 bu program için kabul edilmiş bir plan vermedi.'];
+const reasonOf = key => reasons[key] ?? [key, 'Study 03 returned no accepted plan for this program.'];
 
 let program = {}, resolved = validated(program), experiment = {...usual};
 let title = examples[0].name, dirty = false;
@@ -113,7 +113,7 @@ const active = () => current?.distinct && variant === 'direct' ? 'direct' : 'fee
 const slotKeys = () => ['baseline', active()];
 // Letters of the drawn slots whose simulated body leaves the planned framing.
 const leavers = () => [0, 1].filter(i => stage.leaves[i] && (stage.show.side || i === inspected)).map(i => letters[i]);
-const stampOf = t => `K${frameName(t)}`;
+const stampOf = t => `F${frameName(t)}`;
 function notice(message, bad = false) {
   text('notice', message); $('notice').classList.toggle('bad', bad);
 }
@@ -132,10 +132,10 @@ const differs = (a, b) => a.frames.some((row, t) => {
     || row.torques.some((torque, i) => torque !== other.torques[i]);
 });
 function digest(result) {
-  const reject = why => { throw new Error(`Beklenmeyen sonuç biçimi: ${why}.`); };
-  if (!result || typeof result !== 'object') reject('nesne yok');
+  const reject = why => { throw new Error(`Unexpected result format: ${why}.`); };
+  if (!result || typeof result !== 'object') reject('no object');
   const {program: o, experiment: e, rig, reference, reason, fps} = result;
-  if (!o || typeof o !== 'object' || !e || typeof e !== 'object' || !rig) reject('program ya da deney eksik');
+  if (!o || typeof o !== 'object' || !e || typeof e !== 'object' || !rig) reject('program or experiment missing');
   if (reference !== null && !Array.isArray(reference)) reject('reference');
   if (reason !== null && typeof reason !== 'string') reject('reason');
   if (!(fps > 0)) reject('fps');
@@ -144,10 +144,10 @@ function digest(result) {
   for (const key of Object.keys(kinds)) {
     const trial = reason === null ? result[key] ?? null : null;
     digestOf.runs[key] = null;
-    if (!trial) { if (reason === null && key !== 'direct') reject(`${key} yok`); continue; }
+    if (!trial) { if (reason === null && key !== 'direct') reject(`${key} missing`); continue; }
     const {frames, metrics: m} = trial;
     if (!Array.isArray(frames) || !frames.length || !m) reject(key);
-    if (reference && frames.length !== reference.length || key !== 'baseline' && frames.length !== digestOf.n) reject(`${key} uzunluğu`);
+    if (reference && frames.length !== reference.length || key !== 'baseline' && frames.length !== digestOf.n) reject(`${key} length`);
     digestOf.n = frames.length;
     const failed = frames.map(row => gates.filter(g => (railed || !g.rail) && row[g.key] > g.limit));
     const first = m.firstFailure ?? null, marks = new Set();
@@ -168,7 +168,7 @@ function pause() {
   if (playing !== null) cancelAnimationFrame(playing);
   playing = null;
   $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Oynat');
+  $('play').setAttribute('aria-label', $('play').title = 'Play');
   text('fps', '');
 }
 function seek(t) {
@@ -187,13 +187,13 @@ function tick(now) {
   }
   playing = requestAnimationFrame(tick);
 }
-$('fps').title = 'Saniyede çizilen farklı örnek sayısı; kayıt daima 60 Hz';
+$('fps').title = 'Distinct samples drawn per second; the record is always 60 Hz';
 $('play').onclick = () => {
   if (!current || current.n < 2) return;
   if (playing !== null) return pause();
   clock = frame; draws = 0; lastTick = periodStart = performance.now();
   $('play').classList.add('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label', $('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('prev').onclick = () => seek(frame - 1);
@@ -227,7 +227,7 @@ function fill(rows, sources) {
   }
 }
 const peakRows = table('gates', peakSpecs), nowRows = table('now', nowSpecs);
-const torqueCells = ['Kalça', 'Diz', 'Bilek'].map(name => {
+const torqueCells = ['Hip', 'Knee', 'Ankle'].map(name => {
   const tr = $('loads').tBodies[0].insertRow();
   const th = document.createElement('th'); th.scope = 'row'; th.textContent = name; tr.append(th);
   const sides = [0, 1].map(() => {
@@ -239,7 +239,7 @@ const torqueCells = ['Kalça', 'Diz', 'Bilek'].map(name => {
 });
 const railCells = (() => {
   const tr = $('loads').tBodies[0].insertRow();
-  const th = document.createElement('th'); th.scope = 'row'; th.textContent = 'Ray · N'; tr.append(th);
+  const th = document.createElement('th'); th.scope = 'row'; th.textContent = 'Rail · N'; tr.append(th);
   const value = document.createElement('span'), bar = document.createElement('i');
   const cell = tr.insertCell(); cell.colSpan = 2; cell.append(value, bar);
   return {tr, value, bar, limit: tr.insertCell()};
@@ -252,7 +252,7 @@ function gauge({value, bar}, effort, cap) {
   // A clipped actuator sits on its cap.
   bar.classList.toggle('over', Math.abs(effort) >= cap * (1 - 1e-9));
 }
-for (const g of [...gates, {name: 'Temas kaybı', limit: lossLimit, unit: 'ms', tip: lossTip}]) {
+for (const g of [...gates, {name: 'Contact loss', limit: lossLimit, unit: 'ms', tip: lossTip}]) {
   const dt = document.createElement('dt'), dd = document.createElement('dd');
   dt.textContent = `${g.name} ≤ ${g.limit} ${g.unit}`; dd.textContent = `${g.tip}.`;
   $('thresholds').append(dt, dd);
@@ -271,7 +271,7 @@ function showFrame() {
     torqueCells.forEach(({sides, limit}) => { sides.forEach(side => gauge(side, null)); limit.textContent = '—'; });
     railCells.tr.hidden = true;
     for (const id of readings) {
-      text(id + 'State', c?.reason ? 'Benzetim yapılmadı' : ''); $(id + 'State').className = 'reading unscored';
+      text(id + 'State', c?.reason ? 'Not simulated' : ''); $(id + 'State').className = 'reading unscored';
       text(id + 'Note', c?.reason ? reasonOf(c.reason)[0] : '');
     }
     stage.seek(0, inspected); plot();
@@ -284,25 +284,25 @@ function showFrame() {
   $('prev').disabled = frame === 0; $('next').disabled = frame === n - 1;
   runs.forEach((run, i) => {
     const id = readings[i], row = rows[i];
-    let state = 'Benzetim yapılmadı', kind = 'unscored', note = c.reason ? reasonOf(c.reason)[0] : '';
+    let state = 'Not simulated', kind = 'unscored', note = c.reason ? reasonOf(c.reason)[0] : '';
     if (run) {
       const out = run.failed[frame];
       kind = out.length || run.first !== null && frame >= run.first ? 'bad' : '';
-      state = out.length ? `Eşik dışı · ${out.slice(0, 2).map(g => g.name).join(', ')}${out.length > 2 ? ` +${out.length - 2}` : ''}`
-        : kind ? `Eşik içinde · ${stampOf(run.first)} örneğinde kaldı`
-        : run.weak[frame] ? 'Eşik içinde · temas zayıf' : 'Eşik içinde';
-      note = `Kalça ${amount(row.hipMm, gates[0])} · Eğim ${fmt(row.pitchDeg, 1)}°${c.railed ? ` · Ray ${amount(row.railMm, gates[5])}` : ''}`;
+      state = out.length ? `Past threshold · ${out.slice(0, 2).map(g => g.name).join(', ')}${out.length > 2 ? ` +${out.length - 2}` : ''}`
+        : kind ? `Within thresholds · failed at ${stampOf(run.first)}`
+        : run.weak[frame] ? 'Within thresholds · weak contact' : 'Within thresholds';
+      note = `Hip ${amount(row.hipMm, gates[0])} · Tilt ${fmt(row.pitchDeg, 1)}°${c.railed ? ` · Rail ${amount(row.railMm, gates[5])}` : ''}`;
     }
     text(id + 'State', state); $(id + 'State').className = `reading ${kind}`; text(id + 'Note', note);
     $(id + 'Reading').classList.toggle('off', Boolean(run) && !stage.show.side && i !== inspected);
   });
-  $('scrub').setAttribute('aria-valuetext', `Örnek ${frame}, ${fmt(frame / c.fps)} s. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
+  $('scrub').setAttribute('aria-valuetext', `Sample ${frame}, ${fmt(frame / c.fps)} s. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
   fill(nowRows, rows);
   const run = runs[inspected], row = rows[inspected], plan = c.result.reference?.[frame];
   const letter = letters[inspected];
   // Signed components of what the gates report as magnitudes.
-  text('delta', row && plan ? `${letter} − plan · kalça Δx ${signed(1000 * (row.pose.hip[0] - plan.hip[0]))} mm · Δy ${signed(1000 * (row.pose.hip[1] - plan.hip[1]))} mm · eğim ${signed((row.pose.pitch - (plan.pitch ?? 0)) * 180 / Math.PI, 2)}°${
-    c.railed ? ` · ray ${signed(1000 * (row.pose.carriage - (plan.carriage ?? 0)))} mm` : ''}` : '');
+  text('delta', row && plan ? `${letter} − plan · hip Δx ${signed(1000 * (row.pose.hip[0] - plan.hip[0]))} mm · Δy ${signed(1000 * (row.pose.hip[1] - plan.hip[1]))} mm · tilt ${signed((row.pose.pitch - (plan.pitch ?? 0)) * 180 / Math.PI, 2)}°${
+    c.railed ? ` · rail ${signed(1000 * (row.pose.carriage - (plan.carriage ?? 0)))} mm` : ''}` : '');
   text('loadsOf', row ? `${letter} · ${kinds[keys[inspected]].brief}` : '');
   torqueCells.forEach(({sides, limit}, joint) => {
     limit.textContent = `±${fmt(c.limits[joint], 1)}`;
@@ -310,12 +310,12 @@ function showFrame() {
   });
   railCells.tr.hidden = !c.railed;
   gauge(railCells, row && c.railed ? row.railN : null, railCap); railCells.limit.textContent = `±${railCap}`;
-  text('contact', row ? `Normal · arka ${fmt(row.normal[0], 0)} N · ön ${fmt(row.normal[1], 0)} N${
-    row.kickN ? ` · beklenmeyen kuvvet ${signed(row.kickN, 0)} N` : ''}` : '');
+  text('contact', row ? `Normal · rear ${fmt(row.normal[0], 0)} N · front ${fmt(row.normal[1], 0)} N${
+    row.kickN ? ` · unexpected force ${signed(row.kickN, 0)} N` : ''}` : '');
   $('contact').classList.toggle('bad', Boolean(row?.kickN));
   const at = run ? run.marks.indexOf(frame) : -1;
-  if (run) text('failAt', at < 0 ? `${run.marks.length} işaretli örnek` : `${at + 1} / ${run.marks.length} · ${
-    run.failed[frame].map(g => g.name).join(', ') || 'alt adımda aşıldı'}`);
+  if (run) text('failAt', at < 0 ? `${run.marks.length} marked sample${run.marks.length === 1 ? '' : 's'}` : `${at + 1} / ${run.marks.length} · ${
+    run.failed[frame].map(g => g.name).join(', ') || 'exceeded on a substep'}`);
   stage.seek(frame, inspected);
   plot();
 }
@@ -341,7 +341,7 @@ function plot() {
   const c = current, q = quantity;
   text('plotName', q.name);
   $('limitKey').hidden = q.limit === undefined && q.floor === undefined;
-  text('limitKey', q.soft ? 'Sınır' : q.floor === undefined ? 'Eşik' : 'Kayıp eşiği');
+  text('limitKey', q.soft ? 'Limit' : q.floor === undefined ? 'Threshold' : 'Loss threshold');
   const keys = slotKeys(), other = c?.distinct ? keys[1] === 'feedback' ? 'direct' : 'feedback' : null;
   $('plotOther').hidden = !other;
   if (other) text('plotOther', kinds[other].brief);
@@ -445,13 +445,13 @@ function jump(label, t, key) {
 // two samples leaves none: then only the contact gate or the substep is named.
 function causes(run) {
   const out = run.failed[run.first];
-  return out.length ? out.map(g => g.name.toLocaleLowerCase('tr')).join(', ')
-    : run.metrics.longestLossMs > lossLimit ? 'temas kaybı' : 'iki örnek arasındaki bir alt adımda';
+  return out.length ? out.map(g => g.name.toLowerCase()).join(', ')
+    : run.metrics.longestLossMs > lossLimit ? 'contact loss' : 'on a substep between two samples';
 }
 function outcome(key) {
   const run = current.runs[key], {name} = kinds[key];
-  return run.metrics.pass ? `${name}: 2 s boyunca tüm ölçütler eşik içinde.`
-    : `${name}: ${stampOf(run.first)} (${fmt(run.first / current.fps)} s) örneğinde kaldı · ${causes(run)}.`;
+  return run.metrics.pass ? `${name}: every criterion within its threshold for 2 s.`
+    : `${name}: failed at sample ${stampOf(run.first)} (${fmt(run.first / current.fps)} s) · ${causes(run)}.`;
 }
 function report() {
   const c = current, simulated = Boolean(c && !c.reason);
@@ -461,23 +461,23 @@ function report() {
   $('radius').className = c?.reason ? 'bad' : '';
   if (!simulated) {
     fill(peakRows, [null, null]);
-    text('verdict', c ? 'Benzetim yapılmadı' : document.body.dataset.state === 'pending' ? 'Benzetiliyor…' : 'Sonuç yok');
-    text('tag', c ? `${c.result.rig.name} · ${c.railed ? 'kayar gövde' : 'rijit gövde'}` : '');
+    text('verdict', c ? 'Not simulated' : document.body.dataset.state === 'pending' ? 'Simulating…' : 'No result');
+    text('tag', c ? `${c.result.rig.name} · ${c.railed ? 'sliding body' : 'rigid body'}` : '');
     text('radius', c ? reasonOf(c.reason)[0] : ''); text('units', '');
     text('explain', !c ? '' : `${reasonOf(c.reason)[1]} ${c.result.reference
-      ? 'Gösterilen poz yalnızca Deney 03 planıdır; ileri fizik sonucu değildir.' : 'Gösterilecek plan da yok.'}`);
-    text('stamp', c ? `Benzetim yapılmadı · ${reasonOf(c.reason)[0]}${c.result.reference ? ' · yalnız plan' : ''}` : '');
+      ? 'The pose shown is only the Study 03 plan; it is not a forward-physics result.' : 'There is no plan to show either.'}`);
+    text('stamp', c ? `Not simulated · ${reasonOf(c.reason)[0]}${c.result.reference ? ' · plan only' : ''}` : '');
     $('stamp').classList.toggle('bad', Boolean(c));
     return;
   }
   const {result, runs, fps} = c, {experiment: e} = result;
   const keys = slotKeys(), pair = keys.map(key => runs[key]), [a, b] = pair;
   const run = pair[inspected], key = keys[inspected], m = run.metrics;
-  text('tag', `${result.rig.name} · ${c.railed ? 'kayar gövde' : 'rijit gövde'}`);
-  text('verdict', a.metrics.pass && b.metrics.pass ? 'A ve B planı izledi'
-    : b.metrics.pass ? 'Planı yalnız B izledi' : a.metrics.pass ? 'Planı yalnız A izledi' : 'Plan izlenemedi');
-  text('radius', m.pass ? 'Geçti' : 'Kaldı'); $('radius').classList.toggle('bad', !m.pass);
-  text('units', `${letters[inspected]} · ${kinds[key].brief} · ${m.pass ? 'tüm ölçütler eşik içinde' : `ilk hata ${stampOf(run.first)} · ${fmt(run.first / fps)} s`}`);
+  text('tag', `${result.rig.name} · ${c.railed ? 'sliding body' : 'rigid body'}`);
+  text('verdict', a.metrics.pass && b.metrics.pass ? 'A and B tracked the plan'
+    : b.metrics.pass ? 'Only B tracked the plan' : a.metrics.pass ? 'Only A tracked the plan' : 'Plan not tracked');
+  text('radius', m.pass ? 'Passed' : 'Failed'); $('radius').classList.toggle('bad', !m.pass);
+  text('units', `${letters[inspected]} · ${kinds[key].brief} · ${m.pass ? 'every criterion within its threshold' : `first failure ${stampOf(run.first)} · ${fmt(run.first / fps)} s`}`);
   for (const name of Object.keys(kinds)) {
     const line = $(name + 'Score'), scored = runs[name], slot = keys.indexOf(name);
     line.hidden = !scored || name === 'direct' && !c.distinct;
@@ -486,42 +486,42 @@ function report() {
     label.textContent = `${slot < 0 ? '' : `${letters[slot]} · `}${kinds[name].brief}`;
     // The bar is how much of its gate the worst criterion used, not a success rate.
     bar.style.setProperty('--f', Math.min(1, scored.ratio)); bar.classList.toggle('over', !scored.metrics.pass);
-    value.textContent = scored.metrics.pass ? 'Geçti' : `Kaldı · ${stampOf(scored.first)}`;
-    line.title = `${kinds[name].name}. Çubuk: en kötü ölçüt eşiğinin ${percent(scored.ratio)} kadarını kullandı; çubuk eşikte dolar.`;
+    value.textContent = scored.metrics.pass ? 'Passed' : `Failed · ${stampOf(scored.first)}`;
+    line.title = `${kinds[name].name}. Bar: the worst criterion used ${percent(scored.ratio)} of its threshold; the bar is full at the threshold.`;
     line.dataset.pass = scored.metrics.pass; line.classList.toggle('on', slot === inspected);
   }
   const reserve = Number.isFinite(result.reserveMm) ? result.reserveMm : 0;
   text('explain', `${outcome('baseline')} ${outcome('feedback')}${c.distinct ? ` ${outcome('direct')}` : ''}${
-    e.kick ? ` Beklenmeyen kuvvet ${signed(e.kick, 0)} N, 0,75–0,85 s; plan bunu içermez.` : ' Beklenmeyen kuvvet yok.'}`);
+    e.kick ? ` Unexpected force ${signed(e.kick, 0)} N, 0.75–0.85 s; the plan does not include it.` : ' No unexpected force.'}`);
   fill(peakRows, pair.map(item => item.metrics));
-  if (c.railed) cost('Ray payı · temas geri beslemeli', reserve > 0 ? `en çok ${fmt(reserve, 2)} / 7 mm` : 'yok',
-    'Temasları ve torkları sınıra dayamamak için temas geri beslemeli denemenin ray komutuna eklenen iç pay. Hata özgün plana göre ölçülür.');
+  if (c.railed) cost('Rail reserve · contact feedback', reserve > 0 ? `at most ${fmt(reserve, 2)} / 7 mm` : 'none',
+    'Internal reserve added to the rail command of the contact-feedback trial so that contacts and torques do not sit on their limits. Error is measured against the original plan.');
   // A diagnostic, not a gate: the plan's 5 m/s² bound is not enforced on the plant.
   const surge = pair.map(item => item.metrics.railAccelMps2);
   if (c.railed && surge.every(Number.isFinite)) {
-    cost('Ölçülen en büyük ray ivmesi', `A ${fmt(surge[0], 1)} · B ${fmt(surge[1], 1)} m/s²`, '5 m/s² plan sınırı, geçme ölçütü değil');
+    cost('Peak measured rail acceleration', `A ${fmt(surge[0], 1)} · B ${fmt(surge[1], 1)} m/s²`, '5 m/s² is the plan limit, not a pass criterion');
     $('railNote').hidden = false;
   }
-  cost('Fizik adımı', `${fmt(1000 / (fps * e.substeps), 3)} ms · ${m.steps} adım`);
-  if (result.engine) cost('Fizik kitaplığı', `MuJoCo ${result.engine}`);
+  cost('Physics step', `${fmt(1000 / (fps * e.substeps), 3)} ms · ${m.steps} steps`);
+  if (result.engine) cost('Physics library', `MuJoCo ${result.engine}`);
   for (const name of Object.keys(kinds)) {
     if (name === 'direct' && !c.distinct) continue;
-    if (runs[name].first !== null) jump(`İlk hata · ${kinds[name].brief}`, runs[name].first, name);
+    if (runs[name].first !== null) jump(`First failure · ${kinds[name].brief}`, runs[name].first, name);
   }
-  if (e.kick) jump('Beklenmeyen kuvvet başlıyor', kickSpan[0]);
+  if (e.kick) jump('Unexpected force starts', kickSpan[0]);
   let worst = 0, apart = 0, gap = 0;
   run.frames.forEach((row, t) => { if (row.hipMm > run.frames[worst].hipMm) worst = t; });
   a.frames.forEach((row, t) => {
     const other = b.frames[t].pose.hip, d = Math.hypot(row.pose.hip[0] - other[0], row.pose.hip[1] - other[1]);
     if (d > gap) { gap = d; apart = t; }
   });
-  if (run.frames[worst].hipMm > 0) jump(`En büyük kalça hatası · ${letters[inspected]} · ${amount(run.frames[worst].hipMm, gates[0])}`, worst);
-  if (gap > 1e-6) jump(`A ile B en çok ayrışıyor · ${amount(1000 * gap, gates[0])}`, apart);
+  if (run.frames[worst].hipMm > 0) jump(`Largest hip error · ${letters[inspected]} · ${amount(run.frames[worst].hipMm, gates[0])}`, worst);
+  if (gap > 1e-6) jump(`A and B furthest apart · ${amount(1000 * gap, gates[0])}`, apart);
   $('hops').hidden = !run.marks.length;
   const out = stage.show.fit ? [] : leavers();
-  const leaving = out.length ? ` · ${out.join(' ve ')} plan çerçevesinin dışına çıkıyor` : '';
-  text('stamp', stage.show.side ? `A · ${kinds[keys[0]].brief}  |  B · ${kinds[keys[1]].brief} · sıfırlama yok${leaving}`
-    : `${letters[inspected]} · ${kinds[key].brief} · ${m.pass ? '2 s izlendi' : `ilk hata ${stampOf(run.first)}`} · sıfırlama yok${leaving}`);
+  const leaving = out.length ? ` · ${out.join(' and ')} ${out.length === 1 ? 'leaves' : 'leave'} the plan framing` : '';
+  text('stamp', stage.show.side ? `A · ${kinds[keys[0]].brief}  |  B · ${kinds[keys[1]].brief} · no resets${leaving}`
+    : `${letters[inspected]} · ${kinds[key].brief} · ${m.pass ? 'tracked for 2 s' : `first failure ${stampOf(run.first)}`} · no resets${leaving}`);
   $('stamp').classList.toggle('bad', stage.show.side ? !(a.metrics.pass && b.metrics.pass) : !m.pass);
 }
 function hop(direction) {
@@ -535,10 +535,10 @@ $('failNext').onclick = () => hop(1);
 function compose() {
   const c = current, keys = slotKeys(), nameB = kinds[keys[1]];
   $('variant').value = keys[1]; $('variant').disabled = !c?.distinct;
-  $('variant').title = c?.distinct ? 'B: temas geri beslemeli deneme ya da yalın PD + ileri besleme'
-    : 'Bu sonuçta iki ileri besleme denemesinin kaydı aynı; ayrıca gösterilmez';
+  $('variant').title = c?.distinct ? 'B: the contact-feedback trial or plain PD + feedforward'
+    : 'In this result the two feedforward trials have identical records; they are not shown separately';
   text('trialFeedback', nameB.brief); text('keyB', nameB.brief);
-  for (const th of document.querySelectorAll('.nameB')) th.textContent = `B · ${nameB.short}`;
+  for (const th of document.querySelectorAll('.nameB')) { th.textContent = `B · ${nameB.short}`; th.title = nameB.name; }
   pressed('trialBaseline', inspected === 0); pressed('trialFeedback', inspected === 1);
   for (const id of ['gates', 'now']) $(id).dataset.slot = inspected;
   const simulated = Boolean(c && !c.reason);
@@ -575,9 +575,9 @@ function spawn() {
     const again = requested;
     drop();
     if (again) solve();
-    else fail(`Hesaplama işçisi durdu${event.message ? `: ${event.message}` : ''}. Bir ayarı değiştirerek yeniden deneyin.`);
+    else fail(`The compute worker stopped${event.message ? `: ${event.message}` : ''}. Change a setting to try again.`);
   };
-  worker.onmessageerror = () => { drop(); fail('Sonuç iş parçacığından okunamadı.'); };
+  worker.onmessageerror = () => { drop(); fail('The result could not be read from the worker thread.'); };
 }
 function drop() {
   worker?.terminate(); worker = null; solving = false; clearTimeout(impatient);
@@ -586,7 +586,7 @@ function solve() {
   if (!requested || solving) return;
   requested = false;
   try { if (!worker) spawn(); }
-  catch (err) { return fail(`Hesaplama başlatılamadı: ${err.message}`); }
+  catch (err) { return fail(`The computation could not be started: ${err.message}`); }
   solving = true; sent = performance.now();
   worker.postMessage({id: revision, program, experiment});
 }
@@ -597,9 +597,9 @@ function supersede() {
 function request() {
   pause(); revision++; requested = true;
   setState('pending');
-  $('solveTime').classList.add('busy'); text('solveTime', 'Benzetiliyor…');
-  notice(current ? 'Önceki sonuç soluk gösteriliyor · yeniden benzetiliyor…' : 'MuJoCo yükleniyor · program benzetiliyor…');
-  if (!current) text('verdict', 'Benzetiliyor…');
+  $('solveTime').classList.add('busy'); text('solveTime', 'Simulating…');
+  notice(current ? 'Previous result shown dimmed · simulating again…' : 'Loading MuJoCo · simulating the program…');
+  if (!current) text('verdict', 'Simulating…');
   if (solving) {
     clearTimeout(impatient);
     impatient = setTimeout(supersede, Math.max(0, patience - (performance.now() - sent)));
@@ -610,7 +610,7 @@ function request() {
 function fail(message) {
   current = null;
   setState('error');
-  $('solveTime').classList.remove('busy'); text('solveTime', 'Benzetilemedi');
+  $('solveTime').classList.remove('busy'); text('solveTime', 'Simulation failed');
   compose();
   notice(message, true);
 }
@@ -626,17 +626,17 @@ function receive({data}) {
   setState(current.reason ? 'refused' : 'ready');
   notice('');
   $('solveTime').classList.remove('busy');
-  text('solveTime', current.reason ? `Plan ${fmt(data.ms, 0)} ms` : `Benzetim ${data.ms < 10000 ? `${fmt(data.ms, 0)} ms` : `${fmt(data.ms / 1000, 1)} s`}`);
-  $('solveTime').title = 'Arka planda run() süresi: Deney 03 planı ve MuJoCo denemeleri. İlk çağrıda WASM yüklemesi dâhil.';
+  text('solveTime', current.reason ? `Plan ${fmt(data.ms, 0)} ms` : `Simulation ${data.ms < 10000 ? `${fmt(data.ms, 0)} ms` : `${fmt(data.ms / 1000, 1)} s`}`);
+  $('solveTime').title = 'Time of run() in the background: the Study 03 plan and the MuJoCo trials. The first call includes loading the WASM.';
   compose();
 }
 
 // --- Controls ------------------------------------------------------------------
 const fields = [];
 for (const [key, label, min, max, step, show] of [
-  ['strength', 'Tork çarpanı', .1, 3, .01, n => `${fmt(n)}×`],
-  ['mu', 'Sürtünme μ', 0, 1.2, .01, n => fmt(n)],
-  ['push', 'Planlı itme', -400, 400, 1, n => `${signed(n, 0)} N`],
+  ['strength', 'Torque multiplier', .1, 3, .01, n => `${fmt(n)}×`],
+  ['mu', 'Friction μ', 0, 1.2, .01, n => fmt(n)],
+  ['push', 'Planned push', -400, 400, 1, n => `${signed(n, 0)} N`],
 ]) {
   const row = document.createElement('label'), name = document.createElement('span');
   name.textContent = label; row.className = 'row';
@@ -663,15 +663,15 @@ function sync() {
   tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === resolved.rig));
   for (const update of fields) update();
   $('kick').value = kick; $('kickValue').value = `${signed(kick, 0)} N`;
-  $('kick').setAttribute('aria-valuetext', kick ? `${signed(kick, 0)} newton, ${kick > 0 ? 'ileri' : 'geri'}` : 'Kuvvet yok');
+  $('kick').setAttribute('aria-valuetext', kick ? `${signed(kick, 0)} newtons, ${kick > 0 ? 'forward' : 'backward'}` : 'No force');
   $('kickZero').disabled = kick === 0;
   for (const button of $('substeps').children) button.setAttribute('aria-pressed', Number(button.value) === substeps);
-  text('factSteps', `${substeps} alt adım · ${fmt(1000 / (60 * substeps), 2)} ms${substeps === usual.substeps ? ' · varsayılan' : ''}`);
-  text('factKick', kick ? `0,75–0,85 s · ${signed(kick, 0)} N beklenmeyen kuvvet` : '0,75–0,85 s kuvvet penceresi · kuvvet yok');
+  text('factSteps', `${substeps} substeps · ${fmt(1000 / (60 * substeps), 2)} ms${substeps === usual.substeps ? ' · default' : ''}`);
+  text('factKick', kick ? `0.75–0.85 s · ${signed(kick, 0)} N unexpected force` : '0.75–0.85 s force window · no force');
   $('factSteps').classList.toggle('changed', substeps !== usual.substeps);
   $('factKick').classList.toggle('changed', kick !== 0);
   text('activeName', title); $('activeName').title = title; $('activeName').classList.toggle('dirty', dirty);
-  text('programNote', `${rig.name} iskelet · uyluk ${fmt(rig.thigh)} m · kaval ${fmt(rig.shin)} m. Planlı itme programın parçasıdır ve plana dâhildir; beklenmeyen kuvvet değildir.`);
+  text('programNote', `${rig.name} skeleton · thigh ${fmt(rig.thigh)} m · shin ${fmt(rig.shin)} m. The planned push is part of the program and included in the plan; it is not the unexpected force.`);
 }
 // A control edits one field of the program as written; omitted fields stay omitted.
 function edit(key, value) {
@@ -716,15 +716,15 @@ $('focus').onclick = () => {
   stage.zoom(6);
 };
 $('fit').onclick = () => frameAll(!stage.show.fit);
-if (!stage.webgl) text('cameraTip', 'WebGL 2 yok · Çizgi görünümü');
+if (!stage.webgl) text('cameraTip', 'No WebGL 2 · Line view');
 
 // --- Program documents -------------------------------------------------------------
 const pretty = record => Object.keys(record).length ? format(record) : '{}';
 function checked(next) {
-  if (!next || typeof next !== 'object' || Array.isArray(next)) throw new TypeError('experiment: nesne bekleniyor.');
+  if (!next || typeof next !== 'object' || Array.isArray(next)) throw new TypeError('experiment: an object is expected.');
   const {kick, substeps} = {...usual, ...next};
-  if (!Number.isFinite(kick) || Math.abs(kick) > 300) throw new RangeError('kick: −300 ile 300 N arasında sayı bekleniyor.');
-  if (![8, 16, 32].includes(substeps)) throw new RangeError('substeps: 8, 16 veya 32 olmalı.');
+  if (!Number.isFinite(kick) || Math.abs(kick) > 300) throw new RangeError('kick: a number between −300 and 300 N is expected.');
+  if (![8, 16, 32].includes(substeps)) throw new RangeError('substeps: must be 8, 16 or 32.');
   return {kick, substeps};
 }
 // Accepts a program, a Study 03 trace or an exported forward result. Only the
@@ -732,25 +732,25 @@ function checked(next) {
 function parse(source) {
   let data;
   try { data = JSON.parse(source); }
-  catch { throw new Error('JSON okunamadı. Tırnakları, virgülleri ve parantezleri kontrol edin.'); }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Program bir JSON nesnesi olmalı.');
+  catch { throw new Error('Could not read the JSON. Check the quotes, commas and brackets.'); }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The program must be a JSON object.');
   let next = data, settings = null;
   if (typeof data.format === 'string') {
-    if (!data.program || typeof data.program !== 'object' || Array.isArray(data.program)) throw new Error('Bu dosyada program yok.');
+    if (!data.program || typeof data.program !== 'object' || Array.isArray(data.program)) throw new Error('This file contains no program.');
     next = data.program;
     if (data.format === resultFormat && data.experiment) settings = checked(data.experiment);
   }
   validated(next);
   return {program: next, experiment: settings};
 }
-const conditions = ({kick, substeps}) => `${signed(kick, 0)} N, ${substeps} alt adım`;
+const conditions = ({kick, substeps}) => `${signed(kick, 0)} N, ${substeps} substeps`;
 function apply(next, settings, name) {
   resolved = validated(next); program = next; experiment = checked(settings);
   title = name; dirty = false;
   sync(); request();
 }
 const dialog = $('editor');
-// What "Uygula" adds to the text: an example's or a file's name and experiment.
+// What "Apply" adds to the text: an example's or a file's name and experiment.
 let draft = null;
 function load(next, settings, name, message) {
   $('data').value = pretty(next); $('data').scrollTop = 0;
@@ -762,7 +762,7 @@ $('examples').onchange = e => {
   const example = examples.find(item => item.key === e.target.value);
   if (!example) return;
   const settings = {...usual, ...example.experiment};
-  load(example.program, settings, example.name, `Uygulanınca deney ayarları: ${conditions(settings)}.`);
+  load(example.program, settings, example.name, `Experiment settings once applied: ${conditions(settings)}.`);
 };
 $('data').oninput = () => { draft = null; $('examples').value = ''; text('invalid', ''); text('storage', ''); };
 $('json').onclick = () => {
@@ -775,7 +775,7 @@ $('closeEditor').onclick = () => dialog.close();
 $('apply').onclick = () => {
   try {
     const parsed = parse($('data').value);
-    apply(parsed.program, parsed.experiment ?? draft?.experiment ?? experiment, draft?.name ?? 'Özel program');
+    apply(parsed.program, parsed.experiment ?? draft?.experiment ?? experiment, draft?.name ?? 'Custom program');
     dialog.close();
   } catch (err) { text('invalid', err.message); }
 };
@@ -785,18 +785,18 @@ $('file').onchange = async () => {
   $('file').value = '';
   if (!file) return;
   try {
-    if (file.size > 16 * 1024 * 1024) throw new Error('Dosya 16 MB sınırını aşıyor.');
+    if (file.size > 16 * 1024 * 1024) throw new Error('The file exceeds the 16 MB limit.');
     const parsed = parse(await file.text());
     $('examples').value = '';
-    load(parsed.program, parsed.experiment, file.name, `${file.name} okundu. Uygulanınca yeniden benzetilir${
-      parsed.experiment ? `; deney ayarları: ${conditions(parsed.experiment)}` : ''}.`);
+    load(parsed.program, parsed.experiment, file.name, `Read ${file.name}. Applying it simulates again${
+      parsed.experiment ? `; experiment settings: ${conditions(parsed.experiment)}` : ''}.`);
   } catch (err) { text('storage', ''); text('invalid', err.message); }
 };
 $('download').onclick = () => {
   try {
     const parsed = parse($('data').value);
     download('motion-forward-program.json', pretty(parsed.program));
-    text('storage', 'Program indirildi.');
+    text('storage', 'Program downloaded.');
   } catch (err) { text('invalid', err.message); }
 };
 // Only the result on screen, and only while it answers the current request.
@@ -804,7 +804,7 @@ $('exportResult').onclick = () => {
   if (!current || document.body.dataset.state === 'pending') return;
   download('motion-forward-result.json', JSON.stringify({format: resultFormat,
     units: 'm, rad, N, N·m; errors in mm and degrees', basis: 'X-forward Y-up Z-right', ...current.result}));
-  text('storage', 'Ekrandaki sonuç indirildi.');
+  text('storage', 'The result on screen was downloaded.');
 };
 $('reset').onclick = () => {
   frame = 60; inspected = 1; variant = 'feedback'; quantity = quantities[0];
@@ -825,5 +825,5 @@ const wanted = new URLSearchParams(location.search).get('example');
 const opening = examples.find(example => example.key === wanted) ?? examples[0];
 compose();
 if (wanted !== null && opening.key !== wanted) {
-  sync(); setState('error'); notice(`Bilinmeyen örnek: ${wanted}`, true);
+  sync(); setState('error'); notice(`Unknown example: ${wanted}`, true);
 } else apply(opening.program, {...usual, ...opening.experiment}, opening.name);

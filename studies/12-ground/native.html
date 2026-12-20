@@ -116,7 +116,7 @@
         </article>
         <article>
           <h3>What the millimetres are</h3>
-          <p>One vertex under each toe pad of the skinned mesh. <span id="windowNote">A pad counts as planted while the untouched clip holds it within a few millimetres of the floor.</span> The library’s own contact spans are not used for this. Through that window the vertex is read on both figures 240 times a second and at the window’s exact ends; the slide is the widest gap between any two readings, along the floor. Low slide does not rule out a foot that floats or sinks, so the pad’s height is in the table too.</p>
+          <p>One vertex of the skinned mesh under each toe pad: the middle of the tread block there, the skin that rests on the floor. <span id="windowNote">A pad counts as planted while the untouched clip holds it within a few millimetres of the floor.</span> The library’s own contact spans are not used for this. Through that window the vertex is read on both figures 240 times a second and at the window’s exact ends; the slide is the widest gap between any two readings, along the floor. Low slide does not rule out a foot that floats or sinks, so the pad’s height is in the table too.</p>
         </article>
       </div>
 
@@ -142,7 +142,7 @@
       <div class="columns">
         <article>
           <h3>The body</h3>
-          <p>The Courier is original to this page. Its skeleton is a tree of Three.js <code>Bone</code>s; its body is one <code>SkinnedMesh</code> merged from capsules, spheres and rounded boxes, every vertex bound to a bone, with the coat blended across hips, spine and chest. <b id="bodyNote"></b> The left boot has the pale cuff, the right the ochre one.</p>
+          <p>The Courier is original to this page and is modelled in code each time it loads: no model file, texture or image is read. Its skeleton is a tree of Three.js <code>Bone</code>s, three to a finger; its body is one <code>SkinnedMesh</code>, every vertex bound to its bones. The jacket, sleeves, trousers, gloves and boots are lofted through keyed cross-sections and bend across the joints; the harness, plates, seams, laces, tread and the visor’s eyes are laid on those surfaces. <b id="bodyNote"></b> The left boot has the pale cuff, the right the ochre one.</p>
         </article>
         <article>
           <h3>The walk</h3>
@@ -224,7 +224,7 @@ const made = await autoRepair(courier, walk, {
   </main>
 
   <footer class="credits">
-    <p>The Courier and its walk are original to this page and are built from Three.js primitives each time it loads. Motion Ground is MIT licensed.</p>
+    <p>The Courier and its walk are original to this page and are modelled in code each time it loads. Motion Ground is MIT licensed.</p>
     <p>This page loads nothing from outside this site and sends nothing anywhere.</p>
   </footer>
   <noscript><p class="plain">This page needs JavaScript, WebGL and WebAssembly.</p></noscript>

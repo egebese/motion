@@ -140,17 +140,17 @@ function measure(trial,o,m) {
 }
 
 export function run(settings = {}) {
-  if (!settings || typeof settings!=='object' || Array.isArray(settings)) throw new TypeError('Bir ayar nesnesi gerekli.');
+  if (!settings || typeof settings!=='object' || Array.isArray(settings)) throw new TypeError('A settings object is required.');
   const {swing,reach,...base} = {...defaults,...settings};
   for (const [key,value] of Object.entries({swing,reach})) {
     const [min,max] = ranges[key];
-    if (!Number.isFinite(value) || value<min || value>max) throw new RangeError(`${key}: ${min}–${max} aralığında sayı gerekli.`);
+    if (!Number.isFinite(value) || value<min || value>max) throw new RangeError(`${key}: a number in the range ${min}–${max} is required.`);
   }
   const {options,model,bound,feedback:hold} = noStep(base);
   const ticks = swing*options.rate;
-  if (Math.abs(ticks-Math.round(ticks))>1e-9) throw new RangeError('swing × rate tam sayı olmalı.');
+  if (Math.abs(ticks-Math.round(ticks))>1e-9) throw new RangeError('swing × rate must be an integer.');
   if (Math.round(ticks)+Math.round(options.delay*options.rate)>=Math.round(options.duration*options.rate)) {
-    throw new RangeError('Adım bitişi deney süresinden önce olmalı.');
+    throw new RangeError('The step must end before the trial duration.');
   }
   options.swing = swing; options.reach = reach;
   let step;

@@ -1,12 +1,110 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {AnimationMixer,LoopOnce,Vector3} from 'three';
-import {autoRepair} from '../ground/clip.mjs';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {autoRepair,repairClip} from '../ground/clip.mjs';
+import {ground} from '../ground/wasm.mjs';
+import {measureWalk} from '../studies/12-ground/people.mjs';
+import {slowHiker} from '../studies/12-ground/report-example.mjs';
 import {readFileSync} from 'node:fs';
 import {models,loadModel,parseGeometry} from '../benchmarks/field-source.mjs';
 import {measurePair} from '../research/ground-force/replay.mjs';
 import {cases,trials} from '../benchmarks/field-protocol.mjs';
 import {reference,score} from '../benchmarks/field-score.mjs';
+
+// An unchanged peak alone would miss a shift in timing or an offset of the
+// whole shoe. Compare the unreported foot and hips at the same game times.
+function checkProtectedMotion(raw,edit,other) {
+  const follow=(root,clip)=>{
+    const mixer=new AnimationMixer(root),action=mixer.clipAction(clip);
+    action.setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play();
+    const nodes=['hips','foot_'+other,'toe_'+other].map(name=>root.getObjectByName(name));
+    return {mixer,nodes,seek(time){mixer.setTime(time);root.updateMatrixWorld(true);}};
+  };
+  const a=follow(raw.root,raw.clip),b=follow(edit.root,edit.clip);
+  try {
+    const frames=Math.ceil(edit.clip.duration*60);
+    for(let f=0;f<=frames;f++) {
+      const time=Math.min(f/60,edit.clip.duration);
+      a.seek(time);b.seek(time);
+      for(let i=0;i<a.nodes.length;i++) {
+        const basis=b.nodes[i].matrixWorld.elements;
+        assert(a.nodes[i].matrixWorld.elements.every((v,j)=>Math.abs(v-basis[j])<1e-6),
+          `${a.nodes[i].name} changed at ${time}s`);
+      }
+    }
+  } finally {
+    a.mixer.stopAllAction();b.mixer.stopAllAction();
+  }
+}
+
+async function reportContact(scene,clip,issue,options) {
+  const side=issue.side==='Left'?'L':'R';
+  const toe=new Vector3();
+  return repairClip(await ground(),scene,clip,{
+    chains:[['thigh_'+side,'calf_'+side,'foot_'+side]],
+    hz:240,maxRoot:0,...options,
+    support(root,u) {
+      if(u*24<issue.from || u*24>issue.to) return [null];
+      root.getObjectByName('toe_'+side).getWorldPosition(toe);
+      return [{point:toe,height:toe.y}];
+    }
+  });
+}
+
+// The gallery estimates contacts. A separate control edits just one reported
+// foot with the existing manual API; the other shoe must still slide as before.
+for(const id of ['hiker','casual']) test(`${id}: distinguish automatic repair from a single reported sliding foot`,async t=>{
+  const bytes=readFileSync(new URL(`../studies/12-ground/people/${id}.glb`,import.meta.url));
+  const {scene,animations}=await parseGeometry(bytes.buffer,MeshoptDecoder);
+  const clip=animations.find(a=>a.name==='walk');
+  const speed=1, step=new Vector3(0,0,speed*clip.duration);
+  const auto=await autoRepair(scene,clip,{speed,looped:true});
+  const report=measureWalk(scene,clip,auto);
+  const untreated={root:auto.root,clip:auto.rawClip,stride:auto.stride};
+  const control=measureWalk(scene,clip,untreated);
+  assert(auto.stride.distanceTo(step)<1e-6);
+  for(const [i,foot] of report.entries()) {
+    assert(Math.abs(foot.rawMm-control[i].fixedMm)<.001,'the measured control must match the actual untreated playback');
+    assert(foot.rawMm>10 && foot.fixedMm<10,`${foot.side}: ${foot.rawMm} → ${foot.fixedMm} mm`);
+  }
+  for(const [i,issue] of report.entries()) {
+    const edit=await reportContact(scene,clip,issue,{looped:true,travel:u=>[0,0,speed*clip.duration*u]});
+    assert.equal(edit.clip.duration,clip.duration);
+    const measured=measureWalk(scene,clip,edit);
+    const other=measured[1-i];
+    assert(measured[i].fixedMm<10,`${issue.side} slide: ${measured[i].fixedMm} mm`);
+    assert(Math.abs(other.fixedMm-other.rawMm)<.001,'the unreported shoe should be unaffected');
+    checkProtectedMotion(untreated,edit,issue.side==='Left'?'R':'L');
+    t.diagnostic(`${issue.side} sole (mm): raw ${issue.rawMm.toFixed(2)}, auto ${issue.fixedMm.toFixed(2)}, targeted ${measured[i].fixedMm.toFixed(2)}`);
+  }
+});
+
+test('single reported sliding foot: preserve the right boot after a missed left plant on a slow Hiker',async t=>{
+  const bytes=readFileSync(new URL('../studies/12-ground/people/hiker.glb',import.meta.url));
+  const {scene,animations}=await parseGeometry(bytes.buffer,MeshoptDecoder);
+  const walk=animations.find(a=>a.name==='walk');
+  const {first,patch}=await slowHiker(scene,walk);
+  const [left,right]=measureWalk(scene,walk,first);
+  assert.equal(patch.stride.length(),0);
+  const [after,kept]=measureWalk(scene,walk,{...patch,stride:first.stride});
+  assert(left.rawMm>200 && after.fixedMm<10,'the left sole should hold during the reported interval');
+  assert(kept.fixedMm<10 && Math.abs(kept.fixedMm-right.fixedMm)<.001);
+  checkProtectedMotion(first,patch,'R');
+  t.diagnostic(`Left sole at 0.60 m/s (mm): raw ${left.rawMm.toFixed(2)}, auto ${left.fixedMm.toFixed(2)}, patched ${after.fixedMm.toFixed(2)}; right ${right.fixedMm.toFixed(2)} → ${kept.fixedMm.toFixed(2)}`);
+  // Replay what a user actually opens. Binding the outer translation twice
+  // or losing the first bake's hip track can yield a plausible but wrong GLB.
+  const file=readFileSync(new URL('../ground/evidence/hiker-report.glb',import.meta.url));
+  const model=await parseGeometry(file.buffer);
+  const targets=[[left.rawMm,right.rawMm],[left.fixedMm,right.fixedMm],[after.fixedMm,kept.fixedMm]];
+  assert.deepEqual(model.animations.map(a=>a.name),['01 Raw','02 Automatic','03 Left foot report']);
+  for(const [i,clip] of model.animations.entries()) {
+    assert.equal(clip.duration,walk.duration);
+    const rows=measureWalk(scene,walk,{root:model.scene,clip,stride:first.stride});
+    for(const [j,row] of rows.entries()) assert(Math.abs(row.fixedMm-targets[i][j])<.01,`${clip.name}: ${row.side} sole differs from live repair`);
+    checkProtectedMotion({root:first.root,clip:i===0?first.rawClip:first.clip},{root:model.scene,clip},'R');
+  }
+});
 
 // Ensure the untreated clip the viewer plays actually matches the separate
 // no-library branch, even where an importer holds a delayed first key.

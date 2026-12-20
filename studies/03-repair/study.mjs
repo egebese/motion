@@ -107,7 +107,7 @@ export function run(settings = {}) {
       const {pose,status} = rows[t];
       const edit = pose.height - baseline[t].pose.height;
       if (status !== 'ok' || pose.rateError > 1e-8 || pose.error > 1e-8 || Math.abs(edit) > budget+1e-11) {
-        throw new Error(`Kare ${t}: onarım doğrulaması başarısız.`);
+        throw new Error(`Frame ${t}: repair verification failed.`);
       }
       sum += edit*edit;
       peak = Math.max(peak,Math.abs(edit));

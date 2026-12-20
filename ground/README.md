@@ -1,4 +1,6 @@
-# Motion Ground · 0.3.0-rc.8
+# Motion Ground · JavaScript RC9 / Rust RC8
+
+**Research preview.** [Run the inspector, CLI or MCP](GETTING_STARTED.md#diagnose-and-repair-a-file) · [Play the three games](../studies/12-ground/scenarios.html) · [External failure and recovery study](../research/ground-external/README.md). The original API and report-based walkthrough below describe `autoRepair`, not the newer guarded file command. These can make different decisions.
 
 [Play the comparison](../studies/12-ground/play.html) · [Install](GETTING_STARTED.md) · [First-pass external test](../research/ground-blind/README.md) · [Rights and credits](THIRD_PARTY.md)
 
@@ -41,7 +43,7 @@ The exporter writes two animation clips on one skinned GAUGE, sharing the origin
 
 ### Bring your own file
 
-In **Repair your own GLB**, select a self-contained, uncompressed animated GLB and choose one clip. Loop and travel are automatic for a new file. Run the repair and inspect both copies against the grid. The detected ranges and residuals describe the solver's **own** decisions, not an independent slide score. Check for false pins before using an export. An empty set of supports can mean the detector abstained. The local tool does not fetch external assets; Draco, Meshopt and KTX2 are not supported.
+In **Repair your own GLB**, select an animated GLB and choose one clip. Include any companion PNG, JPEG or WebP images in the same selection. The viewer supports Meshopt and Basis/KTX2, not Draco. It does not follow external URLs from the file. Loop and travel are automatic for new uploads. Inspect both copies against the grid. Detected ranges and residuals describe the solver's **own** decisions, not an independent slide score. Check for false pins before export. An empty set of supports can mean the detector abstained.
 
 The download contains one repaired action. World travel and the visual root adjustment are already keyed on a parent node; read `extras.motionGround` on the animation for the stride and loop metadata. Keep the original file: export may regroup mesh primitives and skins. The separate 161-movement lab exports a raw/solved pair instead.
 
@@ -75,7 +77,7 @@ node ground/fixture.mjs
 
 ## Three.js
 
-Install `npm install ./exports/motion-ground-0.3.0-rc.8.tgz three@0.187.0`. In a browser serve `motion_ground.wasm` with MIME `application/wasm`. Node reads the adjacent file. No renderer, service or model weights are required for baking.
+Install `npm install ./exports/motion-ground-0.3.0-rc.9.tgz`. In a browser serve `motion_ground.wasm` with MIME `application/wasm`. Node reads the adjacent file. No renderer, service or model weights are required for baking.
 
 ```js
 import {autoRepair} from 'motion-ground/three';
@@ -180,6 +182,77 @@ The editor wrappers opt in explicitly. With the destination path already applied
 | Blender Python `solve` / Unreal Python `Ground.solve` | `preserve_roll=True` | `velocity_delta=(0., .144)` |
 
 For a changing trajectory use `pathDelta` (`double[]`) in Unity or `path_delta` in Python: a flat `[x0,z0,x1,z1,…]` sequence of cumulative differences in metres, not velocities. Provide exactly two values per frame including both endpoints. Do not mix with a velocity hint. All native requests use Ground coordinates: two feet first, Y up, level plane, **not** Unreal centimetres or Blender Z-up vectors. Level the data before calling if needed. Supply `detect_hz` in Python; Unity takes `hz` on the rig and `detectHz` on the solver. Insufficient walk evidence raises an error instead of silently switching targets. Looping takes require an explicit delta. The custom Unreal C++ header, menus and ordinary point repair are unchanged. The [cross-host test](evidence/hosts-walk.json) compares scalar solver outputs to Wasm, not final skinned renders or performance in the editors.
+
+### Working from a foot-slide report
+
+> The left boot slides on the `walk` cycle at 1 m/s, between ticks 3 and 11 on a 24-division cycle. The toe should stay planted. Leave the other leg and the body path alone.
+
+Start with [Hiker](../studies/12-ground/try.html?example=hiker) or [Casual Walker](../studies/12-ground/try.html?example=casual). These two examples show actual horizontal motion of a skinned point under each shoe, not the IK target. The [measurement code](../studies/12-ground/people.mjs) uses preselected stance windows on these particular walks, not a universal definition of contact. The browser calls `autoRepair` for both feet. Its detector never sees those evaluation windows. Neither clip is an independent test of rig diversity: both have the same naming scheme and similar walks.
+
+For **only the reported foot**, a person or coding agent must turn the report into a constraint. Here `gltf` is the original in-place Hiker or Casual Walker file as loaded by Three.js, not a previous bake. The example uses inclusive ticks in normalized cycle time, not frame numbers at 24 fps.
+
+```js
+import {ground} from 'motion-ground';
+import {repairClip} from 'motion-ground/three';
+import {Vector3} from 'three';
+
+const walk = gltf.animations.find(a => a.name === 'walk');
+const toe = new Vector3();
+const edit = repairClip(await ground(), gltf.scene, walk, {
+  chains: [['thigh_L', 'calf_L', 'foot_L']],
+  looped: true, hz: 240, maxRoot: 0,
+  travel: u => [0, 0, u * walk.duration * 1.0],
+  support(root, u) {
+    if (24 * u < 3 || 24 * u > 11) return [null];
+    root.getObjectByName('toe_L').getWorldPosition(toe);
+    return [{point: toe, height: toe.y}];
+  }
+});
+```
+
+Play `edit.clip` on `edit.root`. Only the selected chain receives rotation edits, with blending into adjacent swing samples. `maxRoot: 0` forbids an extra body shift. The requested game travel is already baked. This API adds travel to the original, so do not supply it again on a moving source. `height: toe.y` preserves the marker's authored height; this is not a fix for a floating shoe or ground penetration.
+
+Run `node --test --test-name-pattern="single reported sliding foot" tests/ground-field.test.mjs` from the repository or source kit. The [test](../tests/ground-field.test.mjs) repeats the experiment for the opposite foot, measures the actual shoe surface and checks that the unreported shoe still follows its original motion. For this intervention, the reported interval is an **input**, not a blind test. Check the neighboring frames for abrupt releases before adopting the bake.
+
+At 1 m/s, the maximum distance between any two horizontal positions of the sampled sole vertex, in millimetres:
+
+| Character | Shoe | Untreated | Both feet automatic | Only this foot targeted |
+|---|---|---:|---:|---:|
+| Hiker | Left | 102.63 | 1.57 | 2.40 |
+| Hiker | Right | 100.64 | 0.71 | 1.52 |
+| Casual Walker | Left | 102.74 | 1.78 | 2.61 |
+| Casual Walker | Right | 100.69 | 0.94 | 1.76 |
+
+Each row in the last column is a separate bake. The other shoe's measured slide changed by less than 0.001 mm. This measures the stance core only, not the whole step. The automatic pass had lower slide on both examples; the reason to specify the contact here is control over which leg is edited.
+
+The library does not parse prose, infer missing timing from a screenshot, repair broken skin weights or guarantee balance. If a report gives only a visual symptom, first reproduce it on the source with its playback speed, coordinate scale and ground reference. Confirm whether a slide was intentional before pinning anything.
+
+#### When the automatic pass misses one foot
+
+[Download one editable GLB with all three takes](evidence/hiker-report.glb) · [Executable example](../studies/12-ground/report-example.mjs). Play **01 Raw**, **02 Automatic** and **03 Left foot report** separately on the same rig. All three already contain the same game travel. Do not apply another movement transform.
+
+In the Hiker example, set the speed to **0.60 m/s** and run the repair. RC8 finds support for the right foot only. The left shoe still slides **240.39 mm** (240.40 mm untreated). The right shoe improves from 238.41 to 0.70 mm. Do not throw away a good right-foot edit or apply the game speed twice.
+
+Using the same `walk`, `toe` and imports as above, apply the report to the **first bake**, not the original. The lab shows the automatic result; this second pass runs in code.
+
+```js
+import {autoRepair} from 'motion-ground/three';
+
+const first = await autoRepair(gltf.scene, walk, {speed: 0.60, looped: true});
+const patch = repairClip(await ground(), first.root, first.clip, {
+  chains: [['thigh_L', 'calf_L', 'foot_L']],
+  looped: false, hz: 240, maxRoot: 0,  // one interior interval, no extra travel
+  support(root, u) {
+    if (24 * u < 3 || 24 * u > 11) return [null];
+    root.getObjectByName('toe_L').getWorldPosition(toe);
+    return [{point: toe, height: toe.y}];
+  }
+});
+```
+
+Play `patch.clip` on `patch.root`. For repeated playback, accumulate `first.stride` on the outer traveler at each loop. The nested source already carries the 0.62 m of travel per cycle; `patch.stride` is zero. The measured left slide falls to **3.65 mm**, while the right stays at **0.70 mm**. The test also compares the hip and opposite foot transforms throughout the take. This interior patch does not establish that the same procedure works across a loop seam or preserves naturalness at every speed.
+
+To reproduce the three-take file, run `const bytes = await (await import('./report-example.mjs')).exportHikerReport()` in the console of the local `studies/12-ground/try.html` page. It returns a binary glTF `ArrayBuffer` with embedded textures. The regression test reloads the shipped file and compares both shoes on all three actions to the live calculation.
 
 ### Authored contact override
 

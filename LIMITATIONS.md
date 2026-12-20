@@ -2,6 +2,8 @@
 
 ## Study 12 · correcting contact is not inferring intent
 
+The [first 576 external gaits](research/ground-external/README.md) failed the automatic gate. All source takes share a performer and all avatar transfers share one rig family. Low and vertically quiet can mean dragging, not planting. Fixing a known carrier delta is not equivalent to diagnosing an unknown defect. Refusing a clip protects the input but is not a successful correction.
+
 [Motion Ground](ground/README.md) bakes bounded kinematic edits; it is not a dynamic balance controller. A low solver residual does not prove a shoe stayed still, and a still shoe need not follow the original motion. Repeated phases on three game walks are not independent performances. Measured forces label unmodified treadmill steps, not real turns. [Two different edits](research/ground-force/README.md#what-can-be-inferred-from-a-turn) can generate identical input joints on a steady arc: the intended velocity cannot in general be inferred without knowing the pivot, original path or another prior. Keep failed cases, bypasses and extra inputs separate.
 
 ## Study 11 · single escort take

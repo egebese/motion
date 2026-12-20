@@ -151,7 +151,7 @@ function index(kit, crate, tgz) {
       </section>
       <section class="entry" aria-labelledby="escortTitle">
         <span class="eyebrow">Study 11 · Where it started</span>
-        <h2 id="escortTitle"><a href="./studies/11-escort/">Escort test</a><small>Archived · Turkish</small></h2>
+        <h2 id="escortTitle"><a href="./studies/11-escort/">Escort test</a><small>Archived</small></h2>
         <p>A guard escorts a powered cart whose speed the game decides. Joint angles could not change there: one tempo, a bounded body shift and a 10 mm limit. The lab continues from its Caution take.</p>
         <a class="open" href="./studies/11-escort/">Open Study 11 <span aria-hidden="true">→</span></a>
       </section>

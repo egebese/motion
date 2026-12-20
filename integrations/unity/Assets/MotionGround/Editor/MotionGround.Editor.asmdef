@@ -1,0 +1,6 @@
+{
+  "name": "MotionGround.Editor",
+  "rootNamespace": "MotionGround.Editor",
+  "references": ["MotionGround.Runtime"],
+  "includePlatforms": ["Editor"]
+}

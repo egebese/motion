@@ -1,8 +1,8 @@
 // Colours, labels and drawing primitives are shared with Study 07.
 export const ink = '#18292d', muted = '#53666a', alert = '#aa3518', paper = '#fcfdfb';
 export const teal = '#00675e', indigo = '#475281', amber = '#a64b13';
-export const modes = {fixed:'Sabit', feedback:'Düzeltme', edge:'Tork / taban sınırı', friction:'Sürtünme sınırı'};
-export const label = n => n.toFixed(1).replace('.',',');
+export const modes = {fixed:'Fixed', feedback:'Correction', edge:'Torque / sole limit', friction:'Friction limit'};
+export const label = n => n.toFixed(1);
 
 export function resize(ctx) {
   const canvas = ctx.canvas, ratio = Math.min(2,window.devicePixelRatio || 1);
@@ -74,7 +74,7 @@ function panel(ctx,width,height,pair,trial,sample,color,time) {
   arrow(ctx,center+Math.sign(v)*r,top,dx,0,amber);
   ctx.restore();
   ctx.fillStyle = ended ? alert : color;
-  ctx.fillText(ended ? `Son · ${sample.t.toFixed(3).replace('.',',')} s` : recovered ? 'Eşik içinde' : modes[mode],cx,top-r-12);
+  ctx.fillText(ended ? `End · ${sample.t.toFixed(3)} s` : recovered ? 'Within threshold' : modes[mode],cx,top-r-12);
   // Separate enlarged horizontal ruler. Different lanes keep coincident markers visible.
   const y = height-45, half = Math.min(width*.40,190);
   const range = Math.max(.10,toe*1.13), plotX = value => cx+half*Math.max(-1,Math.min(1,value/range));
@@ -92,7 +92,7 @@ function panel(ctx,width,height,pair,trial,sample,color,time) {
   ctx.save(); ctx.translate(u,y-15); ctx.rotate(Math.PI/4);
   ctx.fillStyle = paper; ctx.fillRect(-4,-4,8,8); ctx.strokeStyle = amber; ctx.lineWidth = 2; ctx.strokeRect(-4,-4,8,8); ctx.restore();
   ctx.fillStyle = Math.abs(xi)>range ? alert : muted;
-  ctx.fillText(`ξ ${label(100*xi)} cm${Math.abs(xi)>range ? ' · dışarıda' : ''}`,cx,y+32);
+  ctx.fillText(`ξ ${label(100*xi)} cm${Math.abs(xi)>range ? ' · outside' : ''}`,cx,y+32);
 }
 
 export function diagrams(canvas,graph,band) {
@@ -114,7 +114,7 @@ export function diagrams(canvas,graph,band) {
     duration = pair.options.duration;
     const {lo,hi} = pair.model, position = key==='x';
     const lower = position ? -.01 : lo, upper = position ? .01 : hi;
-    band.textContent = position ? '±1 cm' : 'Tork / taban';
+    band.textContent = position ? '±1 cm' : 'Torque / sole';
     let min = Math.min(lower,-.02), max = Math.max(upper,.02);
     for (const trial of [pair.fixed,pair.feedback]) for (const s of trial.samples) {
       if (s[key] === null) continue;
@@ -137,7 +137,7 @@ export function diagrams(canvas,graph,band) {
     for (let i=0;i<=ticks;i++) {
       const t = i*duration/ticks;
       chart.textAlign = i===0 ? 'left' : i===ticks ? 'right' : 'center';
-      chart.fillText(`${Number(t.toFixed(3)).toString().replace('.',',')} s`,X(t),h-7);
+      chart.fillText(`${Number(t.toFixed(3))} s`,X(t),h-7);
     }
     for (const trial of [pair.feedback,pair.fixed]) {
       const fixed = trial===pair.fixed;

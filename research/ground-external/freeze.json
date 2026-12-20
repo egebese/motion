@@ -1,0 +1,16 @@
+{
+  "protocol": "f571378f6190dff910f215ed46adffa424cb161da6f23fa339aa79e0130f39a5",
+  "inputs": "5f6bb2910a5fcc6a77c8599b2ca282ad5fef25c0d304504d45146a35a52155f2",
+  "engine": {
+    "../../ground/doctor.mjs": "c07bb0a2cc9b63234ca15b2c6f94fa77453ddf5ee2cb1ea0b70170d90596632f",
+    "../../ground/quality.mjs": "bf877023dcf3b56a4fac6f8c95546ff709b6a2545244441905139733334e1814",
+    "../../ground/continuous.mjs": "ec157007565fbc0a51a68f2cf291e6a911c1538cdb22037202f757e3504b19a8",
+    "../../ground/clip.mjs": "b0b8ca78ffd68e31d23c592f3d59125c961666f1e6974bfa3e25192781fe20fa",
+    "../../ground/surface.mjs": "5485797264e33a115775911403076b56b5c4a34a4cc084ca7aea794c4d241be2",
+    "../../ground/anatomy.mjs": "b3f58cd2df00aa2dbd38b13108a5c227b0cdb2cdec4c8b1b7a2269dfaace86b2",
+    "../../ground/rig.mjs": "7eeb4fb9c746f32896545d465142548e2ff9974afc9f7e5e21a1d60504658077",
+    "../../ground/wasm.mjs": "ef98f9991fdfc97d9aa5487c2ec7e69bf111e9ddc7220ed87efbefe1782dec68",
+    "../../ground/motion_ground.wasm": "38de2bbf66f40b1ae2a16bdf408ab6fb303e402508d4cc119361e8d83b21eb1d"
+  },
+  "three": "0.187.0"
+}

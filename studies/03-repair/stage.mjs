@@ -6,15 +6,15 @@ import * as THREE from 'three';
 import {fmt, signed} from './labels.mjs';
 
 export const skins = {
-  manken: {name: 'Manken', limb: 1, torso: 1, roughness: .48, metalness: .08},
-  ince: {name: 'İnce çubuk', limb: .52, torso: .72, roughness: .62, metalness: .02},
-  zirh: {name: 'Zırhlı', limb: 1.34, torso: 1.16, roughness: .3, metalness: .55},
+  mannequin: {name: 'Mannequin', limb: 1, torso: 1, roughness: .48, metalness: .08},
+  thin: {name: 'Thin rod', limb: .52, torso: .72, roughness: .62, metalness: .02},
+  armoured: {name: 'Armoured', limb: 1.34, torso: 1.16, roughness: .3, metalness: .55},
 };
-export const tints = {teal: ['Turkuaz', '#008d7c'], amber: ['Kehribar', '#b7791f'], violet: ['Mor', '#7b5fc4']};
+export const tints = {teal: ['Teal', '#008d7c'], amber: ['Amber', '#b7791f'], violet: ['Violet', '#7b5fc4']};
 export const angles = {quarter: [-.42, .24], side: [0, .02], front: [1.45, .12], top: [-.2, 1.3]};
 
 const forceScale = .00055; // metres of arrow per newton, as in Study 02
-// "Kayar gövde" only: rows with pose.carriage carry the upper assembly on a waist
+// "Sliding body" only: rows with pose.carriage carry the upper assembly on a waist
 // rail fixed to the pelvis. Travel limit and rail height above the hip, in metres.
 const railReach = .18, railHeight = .135, shoe = .06;
 const offsetOf = pose => pose.carriage ?? 0;
@@ -41,7 +41,7 @@ export function createStage(viewport, canvas, overlay) {
   const view = {yaw: angles.quarter[0], pitch: angles.quarter[1], zoom: 1};
   const show = {joints: true, forces: true, trails: true, side: false};
   const stage = {webgl: Boolean(renderer), view, show, onview: null};
-  let width = 0, height = 0, skin = skins.manken;
+  let width = 0, height = 0, skin = skins.mannequin;
   let data = null, box = null, frame = 0, inspected = 1;
   let hints = [null, null]; // per figure: {loads, assumed} drawn as contact reactions
 
@@ -322,7 +322,7 @@ export function createStage(viewport, canvas, overlay) {
       const at = [pose.hip[0] + u, pose.hip[1] + .36, 0];
       const a = project(at, group), b = project([at[0] + push * forceScale, at[1], 0], group);
       arrow(a, b, shove);
-      if (annotate) label(`İtme ${signed(push, 0)} N`, b.x + (b.x >= a.x ? 8 : -8), b.y - 9, shove, b.x >= a.x ? 'left' : 'right');
+      if (annotate) label(`Push ${signed(push, 0)} N`, b.x + (b.x >= a.x ? 8 : -8), b.y - 9, shove, b.x >= a.x ? 'left' : 'right');
     }
     if (payload > 0 && annotate) {
       const p = project([pose.hip[0] + u + data.options.offset, pose.hip[1] + .24, 0], group);
@@ -454,7 +454,7 @@ export function createStage(viewport, canvas, overlay) {
     aim(); draw(); stage.onview?.();
   };
   stage.reskin = (name, tint) => {
-    skin = skins[name] ?? skins.manken;
+    skin = skins[name] ?? skins.mannequin;
     figures[1].mats.paint.color.set((tints[tint] ?? tints.teal)[1]);
     for (const {mats} of figures) for (const surface of Object.values(mats)) {
       surface.roughness = skin.roughness; surface.metalness = skin.metalness;

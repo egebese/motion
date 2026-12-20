@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>İleri fizik · Deney 05</title>
+  <title>Forward physics · Study 05</title>
   <link rel="stylesheet" href="../01-sharing/style.css">
   <link rel="stylesheet" href="../03-repair/style.css">
   <link rel="stylesheet" href="./style.css">
@@ -14,161 +14,161 @@
 </head>
 <body data-state="pending">
   <header>
-    <a class="catalog" href="../../" title="Deney dizini" aria-label="Deney dizini"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
+    <a class="catalog" href="../../" title="Study index" aria-label="Study index"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
     <div class="brand">
-      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini">Deney</a> <a href="../01-sharing/" title="Ortak hareket eğrisi">01</a><a href="../02-load/" title="Yük altında duruş">02</a><a href="../03-repair/" title="Yük altında onarım">03</a><a href="../04-recovery/" title="Dengeye dönüş">04</a><a href="./" aria-current="page" title="İleri fizik">05</a></nav>
-      <h1>İleri fizik</h1>
+      <nav class="eyebrow studies" aria-label="Studies"><a href="../../" title="Study index">Study</a> <a href="../01-sharing/" title="Shared motion curve">01</a><a href="../02-load/" title="Stance under load">02</a><a href="../03-repair/" title="Repair under load">03</a><a href="../04-recovery/" title="Return to balance">04</a><a href="./" aria-current="page" title="Forward physics">05</a></nav>
+      <h1>Forward physics</h1>
     </div>
-    <div class="switch" id="solver" role="group" aria-label="Deney 03 planı">
-      <button id="solverCarriage" value="carriage" aria-pressed="true" title="Deney 03 · Kayar gövde planı: üst gövde ±18 cm’lik bel rayında kayar. Bu deneyin varsayılanı">Kayar gövde</button>
-      <button id="solverMotion" value="motion" aria-pressed="false" title="Deney 03 · İvmeli hareket planı: rijit gövde, ray yok">Rijit gövde</button>
+    <div class="switch" id="solver" role="group" aria-label="Study 03 plan">
+      <button id="solverCarriage" value="carriage" aria-pressed="true" title="Study 03 · Sliding-body plan: the upper body slides on a ±18 cm waist rail. The default in this study">Sliding body</button>
+      <button id="solverMotion" value="motion" aria-pressed="false" title="Study 03 · Accelerated-motion plan: rigid body, no rail">Rigid body</button>
     </div>
     <span id="activeName" class="eyebrow"></span>
-    <button id="reset" title="Varsayılanlara dön" aria-label="Varsayılanlara dön"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
-    <button id="json" title="Hareket programını düzenle, sonucu dışa aktar"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>Program</button>
+    <button id="reset" title="Restore defaults" aria-label="Restore defaults"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Reset</span></button>
+    <button id="json" title="Edit the motion program, export the result"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>Program</button>
   </header>
   <main>
-    <section class="bench" aria-label="Planlanan ve simüle edilen hareket, eşzamanlı karşılaştırma">
+    <section class="bench" aria-label="Planned and simulated motion, synchronised comparison">
       <div class="bars">
         <div class="toolbar">
-          <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="İskelet"></div>
-          <div class="switch" id="trial" role="group" aria-label="İncelenen denetleyici">
-            <button id="trialBaseline" aria-pressed="false" title="A · Yalnız eklem konum ve hız geri beslemesi">Yalnız PD</button>
-            <button id="trialFeedback" aria-pressed="true" title="B · PD ve planın ters dinamik komutları; varsayılanda temas yükü geri beslemesiyle">Temas geri beslemeli</button>
+          <span class="eyebrow">Skeleton</span><div class="switch" id="rigs" role="group" aria-label="Skeleton"></div>
+          <div class="switch" id="trial" role="group" aria-label="Inspected controller">
+            <button id="trialBaseline" aria-pressed="false" title="A · Joint position and velocity feedback only">PD only</button>
+            <button id="trialFeedback" aria-pressed="true" title="B · PD plus the plan’s inverse-dynamics commands; by default with contact-load feedback">Contact feedback</button>
           </div>
-          <div class="switch" id="layout" role="group" aria-label="Karşılaştırma düzeni">
-            <button id="overlap" aria-pressed="true" title="İncelenen denetleyiciyi saydam planın üstünde göster">Üst üste</button>
-            <button id="side" aria-pressed="false" title="İki denetleyiciyi, her biri kendi saydam planıyla, yan yana göster">Yan yana</button>
+          <div class="switch" id="layout" role="group" aria-label="Comparison layout">
+            <button id="overlap" aria-pressed="true" title="Show the inspected controller over the translucent plan">Overlay</button>
+            <button id="side" aria-pressed="false" title="Show both controllers side by side, each with its own translucent plan">Side by side</button>
           </div>
           <div class="tools">
-            <button id="joints" aria-pressed="true" aria-label="Eklem noktaları ve hata işaretleri" title="Eklem noktaları ve hata işaretleri"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
-            <button id="forces" aria-pressed="true" aria-label="Kuvvet okları" title="Kuvvet okları"><svg viewBox="0 0 24 24"><path d="M5 19 19 5m-9 0h9v9M4 13v7h7"/></svg></button>
-            <button id="trails" aria-pressed="true" aria-label="Kalça izleri" title="Kalça izleri"><svg viewBox="0 0 24 24"><path d="M3 19C9 19 7 5 14 5s3 14 7 14"/><path stroke-dasharray="2 3" d="M3 15C9 15 7 2 14 2s3 13 7 13"/></svg></button>
-            <select id="camera" aria-label="Kamera açısı" title="Kamera açısı"><option value="quarter">Çapraz</option><option value="side">Yandan</option><option value="front">Önden</option><option value="top">Üstten</option><option value="free" disabled>Serbest</option></select>
-            <button id="focus" aria-pressed="false" aria-label="Planlanan kalçaya yaklaş" title="Planlanan kalçaya yaklaş: milimetrelik farklar gerçek ölçekte görünür"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
-            <button id="fit" aria-pressed="false" aria-label="Tüm simüle hareketi sığdır" title="Tüm simüle hareketi sığdır: plandan metrelerce uzaklaşan ya da platformun altına inen denemeler kırpılmadan görünür"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><path d="M8 13l3 3 5-7"/></svg></button>
-            <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+            <button id="joints" aria-pressed="true" aria-label="Joint points and error marks" title="Joint points and error marks"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
+            <button id="forces" aria-pressed="true" aria-label="Force arrows" title="Force arrows"><svg viewBox="0 0 24 24"><path d="M5 19 19 5m-9 0h9v9M4 13v7h7"/></svg></button>
+            <button id="trails" aria-pressed="true" aria-label="Hip trails" title="Hip trails"><svg viewBox="0 0 24 24"><path d="M3 19C9 19 7 5 14 5s3 14 7 14"/><path stroke-dasharray="2 3" d="M3 15C9 15 7 2 14 2s3 13 7 13"/></svg></button>
+            <select id="camera" aria-label="Camera angle" title="Camera angle"><option value="quarter">Quarter</option><option value="side">Side</option><option value="front">Front</option><option value="top">Top</option><option value="free" disabled>Free</option></select>
+            <button id="focus" aria-pressed="false" aria-label="Zoom in on the planned hip" title="Zoom in on the planned hip: millimetre differences appear at true scale"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+            <button id="fit" aria-pressed="false" aria-label="Fit the whole simulated motion" title="Fit the whole simulated motion: trials that drift metres from the plan or sink below the platform are shown uncropped"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><path d="M8 13l3 3 5-7"/></svg></button>
+            <button id="home" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
           </div>
         </div>
         <div class="toolbar experiment">
-          <label class="row" for="kick"><span>Beklenmeyen kuvvet</span><input id="kick" type="range" min="-300" max="300" step="1" value="0"><output id="kickValue" for="kick"></output></label>
-          <button id="kickZero" title="Beklenmeyen kuvveti kaldır">0 N</button>
-          <span class="eyebrow" id="substepsLabel">Alt adım</span>
+          <label class="row" for="kick"><span>Unexpected force</span><input id="kick" type="range" min="-300" max="300" step="1" value="0"><output id="kickValue" for="kick"></output></label>
+          <button id="kickZero" title="Remove the unexpected force">0 N</button>
+          <span class="eyebrow" id="substepsLabel">Substeps</span>
           <div class="switch" id="substeps" role="group" aria-labelledby="substepsLabel">
-            <button id="substeps8" value="8" aria-pressed="false" title="60 Hz aralığı başına 8 fizik adımı · 2,08 ms">8</button>
-            <button id="substeps16" value="16" aria-pressed="true" title="60 Hz aralığı başına 16 fizik adımı · 1,04 ms · varsayılan">16</button>
-            <button id="substeps32" value="32" aria-pressed="false" title="60 Hz aralığı başına 32 fizik adımı · 0,52 ms">32</button>
+            <button id="substeps8" value="8" aria-pressed="false" title="8 physics steps per 60 Hz interval · 2.08 ms">8</button>
+            <button id="substeps16" value="16" aria-pressed="true" title="16 physics steps per 60 Hz interval · 1.04 ms · default">16</button>
+            <button id="substeps32" value="32" aria-pressed="false" title="32 physics steps per 60 Hz interval · 0.52 ms">32</button>
           </div>
         </div>
-        <ul id="facts" aria-label="Deney düzeni">
-          <li title="Benzetim ilk pozdan bir kez başlar. Durum hiçbir karede plana geri çekilmez; hata birikir.">Sıfırlama yok</li>
-          <li title="121 örnek, 0–2 s">2 s</li>
-          <li title="Pozlar ve anlık hatalar 60 Hz örneklerde planla karşılaştırılır">60 Hz karşılaştırma</li>
-          <li id="factSteps" title="Tepe değerler ve temas kaybı her fizik alt adımında ölçülür"></li>
-          <li id="factKick" title="Planda olmayan yatay kuvvet 45. örnekten 51. örneğe kadar uygulanır; artı ileri, eksi geri"></li>
+        <ul id="facts" aria-label="Protocol">
+          <li title="The simulation starts once from the first pose. The state is never pulled back to the plan on any frame; error accumulates.">No resets</li>
+          <li title="121 samples, 0–2 s">2 s</li>
+          <li title="Poses and instantaneous errors are compared with the plan at the 60 Hz samples">60 Hz comparison</li>
+          <li id="factSteps" title="Peaks and contact loss are measured at every physics substep"></li>
+          <li id="factKick" title="The unplanned horizontal force is applied from sample 45 up to sample 51; plus pushes forward, minus backward"></li>
         </ul>
       </div>
       <div class="stage">
         <div class="readings">
-          <div id="aReading"><div class="label"><b>A</b>Yalnız PD</div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
-          <div id="bReading"><div class="label"><b>B</b><select id="variant" aria-label="B denetleyicisi" title="B: temas geri beslemeli deneme ya da yalın PD + ileri besleme"><option value="feedback">Temas geri beslemeli</option><option value="direct">İleri besleme</option></select></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
+          <div id="aReading"><div class="label"><b>A</b>PD only</div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
+          <div id="bReading"><div class="label"><b>B</b><select id="variant" aria-label="Controller B" title="B: the contact-feedback trial or plain PD + feedforward"><option value="feedback">Contact feedback</option><option value="direct">Feedforward</option></select></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
         </div>
         <div id="viewport">
           <canvas id="scene" aria-hidden="true"></canvas>
-          <canvas id="overlay" tabindex="0" aria-label="Planlanan ve simüle edilen pozların gerçek ölçekte karşılaştırması. Kamerayı sürükleyin veya ok tuşlarını kullanın. Artı ve eksi ile yakınlaşın."></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="True-scale comparison of the planned and simulated poses. Drag or use the arrow keys to orbit the camera. Zoom with plus and minus."></canvas>
           <p id="stamp"></p>
-          <p id="notice" role="status">MuJoCo yükleniyor · program benzetiliyor…</p>
+          <p id="notice" role="status">Loading MuJoCo · simulating the program…</p>
         </div>
         <div class="key">
-          <span><i class="swatch plan"></i>Plan · Deney 03</span><span><i class="swatch pd"></i>A · Yalnız PD</span><span><i class="swatch ff"></i>B · <span id="keyB">Temas geri beslemeli</span></span>
-          <span title="Planlanan kalçanın çevresinde 30 mm, bileklerin çevresinde 10 mm; gerçek ölçek"><i class="ring"></i>Eşik çemberi</span>
-          <span id="forceKey"><i class="arrow"></i>Temas normali · kuvvet</span>
-          <span id="cameraTip">Sürükle · Tekerlekle yaklaş ya da uzaklaş</span>
+          <span><i class="swatch plan"></i>Plan · Study 03</span><span><i class="swatch pd"></i>A · PD only</span><span><i class="swatch ff"></i>B · <span id="keyB">Contact feedback</span></span>
+          <span title="30 mm around the planned hip, 10 mm around the ankles; true scale"><i class="ring"></i>Threshold circle</span>
+          <span id="forceKey"><i class="arrow"></i>Contact normal · force</span>
+          <span id="cameraTip">Drag to orbit · Wheel to zoom</span>
         </div>
       </div>
-      <section class="timeline" aria-label="Zaman, hata eğrileri ve eşik durumu">
+      <section class="timeline" aria-label="Time, error curves and threshold status">
         <div class="transport">
-          <button id="prev" title="Önceki örnek" aria-label="Önceki örnek"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
-          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
-          <button id="next" title="Sonraki örnek" aria-label="Sonraki örnek"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <button id="prev" title="Previous sample" aria-label="Previous sample"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Next sample" aria-label="Next sample"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
           <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
           <div class="perf"><span id="solveTime"></span><span id="fps"></span></div>
-          <select id="quantity" aria-label="Grafikte gösterilen büyüklük" title="Grafikte gösterilen büyüklük"></select>
-          <select id="speed" aria-label="Oynatma hızı"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          <select id="quantity" aria-label="Quantity shown in the chart" title="Quantity shown in the chart"></select>
+          <select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
         </div>
-        <div class="plot-key" id="legend"><strong id="plotName"></strong><span class="pd">A</span><span class="ff">B</span><span class="other" id="plotOther" hidden></span><span class="limit" id="limitKey">Eşik</span><span class="window">Kuvvet penceresi</span><span class="fail">Eşik dışı örnek</span><span class="weak" title="Bir ayağın normal kuvveti toplamın %2’sinin altında ya da iki ayak da yüksüz">Temas zayıf</span></div>
-        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="120" step="1" aria-label="Örnek"></div>
+        <div class="plot-key" id="legend"><strong id="plotName"></strong><span class="pd">A</span><span class="ff">B</span><span class="other" id="plotOther" hidden></span><span class="limit" id="limitKey">Threshold</span><span class="window">Force window</span><span class="fail">Sample past threshold</span><span class="weak" title="One foot’s normal force is below 2% of the total, or both feet are unloaded">Weak contact</span></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="120" step="1" aria-label="Sample"></div>
       </section>
     </section>
-    <aside aria-label="İzleme sonucu ve ayarlar">
+    <aside aria-label="Tracking result and settings">
       <section class="result">
-        <div class="section-head"><h2 id="verdict">İleri fizik</h2><span class="eyebrow" id="tag"></span></div>
+        <div class="section-head"><h2 id="verdict">Forward physics</h2><span class="eyebrow" id="tag"></span></div>
         <div class="headline"><span id="radius" role="status"></span><span id="units"></span></div>
         <div id="scores">
-          <div class="score" id="baselineScore"><span>A · Yalnız PD</span><i></i><b></b></div>
-          <div class="score" id="feedbackScore"><span>B · Temas geri beslemeli</span><i></i><b></b></div>
-          <div class="score" id="directScore" hidden><span>İleri besleme</span><i></i><b></b></div>
+          <div class="score" id="baselineScore"><span>A · PD only</span><i></i><b></b></div>
+          <div class="score" id="feedbackScore"><span>B · Contact feedback</span><i></i><b></b></div>
+          <div class="score" id="directScore" hidden><span>Feedforward</span><i></i><b></b></div>
         </div>
-        <p id="scoreNote">Çubuk, en kötü ölçütün kendi eşiğinin ne kadarını kullandığını gösterir; başarı oranı değildir.</p>
+        <p id="scoreNote">Each bar shows how much of its own threshold the worst criterion used; it is not a success rate.</p>
         <p id="explain"></p>
-        <table id="gates"><thead><tr><th scope="col">2 s tepe</th><th scope="col">A · PD</th><th scope="col" class="nameB">B · Temas</th><th scope="col">Eşik</th></tr></thead><tbody></tbody></table>
+        <table id="gates"><thead><tr><th scope="col">2 s peak</th><th scope="col">A · PD</th><th scope="col" class="nameB">B · FB</th><th scope="col">Limit</th></tr></thead><tbody></tbody></table>
         <dl id="costs"></dl>
-        <p id="railNote" hidden>Ray ivmesi benzetimde ölçülen en büyük değerdir: 5 m/s² plan sınırı, geçme ölçütü değil. Ölçülen ivme bu sınırın epey üstüne çıkabilir.</p>
+        <p id="railNote" hidden>Rail acceleration is the largest value measured in the simulation: 5 m/s² is the plan limit, not a pass criterion. The measured acceleration can rise well above that limit.</p>
         <div id="proof"></div>
         <div id="hops">
-          <button id="failPrev" title="Önceki eşik dışı örnek" aria-label="Önceki eşik dışı örnek"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hata</button>
+          <button id="failPrev" title="Previous sample past threshold" aria-label="Previous sample past threshold"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Failure</button>
           <span id="failAt" role="status"></span>
-          <button id="failNext" title="Sonraki eşik dışı örnek" aria-label="Sonraki eşik dışı örnek">Hata<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button id="failNext" title="Next sample past threshold" aria-label="Next sample past threshold">Failure<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
       </section>
       <section>
-        <div class="section-head"><h2>Bu örnekte</h2><span class="eyebrow" id="where"></span></div>
-        <table id="now"><thead><tr><th scope="col">Anlık</th><th scope="col">A · PD</th><th scope="col" class="nameB">B · Temas</th><th scope="col">Eşik</th></tr></thead><tbody></tbody></table>
+        <div class="section-head"><h2>At this sample</h2><span class="eyebrow" id="where"></span></div>
+        <table id="now"><thead><tr><th scope="col">Now</th><th scope="col">A · PD</th><th scope="col" class="nameB">B · FB</th><th scope="col">Limit</th></tr></thead><tbody></tbody></table>
         <p id="delta"></p>
         <div class="section-head inspect"><h2>Motor</h2><span class="eyebrow" id="loadsOf"></span></div>
-        <table id="loads"><thead><tr><th scope="col">N·m</th><th scope="col">Arka</th><th scope="col">Ön</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <table id="loads"><thead><tr><th scope="col">N·m</th><th scope="col">Rear</th><th scope="col">Front</th><th scope="col">Limit</th></tr></thead><tbody></tbody></table>
         <p id="contact"></p>
       </section>
       <section>
-        <div class="section-head"><h2>Program</h2><span class="eyebrow">Deney 03 girdisi</span></div>
+        <div class="section-head"><h2>Program</h2><span class="eyebrow">Study 03 input</span></div>
         <div id="programControls"></div>
         <p id="programNote"></p>
-        <p>Diğer alanlar için <b>Program</b> düğmesindeki JSON’u düzenleyin. Her değişiklikte Deney 03 planı yeniden çözülür ve iki deneme baştan benzetilir.</p>
+        <p>For the other fields, edit the JSON behind the <b>Program</b> button. Every change re-solves the Study 03 plan and simulates both trials from the start.</p>
       </section>
       <section>
-        <div class="section-head"><h2>Deney düzeni</h2></div>
-        <p>Deney 03’ün ters dinamikle kabul ettiği plan, resmî MuJoCo WASM ile serbest köklü olarak 2 saniye ileri benzetilir. Benzetim bir kez başlar: <b>sıfırlama yoktur</b>, hata birikir. Pozlar ve anlık değerler 60 Hz örneklerde planla karşılaştırılır; tepe değerler, en düşük temas payı ve temas kaybı her fizik alt adımında ölçülür (varsayılan: aralık başına 16).</p>
-        <p><b>A · Yalnız PD</b> eklem konum ve hız geri beslemesidir. <b>İleri besleme</b> aynı PD denetleyicisine planın ters dinamik komutlarını (önden besleme) yalın hâliyle ekler. <b>B · Temas geri beslemeli</b> bunun üstüne, rijit ve kayar gövdede, ayakların bir önceki tepkilerinden temas yükü geri beslemesi ekler; kayar gövdede ayrıca temasları ve torkları sınıra dayamamak için ray komutuna en çok 7 mm’lik iç pay ekleyebilir. Üç denemede de hata özgün plana göre ölçülür; plan ve beden değişmez. B sütununu <b>İleri besleme</b> ile değiştirerek temas geri beslemesinin ve payın etkisini ayırın; iki kayıt aynıysa seçenek kapalıdır.</p>
-        <p>Tüm denemeler aynı beklenmeyen kuvveti görür: plana dâhil olmayan yatay kuvvet 0,75–0,85 s arasında (45. örnekten 51. örneğe kadar) kalçanın 36 cm üstünden uygulanır; artı ileri, eksi geri iter.</p>
-        <p>Tork sınırları: kalça 140, diz 115, bilek 90 N·m × tork çarpanı. Ray kuvveti en çok 450 N. Sınıra dayanan motor komutu kırpılır; doyma tek başına hata sayılmaz.</p>
-        <p id="collision"><b>Yalnız taban yastıkları çarpışır.</b> Her tabanın topuk ve burun küresi (yarıçap 12 mm) kendi platform düzlemine basar; gövde, uyluk ve kavalın çarpışma geometrisi yoktur. İzleyemeyen bir beden bu yüzden platformların içinden geçip metrelerce uzaklaşabilir. Bu görüntü bir duruş değil, kalmış bir denemenin kırpılmamış kaydıdır; <b>Tüm hareketi sığdır</b> düğmesiyle ya da tekerlekle uzaklaşarak izleyin.</p>
+        <div class="section-head"><h2>Protocol</h2></div>
+        <p>The plan that Study 03 accepted by inverse dynamics is simulated forward for 2 seconds with the official MuJoCo WASM build and a free-floating root. The simulation starts once: <b>there are no resets</b>, and error accumulates. Poses and instantaneous values are compared with the plan at the 60 Hz samples; peaks, the lowest contact share and contact loss are measured at every physics substep (default: 16 per interval).</p>
+        <p><b>A · PD only</b> is joint position and velocity feedback. <b>Feedforward</b> adds the plan’s inverse-dynamics commands, unmodified, to the same PD controller. <b>B · Contact feedback</b> adds, on top of that and for both the rigid and the sliding body, contact-load feedback from the previous foot reactions; on the sliding body it may also add an internal reserve of at most 7 mm to the rail command, so that contacts and torques do not sit on their limits. In all three trials error is measured against the original plan; the plan and the body do not change. Switch column B to <b>Feedforward</b> to isolate the effect of the contact feedback and the reserve; when the two records are identical the option is disabled.</p>
+        <p>Every trial sees the same unexpected force: a horizontal force that is not part of the plan, applied 36 cm above the hip from 0.75 to 0.85 s (sample 45 up to sample 51); plus pushes forward, minus backward.</p>
+        <p>Torque limits: hip 140, knee 115, ankle 90 N·m × the torque multiplier. Rail force at most 450 N. A motor command that reaches its limit is clipped; saturation alone does not count as a failure.</p>
+        <p id="collision"><b>Only the sole pads collide.</b> The heel and toe spheres of each sole (radius 12 mm) press on that foot’s own platform plane; the torso, thigh and shin have no collision geometry. A body that cannot track may therefore pass through the platforms and drift metres away. That picture is not a stance but the uncropped record of a failed trial; follow it with the <b>Fit the whole simulated motion</b> button or by zooming out with the wheel.</p>
       </section>
       <section>
-        <div class="section-head"><h2>Eşikler</h2><span class="eyebrow">Tümü gerekli</span></div>
+        <div class="section-head"><h2>Thresholds</h2><span class="eyebrow">All required</span></div>
         <dl id="thresholds"></dl>
-        <p>Başlangıçtan sonraki herhangi bir alt adımda bir eşik aşılırsa deneme kalır. İlk hata, aşımı izleyen ilk 60 Hz örneğidir. Ayak kalkışı, temas payı ve motor kullanımı bilgi içindir.</p>
+        <p>A trial fails if any threshold is exceeded on any substep after the start. The first failure is the first 60 Hz sample that follows the excess. Foot lift, contact share and motor use are informational.</p>
       </section>
-      <p class="note">Çizilen her poz benzetimin kendi çıktısıdır: kalça, gövde eğimi, ray kayması, eklem noktaları ve taban açısı gerçek ölçektedir; hiçbir poz büyütülmez, kırpılmaz ya da plana çekilmez. Plan olmadığında ya da Deney 03 planı reddettiğinde benzetim yapılmaz; nokta taban ve hareket sırasında değişen yük desteklenmez, kısmi rijit plan benzetime verilmez. Tek senaryo, tek temas modeli: genel denge garantisi değildir. <a href="./README.md">Yöntem (EN)</a> · <a href="../03-repair/?solver=carriage">Deney 03 · plan</a></p>
+      <p class="note">Every pose drawn is the simulation’s own output: the hip, torso tilt, rail travel, joint points and sole angle are at true scale; no pose is enlarged, cropped or pulled towards the plan. Nothing is simulated when there is no plan or Study 03 refused it; a point sole and a payload that changes during the motion are not supported, and a partial rigid plan is not passed to the simulation. One scenario, one contact model: not a general guarantee of balance. <a href="./README.md">Method</a> · <a href="../03-repair/?solver=carriage">Study 03 · plan</a></p>
     </aside>
   </main>
   <dialog id="editor" aria-labelledby="editTitle">
-    <div class="section-head"><h2 id="editTitle">Hareket programı · JSON</h2><button id="closeEditor">Kapat</button></div>
-    <p>Deney 03 programı: metre, derece, kg ve N; ondalıklar noktayla. <code>"objective"</code> alanı <code>"carriage"</code> (kayar gövde) ya da <code>"motion"</code> (rijit gövde) olabilir; yazılmazsa kayar gövde seçilir. Boş nesne <code>{}</code> varsayılan programdır. Beklenmeyen kuvvet ve alt adım programın parçası değildir; ana ekrandan ayarlanır.</p>
+    <div class="section-head"><h2 id="editTitle">Motion program · JSON</h2><button id="closeEditor">Close</button></div>
+    <p>A Study 03 program: metres, degrees, kg and N; decimals use a point. The <code>"objective"</code> field may be <code>"carriage"</code> (sliding body) or <code>"motion"</code> (rigid body); when omitted, the sliding body is used. The empty object <code>{}</code> is the default program. The unexpected force and the substep count are not part of the program; set them on the main screen.</p>
     <div class="editorFields">
-      <label>Örnek<select id="examples"><option value="">Örnek seç…</option></select></label>
+      <label>Example<select id="examples"><option value="">Choose an example…</option></select></label>
     </div>
-    <textarea id="data" spellcheck="false" aria-label="Hareket programı JSON"></textarea>
+    <textarea id="data" spellcheck="false" aria-label="Motion program JSON"></textarea>
     <p id="invalid" role="alert"></p><p id="storage" role="status"></p>
     <div class="actions">
       <input id="file" type="file" accept=".json,application/json" hidden>
-      <button id="import" title="Program, Deney 03 izi ya da dışa aktarılmış ileri fizik sonucu">Dosya aç</button>
-      <button id="apply">Uygula</button>
+      <button id="import" title="A program, a Study 03 trace or an exported forward-physics result">Open file</button>
+      <button id="apply">Apply</button>
     </div>
     <div class="actions exports">
-      <button id="download">Programı indir</button><button id="exportResult">Sonucu indir</button>
+      <button id="download">Download program</button><button id="exportResult">Download result</button>
     </div>
-    <p id="exportNote">Sonuç dosyası çözülmüş programı, deney ayarlarını, planı ve üç denemenin (<code>baseline</code> · Yalnız PD, <code>direct</code> · İleri besleme, <code>feedback</code> · Temas geri beslemeli) 121’er örneğini ve ölçütlerini içerir; yalnızca ekranda gösterilen güncel sonuç indirilir. Açılan sonuç dosyasından program ve deney ayarları okunur, benzetim yeniden yapılır.</p>
+    <p id="exportNote">The result file holds the resolved program, the experiment settings, the plan and, for each of the three trials (<code>baseline</code> · PD only, <code>direct</code> · Feedforward, <code>feedback</code> · Contact feedback), its 121 samples and metrics; only the current result on screen is downloaded. From an opened result file the program and the experiment settings are read, and the simulation is run again.</p>
   </dialog>
-  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+  <noscript>The viewer requires JavaScript.</noscript>
 </body>
 </html>

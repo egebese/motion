@@ -166,7 +166,7 @@ function cartLaneTexture() {
     c.font = `700 92px ${face}`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText('YÜK HATTI', 0, 8);
+    c.fillText('CARGO LANE', 0, 8);
     c.restore();
   });
 }
@@ -267,10 +267,10 @@ function wallTexture() {
     // Stencils.
     c.fillStyle = 'rgba(26,30,33,.78)';
     c.font = `700 ${.2 * py}px ${face}`;
-    c.fillText('TEST HATTI 11', 4.38 * px, Y(2.92));
+    c.fillText('TEST LANE 11', 4.38 * px, Y(2.92));
     c.fillStyle = 'rgba(26,30,33,.5)';
     c.font = `700 ${.078 * py}px ${face}`;
-    c.fillText('ZEMİN AĞI 100 mm  ·  DÜZ  ·  EĞİM 0', 4.38 * px, Y(2.71));
+    c.fillText('FLOOR GRID 100 mm  ·  LEVEL  ·  SLOPE 0', 4.38 * px, Y(2.71));
     // Vent.
     c.fillStyle = '#b3b9bb';
     c.fillRect(5.0 * px, Y(4.5), .7 * px, .42 * py);
@@ -473,7 +473,7 @@ export function buildDolly() {
     c.fillStyle = ink;
     c.font = `700 40px ${face}`;
     c.textBaseline = 'top';
-    c.fillText('YÜK 48 kg', 14, 12);
+    c.fillText('LOAD 48 kg', 14, 12);
     for (let x = 14, i = 0; x < w - 14; i++) {
       const bar = 2 + (i * 7 % 5) * 2;
       c.fillRect(x, 66, bar, 46);
@@ -499,7 +499,7 @@ export function buildDolly() {
     c.font = `700 30px ${face}`;
     c.textBaseline = 'top';
     c.textAlign = 'left';
-    c.fillText('KOMUT', 24, 20);
+    c.fillText('COMMAND', 24, 20);
     c.fillStyle = '#f4f6f3';
     c.font = `700 92px ${face}`;
     c.textBaseline = 'alphabetic';

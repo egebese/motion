@@ -1,4 +1,4 @@
-/* Deney 06 · extensions to the instrument styles of Deney 01, 03 and 05. */
+/* Study 06 · extensions to the instrument styles of Studies 01, 03 and 05. */
 #layout button { min-width: 0 }
 /* One implicit column would grow to its widest unbreakable child and push the
    bench past a narrow screen; these tracks may shrink to the viewport instead. */
@@ -12,7 +12,7 @@
 .label small { font: 500 12px system-ui, sans-serif; color: var(--muted) }
 
 /* On the rail the chart stacks the physics-rate acceleration over a sampled
-   quantity and adds a rail lane per trial; the rigid body keeps Deney 05's size. */
+   quantity and adds a rail lane per trial; the rigid body keeps Study 05's size. */
 .railed .chart { height: clamp(226px, 28vh, 320px) }
 #axis { min-height: 24px; padding: 0 8px; font-size: 11px }
 #axis[aria-pressed=true] { color: var(--teal); background: #e3f2ed; border-color: #abcfc4 }

@@ -3,7 +3,7 @@
   "status": "refused",
   "scope": "selected rig, sampled static holds",
   "reviewFrame": 30,
-  "reviewUrl": "http://127.0.0.1:4181/studies/03-repair/#program=%7B%22stride%22%3A0.56%2C%22rise%22%3A0.12%2C%22mass%22%3A75%2C%22push%22%3A0%2C%22mu%22%3A0.06%2C%22strength%22%3A0.8%2C%22sole%22%3A0.24%2C%22ankleRange%22%3A60%2C%22mode%22%3A%22adapted%22%2C%22rig%22%3A0%2C%22budget%22%3A0.06%2C%22step%22%3A0.0025%2C%22payload%22%3A0%2C%22offset%22%3A0.24%2C%22events%22%3A%5B%7B%22push%22%3A65%2C%22payload%22%3A0%2C%22from%22%3A30%2C%22to%22%3A55%7D%5D%2C%22bodies%22%3A%5B%7B%22name%22%3A%22K%C4%B1sa%22%2C%22thigh%22%3A0.36%2C%22shin%22%3A0.44%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A125%2C%22rate%22%3A0.36%7D%2C%7B%22name%22%3A%22Orta%22%2C%22thigh%22%3A0.48%2C%22shin%22%3A0.46%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A105%2C%22rate%22%3A0.32%7D%2C%7B%22name%22%3A%22Uzun%22%2C%22thigh%22%3A0.58%2C%22shin%22%3A0.5%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A78%2C%22rate%22%3A0.28%7D%5D%7D&frame=30",
+  "reviewUrl": "http://127.0.0.1:4181/studies/03-repair/#program=%7B%22stride%22%3A0.56%2C%22rise%22%3A0.12%2C%22mass%22%3A75%2C%22push%22%3A0%2C%22mu%22%3A0.06%2C%22strength%22%3A0.8%2C%22sole%22%3A0.24%2C%22ankleRange%22%3A60%2C%22mode%22%3A%22adapted%22%2C%22rig%22%3A0%2C%22budget%22%3A0.06%2C%22step%22%3A0.0025%2C%22payload%22%3A0%2C%22offset%22%3A0.24%2C%22events%22%3A%5B%7B%22push%22%3A65%2C%22payload%22%3A0%2C%22from%22%3A30%2C%22to%22%3A55%7D%5D%2C%22bodies%22%3A%5B%7B%22name%22%3A%22Short%22%2C%22thigh%22%3A0.36%2C%22shin%22%3A0.44%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A125%2C%22rate%22%3A0.36%7D%2C%7B%22name%22%3A%22Medium%22%2C%22thigh%22%3A0.48%2C%22shin%22%3A0.46%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A105%2C%22rate%22%3A0.32%7D%2C%7B%22name%22%3A%22Tall%22%2C%22thigh%22%3A0.58%2C%22shin%22%3A0.5%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A78%2C%22rate%22%3A0.28%7D%5D%7D&frame=30",
   "selectedStep": 0.0025,
   "attempts": [
     {
@@ -32,7 +32,7 @@
   ],
   "cases": [
     {
-      "rig": "Kısa",
+      "rig": "Short",
       "diagnosis": {
         "reason": "friction",
         "frame": 30,
@@ -53,7 +53,7 @@
       }
     },
     {
-      "rig": "Orta",
+      "rig": "Medium",
       "diagnosis": {
         "reason": "friction",
         "frame": 30,
@@ -74,7 +74,7 @@
       }
     },
     {
-      "rig": "Uzun",
+      "rig": "Tall",
       "diagnosis": {
         "reason": "friction",
         "frame": 30,
@@ -97,7 +97,7 @@
   ],
   "sha256": {
     "request.json": "263f09c81468c7351062c38dd529ca32ead340456d7f258ddaa3e56a96405759",
-    "program.json": "b81112810f33adf0b96fc968fdb51b13717cda685b3ea5b289c95075f525e984",
-    "trace.json": "679d98fd1a63875fae87f200d3dd40eeff1dd3e4254da7b71e13fa037d0a439a"
+    "program.json": "5d97f78348caef58df4332f7c09233dad86aa2b5b295b240bf57041d8e609ef6",
+    "trace.json": "3f80df9fdc9f857677f1d64b606a75c7dcc74652243db241da37fe92af4b56e8"
   }
 }

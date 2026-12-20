@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
-    echo 'Usage: MG_FIXTURE=/take.json MG_REPORT=/new-report.json sh verify.sh /path/to/libmotion_ground.dylib' >&2
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ] || [ ! -f "$1" ] || { [ "$#" -eq 2 ] && [ ! -f "$2" ]; }; then
+    echo 'Usage: MG_FIXTURE=/take.json MG_REPORT=/new-report.json sh verify.sh /path/to/libmotion_ground.dylib [package.tgz]' >&2
     exit 2
 fi
 case ${MG_FIXTURE:-} in /*) ;; *) echo 'MG_FIXTURE must be absolute.' >&2; exit 2;; esac
@@ -24,8 +24,15 @@ mkdir -p "$parent" "$reports"
 project=$(mktemp -d "$parent/MotionGround.XXXXXXXX")
 echo "Unity project: $project"
 mkdir -p "$project/Assets/Plugins" "$project/Packages" "$project/ProjectSettings" "$project/tmp"
-cp -R "$src/Assets/MotionGround" "$project/Assets/"
-cp "$src/Packages/manifest.json" "$project/Packages/"
+if [ "$#" -eq 2 ]; then
+    # Resolve the archive as a UPM dependency, with no loose C# files or
+    # preinstalled Unity modules to mask a missing package dependency.
+    cp "$2" "$project/Packages/com.motion.ground.tgz"
+    echo '{"dependencies":{"com.motion.ground":"file:com.motion.ground.tgz"}}' > "$project/Packages/manifest.json"
+else
+    cp -R "$src/Assets/MotionGround" "$project/Assets/"
+    cp "$src/Packages/manifest.json" "$project/Packages/"
+fi
 cp "$src/ProjectSettings/ProjectVersion.txt" "$project/ProjectSettings/"
 cp "$1" "$project/Assets/Plugins/libmotion_ground.dylib"
 if [ -n "${MG_REPLAY:-}" ]; then

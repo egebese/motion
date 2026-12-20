@@ -1,7 +1,8 @@
 /Assets/Plugins/
 *.dylib
 *.meta
-!/Assets/MotionGround/GroundRig.cs.meta
+!/Assets/MotionGround/*.meta
+!/Assets/MotionGround/Editor/*.meta
 /Library/
 /Logs/
 /Temp/

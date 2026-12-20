@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    .proof-take {
+      position: absolute;
+      right: 192px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+    .proof-take small {
+      margin-left: 18px;
+      font-weight: 500;
+      font-size: 32px;
+      letter-spacing: 0;
+      color: #4b5156;
+    }
+    #proof-0 {
+      top: 44px;
+    }
+    #proof-1 {
+      top: 404px;
+    }
+    #proof-2 {
+      top: 764px;
+    }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <p id="proof-0" class="proof-take clip" data-start="0" data-duration="3" data-track-index="0">
+      <span class="proof-in" style="display: block">01 Raw<small>left sole &middot; 0.4&times; speed</small></span>
+    </p>
+    <p id="proof-1" class="proof-take clip" data-start="0" data-duration="3" data-track-index="1">
+      <span class="proof-in" style="display: block">02 Automatic<small>left sole &middot; 0.4&times; speed</small></span>
+    </p>
+    <p id="proof-2" class="proof-take clip" data-start="0" data-duration="3" data-track-index="2">
+      <span class="proof-in" style="display: block">03 Left foot report<small>left sole &middot; 0.4&times; speed</small></span>
+    </p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".proof-in", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out", stagger: 0.08 }, 0.1);
+      tl.to(".proof-in", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.84);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["proof"] = tl;
+    })();
+  </script>
+</template>

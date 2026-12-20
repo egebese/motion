@@ -1,6 +1,20 @@
 # Study 12 · What changed when the legs could move?
 
+**First-attempt external gate: failed.** [576 locomotion recordings, 117 controls, 64 targets](../research/ground-external/README.md). The inspector passed 107 native gaits and 71 transfers. The later continuous-take guard and the known-velocity experiment are post-discovery engineering tests. Do not quote them as a second blind trial. The results below are earlier studies.
+
 **Practical result:** for an offline clip with known supports, the player can keep the requested gameplay travel and tempo without allowing a planted foot to follow a slipping root. In this experiment a root correction helped where the IK-only ablation ran out of reach. In most of the other cases it made little or no practical difference against IK alone. The result is a reusable engineering tool, not evidence that foot locking or combining IK and root adjustment is a new discovery.
+
+## Editor package checks · private preview
+
+The same 73-frame, two-chain distributed numerical fixture ran on Apple Silicon. The comparisons below concern ABI compatibility and installation, not artist preference or the external gait gate.
+
+| Host | Measured result | Reproduction |
+| --- | --- | --- |
+| Blender 5.2.1 LTS | 2,190 output fields, maximum absolute error 0 | [Blender adapter](../integrations/blender/ground/README.md) |
+| Unity 6000.3.29f1 | Local UPM tarball and source install: maximum native error 4.44e-16, maximum replay error 2.38e-7 m | [Unity adapter](../integrations/unity/README.md) |
+| Unreal 5.9.0 | Built C++ host loaded the module, maximum ABI error 4.44e-16. Separate automatic check: 31 poses. | [Unreal plugin](../integrations/unreal/ground/README.md) |
+
+The [Windows and Linux job](../.github/workflows/ground.yml) builds the shared library, checks its numerical output, provisions plugin files and exercises the JavaScript/Wasm path. It does not run licensed editors or prove packaging a game on either OS.
 
 ## Will it import a new character? · 0.3.0-rc.8
 

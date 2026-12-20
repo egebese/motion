@@ -1,27 +1,27 @@
-# 11 · Yük arabasına eşlik eden görevli
+# 11 · A guard escorting a cargo cart
 
-[Canlı karşılaştırma](http://127.0.0.1:4181/studies/11-escort/) · [Düzenlenebilir Blender dosyası](../../characters/gauge/gauge.blend) · [Oyun modeli](gauge.glb) · [Küçük oyun örneği](game.mjs) · [Paket](../../exports/motion-stride-0.1.0.tgz)
+[Live comparison](http://127.0.0.1:4181/studies/11-escort/) · [Editable Blender file](../../characters/gauge/gauge.blend) · [Game model](gauge.glb) · [Small game example](game.mjs) · [Package](../../exports/motion-stride-0.1.0.tgz)
 
-**Problem:** Oyundaki araç programlanmış bir hızda ilerliyor. Yanındaki görevliye yürüyüş klibi verirseniz ayağı basarken yer kayabilir. Karakteri yavaşlatmak onu araçtan koparır. Kol ve bacak pozlarını elle düzenlemeden, oyun hızını değiştirmeden, elimizdeki kliple bu işi yapabilir miyiz?
+**Problem:** A cart in the game travels at a programmed speed. Give the guard beside it a walk clip and the ground may slide under the planted foot. Slowing the character down detaches it from the cart. Can we do the job with the clip we have, without hand-editing arm and leg poses and without changing the game speed?
 
-## Önce ekrana bakın
+## Look at the screen first
 
-1. **Devriye, 1,28 m/s, standart tempo.** Zemine ve tabana bakın. Aynı mankenin aynı klibi sabit tempoda **77,0 mm** kayıyor. Klip hızını ortalama yürüyüş hızına orantılarsanız **27,8 mm**, Motion ile **10,0 mm**. Kütüphanesiz özel çözücü de **10,0 mm**. Son iki görünümün benzemesi deneyin sonucu.
-2. **1,70 m/s.** Devriye klibinde izin verilen tempoyu kullansanız bile bu sınırlar içinde çözüm yok. Oyunu yavaşlatmak yerine *Hızlı adım* klibini seçin. Araç aynı hızda kalır. Yeni klip yaklaşık 1,034× hızında çalışır.
-3. **2,00 m/s.** Standart ayarda üç klip de reddedilir. Görülen başarısız hareket teşhis içindir. İzin verilen tempo aralığını ±%35'e genişletirseniz Hızlı adım kullanılabilir. Bu bir sanat yönetimi kararıdır, gizli bir geri dönüş değil.
-4. Diğer başlangıçlar: Temkinli 0,68 m/s'de **82,7 → 10,0 mm**, Hızlı adım 1,85 m/s'de **75,0 → 10,0 mm**. Bu iki ok sabit 1× oynatıcıya göredir. Sistemin amacı önce 10 mm sınırına uymak, sonra kaydedilmiş tempoya en yakın kalmaktır; mümkün olan en küçük kayma için hareketi her koşulda hızlandırmak değildir.
+1. **Patrol, 1.28 m/s, standard tempo.** Look at the floor and the sole. The same clip on the same mannequin slips **77.0 mm** at fixed tempo. Scale the clip speed to the average walking speed and it is **27.8 mm**; with Motion, **10.0 mm**. The library-free custom solver also gets **10.0 mm**. That the last two views look alike is the result of the study.
+2. **1.70 m/s.** Even using the allowed tempo on the Patrol clip, there is no solution within these limits. Instead of slowing the game down, select the *March* clip. The cart stays at the same speed. The new clip runs at about 1.034×.
+3. **2.00 m/s.** At the standard setting all three clips are refused. The failed motion shown is for diagnosis. Widen the allowed tempo range to ±35% and March becomes usable. That is an art-direction decision, not a hidden fallback.
+4. Other starting points: Caution at 0.68 m/s, **82.7 → 10.0 mm**; March at 1.85 m/s, **75.0 → 10.0 mm**. These two arrows are relative to the fixed 1× player. The system's goal is to meet the 10 mm limit first and then stay as close as possible to the recorded tempo; it is not to speed the motion up in every case for the smallest possible slip.
 
-![Dört yöntemde aynı basışın 350. milisaniyesi · sabit kamera ve gerçek konumlar](heel.jpg)
+![The 350th millisecond of the same stance under four methods · fixed camera and true positions](heel.jpg)
 
-Burada **tek an** gösteriliyor: Devriye 1,28 m/s, standart tempo, `Heel_L` işaretinin başlangıçtan 0,350 saniye sonrasına kadar ileri yer değiştirmesi. Üstteki dört bölümlü döngü puanından farklı. Bu karede yalın oran yöntemi ve özel JS çözümü de Motion'dan daha az yer değiştirmiş. Fotoğraf için aynı Blender kamerasında sol ayak kesiti, Three.js oyuncusunun her yönteme verdiği kare ve kök konumuyla işlendi. Başlangıç ve son topuk koordinatları Blender ile Three arasında 0,001 mm'den az farklıydı.
+Here a **single instant** is shown: Patrol at 1.28 m/s, standard tempo, the forward displacement of the `Heel_L` marker from the start up to 0.350 seconds later. It differs from the four-segment loop score above. In this frame the plain ratio method and the custom JS solution have also moved less than Motion. For the photograph, the left-foot crop was rendered in the same Blender camera with the frame and root position the Three.js player gave each method. The initial and final heel coordinates differed by less than 0.001 mm between Blender and Three.
 
-![GAUGE · Aynı Blender modelinin iki yürüyüş karesi ve gerçek parmak deformasyonu](gauge.jpg)
+![GAUGE · Two walk frames of the same Blender model and real finger deformation](gauge.jpg)
 
-## Bunu kendi oyunuma nasıl alırım?
+## How do I bring this into my own game?
 
-**Oyuna alınan sürümde ek pay var.** Ekrandaki karşılaştırma ilk protokolü (sadece kayıtlı kareler) korur. Gerçek oynatma bu kareler arasında da poz üretiyor. İlk 121 kabulün yalnızca 15'i, 32 kat sık ölçümde de tam 10 mm altında kaldı; Motion tarafındaki en yüksek değer 10,061 mm. Yani başarısızlık sayısı çok, aşım fiziksel olarak çok küçük. Düzeltme, eşiği gevşetmek yerine planlama payını daraltır. [Ara kare deneyi](../../benchmarks/escort-subframes.mjs) her kemiğin gerçek eğrisiyle komşu örnekleri birleştiren doğrunun farkını, kilitlenebilecek bölümlerde 16 kat sık ölçer. En geniş fark aralığını yukarı yuvarlar; oyun hızı ve görsel kök ötelemesi zaten doğrusaldır. Devriye için 0,07 mm, Temkinli için 0,05 mm, Hızlı adım için 0,14 mm ayrıldı. İki bağımsız algoritma da bu payla **121/360** kabulü korudu; 32 kat sık örneklemede 121'inin tamamı geçti (Motion en çok 9,991 mm). Bu bir mühendislik düzeltmesi, sürekli zaman ispatı değil. Başka model, klip veya interpolasyonda payları yeniden ölçün.
+**The version taken into the game has an extra margin.** The on-screen comparison keeps the first protocol (recorded frames only). Real playback produces poses between those frames too. Only 15 of the first 121 acceptances also stayed strictly under 10 mm when measured 32 times as densely; the highest value on the Motion side was 10.061 mm. So the failures are many in number, while the overshoot is physically tiny. The fix tightens the planning tolerance instead of relaxing the threshold. The [in-between frame experiment](../../benchmarks/escort-subframes.mjs) measures, 16 times as densely over the segments that can be locked, the difference between each bone's true curve and the straight line joining neighbouring samples. It rounds the widest range of differences up; the game speed and the visual root offset are already linear. 0.07 mm was reserved for Patrol, 0.05 mm for Caution and 0.14 mm for March. With this margin both independent algorithms kept **121/360** acceptances; at 32× sampling all 121 passed (Motion at most 9.991 mm). This is an engineering correction, not a continuous-time proof. Re-measure the margins for another model, clip or interpolation.
 
-GAUGE için [game.mjs](game.mjs), [clips.json](clips.json) ve [gauge.glb](gauge.glb) yeterli. Projede `three@0.187.0` ve `npm install ./motion-stride-0.1.0.tgz` ile [paket](../../exports/motion-stride-0.1.0.tgz) kurulu olmalı. Aşağıdaki kullanım bir ESM uygulamasındaki sahne ve oyun saatini kullanır; araştırma arayüzüne, yapay zekâya, dosya sunucusu dışında bir servise ya da iki karşılaştırma çözümüne bağımlı değil.
+For GAUGE, [game.mjs](game.mjs), [clips.json](clips.json) and [gauge.glb](gauge.glb) are enough. The project must have `three@0.187.0` and the [package](../../exports/motion-stride-0.1.0.tgz) installed with `npm install ./motion-stride-0.1.0.tgz`. The usage below uses the scene and game clock of an ESM application; it does not depend on the research interface, on AI, on any service other than a file server, or on the two comparison solutions.
 
 ```js
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -29,59 +29,59 @@ import {escortGuard} from './game.mjs';
 
 const asset = await new GLTFLoader().loadAsync('./gauge.glb');
 const take = escortGuard(asset, 1.70, 'Patrol');
-if (!take) throw new RangeError('Bu hızda kullanılabilir yürüyüş yok');
+if (!take) throw new RangeError('No usable walk at this speed');
 scene.add(take.actor.root);
-// Oyun döngüsünde: başlangıçtan beri geçen saniye, dt değil.
+// In the game loop: seconds elapsed since the start, not dt.
 take.actor.seek(elapsedSeconds);
 ```
 
-Kök zaten `+Z` yönünde ilerler; hareketli kapsüle bağlayıp aynı ilerlemeyi ikinci kez eklemeyin. Yolun `v × t` kısmı oyun mantığına, periyodik küçük fark yalnızca görsele aittir. Bu örnek başlangıçta bir klip seçer. Her karede yeniden planlamaz, hareket halinde kesintisiz geçiş yapmaz. Başka bir iskelette taban işaretlerini, yönü, ölçeği ve basış aralıklarını yeniden tanımlayın; `game.mjs` içindeki kare numaraları evrensel değil. [Genel Three.js adaptörü](../../integrations/three/stride.md).
+The root already advances along `+Z`; do not attach it to a moving capsule and add the same travel a second time. The `v × t` part of the path belongs to game logic, the small periodic difference to the visual only. This example picks a clip at the start. It does not replan every frame and does not blend seamlessly while moving. On another skeleton, redefine the sole markers, direction, scale and stance ranges; the frame numbers in `game.mjs` are not universal. [General Three.js adapter](../../integrations/three/stride.md).
 
-## Kontrollü karşılaştırma
+## Controlled comparison
 
-Aynı yapılandırılmış modelin (GPT‑6.3 Astra High) iki bağımsız oturumuna [aynı görev](challenge.md) verildi. Biri yalnız JS ile [kendi çözücüsünü](plain.mjs) yazdı. Diğeri kurulu `motion-stride` ile [entegrasyon](motion.mjs) yazdı. İkisi de test modellerini görmeden teslim etti. Kodlarına elle düzeltme yapılmadı. **Bu iki üretim denemesidir; 360 ayrı model çağrısı değildir.** Üç klip × 40 oyun hızı × 3 tempo aralığı. Aynı GLB, aynı kemik örnekleri, aynı zemin ve aynı kurallar. [Protokol ve pilot sonrasındaki değişiklik](protocol.md) · [Bütün satırlar ve SHA-256 özetleri](results.json).
+Two independent sessions of the same configured model (GPT‑6.3 Astra High) were given [the same task](challenge.md). One wrote [its own solver](plain.mjs) in JS alone. The other wrote [an integration](motion.mjs) with the installed `motion-stride`. Both delivered without seeing the test models. Their code was not corrected by hand. **These are two generation attempts, not 360 separate model calls.** Three clips × 40 game speeds × 3 tempo ranges. The same GLB, the same bone samples, the same floor and the same rules. [Protocol and the amendment after the pilot](protocol.md) · [All rows and SHA-256 digests](results.json).
 
-| Yöntem | Geçerli klip/hız/izin | Tüm denemelerde ortanca kayma | En az bir uygun klip bulunan hız/izin |
+| Method | Valid clip/speed/allowance | Median slip over all trials | Speed/allowance pairs with at least one suitable clip |
 |---|---:|---:|---:|
-| Sabit 1× | 0/360 | 148,0 mm | 0/120 |
-| Ortalama hıza göre tempo | 0/360 | 78,5 mm | 0/120 |
-| A · Bağımsız JS | 121/360 | 51,4 mm | 88/120 |
-| B · Motion ile | 121/360 | 51,4 mm | 88/120 |
+| Fixed 1× | 0/360 | 148.0 mm | 0/120 |
+| Tempo by average speed | 0/360 | 78.5 mm | 0/120 |
+| A · Independent JS | 121/360 | 51.4 mm | 88/120 |
+| B · With Motion | 121/360 | 51.4 mm | 88/120 |
 
-- İki çözüm aynı 121 durumda geçti, 239 durumda birlikte kaldı. İkisinin de tek başına kazandığı bir durum yok. Geçenlerde tempo değişimi ortancası %9,26. Kabul kararı aynı olsa da her karenin koordinatları veya geçiş tercihleri birebir aynı olmak zorunda değil.
-- Üç klipten herhangi birini seçebilmek ayrı bir sorudur. ±%2 tempoda **9/40**, ±%20'de **39/40**, ±%35'te **40/40** hız karşılanıyor. Klip değişimine izin verilmiyorsa standart ayarda geçen sayı **46/120**. “%100 başarı” demek yanlış olur.
-- Gönderilen kodlar 220 ve 104 fiziksel satır; yorumlar ve boş satırlar hariç 193 ve 91. B mevcut 16.828 baytlık sıkıştırılmış paketi kullanıyor; çözücü mantığı yok olmadı. Birer uygulama üstünden geliştirme süresi ya da geliştirici tercihi ölçülemez.
-- Bir yerel Node 26.13.1 arm64 koşusunda, 12 ısınma girdisinden sonra her girdide A/B sırası değiştirilerek, **tek seferlik planlama** ortancası A'da 1,94 ms, B'de 0,59 ms; p95 sırasıyla 9,87 ve 2,45 ms. Bunlar bu iki modül için ölçümlerdir; tarayıcı FPS'i, yükleme, kanıt denetimi ve çizim dahil değil. `--time` ile yeniden ölçün. Bağımsız A'nın bu paketten daha hızlı başka bir uygulaması olabilir.
-- GAUGE adımlarının doğal ileri ivmesi yerinde klibe aktarırken çıkarıldı. Bu kurguda tek bir tempo oranının yetersiz kalması beklenebilir; her oyun klibinde olacağı iddia edilmiyor. Ayrı [Quaternius CC0](https://quaternius.com/packs/universalanimationlibrary) `Walk_Loop` kontrolünde aynı ajanlar **38/120** ve **38/120**, sabit oynatıcı **3/120**, oran ayarı **0/120**. Buradaki ayak bileği ve ön ayak kemikleri taban yüzeyi değil, yaklaşık işaretler. Bu satırları ana sonuçlarla toplamayın. [Dış klip kayıtları](quaternius.json).
+- The two solutions passed in the same 121 cases and failed together in 239. There is no case that either one won alone. Among the passes the median tempo change is 9.26%. Although the acceptance decision is the same, the coordinates of every frame or the switch choices need not be identical.
+- Being able to pick any of the three clips is a separate question. **9/40** speeds are served at ±2% tempo, **39/40** at ±20% and **40/40** at ±35%. If changing clips is not allowed, the number that pass at the standard setting is **46/120**. Calling this “100% success” would be wrong.
+- The submitted code is 220 and 104 physical lines; 193 and 91 excluding comments and blank lines. B uses the existing 16,828-byte compressed package; the solver logic did not vanish. Development time or developer preference cannot be measured from one implementation each.
+- In one local Node 26.13.1 arm64 run, after 12 warm-up inputs and alternating the A/B order on every input, the median **one-off planning** time was 1.94 ms for A and 0.59 ms for B; p95 was 9.87 and 2.45 ms respectively. These are measurements of these two modules; browser FPS, loading, proof checking and drawing are not included. Re-measure with `--time`. A different implementation of the independent A could be faster than this package.
+- The natural forward acceleration of GAUGE's steps was removed when baking the clip in place. In this setup a single tempo ratio can be expected to fall short; no claim is made that this happens with every game clip. In a separate [Quaternius CC0](https://quaternius.com/packs/universalanimationlibrary) `Walk_Loop` control the same agents scored **38/120** and **38/120**, the fixed player **3/120** and the ratio setting **0/120**. The ankle and forefoot bones there are approximate markers, not the sole surface. Do not pool these rows with the main results. [External clip records](quaternius.json).
 
-## Neyi ölçüyoruz?
+## What are we measuring?
 
-Her basışta önce topuk sonra ön ayak; geçiş karesinde ikisi birlikte. Dört temas bölümünün her birinde aynı noktanın dünya koordinatında ileri yöndeki en büyük ve en küçük konumu arasındaki farkı ölçüp **en kötüsünü** gösteriyoruz. Bu toplam yol değil. 10 mm tam aralık, en iyi sabit hedefin iki yanında 5'er mm demek. Aynı girdiyle iki denetleyiciye de bir sabit tempo ve en fazla 30 mm ileri/geri gövde payı veriliyor. Bu pay saniyede en fazla 0,40 m değişebilir; döngü başı ve sonu sıfırdır. Eklem pozları aynı fazda değişmez. [Denklemler](protocol.md) · [ispatın bağımsız denetimi](../../workflows/audit-roll.mjs).
+In each stance the heel first, then the forefoot; both together at the switch frame. In each of the four contact segments we measure the difference between the largest and smallest forward position of the same point in world coordinates and show **the worst one**. This is not total path. 10 mm is the full range: 5 mm on either side of the best fixed target. With the same input, both controllers are given one fixed tempo and a forward/backward body offset of at most 30 mm. This offset may change by at most 0.40 m per second; it is zero at the start and end of the loop. Joint poses do not change at the same phase. [Equations](protocol.md) · [independent audit of the proof](../../workflows/audit-roll.mjs).
 
-İlk geniş pencerede, havaya kalkan topuğu ölçmek hâlâ mümkündü. Taban yüksekliğini bütün basış boyunca ±1 mm ile sınırladık; ilk ölçümü de `originalWindow` altında sakladık. İki yöntem için de 122 yerine 121 geçiş kaldı. Fark: Temkinli 0,8231 m/s, ±%2. Zemine uygun çözümün 10,07 mm kayması eşiği küçük bir farkla aşıyor.
+In the first, wide window it was still possible to measure a heel that had lifted into the air. We restricted the sole height to ±1 mm over the whole stance, and kept the first measurement under `originalWindow`. For both methods 121 passes remained instead of 122. The difference: Caution at 0.8231 m/s, ±2%. The floor-compliant solution's 10.07 mm slip exceeds the threshold by a small margin.
 
-**Bu bir hareketli yükü itme simülasyonu değil.** Görevli yanında yürüyor; tutuş kuvveti, ağırlık aktarımı ve çarpışma çözülmüyor. El klibi yalnızca eklem denetimi. Dönüş, hız geçişi, eğimli zemin, farklı vücut yapısı, kuvvet dengesi, ara karelerde kesintisiz kilit ve algısal kalite bu puanın dışında. Fizik, farklı beden ve temas deneyleri [önceki seride](../../README.md). [Önceki teknolojiler ve özgünlük sınırı](../../research/escort-prior.md).
+**This is not a simulation of pushing a moving load.** The guard walks alongside; grip force, weight transfer and collision are not solved. The hand clip is a joint check only. Turning, speed transitions, sloped ground, different body builds, force balance, uninterrupted lock on in-between frames and perceptual quality are outside this score. Physics, different-body and contact experiments are [in the earlier series](../../README.md). [Prior art and the limit of novelty](../../research/escort-prior.md).
 
-## Modeli düzenleme ve tekrar üretme
+## Editing the model and regenerating
 
-GAUGE özgün bir test mankenidir. 1,85 m boyunda; gövde, saha yeleği, askılar, şort ve iki bot; 65 kemik, iki elde 30 parmak segmenti ve 8 eksenel dönüş kemiği. `Root → Pelvis → Spine` üzerinden FK, iki parçalı bacak IK'si, topuktan menteşeli buruna yuvarlanma, omuz/kalça karşı dönüşü, parmak eklemlerinde ayrı dönüşler. Parmaklar bir nesneye otomatik uyum sağlamıyor. Blender'da **Dope Sheet → Action Editor** ile `Patrol`, `Caution`, `March`, `Grip` seçin. Kemikleri görmek için **Viewport Overlays** seçeneğini açın; gerekirse Armature → Viewport Display → In Front. [Özgün geometri ve iskelet](../../characters/gauge/build.py) · [hareket üreticisi](../../characters/gauge/animate.py). Projenin [MIT lisansı](../../LICENSE) özgün model ve hareketlerine de uygulanır. Harici oyun modeli veya hareket paketi dağıtılmıyor.
+GAUGE is an original test mannequin. 1.85 m tall; torso, field vest, straps, shorts and two boots; 65 bones, 30 finger segments across the two hands and 8 axial twist bones. FK through `Root → Pelvis → Spine`, two-segment leg IK, roll from the heel to a hinged toe, shoulder/hip counter-rotation, separate rotations at the finger joints. The fingers do not automatically conform to an object. In Blender, pick `Patrol`, `Caution`, `March` or `Grip` with **Dope Sheet → Action Editor**. To see the bones, turn on **Viewport Overlays**; if needed, Armature → Viewport Display → In Front. [Original geometry and skeleton](../../characters/gauge/build.py) · [motion generator](../../characters/gauge/animate.py). The project's [MIT licence](../../LICENSE) also applies to its original model and motions. No external game model or motion pack is distributed.
 
-Hazır varlıklarla depo kökünde:
+With the ready-made assets, at the repository root:
 
 ```sh
 npm ci
 npm start                         # http://127.0.0.1:4181/studies/11-escort/
-# İkinci terminalde:
+# In a second terminal:
 node --test tests/escort.test.mjs
-npm run bench:escort               # kayıtlı sonuçla karşılaştırır
+npm run bench:escort               # compares with the recorded result
 npm run bench:escort -- --time
-npm run bench:escort -- --cost     # sayı hesabı, sahne hazırlığı ve oynatma ayrı
+npm run bench:escort -- --cost     # numerics, scene setup and playback separately
 node benchmarks/escort-subframes.mjs
-# İsteğe bağlı: integrations/three/stride.md içindeki SHA-256 sabitli CC0 dosya
+# Optional: the SHA-256-pinned CC0 file in integrations/three/stride.md
 STRIDE_WALK_GLB=/path/to/UAL1_Standard.glb npm run bench:escort -- --external
 ```
 
-Komut dosyalarıyla **yeniden üretmek**, düzenlenmiş `.blend`, `.glb` ve ölçümlerin üzerine yazar; kendi düzenlemenizi önce farklı adla kaydedin. Blender 5.2.1, 60 Hz. `rig.blend` animasyonsuz ara dosyadır. GLB tekrar dışarı aktarılırsa içerik özeti değişebilir; denetimi yeni varlıkla yeniden üretin.
+**Regenerating** with the scripts overwrites the edited `.blend`, `.glb` and measurements; save your own edits under a different name first. Blender 5.2.1, 60 Hz. `rig.blend` is an intermediate file without animation. If the GLB is exported again its content digest may change; regenerate the audit with the new asset.
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python characters/gauge/build.py
@@ -90,4 +90,4 @@ npm run bench:escort -- --write
 node --test tests/escort.test.mjs
 ```
 
-Testler gerçek dışa aktarılmış deride on parmağın açılıp kapanmasını, yürüyüşlerde her bot köşesini, tekrar sınırını geçen temasları, yanlış başarı bildirimini, doğrudan paket ile aynı oyundaki seçim ve retleri denetler. [Merkezdeki yürütücü ve puanlama](engine.mjs) · [ölçüm döngüsü](../../benchmarks/escort.mjs) · [testler](../../tests/escort.test.mjs).
+The tests check, on the real exported skin, the opening and closing of all ten fingers, every boot corner in the walks, contacts that cross the loop boundary, false success reports, and that the selections and refusals of the game example match the package called directly. [Central runner and scoring](engine.mjs) · [measurement loop](../../benchmarks/escort.mjs) · [tests](../../tests/escort.test.mjs).

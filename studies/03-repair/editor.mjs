@@ -11,7 +11,7 @@ export function bindEditor({current, apply, exportTrace}) {
   let records;
   function refresh(selected = '') {
     records = saved();
-    list.replaceChildren(new Option('Yerel kayıt aç…', ''));
+    list.replaceChildren(new Option('Open a local save…', ''));
     for (const e of records) list.add(new Option(e.name, e.name));
     list.value = records.some(e => e.name === selected) ? selected : '';
     $('remove').disabled = !list.value;
@@ -56,22 +56,22 @@ export function bindEditor({current, apply, exportTrace}) {
   }
   action('remove', () => {
     const title = list.value;
-    if (!confirm(`“${title}” kaydı bu tarayıcıdan silinsin mi?`)) return;
-    if (!remove(title)) throw new Error('Tarayıcıdaki kayıt silinemedi.');
-    refresh(); report('Kayıt silindi. Düzenleyicideki metin korundu.');
+    if (!confirm(`Delete the save “${title}” from this browser?`)) return;
+    if (!remove(title)) throw new Error('Could not delete the save in this browser.');
+    refresh(); report('Save deleted. The text in the editor was kept.');
   });
   function save(fork) {
     const options = draft();
     let title = name.value.trim();
     if (fork) title = forkName(title || 'Program');
-    if (!title) throw new Error('Kaydetmek için bir ad girin.');
-    if (title !== list.value && saved().some(e => e.name === title) && !confirm(`“${title}” kaydının üzerine yazılsın mı?`)) return;
-    if (!store(title, options)) throw new Error('Yerel depolamaya yazılamadı. Programı dosya olarak indirebilirsiniz.');
+    if (!title) throw new Error('Enter a name to save.');
+    if (title !== list.value && saved().some(e => e.name === title) && !confirm(`Overwrite the save “${title}”?`)) return;
+    if (!store(title, options)) throw new Error('Could not write to local storage. You can download the program as a file.');
     load(options, title, 'saved'); refresh(title);
-    report(`“${title}” kaydedildi. Sahneye aktarmak için Uygula’yı seçin.`);
+    report(`Saved “${title}”. Choose Apply to send it to the stage.`);
   }
   action('save', () => save(false)); action('fork', () => save(true));
-  action('apply', () => { apply(draft(), name.value.trim() || 'Adsız'); dialog.close(); });
+  action('apply', () => { apply(draft(), name.value.trim() || 'Untitled'); dialog.close(); });
   action('download', () => download('motion-program.json', format(draft()) + '\n'));
   action('trace', async () => {
     const wire = await exportTrace(draft());
@@ -80,19 +80,19 @@ export function bindEditor({current, apply, exportTrace}) {
     // failed it, or that none could be scored at all.
     const verdicts = wire.movement?.statuses;
     const failed = verdicts?.filter(status => status !== 'ok' && status !== 'unknown').length;
-    const checked = !verdicts ? '' : failed ? ` İvmeli sınamada ${failed} kare başarısız; izdeki movement alanında kare kare yazılı.`
-      : verdicts.every(status => status === 'unknown') ? ' İvmeli sınamada sınanabilen kare yok; hareket olarak sınanmadı.' : '';
-    report(wire.status !== 'ok' ? 'Onarım reddedildi. İz dosyasında ret nedeni var, kare yok.' : `${wire.frames.length} karelik iz hazır.${checked}`);
+    const checked = !verdicts ? '' : failed ? ` Frames that failed the acceleration test: ${failed}; the movement field of the trace lists them frame by frame.`
+      : verdicts.every(status => status === 'unknown') ? ' The acceleration test has no testable frame; it was not tested as motion.' : '';
+    report(wire.status !== 'ok' ? 'Repair refused. The trace file holds the reason for refusal and no frames.' : `A ${wire.frames.length}-frame trace is ready.${checked}`);
   });
   action('share', async () => {
     const url = new URL(location.href);
     url.search = ''; url.hash = toHash(draft(), current().frame);
-    try { await navigator.clipboard.writeText(url.href); report('Program ve kare bağlantısı kopyalandı.'); }
+    try { await navigator.clipboard.writeText(url.href); report('Link to the program and frame copied.'); }
     catch {
       const field = document.createElement('input');
       field.type = 'text'; field.readOnly = true; field.value = url.href;
-      field.setAttribute('aria-label', 'Program bağlantısı');
-      report('Panoya erişilemedi. Bağlantıyı kopyalayın: ');
+      field.setAttribute('aria-label', 'Program link');
+      report('Could not reach the clipboard. Copy the link: ');
       $('storage').append(field); field.focus(); field.select();
     }
   });
@@ -104,7 +104,7 @@ export function bindEditor({current, apply, exportTrace}) {
     try {
       const doc = await readFile(file);
       load(validated(doc.program), doc.file.replace(/\.json$/i, ''), 'file');
-      report(`${doc.source === 'trace' ? 'İzdeki program' : 'Program'} açıldı. Sahneye aktarmak için Uygula’yı seçin.`);
+      report(`${doc.source === 'trace' ? 'The program in the trace' : 'The program'} was opened. Choose Apply to send it to the stage.`);
     } catch (err) { error(err.message); }
   };
   return open;

@@ -1,6 +1,6 @@
 # Motion Ground · licenses and credits
 
-These notices cover the library, public demos and separate research kit. They apply to the parts you receive. **Neither the npm package nor the Rust crate contains the example models or walking data.** The crate ships source; npm includes WebAssembly. Three.js is an optional peer for the adapter, not bundled in the library. The site serves local Three.js modules.
+These notices cover the library, public demos and separate research kit. They apply to the parts you receive. **Neither the npm package nor the Rust crate contains the example models or walking data.** The crate ships source; npm includes WebAssembly. The npm package installs Three.js as a dependency, not as vendored code. The site serves local Three.js modules.
 
 **Motion Ground and GAUGE.** Copyright (c) 2026 Motion contributors. The project's MIT license (`LICENSE`; text below) covers its original code and documentation, including the GAUGE mannequin source, native demo characters and movement programs. The GAUGE rig, authored takes, renders and Caution bakes come from that project, not from the external characters or measured data. The kit's Motion Stride 0.1.0 and archived Motion Ground RC1–RC7 npm packages carry their own copies of the Motion MIT notice. Keep the runtime notices below with their applicable binaries, including the archived Wasm controls.
 
@@ -8,6 +8,8 @@ These notices cover the library, public demos and separate research kit. They ap
 
 | Example | Source and terms |
 | --- | --- |
+| Hiker · `people/hiker.glb` | tevy.dev, [Hiker v1 LOD0](https://tevy.dev/models/hiker), [original binary](https://tevy.dev/models/hiker/v1/lod0.glb) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Unmodified, SHA-256 `b9501891adfc528f7c5d33271a71b4cdb183371b30353892eb239ceb0e3d33fd`. |
+| Casual Walker · `people/casual.glb` | tevy.dev, [Casual Walker v1 LOD0](https://tevy.dev/models/casual-walker), [original binary](https://tevy.dev/models/casual-walker/v1/lod0.glb) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Unmodified, SHA-256 `60f7fec2c35fc46b848d99da4c67f43213eea6d8464aa05ac683ffacf2a576d7`. |
 | Knight · `knight.glb` / `travel-knight.glb` | Kay Lousberg, [KayKit – Character Pack: Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). |
 | Astronaut · `astronaut.glb` / `travel.glb` | Vuena, [Free Low-Poly Characters, blocky_07_astronaut](https://github.com/Vuena/free-low-poly-characters-cc0/tree/2c7dcbfcbbc7ebd977e2713c8effc4a635acd363), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). |
 | Walker · `walker.glb` / `travel-walker.glb` | **Cesium Man, © 2017 Cesium**, [Khronos source](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/CesiumMan), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Public beta adaptation: original images and textures removed, solid material substituted. |
@@ -19,6 +21,8 @@ These notices cover the library, public demos and separate research kit. They ap
 **Other controls.** The kit's `research/ground-air/player.glb` is the unchanged [Godot Platformer 3D player](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/3d/platformer/player/player.glb). Keep its [MIT notice](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/LICENSE.md) (`LICENSE.godot` beside the file). The Quaternius comparisons report measurements on the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary) Standard ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); its GLB is not included.
 
 ## Measured walking data · research kit
+
+**External validation (measurements only).** [100STYLE](https://zenodo.org/records/8127870), Ian Mason, Sebastian Starke and Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [100 Avatars](https://github.com/PolygonalMind/100Avatars), Polygonal Mind, CC0. Five-second excerpts and lower-body transfers were evaluated locally. The kit includes source records, identifiers, timing intervals and derived error statistics, not those meshes, source captures or transferred animations. The Hiker auto-repair example is a modified animation on tevy.dev's CC0 model credited above.
 
 Claudiane Fukuchi, Reginaldo Fukuchi and Marcos Duarte, [*A public data set of overground and treadmill walking kinematics and kinetics of healthy individuals*](https://doi.org/10.6084/m9.figshare.5722711.v6), Figshare, version 6. [Versioned rights record](https://api.datacite.org/dois/10.6084/m9.figshare.5722711.v6) · [Methods paper, PeerJ 6:e4640 (2018)](https://doi.org/10.7717/peerj.4640).
 
@@ -39,6 +43,7 @@ Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
 The following credits share the MIT permission and warranty text below. Additional terms for specific portions follow it.
 
 - [Three.js 0.187.0 and add-ons](https://github.com/mrdoob/three.js/blob/r187/LICENSE): Copyright © 2010-2026 three.js authors. Three.js core credits [Paper.js](https://github.com/paperjs/paper.js/blob/develop/LICENSE.txt) path routines, Copyright (c) 2011 - 2026, Jürg Lehni & Jonathan Puckey. All rights reserved. [gl-matrix](https://github.com/toji/gl-matrix/blob/master/LICENSE.md): Copyright (c) 2015-2025, Brandon Jones, Colin MacKenzie IV.
+- [Emscripten](https://github.com/emscripten-core/emscripten/blob/main/LICENSE) runtime glue in the site's Basis transcoder: Copyright (c) 2010-2014 Emscripten authors, see [AUTHORS](https://github.com/emscripten-core/emscripten/blob/main/AUTHORS) file.
 - [meshoptimizer](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md): Copyright (C) 2016-2026 Arseny Kapoulkine.
 - [ktx-parse](https://github.com/donmccurdy/ktx-parse/blob/main/LICENSE) and [zstddec](https://github.com/donmccurdy/zstddec/blob/main/LICENSE): Copyright (c) 2020 Don McCurdy.
 - Godot demo player: Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.

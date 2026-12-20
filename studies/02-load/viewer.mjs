@@ -5,7 +5,7 @@ function text(id, value) {
   const node = $(id);
   if (node.textContent !== value) node.textContent = value;
 }
-const fmt = (n, digits = 2) => (Math.abs(n) < .5 * 10**-digits ? 0 : n).toFixed(digits).replace('.', ',');
+const fmt = (n, digits = 2) => (Math.abs(n) < .5 * 10**-digits ? 0 : n).toFixed(digits);
 const signed = (n, digits = 1) => (n >= .5 * 10**-digits ? '+' : '') + fmt(n, digits);
 const frameName = t => String(t).padStart(3, '0');
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
@@ -13,12 +13,12 @@ const ink = '#18292d', muted = '#53666a', alert = '#aa3518', paper = '#fcfdfb';
 const colors = {rear: '#475281', front: '#00675e'};
 const sides = ['rear', 'front'];
 const states = {
-  ok: ['Tutulur', '#449e8d', 'Poz tutulabilir'],
-  ankle: ['Bilek', '#7766ab', 'Bilek sınırı aşıldı'],
-  friction: ['Sürtünme', '#ba800d', 'Sürtünme yetersiz'],
-  support: ['Destek', '#df6323', 'Destek yetersiz'],
-  torque: ['Tork', '#ac3346', 'Tork yetersiz'],
-  unavailable: ['Yol yok', '#a8b7b6', 'Sınanmadı'],
+  ok: ['Holds', '#449e8d', 'Pose can be held'],
+  ankle: ['Ankle', '#7766ab', 'Ankle limit exceeded'],
+  friction: ['Friction', '#ba800d', 'Insufficient friction'],
+  support: ['Support', '#df6323', 'Insufficient support'],
+  torque: ['Torque', '#ac3346', 'Insufficient torque'],
+  unavailable: ['No path', '#a8b7b6', 'Not tested'],
 };
 const options = {...defaults};
 const limitExample = {...defaults, strength: .8, mode: 'adapted'};
@@ -151,7 +151,7 @@ function draw() {
     const rear = side === 'rear', angle = sample.angles[side];
     const angleText = detail && current().available ? ` ${signed(angle,0)}°` : '';
     const bad = current().available && Math.abs(angle)>options.ankleRange+1e-10;
-    label((rear ? 'Arka' : 'Ön')+angleText, X(tx)+(rear ? 12 : -12), level+23, bad ? alert : color, rear ? 'right' : 'left');
+    label((rear ? 'Rear' : 'Front')+angleText, X(tx)+(rear ? 12 : -12), level+23, bad ? alert : color, rear ? 'right' : 'left');
   }
   ctx.save();
   if (!current().available) ctx.globalAlpha = .6;
@@ -175,8 +175,8 @@ function draw() {
     dot(x,py,2.5,pushColor);
     if (detail || drag) {
       const forward = push >= 0;
-      label(`İtme ${signed(push,0)} N`,clamp(tip+(forward?12:-12),forward?8:90,forward?width-90:width-8),py,pushColor,forward?'left':'right');
-      const weightText = width < 500 ? 'G' : 'Ağırlık';
+      label(`Push ${signed(push,0)} N`,clamp(tip+(forward?12:-12),forward?8:90,forward?width-90:width-8),py,pushColor,forward?'left':'right');
+      const weightText = width < 500 ? 'W' : 'Weight';
       label(`${weightText} ${fmt(weight,0)} N`,cx-10,cy+weight*scale*.6,ink,'right');
     }
   }
@@ -185,7 +185,7 @@ function draw() {
   for (const start of [0,Math.PI]) {
     ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,6,start,start+Math.PI/2); ctx.fill();
   }
-  if (detail) label(width<500?'KM':'Kütle merkezi',cx-13,cy,ink,'right');
+  if (detail) label(width<500?'CoM':'Centre of mass',cx-13,cy,ink,'right');
 }
 
 // Solve only the displayed frame's minimum-strength problem, not the whole strip.
@@ -195,26 +195,26 @@ function verdict() {
   const over = status === 'torque';
   const capacity = fmt(mu*mass*9.81,1);
   const need = required && fmt(required.scale, Math.abs(strength-required.scale) < .005 ? 4 : 2);
-  const path = options.mode === 'adapted' ? 'Ortak eğri' : 'Bağımsız';
-  text('pathState',available ? `${path} · Uygun` : `${path} · Yol yok`);
-  const pathNote = available ? `Temas hatası ${fmt(pose.error*1000,1)} mm` : 'Nominal poz · Yalnızca çizim';
-  text('pathNote',comparePaths && selected === 2 && frame === 60 ? 'Bağımsız yolla karşılaştırın' : pathNote);
+  const path = options.mode === 'adapted' ? 'Shared curve' : 'Independent';
+  text('pathState',available ? `${path} · Valid` : `${path} · No path`);
+  const pathNote = available ? `Contact error ${fmt(pose.error*1000,1)} mm` : 'Nominal pose · Drawing only';
+  text('pathNote',comparePaths && selected === 2 && frame === 60 ? 'Compare with the Independent path' : pathNote);
   text('holdState',states[status][2]);
-  text('holdNote',required ? `Gerekli ≈ ${need}× · Var ${fmt(strength)}×` : {
-    ankle: `En büyük eğim ${fmt(Math.max(Math.abs(angles.rear),Math.abs(angles.front)),1)}°`,
-    friction: `|İtme| ${Math.abs(push)} N · Sınır ${capacity} N`,
-    support: 'Temas dengesi yok', unavailable: 'Kinematik yol gerekli',
+  text('holdNote',required ? `Needs ≈ ${need}× · Has ${fmt(strength)}×` : {
+    ankle: `Largest tilt ${fmt(Math.max(Math.abs(angles.rear),Math.abs(angles.front)),1)}°`,
+    friction: `|Push| ${Math.abs(push)} N · Limit ${capacity} N`,
+    support: 'No contact equilibrium', unavailable: 'Needs a kinematic path',
   }[status]);
   $('pathState').classList.toggle('bad',!available);
   $('holdState').classList.toggle('bad',status !== 'ok');
-  text('stamp',available ? 'Sabit kare · Dinamik denge sınanmaz' : 'Nominal çizim · Yük sınanmadı');
+  text('stamp',available ? 'Frozen frame · Dynamic balance not tested' : 'Nominal drawing · Load not tested');
   $('stamp').classList.toggle('bad',!available);
   $('scale').hidden = !available;
-  text('where',`${rig.name} · K${frameName(frame)}`);
+  text('where',`${rig.name} · F${frameName(frame)}`);
   $('radius').classList.toggle('bad',!required);
   $('radius').classList.toggle('over',over);
-  text('radius',required ? `≈ ${need}×` : available ? states[status][2] : 'Yol yok');
-  text('units',required ? `en az güç · mevcut ${fmt(strength)}×` : '');
+  text('radius',required ? `≈ ${need}×` : available ? states[status][2] : 'No path');
+  text('units',required ? `minimum strength · current ${fmt(strength)}×` : '');
   $('meter').hidden = !required;
   if (required) {
     $('meter').classList.toggle('over',over);
@@ -222,20 +222,20 @@ function verdict() {
     $('need').style.setProperty('--need',Math.min(1,required.scale/3));
   }
   const explanations = {
-    ok: 'İki temas da korunabiliyor. Gösterge, gereken en küçük tork çarpanını (çizgi) mevcut kapasiteyle (yeşil alan) karşılaştırır.',
-    torque: 'Temas dengesi mümkün, fakat mevcut tork sınırları yetmiyor. Kesikli tepkiler yalnızca gereken en düşük güçte geçerli.',
-    ankle: `Kavalın düşeyden sapması arkada ${signed(angles.rear)}°, önde ${signed(angles.front)}°. İzin verilen aralık ±${ankleRange}°. Yük dağılımı sınanmadı.`,
-    friction: `İtmenin büyüklüğü ${Math.abs(push)} N. İki tabanın toplam sürtünme sınırı ${capacity} N. Torku artırmak bu açığı kapatmaz.`,
-    support: 'Tork sınırsız olsa bile taban, sürtünme ve iki ayağa yük verme koşulları altında denge sağlayan tepki çifti yok.',
-    unavailable: options.mode === 'adapted' ? 'Ortak yol üç iskelet için birlikte üretilemedi. Bu iskeleti tek başına sınamak için Bağımsız yolu seçin.' : 'Bu iskelet için bağımsız yol üretilemedi. Nominal çizim yük sınamasında kullanılmaz.',
+    ok: 'Both contacts can be kept. The gauge compares the smallest torque multiplier needed (line) with the available capacity (green area).',
+    torque: 'Contact equilibrium is possible, but the current torque limits are not enough. The dashed reactions are valid only at the minimum strength needed.',
+    ankle: `The shin tilts ${signed(angles.rear)}° from vertical at the rear and ${signed(angles.front)}° at the front. The allowed range is ±${ankleRange}°. The load distribution was not tested.`,
+    friction: `The push magnitude is ${Math.abs(push)} N. The combined friction limit of the two soles is ${capacity} N. More torque does not close this gap.`,
+    support: 'Even with unlimited torque, no pair of reactions balances the body within the sole, friction and two-foot loading conditions.',
+    unavailable: options.mode === 'adapted' ? 'No shared path could be produced for the three skeletons together. Select the Independent path to test this skeleton on its own.' : 'No independent path could be produced for this skeleton. The nominal drawing is not used in the load test.',
   };
   text('explain',explanations[status]);
 }
 
 // The rightmost column is always the selected capacity, even for a rejected pose.
 const rows = [
-  ['normal','Dikey','N'], ['shear','Yatay','N'], ['cop','Basınç merkezi','cm'],
-  ['ankle','Bilek','N·m'], ['knee','Diz','N·m'], ['hip','Kalça','N·m'],
+  ['normal','Vertical','N'], ['shear','Horizontal','N'], ['cop','Centre of pressure','cm'],
+  ['ankle','Ankle','N·m'], ['knee','Knee','N·m'], ['hip','Hip','N·m'],
 ];
 const cells = {};
 for (const [key,name,unit] of rows) {
@@ -258,9 +258,9 @@ function showLoads() {
   $('feasible').disabled = !sample.loads; $('minimum').disabled = !required;
   $('feasible').setAttribute('aria-pressed',Boolean(loads && !minimum));
   $('minimum').setAttribute('aria-pressed',minimum);
-  text('sourceNote',!loads ? 'Temas tepkisi gösterilmiyor.' : rejected ? 'Varsayımsal · Mevcut güç yetmiyor.' : minimum ? 'Kesikli oklar: en düşük güçteki tepkiler.' : 'Dolu oklar: olası bir yük dağılımı.');
+  text('sourceNote',!loads ? 'No contact reaction shown.' : rejected ? 'Hypothetical · Current strength is not enough.' : minimum ? 'Dashed arrows: reactions at minimum strength.' : 'Solid arrows: one possible load distribution.');
   $('sourceNote').classList.toggle('bad',rejected);
-  text('loadTag',!loads ? 'Gösterilmiyor' : rejected ? 'Varsayımsal' : minimum ? 'En az güçte' : 'Mevcut güçte');
+  text('loadTag',!loads ? 'Not shown' : rejected ? 'Hypothetical' : minimum ? 'At minimum strength' : 'At current strength');
   $('loadTag').classList.toggle('over',rejected); $('loadTag').classList.toggle('none',!loads);
   for (const [key] of rows) {
     const fields = cells[key], moment = key in limits;
@@ -346,13 +346,13 @@ function report() {
     const target = document.createElement(failed ? 'button' : 'span');
     if (failed) {
       target.textContent = String(failed);
-      const word = document.createElement('span'); word.textContent = 'sorunlu'; target.append(word,' ↗');
-      target.title = `${rig.name} · ${failed} sorunlu kare. Sonraki sorunlu aralığa git`;
+      const word = document.createElement('span'); word.textContent = 'failed'; target.append(word,' ↗');
+      target.title = `${rig.name} · ${failed} failed ${failed === 1 ? 'frame' : 'frames'}. Go to the next failed range`;
       target.setAttribute('aria-label',target.title);
       target.onclick = () => {
         pause(); frame = (i === selected ? problems.find(t => t>frame) : null) ?? problems[0]; select(i);
       };
-    } else target.textContent = available ? `${result.frames}/${result.frames}` : 'Yol yok';
+    } else target.textContent = available ? `${result.frames}/${result.frames}` : 'No path';
     $('jumps').append(target);
   });
   const legend = $('legend'); legend.replaceChildren(legend.firstElementChild);
@@ -367,7 +367,7 @@ function showFrame() {
   sample = current().samples[frame]; required = demand(sample,result.options);
   text('frame',frameName(frame)); text('seconds',`${fmt(frame/result.fps)} s`);
   $('scrub').value = frame;
-  $('scrub').setAttribute('aria-valuetext',`${current().rig.name} · Kare ${frame} · ${states[sample.status][2]}`);
+  $('scrub').setAttribute('aria-valuetext',`${current().rig.name} · Frame ${frame} · ${states[sample.status][2]}`);
   $('prev').disabled = frame === 0; $('next').disabled = frame === result.frames-1;
   verdict(); showLoads(); cursor();
 }
@@ -379,7 +379,7 @@ function select(i) {
 function pause() {
   if (playing) cancelAnimationFrame(playing);
   playing = null; $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label',$('play').title = 'Oynat');
+  $('play').setAttribute('aria-label',$('play').title = 'Play');
 }
 function seek(t) { pause(); frame = clamp(t,0,result.frames-1); showFrame(); }
 function tick(now) {
@@ -392,7 +392,7 @@ function tick(now) {
 $('play').onclick = () => {
   if (playing) return pause();
   clock = frame; lastTick = performance.now(); $('play').classList.add('playing');
-  $('play').setAttribute('aria-label',$('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label',$('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('prev').onclick = () => seek(frame-1);
@@ -446,18 +446,18 @@ function controls(parent, specs) {
 }
 const metres = n => `${fmt(n)} m`;
 controls('load',[
-  ['push','Yatay itme',-400,400,5,n => `${signed(n,0)} N`],
-  ['mass','Kütle',40,120,1,n => `${n} kg`],
-  ['strength','Tork çarpanı',.1,3,.05,n => `${fmt(n)}×`],
+  ['push','Horizontal push',-400,400,5,n => `${signed(n,0)} N`],
+  ['mass','Mass',40,120,1,n => `${n} kg`],
+  ['strength','Torque multiplier',.1,3,.05,n => `${fmt(n)}×`],
 ]);
 controls('contact',[
-  ['mu','Sürtünme μ',0,1.2,.01,n => fmt(n)],
-  ['sole','Taban boyu',0,.36,.01,metres],
-  ['ankleRange','Bilek sınırı',0,90,1,n => `±${n}°`],
+  ['mu','Friction μ',0,1.2,.01,n => fmt(n)],
+  ['sole','Sole length',0,.36,.01,metres],
+  ['ankleRange','Ankle limit',0,90,1,n => `±${n}°`],
 ]);
 controls('terrain',[
-  ['stride','Hedef aralığı',.25,.85,.01,metres],
-  ['rise','Basamak',0,.36,.01,metres],
+  ['stride','Target spacing',.25,.85,.01,metres],
+  ['rise','Step height',0,.36,.01,metres],
 ]);
 function solve() {
   result = run(options);
@@ -467,11 +467,11 @@ function solve() {
   $('scrub').max = result.frames-1; text('last',frameName(result.frames-1));
   const {strength,mass,sole} = options;
   cells.normal.limit.textContent = `≥${fmt(.02*mass*9.81,1)}`;
-  cells.shear.limit.textContent = '±μ·Dikey';
+  cells.shear.limit.replaceChildren('±μ ×',document.createElement('br'),'Vertical');
   cells.cop.limit.textContent = sole ? `${fmt(-sole*100/3,1)}…` : '0';
   if (sole) cells.cop.limit.append(document.createElement('br'),signed(sole*200/3));
-  for (const joint of Object.keys(limits)) cells[joint].limit.textContent = `±${fmt(limits[joint]*strength,2).replace(/,00$/,'')}`;
-  text('caps',`Güç, tork kapasitesinin çarpanıdır. 1× için her bacakta bilek ${limits.ankle}, diz ${limits.knee}, kalça ${limits.hip} N·m ile sınırlıdır. İtme okunu yatay sürükleyebilirsiniz.`);
+  for (const joint of Object.keys(limits)) cells[joint].limit.textContent = `±${fmt(limits[joint]*strength,2).replace(/\.00$/,'')}`;
+  text('caps',`Strength multiplies the torque capacity. At 1×, each leg is limited to ${limits.ankle} N·m at the ankle, ${limits.knee} at the knee and ${limits.hip} at the hip. You can drag the push arrow horizontally.`);
   report(); select(selected);
 }
 $('path').onchange = e => { options.mode = e.target.value; solve(); };

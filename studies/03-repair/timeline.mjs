@@ -5,12 +5,12 @@ import {fmt, signed, states, paths} from './labels.mjs';
 // [strip label, colour, sentence] for the moving-trajectory check of the opt-in
 // optimizer. `unknown` frames are unscored; they are hatched, never painted as passes.
 export const motionStates = {
-  ok: ['Uygun', states.ok[1], 'İvmelerle uygun'],
-  unknown: ['Sınanamadı', '#a1b3b0', 'İvmeler sınanamadı'],
+  ok: ['Passed', states.ok[1], 'Passed with accelerations'],
+  unknown: ['Untestable', '#a1b3b0', 'Accelerations untestable'],
   torque: [states.torque[0], states.torque[1], states.torque[2]],
   support: [states.support[0], states.support[1], states.support[2]],
   friction: [states.friction[0], states.friction[1], states.friction[2]],
-  liftoff: ['Kalkış', '#2c6fa8', 'Zeminden kalkış'],
+  liftoff: ['Liftoff', '#2c6fa8', 'Liftoff from the ground'],
   ankle: [states.ankle[0], states.ankle[1], states.ankle[2]],
 };
 
@@ -77,7 +77,7 @@ export function createTimeline(graph) {
       pen.restore();
     } else {
       pen.fillStyle = muted; pen.textAlign = 'center';
-      pen.fillText('Çizilecek yol yok', (left + right) / 2, (top + bottom) / 2);
+      pen.fillText('No path to draw', (left + right) / 2, (top + bottom) / 2);
     }
     pen.strokeStyle = '#d4dedc'; pen.lineWidth = 1; pen.fillStyle = muted;
     const last = frames - 1;
@@ -119,13 +119,13 @@ export function createTimeline(graph) {
     });
     if (motion) {
       const y = stripsTop + rows.length * (rowHeight + rowGap);
-      lane(y, 'İvmeli', true);
+      lane(y, 'Accelerated', true);
       strip(y, motion.length, t => motion[t], motionStates);
     }
     if (events.length) {
       const y = stripsTop + (rows.length + (motion ? 1 : 0)) * (rowHeight + rowGap);
       pen.font = '11px ui-monospace, monospace';
-      pen.fillStyle = muted; pen.textAlign = 'right'; pen.fillText('Olaylar', left - 7, y + rowHeight);
+      pen.fillStyle = muted; pen.textAlign = 'right'; pen.fillText('Events', left - 7, y + rowHeight);
       pen.fillStyle = '#edf2f1'; pen.fillRect(left, y, right - left, rowHeight);
       for (const {from, to, push, payload} of events) {
         const a = Math.max(left, x(from - .5)), b = Math.min(right, x(to + .5));

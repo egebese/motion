@@ -1,0 +1,37 @@
+{
+  "100style": {
+    "title": "The 100STYLE Dataset",
+    "creators": [
+      "Ian Mason",
+      "Sebastian Starke",
+      "Taku Komura"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "record": "https://zenodo.org/records/8127870",
+    "publication": "https://doi.org/10.1145/3522618",
+    "conventions": "https://www.ianxmason.com/100style/",
+    "archive": {
+      "path": "100STYLE.zip",
+      "url": "https://zenodo.org/records/8127870/files/100STYLE.zip?download=1",
+      "bytes": 1468515354,
+      "publisherMd5": "3cf627852fd8192024c04a8d0ef49583",
+      "sha256": "2c3b4017f8e2397ee6904c9b9f43551d8b426d39ddc3558d121fee9e55cb2d58"
+    },
+    "frameCutsSha256": "e3c1d2beab6486e083622cef6a5402fe9b20edc75a9963ea30675c67ec29ee82",
+    "datasetListSha256": "f4db941e17b11f698d577044ca75543a72ba6e4cef77c6054de37e5ecd8c859c",
+    "changes": "Original BVH bytes. Selection and derived inventory metadata only."
+  },
+  "polygonal-mind": {
+    "title": "100Avatars, round 1 (standard VRM)",
+    "creators": [
+      "Polygonal Mind"
+    ],
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "record": "https://github.com/PolygonalMind/100Avatars/releases/tag/v24.02.1",
+    "revision": "ff07c2ad0017819c4e5366656ee1e5bcc4029bd4",
+    "baseUrl": "https://raw.githubusercontent.com/PolygonalMind/100Avatars/ff07c2ad0017819c4e5366656ee1e5bcc4029bd4",
+    "changes": "Unmodified VRM bytes cached with a .glb suffix. Selection and derived inventory metadata only."
+  }
+}

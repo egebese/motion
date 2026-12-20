@@ -1,5 +1,7 @@
 # Auditing motion programs locally
 
+**Reopening a saved Study 03 program.** The three fixed skeleton names are `Short`, `Medium` and `Tall`, in that order. If an older resolved file fails with `bodies[i].name is fixed`, use its editable request or copy its program and omit only the `name` field from each body. Keep the body order, dimensions, limits and loads. Run `verify` into a fresh directory. Do not edit a saved trace or reuse checksums from a previous review.
+
 ## Optional moving-frame gate
 
 `npm run verify -- motion-programs/moving.json NEW_DIRECTORY` tests height alone. Substitute `motion-programs/carriage.json` for a **different** waist mechanism. Inspect [the rigid bundle](../exports/moving/review.json) and [the rail bundle](../exports/carriage/review.json). The reviewer recomputes ground reactions for the selected trajectory and [independently propagates the resulting wrenches](audit-motion.mjs) from the ankles up the rods. Check `attempts[].replay` and `cases[].replay`, not just the static metrics.

@@ -20,7 +20,9 @@ export function prepareAssets(kit) {
     assert(end > start && end - start <= 256 && /^\/Users\/[^/]+\/?$/.test(data.toString('utf8', start, end)), `Review external references in ${path}`);
     data.fill(0, start, end);
     assert(!data.includes('/Users/'), `Other local references in ${path}`);
-    writeFileSync(file, execFileSync('zstd', ['-q', '-T1', '-c'], {input:data,maxBuffer:limit}));
+    // Stream into the staged file. Bidirectional synchronous pipes can
+    // block when a large Blender payload fills the compressor's stdout.
+    execFileSync('zstd', ['-q', '-T1', '-f', '-o', file, '-'], {input:data});
   }
   const mac = join(kit,'ground/libmotion_ground.dylib');
   if (!readFileSync(mac).includes('@rpath/libmotion_ground.dylib')) {

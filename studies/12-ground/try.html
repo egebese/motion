@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Repair your own GLB · Ground lab</title>
-  <meta name="description" content="Load a self-contained GLB from this computer, pick one of its animation clips and let Motion Ground find the planted feet and hands and repair it in the browser. Raw and repaired play side by side; the repaired clip downloads as a GLB. Nothing is uploaded.">
+  <meta name="description" content="Load a self-contained GLB from this computer, pick one of its animation clips and let Motion Ground find the planted feet and hands and repair it in the browser. Raw and repaired play side by side; the repaired clip downloads as a GLB. Nothing is uploaded. Two detailed human walks are built in, with the drift of each shoe sole measured before and after.">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./try.css">
   <script type="importmap">
@@ -40,7 +40,10 @@
             <span>Read in this tab. Nothing is uploaded, and nothing the file points to is fetched. If its textures are separate PNG, JPEG or WebP files, choose them together with it.</span>
           </label>
           <div class="starts" id="examples">
-            <span class="eyebrow">No file at hand? <small>Run one that is built in</small></span>
+            <span class="eyebrow">No file at hand? <small>Human walks, 1.0 m/s to start</small></span>
+            <button type="button" data-example="hiker" title="Loads hiker.glb from this site: a detailed character in hiking boots. Picks its walk, carries it at 1.00 m/s along +Z as a loop, runs the library’s doctor on it and measures the drift of each sole, raw and after. Other speeds are one press away under Travel">Hiker</button>
+            <button type="button" data-example="casual" title="Loads casual.glb from this site: a detailed character in white trainers. Picks its walk, carries it at 1.00 m/s along +Z as a loop, runs the library’s doctor on it and measures the drift of each sole, raw and after. Other speeds are one press away under Travel">Casual Walker</button>
+            <span class="eyebrow">Mannequin</span>
             <button type="button" data-example="caution" title="Loads the lab’s own mannequin, picks its Caution walk, carries it at 0.68 m/s along +Z as a loop, and repairs it">GAUGE · Caution at 0.68 m/s</button>
             <span class="eyebrow">Game walks <small>Accelerate, Brake, Corner</small></span>
             <button type="button" data-example="astronaut" title="Loads travel.glb from this site: one CC0 walk made for 1.2 m/s, baked onto three game paths. Repairs Accelerate with Auto; switch the method under the picture">Astronaut</button>
@@ -67,6 +70,16 @@
               <button type="button" data-travel="speed" aria-pressed="false" title="Carry the clip along +Z at the speed you set, as a game would">Set speed</button>
             </div>
             <label class="speed"><span class="sr">Speed along +Z in metres per second</span><input id="speed" type="number" step="0.01" value="1.00" inputmode="decimal" disabled><span>m/s along +Z</span></label>
+            <div class="paces" id="paces" hidden>
+              <span class="eyebrow" id="pacesName" title="Game speeds for this built-in walk. The walk’s tempo is never changed: each press carries the same clip at another speed and runs the chosen method again">Try</span>
+              <div class="seg small" role="group" aria-labelledby="pacesName">
+                <button type="button" data-speed="0.40" aria-pressed="false" title="0.40 m/s: far below what this walk’s stride covers">0.40</button>
+                <button type="button" data-speed="0.60" aria-pressed="false" title="0.60 m/s: a slow game walk">0.60</button>
+                <button type="button" data-speed="1.00" aria-pressed="false" title="1.00 m/s: where the example starts">1.00</button>
+                <button type="button" data-speed="1.40" aria-pressed="false" title="1.40 m/s: brisk">1.40</button>
+                <button type="button" data-speed="1.80" aria-pressed="false" title="1.80 m/s: far above what this walk’s stride covers">1.80</button>
+              </div>
+            </div>
           </div>
           <button type="submit" id="run" class="action" disabled>Repair this clip</button>
         </form>
@@ -106,6 +119,7 @@
             <span class="eyebrow" id="methodName" title="What the right half of the picture shows">Method</span>
             <div class="seg small" id="method" role="group" aria-labelledby="methodName">
               <button type="button" data-method="auto" aria-pressed="true" title="The library’s default. It keeps the walk’s own movement when the clip gives enough evidence for that and pins the planted points otherwise; the result says which">Auto<small></small></button>
+              <button type="button" data-method="doctor" aria-pressed="false" title="Auto with a second opinion. At a set speed it can recover a support that Auto’s speed test dropped, from the clip’s own in-place gait. It then measures its result on the skin and keeps it only if every check passes; otherwise the clip is left exactly as it was, with the reasons">Doctor<small></small></button>
               <button type="button" data-method="lock" aria-pressed="false" title="Pins every planted point to one spot on the floor. Roll or slide the original walk had on purpose is removed too">Lock feet<small></small></button>
               <button type="button" data-method="preserve" aria-pressed="false" title="No hints. Reads the path change from the poses and keeps the walk’s own foot movement, slide included. Steps aside and changes nothing when the evidence is thin">Preserve motion<small></small></button>
               <button type="button" data-method="source" aria-pressed="false" title="You give the speed the walk was made for; the clip’s moving parent node gives the path. Keeps the walk’s own foot movement, slide included">Original speed<small></small></button>
@@ -116,6 +130,7 @@
             <select id="against" title="What the right half stands beside: the clip as it is, or the same clip under another method">
               <option value="raw">Raw clip</option>
               <option value="auto">Auto</option>
+              <option value="doctor">Doctor</option>
               <option value="lock">Lock feet</option>
               <option value="preserve">Preserve motion</option>
               <option value="source">Original speed</option>
@@ -166,6 +181,27 @@
           <dl id="facts" hidden></dl>
           <p class="note bad" id="caution"></p>
         </div>
+        <div class="card" id="walk" hidden>
+          <h3 class="eyebrow">Sole drift per foot <small id="walkAt"></small></h3>
+          <table class="soles">
+            <thead><tr><th scope="col">Foot and its window</th><th scope="col">Raw clip</th><th scope="col" id="walkAfter"></th></tr></thead>
+            <tbody id="feet"></tbody>
+          </table>
+          <p class="note bad" id="walkMiss"></p>
+          <p class="note" id="walkNote"></p>
+        </div>
+
+        <div class="card" id="gate" hidden>
+          <h3 class="eyebrow">Doctor’s report <small id="gateAt"></small></h3>
+          <p class="gateStatus" id="gateStatus"></p>
+          <ul class="reasons" id="gateWhy"></ul>
+          <table class="soles gateTable">
+            <thead><tr><th scope="col">Support it checked</th><th scope="col">Before</th><th scope="col" id="gateAfter">After</th></tr></thead>
+            <tbody id="gateRows"></tbody>
+          </table>
+          <dl class="pairs" id="gateFacts"></dl>
+          <p class="note" id="gateNote"></p>
+        </div>
 
         <div class="card" id="found" hidden>
           <h3 class="eyebrow">Detected plants <small>over one pass of the clip</small></h3>
@@ -215,8 +251,10 @@
       </div>
       <dl class="glossary">
         <div><dt>In code</dt><dd>The same repair is one call: <code>const {root, clip} = await autoRepair(gltf.scene, gltf.animations[0])</code>, from <code>motion-ground/three</code>. See the <a href="../../ground/README.md">documentation</a>.</dd></div>
-        <div><dt>Methods</dt><dd><b>Auto</b> is that call as it stands. <b>Lock feet</b> pins every planted point to one spot: <code>preserveRoll: false</code>. <b>Preserve motion</b> reads the path change from the poses, with no hint, and keeps the walk’s own foot movement, or steps aside: <code>preserveRoll: true</code>. <b>Original speed</b> keeps it from the speed the walk was made for and the clip’s moving parent node: <code>sourceSpeed</code>. A set travel speed goes with the first two only.</dd></div>
+        <div><dt>Doctor</dt><dd><code>const {take, report} = await doctor(scene, clip, {speed, looped})</code>, from <code>ground/doctor.mjs</code> of the source kit. It runs Auto, and at a set speed on a loop it first reads the supports of the clip’s own in-place gait: a toe or ankle support that Auto’s speed test drops at the new speed is put back as <em>occupancy only</em>, and listed as recovered. It then replays raw and result, follows a low skin vertex near each foot’s landmark through the supports it detected, and vetoes the result if a sole would still slide 10 mm or more, if a contact got worse, or if the pelvis, the loop seam, the travel or the pose changed beyond its bounds. <b>A vetoed run changes nothing</b>: the right half plays the clip as it is and the report lists every reason with what the attempt measured. <b>Auto</b> stays the plain call, without the recovery and without the veto; choose it under the picture, or as the left half, to see the two apart.</dd></div>
+        <div><dt>Methods</dt><dd><b>Auto</b> is that call as it stands. <b>Lock feet</b> pins every planted point to one spot: <code>preserveRoll: false</code>. <b>Preserve motion</b> reads the path change from the poses, with no hint, and keeps the walk’s own foot movement, or steps aside: <code>preserveRoll: true</code>. <b>Original speed</b> keeps it from the speed the walk was made for and the clip’s moving parent node: <code>sourceSpeed</code>. A set travel speed goes with Auto, Doctor and Lock feet only.</dd></div>
         <div><dt>Target residual</dt><dd>The distance from a planted point to the target the solver set for it. <b>It is not foot slide.</b> A locked foot has a fixed target. A preserved walk has a target that moves as the original foot did, so a residual of zero can go with a foot that slides, exactly as it slid in the original walk.</dd></div>
+        <div><dt>Sole drift</dt><dd>Shown for the walk of the two built-in people only, <a href="?example=hiker">Hiker</a> and <a href="?example=casual">Casual Walker</a>, when the left half is the raw clip. Their walk can be carried at 0.40, 0.60, 1.00, 1.40 or 1.80 m/s with one press under Travel, or at any speed typed there; <a href="?example=hiker&amp;speed=0.60">Hiker at 0.60 m/s</a> is the slow case. One point of each shoe sole is picked on the file’s skin and followed through that foot’s fixed window of the cycle, which the result lists in ticks of 24. The figure is the widest distance over the floor between any two places that point takes in its window, <b>measured in this tab on every run</b>, raw and repaired at the same travel. It checks foot placement and no other fault of an animation. No file of yours is measured.</dd></div>
         <div><dt>Stepped aside</dt><dd>A run the library reports as <code>bypass</code>. The clip is left as it is, the right half plays it unchanged and there is nothing to download. It is an abstention, not a repair.</dd></div>
         <div><dt>The download</dt><dd>Written by the Three.js exporter from the model as loaded. A mesh with several materials becomes several meshes. A loop’s stride per lap is stored in the animation’s <code>extras.motionGround</code>.</dd></div>
         <div><dt>In the lab</dt><dd>The <a href="./?auto=1">Ground lab</a> runs the same detector on its library of authored movements and measures every result on the author’s plants, beside the labelled run.</dd></div>

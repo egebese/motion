@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ortak hareket eğrisi · Deney 01</title>
+  <title>Shared motion curve · Study 01</title>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">
     {"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}
@@ -14,75 +14,75 @@
   <header>
     <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg>
     <div class="brand">
-      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini" aria-label="Deney dizini">Deney</a> <a href="./" aria-current="page" aria-label="Deney 01: Ortak hareket eğrisi">01</a><a href="../02-load/" title="Deney 02 · Yük altında duruş" aria-label="Deney 02: Yük altında duruş">02</a></nav>
-      <h1>Ortak hareket eğrisi</h1>
+      <nav class="eyebrow studies" aria-label="Studies"><a href="../../" title="Study index" aria-label="Study index">Study</a> <a href="./" aria-current="page" aria-label="Study 01: Shared motion curve">01</a><a href="../02-load/" title="Study 02 · Stance under load" aria-label="Study 02: Stance under load">02</a></nav>
+      <h1>Shared motion curve</h1>
     </div>
-    <button id="reset" title="Tüm ayarları sıfırla" aria-label="Tüm ayarları sıfırla"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="reset" title="Reset all settings" aria-label="Reset all settings"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Reset</span></button>
     <button id="json"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>JSON</button>
   </header>
   <main>
-    <section class="bench" aria-label="Eşzamanlı karşılaştırma">
+    <section class="bench" aria-label="Synchronized comparison">
       <div class="toolbar">
-        <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="Gösterilen iskelet"></div>
-        <button id="joints" aria-pressed="true" aria-label="Eklem noktaları" title="Eklem noktaları"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg><span>Eklemler</span></button>
-        <button id="home" title="Kamerayı başlangıç açısına getir" aria-label="Kamerayı başlangıç açısına getir"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+        <span class="eyebrow">Skeleton</span><div class="switch" id="rigs" role="group" aria-label="Skeleton shown"></div>
+        <button id="joints" aria-pressed="true" aria-label="Joint markers" title="Joint markers"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg><span>Joints</span></button>
+        <button id="home" title="Return the camera to its starting angle" aria-label="Return the camera to its starting angle"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
       </div>
       <div class="stage">
         <div class="readings">
           <div><div class="label"><b>A</b>Nominal</div><div id="aError" class="reading"></div><div id="aRate" class="violation"></div></div>
-          <div><div class="label"><b>B</b><select id="mode" aria-label="Karşılaştırma yöntemi"><option value="adapted">Uyarlanmış</option><option value="greedy">Açgözlü</option><option value="independent">Bağımsız</option></select></div><div id="bError" class="reading"></div><div id="bRate" class="violation"></div></div>
+          <div><div class="label"><b>B</b><select id="mode" aria-label="Comparison method"><option value="adapted">Adapted</option><option value="greedy">Greedy</option><option value="independent">Independent</option></select></div><div id="bError" class="reading"></div><div id="bRate" class="violation"></div></div>
         </div>
         <div id="viewport">
           <canvas id="scene" aria-hidden="true"></canvas>
-          <canvas id="overlay" tabindex="0" aria-label="İki sabit ayak hedefiyle ağırlık aktarımı. Kamerayı sürükleyin veya yön tuşlarını kullanın."></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="Weight transfer between two fixed foot targets. Drag to move the camera, or use the arrow keys."></canvas>
         </div>
-        <div class="key"><span><i class="target"></i>Ayak hedefi</span><span><i class="miss"></i>Temas hatası</span><span id="cameraTip">Döndürmek için sürükle</span></div>
+        <div class="key"><span><i class="target"></i>Foot target</span><span><i class="miss"></i>Contact error</span><span id="cameraTip">Drag to rotate</span></div>
       </div>
-      <section class="timeline" aria-label="Zaman ve pelvis yüksekliği">
+      <section class="timeline" aria-label="Time and pelvis height">
         <div class="transport">
-          <button id="prev" title="Önceki kare" aria-label="Önceki kare"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
-          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
-          <button id="next" title="Sonraki kare" aria-label="Sonraki kare"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <button id="prev" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
           <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
-          <select id="speed" aria-label="Oynatma hızı"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
         </div>
-        <div class="plot-key"><strong>Pelvis / L</strong><span class="band">İzinli aralık</span><span id="sourceKey">Ortak eğri</span><span class="nominal">A</span><span class="adapted">B</span></div>
-        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" step="1" aria-label="Kare"></div>
+        <div class="plot-key"><strong>Pelvis / L</strong><span class="band">Allowed range</span><span id="sourceKey">Shared curve</span><span class="nominal">A</span><span class="adapted">B</span></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" step="1" aria-label="Frame"></div>
       </section>
     </section>
-    <aside aria-label="Aile sonucu ve ayarlar">
+    <aside aria-label="Family result and settings">
       <section class="result">
-        <div class="section-head"><h2>Gerekli uyarlama</h2><span class="eyebrow">3 iskelet</span></div>
-        <div class="headline"><span id="radius" role="status"></span><span id="units">bacak boyuna göre</span></div>
+        <div class="section-head"><h2>Required adaptation</h2><span class="eyebrow">3 skeletons</span></div>
+        <div class="headline"><span id="radius" role="status"></span><span id="units">of leg length</span></div>
         <dl id="costs">
-          <dt>Ortak eğride en büyük değişim</dt><dd id="editCost"></dd>
-          <dt>Nominal eğri sabitse uyarlama</dt><dd id="lockedCost"></dd>
+          <dt>Largest change to the shared curve</dt><dd id="editCost"></dd>
+          <dt>Adaptation if the nominal curve is fixed</dt><dd id="lockedCost"></dd>
         </dl>
         <p id="explain"></p>
         <div id="proof"></div>
       </section>
       <section>
-        <div class="section-head"><h2>Zemin ve hareket</h2></div>
+        <div class="section-head"><h2>Ground and motion</h2></div>
         <div id="terrain"></div>
-        <label class="row">Referans<select id="reference"><option value="chord">Hedefler arası doğru</option><option value="rear">Arka yüzey</option></select></label>
+        <label class="row">Reference<select id="reference"><option value="chord">Line between targets</option><option value="rear">Rear surface</option></select></label>
       </section>
       <section>
         <div class="section-head"><h2 id="bodyName"></h2><span id="length"></span></div>
         <div id="bodyControls"></div>
         <p id="fixed"></p>
       </section>
-      <p class="note">L = uyluk + kaval. İki ayak hedefi sabit. Yalnızca kinematik erişim ve yükseklik hızı sınanır; denge ve kuvvetler modellenmez.</p>
+      <p class="note">L = thigh + shin. Both foot targets are fixed. Only kinematic reach and height rate are tested; balance and forces are not modelled.</p>
     </aside>
   </main>
   <dialog id="editor" aria-labelledby="editTitle">
     <form method="dialog">
-      <div class="section-head"><h2 id="editTitle">Deney ayarları · JSON</h2><button value="close">Kapat</button></div>
-      <p>Uzunluklar metre, açılar derece. Düzenleyin veya kaydettiğiniz ayarları buraya yapıştırın.</p>
-      <textarea id="data" maxlength="8192" spellcheck="false" aria-label="Deney parametreleri"></textarea>
+      <div class="section-head"><h2 id="editTitle">Study settings · JSON</h2><button value="close">Close</button></div>
+      <p>Lengths in metres, angles in degrees. Edit them, or paste settings you saved earlier.</p>
+      <textarea id="data" maxlength="8192" spellcheck="false" aria-label="Study parameters"></textarea>
       <p id="invalid" role="alert"></p>
-      <div class="actions"><button type="button" id="download">JSON indir</button><button type="button" id="apply">Uygula</button></div>
+      <div class="actions"><button type="button" id="download">Download JSON</button><button type="button" id="apply">Apply</button></div>
     </form>
   </dialog>
-  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+  <noscript>The viewer requires JavaScript.</noscript>
 </body>
 </html>

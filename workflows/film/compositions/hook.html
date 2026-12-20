@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #hook-take {
+      position: absolute;
+      left: 1100px;
+      top: 110px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #4b5156;
+    }
+    #hook-title {
+      position: absolute;
+      left: 1100px;
+      top: 160px;
+      width: 640px;
+      font-weight: 700;
+      font-size: 80px;
+      line-height: 1;
+      letter-spacing: -0.012em;
+    }
+    #hook-scale {
+      position: absolute;
+      left: 1100px;
+      top: 584px;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.25;
+      color: #4b5156;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <p id="hook-take" class="clip" data-start="0" data-duration="3.3" data-track-index="0"><span id="hook-take-in">01 Raw &middot; 0.3&times; speed</span></p>
+    <h1 id="hook-title" class="clip" data-start="0" data-duration="3.3" data-track-index="1">
+      <span id="hook-title-in" style="display: block">A planted foot should hold</span>
+    </h1>
+    <p id="hook-scale" class="clip" data-start="0" data-duration="3.3" data-track-index="2">
+      <span id="hook-scale-in" style="display: block">Game speed 0.60 m/s &middot; floor grid 100 mm</span>
+    </p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Frame 0 is the poster: everything is already in place and stays still.
+      tl.to(["#hook-take-in", "#hook-title-in", "#hook-scale-in"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 3.12);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

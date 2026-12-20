@@ -12,17 +12,17 @@ const maxBytes = 2 * 1024 * 1024;
 // Each example is a partial program; omitted fields keep the study defaults.
 // Labels describe the request, never the outcome: the solver decides that.
 export const examples = [
-  {key: 'default', name: 'Varsayılan · Deney 02 karşı örneği', program: {}},
-  {key: 'shove', name: 'İtme darbesi · kare 45–75 arası +60 N',
+  {key: 'default', name: 'Default · Study 02 counterexample', program: {}},
+  {key: 'shove', name: 'Shove · +60 N over frames 45–75',
     program: {events: [{from: 45, to: 75, push: 60}]}},
-  {key: 'carry', name: 'Yük alma · kare 40’tan sonra 12 kg',
+  {key: 'carry', name: 'Pickup · 12 kg from frame 40 on',
     program: {offset: .24, events: [{from: 40, to: 120, payload: 12}]}},
-  {key: 'mixed', name: 'Ters itme, sonra yük · iki olay',
+  {key: 'mixed', name: 'Reverse push, then load · two events',
     program: {events: [{from: 0, to: 50, push: -100}, {from: 60, to: 120, push: 20, payload: 8}]}},
-  {key: 'tight', name: 'Dar pay · %1 L, en ince ızgara', program: {budget: .01, step: .00125}},
-  {key: 'own', name: 'Bağımsız başlangıç yolu', program: {mode: 'independent'}},
-  {key: 'motion', name: 'İvmeli hareket · varsayılan program', program: {objective: 'motion'}},
-  {key: 'carriage', name: 'Kayar gövde · varsayılan program, ayrı anatomi', program: {objective: 'carriage'}},
+  {key: 'tight', name: 'Tight margin · 1% L, finest grid', program: {budget: .01, step: .00125}},
+  {key: 'own', name: 'Independent starting path', program: {mode: 'independent'}},
+  {key: 'motion', name: 'Accelerated motion · default program', program: {objective: 'motion'}},
+  {key: 'carriage', name: 'Sliding body · default program, separate anatomy', program: {objective: 'carriage'}},
 ];
 
 const inline = record => Array.isArray(record) || !record || typeof record !== 'object' ? JSON.stringify(record)
@@ -44,18 +44,18 @@ export function parse(text) {
   try { data = JSON.parse(text); }
   catch (err) {
     if (!(err instanceof SyntaxError)) throw err;
-    throw new Error('JSON okunamadı. Tırnakları, virgülleri ve parantezleri kontrol edin.');
+    throw new Error('Could not read the JSON. Check the quotes, commas and brackets.');
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Program bir JSON nesnesi olmalı.');
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The program must be a JSON object.');
   if (data.format === 'motion.trace/1' || data.format === 'motion.carriage/1') {
-    if (!data.program || typeof data.program !== 'object') throw new Error('Bu iz dosyasında program yok.');
+    if (!data.program || typeof data.program !== 'object') throw new Error('This trace file contains no program.');
     return {program: data.program, source: 'trace'};
   }
   return {program: data, source: 'program'};
 }
 
 export async function readFile(file) {
-  if (file.size > maxBytes) throw new Error('Dosya 2 MB sınırını aşıyor.');
+  if (file.size > maxBytes) throw new Error('The file exceeds the 2 MB limit.');
   return {...parse(await file.text()), file: file.name};
 }
 
@@ -88,9 +88,9 @@ export function remove(name) {
 }
 export function forkName(name) {
   const taken = new Set(saved().map(e => e.name));
-  const stem = name.replace(/ · çatal( \d+)?$/, '').slice(0, 65);
+  const stem = name.replace(/ · fork( \d+)?$/, '').slice(0, 65);
   for (let n = 1; ; n++) {
-    const candidate = `${stem} · çatal${n > 1 ? ' ' + n : ''}`;
+    const candidate = `${stem} · fork${n > 1 ? ' ' + n : ''}`;
     if (!taken.has(candidate)) return candidate;
   }
 }
@@ -101,7 +101,7 @@ export function forkName(name) {
 export function withSolver(program, search) {
   const solver = new URLSearchParams(search).get('solver');
   if (solver === null || solver === 'static') return program;
-  if (solver !== 'motion' && solver !== 'carriage') throw new Error('solver: static, motion veya carriage bekleniyor.');
+  if (solver !== 'motion' && solver !== 'carriage') throw new Error('solver: expected static, motion or carriage.');
   return Object.hasOwn(program, 'objective') ? program : {...program, objective: solver};
 }
 
@@ -109,7 +109,7 @@ export function withSolver(program, search) {
 export function fromHash(hash) {
   const fields = new URLSearchParams(hash.replace(/^#/, ''));
   const text = fields.get('program'), at = fields.get('frame');
-  if (at !== null && (!/^\d{1,3}$/.test(at) || Number(at) > 120)) throw new Error('Kare 0 ile 120 arasında olmalı.');
+  if (at !== null && (!/^\d{1,3}$/.test(at) || Number(at) > 120)) throw new Error('The frame must be between 0 and 120.');
   return {program: text === null ? null : parse(text).program, frame: at === null ? null : Number(at)};
 }
 export const toHash = (program, frame) =>

@@ -3,18 +3,24 @@
   "map": "/Game/Comparison",
   "sequence": "/Game/GroundCompare",
   "bindings": 27,
-  "attachedMeshes": 102,
+  "pivotsPerExplorer": 13,
+  "attachedMeshes": 36,
+  "piecesPerExplorer": 18,
+  "trianglesPerExplorer": 42480,
+  "projectMeshes": 22,
+  "materialInstances": 25,
+  "stageMeshActors": 159,
   "frames": 73,
   "fps": 60,
-  "maxCameraExtentFraction": 0.8986446187963117,
+  "maxCameraExtentFraction": 0.9251600484382815,
   "RAW": {
     "plantedPathMm": 167.01511804941342,
-    "maxJointErrorMm": 1.5028489721667475e-05,
-    "maxMarkerErrorMm": 1.5028489666734873e-05
+    "maxJointErrorMm": 1.5028489257501118e-05,
+    "maxMarkerErrorMm": 1.502848929268347e-05
   },
   "GROUND": {
-    "plantedPathMm": 0.0008977122209400857,
+    "plantedPathMm": 0.0008977122207991028,
     "maxJointErrorMm": 1.4153753338594195e-05,
-    "maxMarkerErrorMm": 1.4153753343531798e-05
+    "maxMarkerErrorMm": 1.4153753343815872e-05
   }
 }

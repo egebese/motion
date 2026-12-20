@@ -104,8 +104,9 @@ aside section { padding: 17px 21px; border-bottom: 1px solid var(--line) }
 p { font-size: 12px; color: var(--muted); line-height: 1.5 }
 #proof:not(:empty) { margin-top: 11px; display: grid; gap: 5px }
 #proof p { font-weight: 600; color: var(--ink) }
-#proof button { gap: 6px; justify-content: space-between; font-size: 12px; padding: 0 8px; white-space: nowrap }
+#proof button { gap: 6px; justify-content: space-between; font-size: 12px; padding: 4px 8px; text-align: left }
 #proof b, #length { font: 12px var(--mono); color: var(--teal) }
+#proof b { white-space: nowrap }
 .row { font-size: 13px; min-height: 37px; justify-content: space-between }
 .row input { flex: 1; width: 0; height: 32px; min-width: 40px }
 .row span { min-width: 92px }

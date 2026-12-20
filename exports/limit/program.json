@@ -16,7 +16,7 @@
   "events": [],
   "bodies": [
     {
-      "name": "Kısa",
+      "name": "Short",
       "thigh": 0.36,
       "shin": 0.44,
       "kneeMin": 8,
@@ -24,7 +24,7 @@
       "rate": 0.36
     },
     {
-      "name": "Orta",
+      "name": "Medium",
       "thigh": 0.48,
       "shin": 0.46,
       "kneeMin": 8,
@@ -32,7 +32,7 @@
       "rate": 0.32
     },
     {
-      "name": "Uzun",
+      "name": "Tall",
       "thigh": 0.58,
       "shin": 0.5,
       "kneeMin": 8,

@@ -1,0 +1,201 @@
+{
+  "first": "c9047fed331760859124e4fd1d842d51ccc4d941bd0e293fc6002bf43227c191",
+  "velocityDelta": [
+    0.12,
+    0
+  ],
+  "modules": {
+    "recovery.mjs": "31cb1fb92c8cd6695d4c8a33df00a2e77a01557beb5b8c1ed622a12606d3f1b3",
+    "../../ground/review.mjs": "205aa7c674f369ec268e89efe7e792aea66a7e26ba0e23dfe89ff2932de6a613",
+    "../../ground/travel.mjs": "b5c3e94be061d58b34eceb3daaf5eb67064d56a1e7f2d4d42e6959812a21e5a7"
+  },
+  "gait": {
+    "native": {
+      "attempts": 576,
+      "reviewed": 576,
+      "repaired": 24,
+      "improved": 24,
+      "regressed": 0,
+      "jerkIncreased": 24,
+      "reviewPass": 23,
+      "recoveryPass": 65,
+      "absolutePass": 3,
+      "addedMm": {
+        "n": 576,
+        "median": 72.00145,
+        "p95": 138.00276
+      },
+      "recoveryMm": {
+        "n": 576,
+        "median": 0.00062,
+        "p95": 0.00113
+      },
+      "absoluteMm": {
+        "n": 576,
+        "median": 16.56772,
+        "p95": 33.66452
+      },
+      "heightMm": {
+        "n": 576,
+        "median": 7.41691,
+        "p95": 15.78808
+      },
+      "travelMm": {
+        "n": 576,
+        "median": 10.84823,
+        "p95": 33.20178
+      },
+      "adaptJerk": {
+        "n": 576,
+        "median": 493.25545,
+        "p95": 822.1266
+      },
+      "originalJerk": {
+        "n": 576,
+        "median": 427.13037,
+        "p95": 745.26194
+      }
+    },
+    "transfer": {
+      "attempts": 576,
+      "reviewed": 567,
+      "repaired": 10,
+      "improved": 9,
+      "regressed": 1,
+      "jerkIncreased": 9,
+      "reviewPass": 7,
+      "recoveryPass": 59,
+      "absolutePass": 1,
+      "addedMm": {
+        "n": 567,
+        "median": 72.00145,
+        "p95": 138.00276
+      },
+      "recoveryMm": {
+        "n": 567,
+        "median": 0.00058,
+        "p95": 96.00194
+      },
+      "absoluteMm": {
+        "n": 567,
+        "median": 34.46529,
+        "p95": 131.17548
+      },
+      "heightMm": {
+        "n": 567,
+        "median": 6.70517,
+        "p95": 16.15535
+      },
+      "travelMm": {
+        "n": 567,
+        "median": 8.11512,
+        "p95": 33.1562
+      },
+      "adaptJerk": {
+        "n": 567,
+        "median": 388.43699,
+        "p95": 774.24949
+      },
+      "originalJerk": {
+        "n": 567,
+        "median": 357.39525,
+        "p95": 719.04558
+      }
+    }
+  },
+  "control": {
+    "native": {
+      "attempts": 117,
+      "reviewed": 103,
+      "repaired": 4,
+      "improved": 4,
+      "regressed": 0,
+      "jerkIncreased": 2,
+      "reviewPass": 22,
+      "recoveryPass": 1,
+      "absolutePass": 0,
+      "addedMm": {
+        "n": 103,
+        "median": 600.012,
+        "p95": 600.012
+      },
+      "recoveryMm": {
+        "n": 103,
+        "median": 95.57382,
+        "p95": 112.97712
+      },
+      "absoluteMm": {
+        "n": 103,
+        "median": 95.734,
+        "p95": 113.71125
+      },
+      "heightMm": {
+        "n": 117,
+        "median": 9.26315,
+        "p95": 44.82601
+      },
+      "travelMm": {
+        "n": 117,
+        "median": 111.17566,
+        "p95": 120.00001
+      },
+      "adaptJerk": {
+        "n": 117,
+        "median": 31.68761,
+        "p95": 911.59869
+      },
+      "originalJerk": {
+        "n": 117,
+        "median": 3.01245,
+        "p95": 841.275
+      }
+    },
+    "transfer": {
+      "attempts": 117,
+      "reviewed": 101,
+      "repaired": 7,
+      "improved": 7,
+      "regressed": 0,
+      "jerkIncreased": 3,
+      "reviewPass": 14,
+      "recoveryPass": 1,
+      "absolutePass": 0,
+      "addedMm": {
+        "n": 101,
+        "median": 600.012,
+        "p95": 600.01202
+      },
+      "recoveryMm": {
+        "n": 101,
+        "median": 100.13694,
+        "p95": 600.01201
+      },
+      "absoluteMm": {
+        "n": 101,
+        "median": 100.31922,
+        "p95": 601.15993
+      },
+      "heightMm": {
+        "n": 115,
+        "median": 9.37677,
+        "p95": 45.03171
+      },
+      "travelMm": {
+        "n": 115,
+        "median": 109.00833,
+        "p95": 119.40953
+      },
+      "adaptJerk": {
+        "n": 115,
+        "median": 29.08239,
+        "p95": 781.70483
+      },
+      "originalJerk": {
+        "n": 115,
+        "median": 2.91246,
+        "p95": 677.60046
+      }
+    }
+  },
+  "journal": "5a697aaca613f50b141cda55a1248e78d8c240c23d699db89e8b8e7d6cf18690"
+}

@@ -27,13 +27,19 @@
 .speed input { width: 76px; height: 30px; padding: 0 8px; border: 0; border-radius: 8px; font: 700 14px var(--din); text-align: right; background: rgb(20 23 26 / .06); outline-offset: 0 }
 .speed input:disabled { opacity: .45 }
 .speed:has(input:disabled) { display: none }
+/* Speeds to try on a built-in walk: one press each, under the speed they set. */
+.paces { display: flex; flex: 1 0 100%; align-items: center; gap: 6px 10px }
+.paces[hidden] { display: none }
+.paces > .eyebrow { flex: 0 0 52px }
+.paces .seg { flex: 1; min-width: 0 }
+.paces .seg button { flex: 1; justify-content: center; padding: 0 4px }
 
 /* The picture carries names, not scores: there is nothing to score a stranger's file against.
    A run is named by what the library reports it did; one that stepped aside is not dressed as a repair. */
 .who .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 19px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; white-space: nowrap }
 .who .name small { font: 700 12px var(--din); letter-spacing: .1em; text-transform: uppercase; color: var(--umber) }
-.half:is([data-kind=bypass], [data-kind=refused]) .name { color: var(--soft) }
-.half:is([data-kind=bypass], [data-kind=refused]) .name small { color: var(--fail) }
+.half:is([data-kind=bypass], [data-kind=refused], [data-kind=vetoed], [data-kind=steady]) .name { color: var(--soft) }
+.half:is([data-kind=bypass], [data-kind=refused], [data-kind=vetoed]) .name small { color: var(--fail) }
 /* A bundled game walk is measured on its skin: two means in mm under the name of each half.
    Of the two halves, the lower figure of a measure is in ink. */
 .tally { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px }
@@ -72,7 +78,8 @@ body { overflow-anchor: none }
 .gist { margin-top: 10px; padding: 8px 10px 9px 12px; border-radius: 3px 9px 9px 3px; font-size: 12.5px; line-height: 1.45; color: var(--soft); background: rgb(20 23 26 / .045); box-shadow: inset 3px 0 var(--pin); text-wrap: pretty }
 .gist[hidden] { display: none }
 .gist[data-kind=motion] { box-shadow: inset 3px 0 var(--ochre) }
-.gist[data-kind=bypass] { box-shadow: inset 3px 0 var(--fail) }
+.gist:is([data-kind=bypass], [data-kind=vetoed]) { box-shadow: inset 3px 0 var(--fail) }
+.gist[data-kind=steady] { box-shadow: inset 3px 0 var(--mute) }
 :is(.gist, .note, .glossary) b { font-weight: 650; color: var(--ink) }
 #facts dd { overflow-wrap: anywhere }
 .about .eyebrow { padding-right: 0; overflow-wrap: anywhere }
@@ -86,6 +93,37 @@ body { overflow-anchor: none }
 .lane b { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 2px; background: var(--pin) }
 .lane u { position: absolute; top: 0; bottom: 0; left: var(--at, 0%); width: 2px; margin-left: -1px; background: var(--ink) }
 .lanes p { font-size: 12.5px; color: var(--mute) }
+
+/* The measured walk of a built-in person: one row per foot, the raw clip's figure, then the run's.
+   The bar under a foot is its window on the cycle, an observation window and not a detected plant,
+   so it is not in the detector's blue; the line is the clock. */
+.soles { width: 100%; border-collapse: collapse }
+.soles :is(th, td) { padding: 7px 0 8px 10px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line) }
+.soles thead th { padding-block: 0 6px; border: 0; font-size: 11.5px; font-weight: 400; color: var(--mute) }
+.soles th:first-child { width: 100%; padding-left: 0; text-align: left }
+.soles tbody th { font-size: 13px; font-weight: 650 }
+.soles tbody th small { margin-left: 4px; font-size: 11.5px; font-weight: 400; color: var(--mute) }
+.soles tbody th i { position: relative; display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: rgb(20 23 26 / .08); overflow: hidden }
+.soles tbody th b { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--umber) }
+.soles tbody th u { position: absolute; top: 0; bottom: 0; left: var(--at, 0%); width: 2px; margin-left: -1px; background: var(--ink) }
+.soles td { vertical-align: top; font: 700 19px/1.15 var(--din); color: var(--mute) }
+.soles td span { font-size: 12px; letter-spacing: .02em }
+.soles td.low { color: var(--ink) }
+
+/* The doctor's report: its verdict first, each reason on a line, then what it measured on its own supports. */
+.gateStatus { font-size: 13px; line-height: 1.45; color: var(--soft); text-wrap: pretty }
+.gateStatus b { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 5px; font: 700 11.5px/1.5 var(--din); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--pass) }
+#gate[data-status=refused] .gateStatus b { background: var(--fail) }
+#gate[data-status=unchanged] .gateStatus b { background: var(--mute) }
+.reasons { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.4; font-weight: 600; color: var(--fail) }
+.reasons:empty { display: none }
+.reasons code { margin-left: 2px; padding: 1px 4px; border-radius: 4px; font-size: 11px; font-weight: 400; color: var(--soft); background: rgb(20 23 26 / .07); overflow-wrap: anywhere }
+#gate[data-status=unchanged] .reasons { color: var(--soft) }
+.gateTable { margin-top: 10px }
+.gateTable tbody th b { background: var(--pin) }
+#gateFacts { margin-top: 10px }
+#gateFacts:empty { display: none }
+#gateFacts dd { font-size: 15px; white-space: normal }
 
 .glossary code, .columns code { padding: 1px 4px; border-radius: 4px; font-size: 12px; background: rgb(20 23 26 / .07); overflow-wrap: anywhere }
 .glossary { padding-bottom: 96px }

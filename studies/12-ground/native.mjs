@@ -3,6 +3,7 @@
 // time value poses both figures of native-cast.mjs, one camera looks at both.
 // Every figure on the page is read back from those two meshes.
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {mm} from './format.mjs';
 import {createFigure, authorWalk, KEYS, FPS} from './native-figure.mjs';
 import {prepare, feet, HZ, LAPS, LOW} from './native-cast.mjs';
@@ -49,27 +50,34 @@ function createWorld(canvas, halves, {cast}) {
   const scene = new THREE.Scene(), paper = new THREE.Color('#ecdcc0');
   scene.background = paper;
   scene.fog = new THREE.Fog(paper, 18, 46);
-  scene.add(new THREE.HemisphereLight('#fff7e8', '#b7a17f', 1.2));
-  const sun = new THREE.DirectionalLight('#fff0d4', 2.4);
+  // A soft room to reflect in the visor, the buckles and the leather; the floor takes none of it.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .3;
+  pmrem.dispose();
+  scene.add(new THREE.HemisphereLight('#fff7e8', '#b7a17f', 1.1));
+  // The sun is the key and casts the one shadow, tight enough to show where a sole meets the floor. A low light
+  // from behind and beyond the figure picks out its edges and hardly reaches the floor.
+  const sun = new THREE.DirectionalLight('#fff0d4', 2.4), rim = new THREE.DirectionalLight('#dbe6ff', 1.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: .5, far: 14});
+  Object.assign(sun.shadow.camera, {left: -1.8, right: 1.8, top: 1.8, bottom: -1.8, near: .5, far: 14});
   sun.shadow.bias = -.0004;
-  sun.shadow.normalBias = .02;
-  scene.add(sun, sun.target);
+  sun.shadow.normalBias = .012;
+  scene.add(sun, sun.target, rim, rim.target);
 
   // The floor never moves: a lane with a line every 10 cm, a heavier one every 50 cm and a numbered one every metre.
   const period = cast.period, reach = Math.ceil(LAPS * period * Math.max(...paces.map(pace => pace.speed))) + 3, behind = -3, LANE = 1.1;
   const flat = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0));
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({color: '#e6d4b2', roughness: 1}));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({color: '#e6d4b2', roughness: 1, envMapIntensity: 0}));
   ground.rotation.x = -Math.PI / 2;
   ground.position.z = reach / 2;
-  const lane = new THREE.Mesh(new THREE.PlaneGeometry(reach - behind, LANE), new THREE.MeshStandardMaterial({color: '#f5ecd9', roughness: 1}));
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(reach - behind, LANE), new THREE.MeshStandardMaterial({color: '#f5ecd9', roughness: 1, envMapIntensity: 0}));
   lane.quaternion.setFromRotationMatrix(flat);
   lane.position.set(0, .0004, (reach + behind) / 2);
   ground.receiveShadow = lane.receiveShadow = true;
   const count = Math.round((reach - behind) * 10) + 1;
-  const ticks = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({roughness: 1}), count);
+  const ticks = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({roughness: 1, envMapIntensity: 0}), count);
   const m = new THREE.Matrix4(), at = new THREE.Vector3(), size = new THREE.Vector3(), turn = new THREE.Quaternion(), tint = new THREE.Color();
   for (let i = 0; i < count; i++) {
     const tenth = Math.round(behind * 10) + i, metre = tenth % 10 === 0, half = tenth % 5 === 0;
@@ -102,7 +110,9 @@ function createWorld(canvas, halves, {cast}) {
   // keeps it off every pixel the repaired figure covers, and off its own pixels a second time.
   const mask = {stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp};
   const ghost = new THREE.MeshBasicMaterial({color: tones[0], transparent: true, opacity: .62, depthWrite: false, toneMapped: false, ...mask, stencilFunc: THREE.NotEqualStencilFunc});
-  const solid = Object.assign(cast.figures[0].mesh.material, mask), helpers = [];
+  // Both figures wear the same materials, one per finish of the skin.
+  const solid = cast.figures[0].mesh.material, helpers = [];
+  for (const material of solid) Object.assign(material, mask);
   cast.figures.forEach(({top, root}, h) => {
     top.traverse(node => node.layers.set(h + 1));
     const helper = new THREE.SkeletonHelper(root);
@@ -167,7 +177,7 @@ function createWorld(canvas, halves, {cast}) {
   const camera = new THREE.PerspectiveCamera(22, 1, .4, 90), tan = Math.tan(11 * Math.PI / 180);
   const views = {
     side: {height: .72, away: [-1, .22, 0], tall: 2.05, wide: 1.9},
-    front: {height: .72, away: [-.6, .3, .76], tall: 2.15, wide: 1.6},
+    front: {height: .74, away: [-.6, .3, .76], tall: 2.05, wide: 1.6},
     feet: {height: .16, away: [-1, .16, .12], tall: .5, wide: .86},
   };
   const target = new THREE.Vector3(), away = new THREE.Vector3();
@@ -189,6 +199,9 @@ function createWorld(canvas, halves, {cast}) {
     sun.target.position.set(0, 0, z);
     sun.position.set(-2.2, 5.2, z + 2.8);
     sun.target.updateMatrixWorld();
+    rim.target.position.set(0, .8, z);
+    rim.position.set(3, 1.5, z - 2.6);
+    rim.target.updateMatrixWorld();
   }
 
   let rects = [], whole = null;

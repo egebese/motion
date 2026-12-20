@@ -51,7 +51,7 @@ export function createRegion(canvas, mode, onpick) {
     g.lineJoin = g.lineCap = 'round';
     if (!frame) {
       g.fillStyle = dim; g.textAlign = 'center';
-      g.fillText(data ? 'Bölge boş: büyütülecek bant yok' : '', width / 2, height / 2);
+      g.fillText(data ? 'Region empty: no band to magnify' : '', width / 2, height / 2);
       return;
     }
     const {x, y, x0, x1, y0, y1, low, high, mid} = frame;
@@ -61,7 +61,7 @@ export function createRegion(canvas, mode, onpick) {
     for (const blend of [0, .25, .5, .75, 1]) {
       g.beginPath(); g.moveTo(x(blend), y0); g.lineTo(x(blend), y1); g.stroke();
       g.textAlign = blend === 0 ? 'left' : blend === 1 ? 'right' : 'center';
-      g.fillText(blend === 0 ? 'kısa 0' : blend === 1 ? '1 uzun' : fmt(blend, 2), x(blend), y0 + 11);
+      g.fillText(blend === 0 ? 'short 0' : blend === 1 ? '1 tall' : fmt(blend, 2), x(blend), y0 + 11);
     }
     const step = steps(high - low), digits = Math.max(0, Math.min(3, -Math.floor(Math.log10(step) + 1e-9)));
     g.textAlign = 'right';

@@ -344,11 +344,11 @@ export function createStage(viewport, canvas, overlay) {
       cross(project([landing.x, 0, .1], group), color, 6);
       stroke(a, b, paper, 4); stroke(a, b, color, 1.8);
       for (const end of [a, b]) stroke({x: end.x, y: end.y - 4}, {x: end.x, y: end.y + 4}, color, 1.8);
-      if (annotate) label(`Adım ${fmt(landing.stepMm, 0)} mm`, (a.x + b.x) / 2, Math.max(a.y, b.y) + 12, color, 'center', 1);
+      if (annotate) label(`Step ${fmt(landing.stepMm, 0)} mm`, (a.x + b.x) / 2, Math.max(a.y, b.y) + 12, color, 'center', 1);
     } else if (row.target !== null && row.target !== undefined) {
       const at = project([row.target, 0, .1], group);
       cross(at, quiet, 6, [2, 2]);
-      if (annotate) label('Hedef', at.x, at.y + 15, quiet, 'center', 4);
+      if (annotate) label('Target', at.x, at.y + 15, quiet, 'center', 4);
     }
   }
   function skeleton(pose, group, color) {
@@ -390,7 +390,7 @@ export function createStage(viewport, canvas, overlay) {
     const outside = !(xi >= low && xi <= high), at = project([xi, 0, 0], group);
     diamond(at, 6, outside ? alert : colours.capture);
     if (annotate) {
-      label('KM', top.x - 11, top.y, ink, 'right', 3);
+      label('CoM', top.x - 11, top.y, ink, 'right', 3);
       label('ξ', at.x, at.y - 13, outside ? alert : colours.capture, 'center', 3);
     }
   }
@@ -402,14 +402,14 @@ export function createStage(viewport, canvas, overlay) {
       arrow(a, b, ink);
       ring(a, 3.5, state === 'loaded' ? ink : colours.capture, state === 'loaded' ? paper : '#ffffffde');
       if (!annotate) return;
-      const str = state === 'air' ? `Havada · ${fmt(gapMm[k], 0)} mm` : state === 'light' ? `Yüksüz · ${fmt(normal[k], 0)} N` : `${fmt(normal[k], 0)} N`;
+      const str = state === 'air' ? `In the air · ${fmt(gapMm[k], 0)} mm` : state === 'light' ? `Unloaded · ${fmt(normal[k], 0)} N` : `${fmt(normal[k], 0)} N`;
       label(str, a.x + (k ? 12 : -12), Math.min(a.y, b.y) - 4, state === 'loaded' ? ink : colours.capture, k ? 'left' : 'right', 1);
     });
     if (!kickN) return;
     const at = carried(pose, 0, kickHeight);
     const a = project([at[0] - kickN * forceScale, at[1], 0], group), b = project(at, group);
     arrow(a, b, shove);
-    if (annotate) label(`İtme ${signed(kickN, Number.isInteger(kickN) ? 0 : 1)} N`, a.x + (a.x <= b.x ? -8 : 8), a.y - 9, shove, a.x <= b.x ? 'right' : 'left', 1);
+    if (annotate) label(`Push ${signed(kickN, Number.isInteger(kickN) ? 0 : 1)} N`, a.x + (a.x <= b.x ? -8 : 8), a.y - 9, shove, a.x <= b.x ? 'right' : 'left', 1);
   }
 
   function draw() {

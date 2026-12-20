@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #name-word {
+      position: absolute;
+      left: 840px;
+      top: 170px;
+      font-weight: 800;
+      font-size: 148px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #name-word span {
+      display: inline-block;
+    }
+    #name-line {
+      position: absolute;
+      left: 846px;
+      top: 344px;
+      font-weight: 500;
+      font-size: 50px;
+      line-height: 1.16;
+      color: #4b5156;
+    }
+    #name-code {
+      position: absolute;
+      left: 846px;
+      top: 560px;
+    }
+    #name-code-in {
+      display: inline-block;
+      padding: 26px 32px 28px;
+      border-radius: 10px;
+      background: #14171a;
+      color: #f2f1ed;
+      font: 500 36px/1.45 "JetBrains Mono", monospace;
+      white-space: pre;
+    }
+    #name-code-in span {
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="name" data-width="1920" data-height="1080">
+    <h1 id="name-word" class="clip" data-start="0.55" data-duration="3.15" data-track-index="0"
+      ><span class="name-l">M</span><span class="name-l">o</span><span class="name-l">t</span><span class="name-l">i</span><span class="name-l">o</span><span class="name-l">n</span><span>&nbsp;</span><span class="name-l">G</span><span class="name-l">r</span><span class="name-l">o</span><span class="name-l">u</span><span class="name-l">n</span><span class="name-l">d</span></h1>
+    <p id="name-line" class="clip" data-start="1.1" data-duration="2.6" data-track-index="1">
+      <span id="name-line-in" style="display: block">Repair foot and hand slide<br />in an existing animation.</span>
+    </p>
+    <div id="name-code" class="clip" data-start="1.7" data-duration="2" data-track-index="2">
+      <div id="name-code-in"><span id="name-code-1">autoRepair(scene, walk,</span><span id="name-code-2">  {speed: 0.60, looped: true})</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".name-l", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out", stagger: 0.035 }, 0.55);
+      tl.fromTo("#name-line-in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.1);
+      // The call is typed, one character a step.
+      tl.fromTo("#name-code-in", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 1.7);
+      tl.fromTo("#name-code-1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "steps(23)" }, 1.76);
+      tl.fromTo("#name-code-2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.38, ease: "steps(30)" }, 2.06);
+      tl.to(["#name-word", "#name-line-in", "#name-code-in"], { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.56);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["name"] = tl;
+    })();
+  </script>
+</template>

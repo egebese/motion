@@ -103,7 +103,7 @@ For browser playback use the same GLBs in **Repair your own GLB**. The scorer sk
 
 ## Credits and rights
 
-No model, texture, animation, baked derivative or thumbnail is bundled. The manifest contains the direct file and corresponding rights notice for each source revision. Original files are read locally for numerical analysis; credits are not endorsements. Please retain the upstream notices if using the assets separately.
+The evaluation still reads the eight originals from a separate cache. The interactive gallery now includes an unchanged CC0 copy of [Hiker](../../studies/12-ground/people/hiker.glb), one of these eight inputs. Its 1 m/s gallery example uses a different speed condition. Casual Walker is a related gallery example, not a ninth benchmark character. The other seven original models are not distributed here. The manifest contains the direct file and corresponding rights notice for each source revision. Credits are not endorsements. Please retain the upstream notices if using the assets separately.
 
 - [RobotExpressive](https://github.com/mrdoob/three.js/tree/3927a1ffcee160651548290b611850d55962bc1b/examples/models/gltf/RobotExpressive): Tomás Laulhé (Quaternius), converted and edited upstream by Don McCurdy. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - [Mannequiny](https://github.com/GDQuest/godot-3d-mannequin/tree/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a): Luciano Muñoz, [GDQuest and contributors](https://www.gdquest.com/), art [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

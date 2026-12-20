@@ -1,0 +1,20 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.3.0-rc.8",
+  "FriendlyName": "Motion Ground",
+  "Description": "Repair contact drift on sampled world-space motion using the native Motion Ground solver.",
+  "Category": "Animation",
+  "CanContainContent": false,
+  "EnabledByDefault": false,
+  "IsBetaVersion": true,
+  "SupportedTargetPlatforms": ["Mac", "Win64", "Linux"],
+  "Modules": [
+    {
+      "Name": "MotionGround",
+      "Type": "Runtime",
+      "LoadingPhase": "PreDefault",
+      "PlatformAllowList": ["Mac", "Win64", "Linux"]
+    }
+  ]
+}

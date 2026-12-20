@@ -15,32 +15,32 @@ const now = () => globalThis.performance?.now() ?? Date.now();
 // study's exports, whose `contract` is reopened. Messages are for the editor.
 export function checked(data) {
   if (data && typeof data === 'object' && typeof data.format === 'string') {
-    if (!Object.values(formats).includes(data.format) || !data.contract) throw new Error('Bu dosya bir Deney 10 sözleşmesi ya da dışa aktarımı değil.');
+    if (!Object.values(formats).includes(data.format) || !data.contract) throw new Error('This file is not a Study 10 contract or export.');
     data = data.contract;
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new TypeError('Sözleşme bir JSON nesnesi olmalı.');
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new TypeError('The contract must be a JSON object.');
   const extra = Object.keys(data).find(key => !fields.includes(key));
-  if (extra) throw new RangeError(`Bilinmeyen alan: ${extra}. Beklenenler: ${fields.join(', ')}.`);
+  if (extra) throw new RangeError(`Unknown field: ${extra}. Expected: ${fields.join(', ')}.`);
   const {frames, duration, speed, tolerance, offset, rate, contacts} = data;
-  if (!Number.isSafeInteger(frames) || frames < 2 || frames > 600) throw new RangeError('frames: bir döngüdeki aralık sayısı, 2 ile 600 arasında tam sayı olmalı.');
-  if (!(duration > 0) || !Number.isFinite(duration)) throw new RangeError('duration: döngü süresi, saniye cinsinden artı bir sayı olmalı.');
-  if (!Array.isArray(speed) || speed.length !== 2 || !speed.every(Number.isFinite) || !(speed[0] < speed[1])) throw new RangeError('speed: [en az, en çok] m/s, en az < en çok olmalı.');
+  if (!Number.isSafeInteger(frames) || frames < 2 || frames > 600) throw new RangeError('frames: the number of intervals in one loop, must be an integer from 2 to 600.');
+  if (!(duration > 0) || !Number.isFinite(duration)) throw new RangeError('duration: the loop duration, must be a positive number of seconds.');
+  if (!Array.isArray(speed) || speed.length !== 2 || !speed.every(Number.isFinite) || !(speed[0] < speed[1])) throw new RangeError('speed: [min, max] in m/s, with min < max.');
   for (const [key, value] of [['tolerance', tolerance], ['offset', offset], ['rate', rate]]) {
-    if (!Number.isFinite(value) || value < 0) throw new RangeError(`${key}: sıfır ya da artı bir sayı olmalı.`);
+    if (!Number.isFinite(value) || value < 0) throw new RangeError(`${key}: must be zero or a positive number.`);
   }
-  if (!Array.isArray(contacts) || !contacts.length || contacts.length > 32) throw new RangeError('contacts: 1 ile 32 arasında temas içeren bir dizi olmalı.');
+  if (!Array.isArray(contacts) || !contacts.length || contacts.length > 32) throw new RangeError('contacts: must be an array of 1 to 32 contacts.');
   const names = new Set();
   contacts.forEach((contact, k) => {
     const where = `contacts[${k}]`;
-    if (!contact || typeof contact !== 'object') throw new TypeError(`${where}: nesne bekleniyor.`);
+    if (!contact || typeof contact !== 'object') throw new TypeError(`${where}: expected an object.`);
     const {name, start, x, to} = contact;
     const stray = Object.keys(contact).find(key => !['name', 'start', 'x', 'to'].includes(key));
-    if (stray) throw new RangeError(`${where}: bilinmeyen alan ${stray}.`);
-    if (typeof name !== 'string' || !name.trim() || names.has(name)) throw new RangeError(`${where}.name: boş olmayan, benzersiz bir ad olmalı.`);
+    if (stray) throw new RangeError(`${where}: unknown field ${stray}.`);
+    if (typeof name !== 'string' || !name.trim() || names.has(name)) throw new RangeError(`${where}.name: must be a non-empty, unique name.`);
     names.add(name);
-    if (!Number.isInteger(start) || start < 0 || start >= frames) throw new RangeError(`${where}.start: 0 ile ${frames - 1} arasında tam sayı olmalı.`);
-    if (!Array.isArray(x) || x.length < 2 || x.length > frames + 1 || !x.every(Number.isFinite)) throw new RangeError(`${where}.x: 2 ile ${frames + 1} arasında sayı içermeli (metre).`);
-    if (to !== undefined && (!Array.isArray(to) || to.length !== x.length || !to.every(Number.isFinite))) throw new RangeError(`${where}.to: x ile aynı uzunlukta sayılar olmalı.`);
+    if (!Number.isInteger(start) || start < 0 || start >= frames) throw new RangeError(`${where}.start: must be an integer from 0 to ${frames - 1}.`);
+    if (!Array.isArray(x) || x.length < 2 || x.length > frames + 1 || !x.every(Number.isFinite)) throw new RangeError(`${where}.x: must hold 2 to ${frames + 1} numbers (metres).`);
+    if (to !== undefined && (!Array.isArray(to) || to.length !== x.length || !to.every(Number.isFinite))) throw new RangeError(`${where}.to: must be numbers, as many as in x.`);
   });
   return {frames, duration, speed: [...speed], tolerance, offset, rate,
     contacts: contacts.map(({name, start, x, to}) => to ? {name, start, x: [...x], to: [...to]} : {name, start, x: [...x]})};

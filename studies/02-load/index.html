@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Yük altında duruş · Deney 02</title>
+  <title>Stance under load · Study 02</title>
   <link rel="stylesheet" href="../01-sharing/style.css">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./viewer.mjs"></script>
@@ -12,56 +12,56 @@
   <header>
     <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg>
     <div class="brand">
-      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini" aria-label="Deney dizini">Deney</a> <a href="../01-sharing/" title="Deney 01 · Ortak hareket eğrisi" aria-label="Deney 01: Ortak hareket eğrisi">01</a><a href="./" aria-current="page" aria-label="Deney 02: Yük altında duruş">02</a></nav>
-      <h1>Yük altında duruş</h1>
+      <nav class="eyebrow studies" aria-label="Studies"><a href="../../" title="Study index" aria-label="Study index">Study</a> <a href="../01-sharing/" title="Study 01 · Shared motion curve" aria-label="Study 01: Shared motion curve">01</a><a href="./" aria-current="page" aria-label="Study 02: Stance under load">02</a></nav>
+      <h1>Stance under load</h1>
     </div>
-    <button id="example" title="Sınır örneğini açıp aynı kareyi Bağımsız yolla karşılaştırın">Sınır örneği</button>
-    <button id="reset" title="Tüm ayarları sıfırla" aria-label="Tüm ayarları sıfırla"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="example" title="Open the limit example, then compare the same frame with the Independent path">Limit example</button>
+    <button id="reset" title="Reset all settings" aria-label="Reset all settings"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Reset</span></button>
   </header>
   <main>
-    <section class="bench" aria-label="Seçili karenin serbest cisim diyagramı">
+    <section class="bench" aria-label="Free-body diagram of the selected frame">
       <div class="toolbar">
-        <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="Gösterilen iskelet"></div>
-        <select id="path" aria-label="Kinematik yol"><option value="adapted">Ortak eğri</option><option value="independent">Bağımsız</option></select>
-        <button id="detail" aria-pressed="true" title="Açı, sınır ve sayı etiketleri" aria-label="Açı, sınır ve sayı etiketleri"><svg viewBox="0 0 24 24"><path d="M4 20h16M4 20 15 4M11 20a7 7 0 0 0-3-5.8"/></svg><span>Ayrıntı</span></button>
+        <span class="eyebrow">Skeleton</span><div class="switch" id="rigs" role="group" aria-label="Skeleton shown"></div>
+        <select id="path" aria-label="Kinematic path"><option value="adapted">Shared curve</option><option value="independent">Independent</option></select>
+        <button id="detail" aria-pressed="true" title="Angle, limit and number labels" aria-label="Angle, limit and number labels"><svg viewBox="0 0 24 24"><path d="M4 20h16M4 20 15 4M11 20a7 7 0 0 0-3-5.8"/></svg><span>Detail</span></button>
       </div>
       <div class="stage">
         <div class="readings">
-          <div><div class="label"><b>K</b>Kinematik yol</div><div id="pathState" class="reading"></div><div id="pathNote" class="sub"></div></div>
-          <div><div class="label"><b>S</b>Statik tutuş</div><div id="holdState" class="reading"></div><div id="holdNote" class="sub"></div></div>
+          <div><div class="label"><b>K</b>Kinematic path</div><div id="pathState" class="reading"></div><div id="pathNote" class="sub"></div></div>
+          <div><div class="label"><b>S</b>Static hold</div><div id="holdState" class="reading"></div><div id="holdNote" class="sub"></div></div>
         </div>
         <div id="viewport">
-          <canvas id="overlay" tabindex="0" aria-label="Seçili karenin yandan görünüşü: iki taban, kütle merkezi, ağırlık, itme ve varsa temas tepkileri. Ok tuşları kareyi değiştirir. İtme okunun ucunu sürükleyerek kuvveti ayarlayın; sayısal değerler yandaki tabloda."></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="Side view of the selected frame: two soles, the centre of mass, weight, push and any contact reactions. The arrow keys change the frame. Drag the tip of the push arrow to set the force; the numeric values are in the table alongside."></canvas>
           <p id="stamp"></p>
         </div>
         <div class="key">
-          <div class="switch" id="source" role="group" aria-label="Çizilen temas tepkileri">
-            <button id="feasible"><i></i>Mevcut güçte</button>
-            <button id="minimum"><i class="dashed"></i>En az güçte</button>
+          <div class="switch" id="source" role="group" aria-label="Contact reactions drawn">
+            <button id="feasible"><i></i>Current strength</button>
+            <button id="minimum"><i class="dashed"></i>Minimum strength</button>
           </div>
           <span id="sourceNote"></span>
-          <span id="scale" title="Tüm kuvvet okları aynı ölçekte"><i id="scaleBar"></i><span id="scaleText"></span></span>
+          <span id="scale" title="All force arrows share one scale"><i id="scaleBar"></i><span id="scaleText"></span></span>
         </div>
       </div>
-      <section class="timeline" aria-label="Zaman ve kare sonuçları">
+      <section class="timeline" aria-label="Time and per-frame results">
         <div class="transport">
-          <button id="prev" title="Önceki kare" aria-label="Önceki kare"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
-          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
-          <button id="next" title="Sonraki kare" aria-label="Sonraki kare"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <button id="prev" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
           <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
-          <select id="speed" aria-label="Oynatma hızı"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
         </div>
-        <div class="plot-key" id="legend"><strong>Kare kare tutuş</strong></div>
+        <div class="plot-key" id="legend"><strong>Hold, frame by frame</strong></div>
         <div class="strips" id="strips">
           <div class="names" id="names" aria-hidden="true"></div>
-          <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" step="1" aria-label="Kare"></div>
+          <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" step="1" aria-label="Frame"></div>
           <div class="jumps" id="jumps"></div>
         </div>
       </section>
     </section>
-    <aside aria-label="Kare sonucu ve ayarlar">
+    <aside aria-label="Frame result and settings">
       <section class="result">
-        <div class="section-head"><h2>Bu karede</h2><span class="eyebrow" id="where"></span></div>
+        <div class="section-head"><h2>This frame</h2><span class="eyebrow" id="where"></span></div>
         <div class="headline"><span id="radius"></span><span id="units"></span></div>
         <div class="meter" id="meter" aria-hidden="true">
           <div class="track"><i id="have"></i><b id="need"></b></div>
@@ -70,30 +70,30 @@
         <p id="explain"></p>
       </section>
       <section>
-        <div class="section-head"><h2>Temas ve eklemler</h2><span id="loadTag"></span></div>
+        <div class="section-head"><h2>Contact and joints</h2><span id="loadTag"></span></div>
         <table id="loads">
-          <thead><tr><th scope="col"><span class="hide">Büyüklük</span></th><th scope="col" class="rear"><i></i>Arka</th><th scope="col" class="front"><i></i>Ön</th><th scope="col">Sınır</th></tr></thead>
+          <thead><tr><th scope="col"><span class="hide">Quantity</span></th><th scope="col" class="rear"><i></i>Rear</th><th scope="col" class="front"><i></i>Front</th><th scope="col">Limit</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p id="signs">Tepki okları basınç merkezinden çıkar. Koniler sürtünme sınırını, KM kütle merkezini gösterir. Basınç merkezi bileğe göre ölçülür; +x ileri. Dış yükün torku saat yönünün tersine artıdır.</p>
+        <p id="signs">Reaction arrows start at the centre of pressure. Cones show the friction limit; CoM marks the centre of mass. The centre of pressure is measured from the ankle; +x is forward. Torque from the external load is positive counterclockwise.</p>
       </section>
       <section>
-        <div class="section-head"><h2>Yük ve güç</h2></div>
+        <div class="section-head"><h2>Load and strength</h2></div>
         <div id="load"></div>
         <p id="caps"></p>
       </section>
       <section>
-        <div class="section-head"><h2>Temas</h2></div>
+        <div class="section-head"><h2>Contact</h2></div>
         <div id="contact"></div>
       </section>
       <section>
-        <div class="section-head"><h2>Zemin</h2></div>
+        <div class="section-head"><h2>Ground</h2></div>
         <div id="terrain"></div>
-        <p>Ortak eğri, Deney 01’de üç iskelet için birlikte bulunup her iskelete uyarlanır. Bağımsız yol yalnızca seçilen iskeletin sınırlarına bağlıdır.</p>
+        <p>The shared curve is found for all three skeletons together in Study 01, then adapted to each one. The independent path depends only on the limits of the selected skeleton.</p>
       </section>
-      <p class="note">Yarı statik tutuş sınaması. Her kare ayrı, donmuş bir duruştur: hız, atalet, çarpma ve dinamik denge modellenmez. Tüm karelerin tutulabilmesi hareketin yürütülebildiğini, bir karenin tutulamaması da hareket hâlindeki bedenin düşeceğini göstermez. Kütle payları: her uyluk %10, her kaval %5, gövde %70. İtme kalçanın 0,36 m üstünden etkir; her ayak ağırlığın en az %2'sini taşır.</p>
+      <p class="note">A quasi-static hold test. Each frame is a separate, frozen stance: velocity, inertia, impact and dynamic balance are not modelled. Holding every frame does not show that the motion can be executed, and failing to hold one frame does not show that a moving body would fall. Mass shares: each thigh 10%, each shin 5%, torso 70%. The push acts 0.36 m above the hip; each foot carries at least 2% of the weight.</p>
     </aside>
   </main>
-  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+  <noscript>The viewer requires JavaScript.</noscript>
 </body>
 </html>

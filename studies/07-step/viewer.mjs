@@ -3,7 +3,7 @@ import {diagrams} from './diagram.mjs';
 
 const $ = id => document.getElementById(id);
 const graph = diagrams($('overlay'),$('graph'));
-const fmt = (n,d=2) => (Math.abs(n)<.5*10**-d ? 0 : n).toFixed(d).replace('.',',');
+const fmt = (n,d=2) => (Math.abs(n)<.5*10**-d ? 0 : n).toFixed(d);
 const signed = (n,d=1) => (n>=.5*10**-d ? '+' : '')+fmt(n,d);
 const seconds = t => `${fmt(t,3)} s`;
 const cm = (x,d=1) => `${signed(100*x,d)} cm`;
@@ -16,7 +16,7 @@ let pair, frames, frame, playing, clock, lastTick;
 function pause() {
   if (playing) cancelAnimationFrame(playing);
   playing = null; $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label',$('play').title = 'Oynat');
+  $('play').setAttribute('aria-label',$('play').title = 'Play');
 }
 function seek(k) {
   pause(); frame = Math.max(0,Math.min(frames-1,k)); show();
@@ -32,7 +32,7 @@ function advance(now) {
 function play() {
   if (frame===frames-1) seek(0);
   clock = frame; lastTick = performance.now(); $('play').classList.add('playing');
-  $('play').setAttribute('aria-label',$('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label',$('play').title = 'Pause');
   playing = requestAnimationFrame(advance);
 }
 const jump = t => seek(Math.ceil(t*settings.rate-1e-10));
@@ -70,34 +70,34 @@ function table(id,values) {
 }
 const none = '—';
 // Short names for the pressure command; the diagram carries the full label.
-const commands = {fixed:'Sabit', feedback:'Düzeltme', edge:'Sınırda', friction:'Sürtünme'};
+const commands = {fixed:'Fixed', feedback:'Correction', edge:'At limit', friction:'Friction'};
 const rows = table('state',[
-  ['Konum','cm',s=>signed(s.x*100,2)],
-  ['Hız','cm/s',s=>signed(s.v*100,2)],
-  ['Yakalama ξ','cm',s=>signed(s.xi*100,2)],
-  ['Basınç merkezi','cm',s=>s.cop===null ? none : signed(s.cop*100,2)],
-  ['Destek bileği','cm',s=>signed((s.ankle ?? 0)*100,1)],
-  ['Savrulan ayak','cm',s=>s.swing ? signed(s.swing.x*100,1) : none],
-  ['Ayak yüksekliği','cm',s=>s.swing ? fmt(s.swing.z*100,1) : none],
-  ['Yatay tepki','N',s=>s.cop===null ? none : signed(pair.model.weight*(s.x-s.cop)/settings.height)],
-  ['Bilek momenti','N·m',s=>s.cop===null ? none : signed(pair.model.weight*(s.cop-(s.ankle ?? 0)))],
-  ['Evre','',s=>s.swing ? 'Savurma' : commands[s.mode] ?? none],
+  ['Position','cm',s=>signed(s.x*100,2)],
+  ['Velocity','cm/s',s=>signed(s.v*100,2)],
+  ['Capture point ξ','cm',s=>signed(s.xi*100,2)],
+  ['Centre of pressure','cm',s=>s.cop===null ? none : signed(s.cop*100,2)],
+  ['Support ankle','cm',s=>signed((s.ankle ?? 0)*100,1)],
+  ['Swing foot','cm',s=>s.swing ? signed(s.swing.x*100,1) : none],
+  ['Foot height','cm',s=>s.swing ? fmt(s.swing.z*100,1) : none],
+  ['Horizontal reaction','N',s=>s.cop===null ? none : signed(pair.model.weight*(s.x-s.cop)/settings.height)],
+  ['Ankle moment','N·m',s=>s.cop===null ? none : signed(pair.model.weight*(s.cop-(s.ankle ?? 0)))],
+  ['Phase','',s=>s.swing ? 'Swing' : commands[s.mode] ?? none],
 ]);
-const brief = {fail:'Durdu', hold:'Sonlu tutuş', recovered:'Toparlandı'};
+const brief = {fail:'Stopped', hold:'Finite hold', recovered:'Recovered'};
 const ended = trial => trial.failureTime ?? trial.recoveryTime ?? settings.duration;
 const totals = table('summary',[
-  ['Sonuç','',trial=>brief[trial.status]],
-  ['Olay anı','s',trial=>fmt(ended(trial),3)],
-  ['En büyük yer değiştirme','cm',trial=>fmt(100*trial.peakDisplacement,1)],
-  ['En büyük bilek momenti','N·m',trial=>fmt(trial.peakTorque,1)],
-  ['En büyük sürtünme oranı','',trial=>fmt(trial.peakMu)],
+  ['Outcome','',trial=>brief[trial.status]],
+  ['Event time','s',trial=>fmt(ended(trial),3)],
+  ['Peak displacement','cm',trial=>fmt(100*trial.peakDisplacement,1)],
+  ['Peak ankle moment','N·m',trial=>fmt(trial.peakTorque,1)],
+  ['Peak friction ratio','',trial=>fmt(trial.peakMu)],
 ]);
 function show() {
   const time = frame/settings.rate;
   const a = at(pair.hold,time), b = at(pair.step,time);
   $('frame').textContent = frame; $('seconds').textContent = $('where').textContent = seconds(time);
   $('scrub').value = frame;
-  $('scrub').setAttribute('aria-valuetext',`${frame}. adım · ${seconds(time)}`);
+  $('scrub').setAttribute('aria-valuetext',`Step ${frame} · ${seconds(time)}`);
   $('prev').disabled = frame===0; $('next').disabled = frame===frames-1;
   // A stopped diagram keeps the terminal event visible. The table only reports
   // actual samples for this time, never a repeated position after failure.
@@ -107,25 +107,25 @@ function show() {
   }
   graph.draw(pair,a,b,time);
 }
-const failure = {capture:'Yakalama sınırı aşıldı', friction:'Sürtünme yetersiz', reach:'Erişim yetersiz', late:'Adım yetişmiyor'};
+const failure = {capture:'Capture limit exceeded', friction:'Insufficient friction', reach:'Insufficient reach', late:'Step too late'};
 const outcome = trial => failure[trial.reason] ??
-  (trial.status==='hold' ? 'Sonlu tutuş' : trial.landing ? 'Adımla toparlandı' : 'Toparlandı');
+  (trial.status==='hold' ? 'Finite hold' : trial.landing ? 'Recovered with a step' : 'Recovered');
 function report(key) {
   const trial = pair[key];
   const label = $(key+'Result'), event = $(key+'Event');
   const t = ended(trial);
   label.textContent = outcome(trial);
   label.classList.toggle('bad',trial.status==='fail');
-  event.textContent = `${trial.status==='hold' ? 'Son ' : ''}${seconds(t)} ↗`;
-  event.title = `${letters[key]} · ${label.textContent} · Bu ana git`;
+  event.textContent = `${trial.status==='hold' ? 'End ' : ''}${seconds(t)} ↗`;
+  event.title = `${letters[key]} · ${label.textContent} · Go to this instant`;
   event.setAttribute('aria-label',`${event.title} · ${seconds(t)}`);
   event.onclick = () => jump(t);
 }
 const why = {
-  capture:'Ayak kondu ama yakalama noktası yeni tabanın erişilebilir aralığından çıktı.',
-  friction:'Zemin gereken yatay kuvveti taşıyamıyor: gecikme sırasında, savurma boyunca ya da konma anında uygun bir basınç noktası kalmıyor. Kayma sonrası hareket modellenmez.',
-  reach:'Gecikme dolduğunda bile gereken adım erişim sınırının ötesinde. Plan karar anında reddedildi; savurma ne kadar hızlı olursa olsun tek adım yetmez.',
-  late:'Karar anında adım erişim içindeydi, ama savurma bitene kadar gereken adım erişim sınırını aşıyor. Plan reddedildi; daha kısa savurma veya daha uzun erişim gerekir.',
+  capture:'The foot landed, but the capture point left the reachable interval of the new sole.',
+  friction:'The ground cannot carry the required horizontal force: during the delay, throughout the swing or at touchdown no admissible pressure point remains. Motion after slipping is not modelled.',
+  reach:'Already when the delay expires the required step is beyond the reach limit. The plan was rejected at the decision instant; however fast the swing, one step is not enough.',
+  late:'At the decision instant the step was within reach, but by the end of the swing the required step exceeds the reach limit. The plan was rejected; a shorter swing or a longer reach is needed.',
 };
 function fact(name,value,time) {
   const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -133,7 +133,7 @@ function fact(name,value,time) {
   if (time===undefined) dd.textContent = value;
   else {
     const button = document.createElement('button');
-    button.textContent = `${value} ↗`; button.title = `${name} · Bu ana git`;
+    button.textContent = `${value} ↗`; button.title = `${name} · Go to this instant`;
     button.onclick = () => jump(time); dd.append(button);
   }
   $('facts').append(dt,dd);
@@ -144,12 +144,12 @@ function verdict() {
   for (const row of totals) { row.a.textContent = row.read(hold); row.b.textContent = row.read(step); }
   const forward = o.impulse>=0, side = forward ? 1 : -1;
   const {target,required,landing,liftoff,maxLanding} = step;
-  $('direction').textContent = forward ? 'İleri' : 'Geri';
+  $('direction').textContent = forward ? 'Forward' : 'Backward';
   const text = target===null;
   $('radius').className = text ? bound.inside ? 'plain' : 'bad' : '';
-  $('radius').textContent = bound.inside ? 'Adım gerekmiyor' : text ? 'Adım atılmadı' : cm(target);
-  $('units').textContent = bound.inside ? `İtki ${signed(o.impulse)} N·s` :
-    `${text ? '' : 'adım · '}en az ${required===null ? none : cm(required)} · erişim ${cm(side*o.reach,0)}`;
+  $('radius').textContent = bound.inside ? 'No step needed' : text ? 'No step taken' : cm(target);
+  $('units').textContent = bound.inside ? `Impulse ${signed(o.impulse)} N·s` :
+    `${text ? '' : 'step · '}at least ${required===null ? none : cm(required)} · reach ${cm(side*o.reach,0)}`;
   // Ankle positions that pass the study's necessary tests: from the least
   // braking step to the furthest landing that reach and touchdown friction allow.
   const range = Math.max(.1,o.reach,Math.abs(target ?? 0),Math.abs(required ?? 0));
@@ -164,33 +164,33 @@ function verdict() {
   $('actual').hidden = text;
   if (!text) $('actual').style.left = percent(target);
   $('negative').textContent = `−${fmt(100*range,0)} cm`; $('positive').textContent = `+${fmt(100*range,0)} cm`;
-  const cap = `Adımsız sınır ${signed(bound.backward)} ile ${signed(bound.forward)} N·s.`;
+  const cap = `No-step limit: ${signed(bound.backward)} to ${signed(bound.forward)} N·s.`;
   $('explain').textContent = bound.inside ?
-    `${cap} İtki bu aralıkta olduğu için B adım atmaz ve A ile aynı izi verir: ${outcome(hold).toLocaleLowerCase('tr')}.` :
-    `${cap} İtki bunun dışında. ${feasible ?
-      `Yeşil aralık, öngörülen en küçük adımdan erişimin ve konma sürtünmesinin izin verdiği en uzak konmaya kadar olan bilek konumlarıdır${text ? '' : '; turuncu çizgi seçilen hedeftir'}. Bu aralık gerekli koşulları gösterir, toparlanmayı garanti etmez. ` :
-      previewed ? `Yeşil aralık yok: izin verilen en uzak konma (${cm(maxLanding)}) gereken en küçük adımdan (${cm(required)}) kısa. ` : ''}${
+    `${cap} The impulse is within this range, so B takes no step and gives the same trace as A: ${outcome(hold).toLowerCase()}.` :
+    `${cap} The impulse is outside it. ${feasible ?
+      `The green band covers the ankle positions from the smallest predicted step to the furthest landing that reach and touchdown friction allow${text ? '' : '; the orange line is the chosen target'}. The band shows necessary conditions; it does not guarantee recovery. ` :
+      previewed ? `No green band: the furthest allowed landing (${cm(maxLanding)}) is shorter than the smallest required step (${cm(required)}). ` : ''}${
       step.status==='fail' ? why[step.reason] :
-      step.status==='hold' ? 'Ayak kondu ama süre içinde toparlanma ölçütü sağlanmadı. Sonlu tutuş kalıcı denge kanıtı değildir.' :
-      `B ${seconds(landing.t)} anında ${cm(landing.x)} konumuna bastı ve yeni tabanda ${seconds(step.recoveryTime)} anında eşiklerin içine girdi.`} A: ${outcome(hold).toLocaleLowerCase('tr')}.`;
+      step.status==='hold' ? 'The foot landed, but the recovery criterion was not met within the trial. A finite hold is not proof of lasting balance.' :
+      `B landed at ${cm(landing.x)} at ${seconds(landing.t)} and came within the thresholds on the new sole at ${seconds(step.recoveryTime)}.`} A: ${outcome(hold).toLowerCase()}.`;
   $('facts').replaceChildren();
-  fact('Adımsız itki sınırı',`${signed(bound.backward)} … ${signed(bound.forward)} N·s`);
-  fact('Gereken en küçük adım',required===null ? none : cm(required));
-  fact('Erişim sınırı',`±${fmt(100*o.reach,0)} cm`);
-  fact('En uzak uygun konma',maxLanding===null ? none : cm(maxLanding));
-  fact('Konma hedefi',target===null ? none : cm(target));
-  if (liftoff===null) fact('Kalkış',none); else fact('Kalkış',seconds(liftoff),liftoff);
-  if (landing===null) fact('Konma',none);
+  fact('No-step impulse limit',`${signed(bound.backward)} … ${signed(bound.forward)} N·s`);
+  fact('Smallest required step',required===null ? none : cm(required));
+  fact('Reach limit',`±${fmt(100*o.reach,0)} cm`);
+  fact('Furthest feasible landing',maxLanding===null ? none : cm(maxLanding));
+  fact('Landing target',target===null ? none : cm(target));
+  if (liftoff===null) fact('Lift-off',none); else fact('Lift-off',seconds(liftoff),liftoff);
+  if (landing===null) fact('Touchdown',none);
   else {
-    fact('Konma',seconds(landing.t),landing.t);
+    fact('Touchdown',seconds(landing.t),landing.t);
     const {xi} = at(step,landing.t);
-    fact('Konmada ξ',cm(xi));
-    fact('Yeni tabanda ξ payı',`${fmt(100*Math.min(xi-landing.x-m.lo,landing.x+m.hi-xi),1)} cm`);
+    fact('ξ at touchdown',cm(xi));
+    fact('ξ margin on the new sole',`${fmt(100*Math.min(xi-landing.x-m.lo,landing.x+m.hi-xi),1)} cm`);
   }
-  $('limits').textContent = `Sınırlar: bilek ±${fmt(o.torque,0)} N·m (kullanılabilir taban ${signed(m.lo*100)}…${signed(m.hi*100)} cm), sürtünme oranı ${fmt(o.mu)}, erişim ${fmt(100*o.reach,0)} cm, kalkıştan konmaya ${seconds(o.swing)}. Gereken en küçük adım, sürekli frenleme için gerekli koşuldur. En uzak uygun konma, erişim sınırı ile konma anında sürtünme konisine sığan en uzak bileğin küçüğüdür; düşük sürtünmede erişimden kısa kalır. İkisinin arası yalnızca gerekli bir aralıktır; örneklenmiş kontrolün toparlanacağını garanti etmez. Pay, ξ’nin yeni tabanın erişilebilir kenarına uzaklığıdır.`;
-  $('forces').textContent = `Dikey tepki ${fmt(m.weight,1)} N, yatay sınır ±${fmt(m.weight*o.mu,1)} N. Turuncu ok hızı, yeşil ok zemin tepkisini gösterir. Sınama durunca çizim son anda kalır; sonraki adımlar boş bırakılır.`;
-  $('contact').textContent = `Bilekten ölçülen taban: ${signed(-100*o.sole/3)}…${signed(200*o.sole/3)} cm. Torkla erişilebilir aralık: ${signed(m.lo*100)}…${signed(m.hi*100)} cm. Konmadan sonra aynı aralık yeni bileğe taşınır. Sürtünme bunu daha da daraltabilir.`;
-  $('criterion').textContent = `Etkin destek bileğine göre konum ±${fmt(thresholds.position*100,0)} cm ve hız ±${fmt(thresholds.speed*100,0)} cm/s. Dışarı çıktıktan sonra her iki eşiğin de içinde kalan son kesit en az ${fmt(thresholds.dwell)} s sürmeli. Bu kesitin başlangıç zamanı raporlanır. Sonlu tutuş, kalıcı denge kanıtı değildir.`;
+  $('limits').textContent = `Limits: ankle ±${fmt(o.torque,0)} N·m (usable sole ${signed(m.lo*100)}…${signed(m.hi*100)} cm), friction ratio ${fmt(o.mu)}, reach ${fmt(100*o.reach,0)} cm, lift-off to touchdown ${seconds(o.swing)}. The smallest required step is the necessary condition for continuous braking. The furthest feasible landing is the smaller of the reach limit and the furthest ankle that fits inside the friction cone at touchdown; with low friction it falls short of the reach. The span between the two is only a necessary range; it does not guarantee that sampled control will recover. The margin is the distance of ξ from the reachable edge of the new sole.`;
+  $('forces').textContent = `Vertical reaction ${fmt(m.weight,1)} N, horizontal limit ±${fmt(m.weight*o.mu,1)} N. The orange arrow shows velocity, the green arrow the ground reaction. Once the test stops the drawing stays at the last instant; later steps are left blank.`;
+  $('contact').textContent = `Sole measured from the ankle: ${signed(-100*o.sole/3)}…${signed(200*o.sole/3)} cm. Interval reachable by torque: ${signed(m.lo*100)}…${signed(m.hi*100)} cm. After touchdown the same interval moves to the new ankle. Friction can narrow it further.`;
+  $('criterion').textContent = `Relative to the active support ankle: position within ±${fmt(thresholds.position*100,0)} cm and velocity within ±${fmt(thresholds.speed*100,0)} cm/s. After any excursion, the final stretch inside both thresholds must last at least ${fmt(thresholds.dwell)} s. The start time of that stretch is reported. A finite hold is not proof of lasting balance.`;
 }
 function traces() {
   const key = $('quantity').value, rival = key==='step' ? 'hold' : 'step';
@@ -233,16 +233,16 @@ function slider(input,output,key,step,format) {
 }
 slider($('impulse'),$('push'),'impulse',.5,v=>`${signed(v)} N·s`);
 for (const [section,key,name,step,format] of [
-  ['stepping','delay','Gecikme',.01,seconds],
-  ['stepping','swing','Savurma süresi',.01,seconds],
-  ['stepping','reach','Erişim',.01,v=>`${fmt(100*v,0)} cm`],
-  ['stepping','gain','Kazanç',.1,v=>fmt(v,1)],
-  ['body','mass','Kütle',1,v=>`${v} kg`],
-  ['body','height','KM yüksekliği',.01,v=>`${fmt(v)} m`],
-  ['body','sole','Taban boyu',.01,v=>`${fmt(100*v,0)} cm`],
-  ['body','torque','Bilek sınırı',1,v=>`${v} N·m`],
-  ['body','mu','Sürtünme μ',.01,v=>fmt(v)],
-  ['window','duration','Süre',.1,seconds],
+  ['stepping','delay','Delay',.01,seconds],
+  ['stepping','swing','Swing time',.01,seconds],
+  ['stepping','reach','Reach',.01,v=>`${fmt(100*v,0)} cm`],
+  ['stepping','gain','Gain',.1,v=>fmt(v,1)],
+  ['body','mass','Mass',1,v=>`${v} kg`],
+  ['body','height','CoM height',.01,v=>`${fmt(v)} m`],
+  ['body','sole','Sole length',.01,v=>`${fmt(100*v,0)} cm`],
+  ['body','torque','Ankle limit',1,v=>`${v} N·m`],
+  ['body','mu','Friction μ',.01,v=>fmt(v)],
+  ['window','duration','Duration',.1,seconds],
 ]) {
   const label = document.createElement('label'), title = document.createElement('span');
   label.className = 'row'; title.textContent = name;
@@ -285,7 +285,7 @@ function edited() {
   try { return run(JSON.parse($('data').value)); }
   catch (error) {
     if (!(error instanceof SyntaxError || error instanceof TypeError || error instanceof RangeError)) throw error;
-    $('invalid').textContent = error instanceof SyntaxError ? 'Geçersiz JSON. Anahtarları, virgülleri ve ondalık noktalarını kontrol edin.' : error.message;
+    $('invalid').textContent = error instanceof SyntaxError ? 'Invalid JSON. Check the keys, commas and decimal points.' : error.message;
   }
 }
 $('apply').onclick = () => {

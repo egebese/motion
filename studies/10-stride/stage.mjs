@@ -396,7 +396,7 @@ export function createStage(viewport, canvas, overlay) {
         stroke({x: ride.x, y: ride.y - 5}, {x: ride.x, y: ride.y + 5}, quiet, 1.4);
         if (Math.abs(base.x - ride.x) >= 1) stroke(ride, base, colours.slots[i], 2.4);
         ring(base, 3, colours.slots[i], colours.slots[i]);
-        if (annotate && i === 1) label(`kök ${signed((x - travel) * 1000, 0)} mm`, base.x, base.y + 13, colours.slots[i], 'center', 3);
+        if (annotate && i === 1) label(`root ${signed((x - travel) * 1000, 0)} mm`, base.x, base.y + 13, colours.slots[i], 'center', 3);
       }
     });
     print();

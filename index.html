@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Motion · Experiment index</title>
-  <meta name="description" content="Motion research: an interactive foot-plant lab with a Rust solver that finds planted feet and hands itself, measured on a library of game movements, a page that repairs a clip of your own GLB, and the eleven archived studies that led to it.">
+  <meta name="description" content="Motion research: an interactive foot-plant lab with a Rust solver that finds planted feet and hands itself, measured on a library of game movements, two detailed human walks shown raw beside repaired, a page that repairs a clip of your own GLB, and the eleven archived studies that led to it.">
   <link rel="stylesheet" href="./studies/01-sharing/style.css">
   <style>
     body { display: block; min-height: 0; height: auto }
@@ -41,10 +41,14 @@
     .feature p { margin: 0; font-size: 14px; line-height: 1.55; color: #c5c9c6 }
     .feature p.fact { color: #f2f1ed; font-variant-numeric: tabular-nums }
     .feature a { color: #fff }
-    .feature .open { justify-self: start; margin-top: 6px; padding: 9px 15px; border-radius: 9px; font-size: 14.5px; font-weight: 650; color: #15181a; background: #e7a421; text-decoration: none }
+    .feature .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px }
+    .feature .acts span.about { flex-basis: 100%; margin-top: 4px; font-size: 13.5px; color: #c5c9c6 }
+    .feature .open { padding: 9px 15px; border-radius: 9px; font-size: 14.5px; font-weight: 650; color: #15181a; background: #e7a421; text-decoration: none }
+    .feature .open.human { color: #fff; background: none; box-shadow: inset 0 0 0 1px #6f7672 }
+    .feature .open small { margin-left: 4px; font-size: 12.5px; font-weight: 400; color: #c5c9c6 }
     .feature .more { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px }
     .feature .more span { color: #9ba19d }
-    @media (hover:hover) { .feature .open:hover { background: #f2b53a } }
+    @media (hover:hover) { .feature .open:hover { background: #f2b53a } .feature .open.human:hover { background: #262b2e } }
     nav strong small { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; font-weight: 500; letter-spacing: 0; vertical-align: 2px; color: var(--muted) }
     nav a.live strong { color: var(--teal) }
     section { border-left: 3px solid var(--teal); margin-top: 24px; padding: 3px 16px }
@@ -77,33 +81,39 @@
         <p>Two copies of one mannequin play the same game movement on one clock: the raw clip or a simple control on the left, Motion Ground, a foot-plant solver written in Rust, on the right. New in 0.2: Motion Ground can find the planted feet and hands itself, so a clip is repaired with one call and no contact labels. The lab shows that run beside the labelled one and measures both on the author’s plants, with pins and trails on the floor. Aim walks, crouch walks, crawls, self-drags, prone aiming, sword and shield work, casts, kicks and sport moves across eight genres, each one measured, including the ones that were fine to begin with.</p>
         <p class="fact" id="measured" hidden></p>
         <p class="fact" id="detected" hidden></p>
-        <a class="open" href="./studies/12-ground/">Open the lab <span aria-hidden="true">→</span></a>
+        <div class="acts">
+          <a class="open" href="./studies/12-ground/">Open the lab <span aria-hidden="true">→</span></a>
+          <span class="about">Two detailed human characters, each walking at 1.0 m/s raw beside repaired, with the drift of both soles measured:</span>
+          <a class="open human" href="./studies/12-ground/try.html?example=hiker">Hiker <small>hiking boots</small></a>
+          <a class="open human" href="./studies/12-ground/try.html?example=casual">Casual Walker <small>white trainers</small></a>
+        </div>
         <p class="more"><span>Go straight to</span><a href="./studies/12-ground/?move=caution&amp;auto=1">Caution walk, contacts found automatically</a><a href="./studies/12-ground/?move=caution&amp;auto=0">The same walk with the author’s labels</a><a id="hardest" href="./studies/12-ground/?auto=1#worst" hidden>The automatic run’s worst case</a><a href="./studies/12-ground/?move=patrol&amp;travel=stress&amp;vs=ik&amp;auto=0">Patrol at +12% travel, against IK only</a></p>
+        <p class="more"><span>Play it</span><a href="./studies/12-ground/scenarios.html">Three Games: third-person, action RPG and tactical, each played twice</a><a href="./studies/12-ground/play.html">Gate Run</a></p>
         <p class="more"><span>Your own character</span><a href="./studies/12-ground/try.html">Repair a clip of your GLB</a><a href="./studies/12-ground/try.html?example=caution">Run the built-in example in one click</a></p>
         <p class="more"><span>Take it</span><a href="./exports/motion-ground.zip" download>Library (zip)</a><a href="./ground/README.md">Documentation</a><a href="./studies/12-ground/#results">All results</a></p>
       </div>
     </section>
-    <p>Studies 01 to 11 are the trail that led here. The first three follow one movement, a weight shift over two planted feet, through sharing, load and repair. 04 tests balance recovery on flat ground with a separate model; 05 tracks the plan of 03 with torque-limited forward physics; 06 guards acceleration in the same simulation; 07 adds a single step to the model of 04; 08 re-tracks the plans 06 refused; 09 takes the step with the articulated body of 05 and measured contacts. 10 asks a different question: at which speeds and leg lengths can an in-place walk clip travel without foot slide and without touching its poses? 11 puts that into a game situation. Their pages are archived as written, in Turkish; the summaries here are in English.</p>
+    <p>Studies 01 to 11 are the trail that led here. The first three follow one movement, a weight shift over two planted feet, through sharing, load and repair. 04 tests balance recovery on flat ground with a separate model; 05 tracks the plan of 03 with torque-limited forward physics; 06 guards acceleration in the same simulation; 07 adds a single step to the model of 04; 08 re-tracks the plans 06 refused; 09 takes the step with the articulated body of 05 and measured contacts. 10 asks a different question: at which speeds and leg lengths can an in-place walk clip travel without foot slide and without touching its poses? 11 puts that into a game situation.</p>
     <nav aria-label="Studies">
       <a class="live" href="./studies/12-ground/">
         <b>12</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M45 6v52"/><path d="M6 57h78M12 40l9 17h13M18 57l-3-9M56 40l9 17h13"/><path d="M10 62h20"/><circle cx="12" cy="40" r="3"/><circle cx="56" cy="40" r="3"/><circle cx="71" cy="62" r="2.4"/></svg>
-        <span><strong>Ground lab</strong>The current study, in English. Pick any movement of the library and watch raw, root-only or IK-only correction beside Motion Ground, which finds the contacts itself or takes the author’s labels, with pins, trails and millimetre readouts. Full results for every movement at authored and +12% world travel, the detector’s recall and precision, and the worst cases. A second page repairs a clip of your own GLB in the browser.</span><i aria-hidden="true">→</i>
+        <span><strong>Ground lab</strong>The current study. Pick any movement of the library and watch raw, root-only or IK-only correction beside Motion Ground, which finds the contacts itself or takes the author’s labels, with pins, trails and millimetre readouts. Full results for every movement at authored and +12% world travel, the detector’s recall and precision, and the worst cases. A second page repairs a clip of your own GLB in the browser, and has two detailed human characters built in, a hiker and a casual walker, each walking raw beside repaired with the drift of both soles measured.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/01-sharing/">
         <b>01</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M6 22Q43 0 84 19"/><path d="M9 55 26 40 14 18M31 55 48 32 41 13M56 55 78 28 72 16"/><circle cx="26" cy="40" r="3"/><circle cx="48" cy="32" r="3"/><circle cx="78" cy="28" r="3"/><path d="M4 57h62"/></svg>
-        <span><strong>Shared motion curve<small>Archived · Turkish</small></strong>Find the smallest adaptation margin that lets three skeletons share one curve, and see on which frames leg length and knee-angle limits conflict.</span><i aria-hidden="true">→</i>
+        <span><strong>Shared motion curve<small>Archived</small></strong>Find the smallest adaptation margin that lets three skeletons share one curve, and see on which frames leg length and knee-angle limits conflict.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/02-load/">
         <b>02</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M41 8v48"/><path d="M5 57h23m29-6h27M16 57l10-25 16-8 22 6 6 21M16 57V24l-4 6m4-6 4 6m50 21V15l-4 6m4-6 4 6M42 8h26l-6-4m6 4-6 4"/><circle cx="42" cy="24" r="4"/></svg>
-        <span><strong>Stance under load<small>Archived · Turkish</small></strong>Can the pose be held with the feet on target? Freeze any frame and compare thrust, friction and joint-torque limits.</span><i aria-hidden="true">→</i>
+        <span><strong>Stance under load<small>Archived</small></strong>Can the pose be held with the feet on target? Freeze any frame and compare thrust, friction and joint-torque limits.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/03-repair/">
         <b>03</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M12 56 26 27 38 8 64 22 72 45"/><path d="M4 57h20m35-11h23M12 56 32 35 38 19 64 29 72 45M51 8v11m-3-11h6m-6 11h6"/><circle cx="38" cy="19" r="4"/><circle cx="32" cy="35" r="3"/><circle cx="64" cy="29" r="3"/></svg>
-        <span><strong>Repair under load<small>Archived · Turkish</small></strong>Change hip height within a bounded margin. Inspect the poses before and after, the independent path and the reasons for refusal. Export the program and the joint trace as JSON.</span><i aria-hidden="true">→</i>
+        <span><strong>Repair under load<small>Archived</small></strong>Change hip height within a bounded margin. Inspect the poses before and after, the independent path and the reasons for refusal. Export the program and the joint trace as JSON.</span><i aria-hidden="true">→</i>
       </a>
       <div class="solvers">
         <em class="eyebrow">03 · Solver</em>
@@ -114,47 +124,47 @@
       <a href="./studies/04-recovery/">
         <b>04</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M45 55V10m0 45 32-35"/><path d="M20 56h49M45 55l14-41M7 14h30l-7-5m7 5-7 5M67 35a23 23 0 0 0-19-9m4-5-5 5 6 4"/><circle cx="59" cy="14" r="6"/><circle cx="45" cy="55" r="3"/></svg>
-        <span><strong>Return to balance<small>Archived · Turkish</small></strong>After a sudden push on flat ground, compare the motion with and without feedback. A constant-height inverted pendulum, not a simulation of the skeleton in the earlier studies.</span><i aria-hidden="true">→</i>
+        <span><strong>Return to balance<small>Archived</small></strong>After a sudden push on flat ground, compare the motion with and without feedback. A constant-height inverted pendulum, not a simulation of the skeleton in the earlier studies.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/05-forward/">
         <b>05</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M12 56 28 33 38 12 62 26 72 45"/><path d="M4 57h20m35-11h23M12 56 33 37 44 18 65 30 72 45M52 8h22l-6-4m6 4-6 4"/><circle cx="44" cy="18" r="4"/><circle cx="33" cy="37" r="3"/><circle cx="65" cy="30" r="3"/></svg>
-        <span><strong>Forward physics<small>Archived · Turkish</small></strong>Track the plan accepted in 03 with a torque-limited MuJoCo simulation and no resets. Compare planned and simulated poses, an unexpected force, and the first sample where a threshold is crossed.</span><i aria-hidden="true">→</i>
+        <span><strong>Forward physics<small>Archived</small></strong>Track the plan accepted in 03 with a torque-limited MuJoCo simulation and no resets. Compare planned and simulated poses, an unexpected force, and the first sample where a threshold is crossed.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/06-guard/">
         <b>06</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M8 52h20V16h54"/><path d="M4 57h82M8 52h20l28-36h26"/><circle cx="28" cy="52" r="3"/><circle cx="56" cy="16" r="3"/></svg>
-        <span><strong>Acceleration guard<small>Archived · Turkish</small></strong>Compare the contact-feedback controller of 05 with a guarded, acceleration-limited one. Both run in the same MuJoCo model under the same unexpected force; rail acceleration is checked against ±5 m/s² at every physics step.</span><i aria-hidden="true">→</i>
+        <span><strong>Acceleration guard<small>Archived</small></strong>Compare the contact-feedback controller of 05 with a guarded, acceleration-limited one. Both run in the same MuJoCo model under the same unexpected force; rail acceleration is checked against ±5 m/s² at every physics step.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/07-step/">
         <b>07</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M26 55Q46 30 66 55"/><path d="M8 57h74M26 55l20-41 20 41M6 14h26l-7-5m7 5-7 5"/><circle cx="46" cy="14" r="6"/><circle cx="66" cy="55" r="3"/></svg>
-        <span><strong>One-step recovery<small>Archived · Turkish</small></strong>When ankle torque cannot stop the push of 04, test a single step. Compare the response with and without the step against delay, swing time, reach and friction limits. A constant-height inverted pendulum, not a simulation of an articulated skeleton.</span><i aria-hidden="true">→</i>
+        <span><strong>One-step recovery<small>Archived</small></strong>When ankle torque cannot stop the push of 04, test a single step. Compare the response with and without the step against delay, swing time, reach and friction limits. A constant-height inverted pendulum, not a simulation of an articulated skeleton.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/08-tracking/">
         <b>08</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M8 50C26 50 30 18 48 18s20 18 34 18"/><path d="M4 57h82M8 50C26 50 32 23 48 23s20 14 34 14M62 8h20l-6-4m6 4-6 4"/><circle cx="48" cy="23" r="3"/><circle cx="82" cy="37" r="3"/></svg>
-        <span><strong>Physical tracking<small>Archived · Turkish</small></strong>Re-track the motions refused in 06 while keeping the constraints. Compare the previous controller with the new execution in the same MuJoCo simulation under the same limits, and see which limit gives way first under overload.</span><i aria-hidden="true">→</i>
+        <span><strong>Physical tracking<small>Archived</small></strong>Re-track the motions refused in 06 while keeping the constraints. Compare the previous controller with the new execution in the same MuJoCo simulation under the same limits, and see which limit gives way first under overload.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/09-landing/">
         <b>09</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M40 55Q52 36 64 55"/><path d="M6 57h78M38 13 31 34 26 55h8M38 13l14 19 12 23h8M6 20h22l-6-4m6 4-6 4"/><circle cx="38" cy="13" r="5"/><circle cx="31" cy="34" r="3"/><circle cx="52" cy="32" r="3"/></svg>
-        <span><strong>Articulated step<small>Archived · Turkish</small></strong>Push the articulated body of 05 on flat ground: in one trial the feet stay put, in the other the body may take a step. Follow the foot unloading, leaving the ground, landing and the balance afterwards, with forces measured by MuJoCo and neither a root motor nor a state reset.</span><i aria-hidden="true">→</i>
+        <span><strong>Articulated step<small>Archived</small></strong>Push the articulated body of 05 on flat ground: in one trial the feet stay put, in the other the body may take a step. Follow the foot unloading, leaving the ground, landing and the balance afterwards, with forces measured by MuJoCo and neither a root motor nor a state reset.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/10-stride/">
         <b>10</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M10 46 80 18"/><path d="M8 57h74M8 8v49M10 50l34-14 30-16-32 8Z"/><circle cx="44" cy="34" r="3"/><circle cx="74" cy="20" r="3"/></svg>
-        <span><strong>Stride contract<small>Archived · Turkish</small></strong>Carry an in-place walk clip at a game speed without touching its joint angles. See the region of every accepted pair of speed and leg length from one compile, and compare the foot slide of a constant-speed root with the compiled root on the same frames. For refused queries, inspect the limiting contact samples and the nearest accepted speed; export the contract and the root samples as JSON.</span><i aria-hidden="true">→</i>
+        <span><strong>Stride contract<small>Archived</small></strong>Carry an in-place walk clip at a game speed without touching its joint angles. See the region of every accepted pair of speed and leg length from one compile, and compare the foot slide of a constant-speed root with the compiled root on the same frames. For refused queries, inspect the limiting contact samples and the nearest accepted speed; export the contract and the root samples as JSON.</span><i aria-hidden="true">→</i>
       </a>
       <a href="./studies/11-escort/">
         <b>11</b>
         <svg viewBox="0 0 90 66" aria-hidden="true"><path class="ref" d="M45 6v52"/><path d="M6 57h78M14 57l6-22 10 6M20 35l-2-17M58 57l6-22 10 6M64 35l-2-17M10 49h14"/><circle cx="18" cy="13" r="5"/><circle cx="62" cy="13" r="5"/><circle cx="14" cy="57" r="3"/><circle cx="58" cy="57" r="3"/></svg>
-        <span><strong>Escort test<small>Archived · Turkish</small></strong>A guard escorts a powered cart whose speed the game decides. Same mannequin and clip in two halves: fixed tempo, tempo ratio or an independent solver against Motion. 360 requests measured from sole markers, the refused speeds and a clip suggestion. Study 12 picks up its Caution take.</span><i aria-hidden="true">→</i>
+        <span><strong>Escort test<small>Archived</small></strong>A guard escorts a powered cart whose speed the game decides. Same mannequin and clip in two halves: fixed tempo, tempo ratio or an independent solver against Motion. 360 requests measured from sole markers, the refused speeds and a clip suggestion. Study 12 picks up its Caution take.</span><i aria-hidden="true">→</i>
       </a>
     </nav>
     <section>
       <h2>Watch a counterexample</h2>
-      <p><a href="./studies/02-load/?example=limit">Open the limit example in 02</a>. On frame 60 of the tall skeleton, compare the shared curve with the independent path. <a href="./studies/03-repair/">On the same frame in 03</a>, bring the correction margin down to zero and inspect the result again. Both pages are in Turkish.</p>
+      <p><a href="./studies/02-load/?example=limit">Open the limit example in 02</a>. On frame 60 of the tall skeleton, compare the shared curve with the independent path. <a href="./studies/03-repair/">On the same frame in 03</a>, bring the correction margin down to zero and inspect the result again.</p>
     </section>
     <footer><span>Technical notes</span><a href="./EXPERIMENTS.md">Method</a><a href="./BENCHMARKS.md">Measurements</a><a href="./LIMITATIONS.md">Limits</a><a href="./ground/README.md">Motion Ground documentation</a></footer>
     <script type="module">

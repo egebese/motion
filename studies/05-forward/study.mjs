@@ -117,7 +117,7 @@ export function simulate(mj,model,path,experiment,mode,trace=false,controller=nu
       else mj.mj_step(model,data);
       const total=normal[0]+normal[1];
       if (!Number.isFinite(total+peak+q[0]+q[1]) || Math.abs(data.time-Math.min(k+1,steps)/hz)>1e-8) {
-        throw new Error(`MuJoCo: sayısal kararsızlık veya yeniden başlatma, adım ${k}.`);
+        throw new Error(`MuJoCo: numerical instability or a restart, step ${k}.`);
       }
       if (frame) {
         frame.normal=[normal[0],normal[1]];
@@ -184,13 +184,13 @@ export function run(program={},experiment={}) {
 }
 
 export function prepare(program,experiment,compare) {
-  if (!experiment || typeof experiment!=='object' || Array.isArray(experiment)) throw new TypeError('Deney koşulları bir nesne olmalı.');
+  if (!experiment || typeof experiment!=='object' || Array.isArray(experiment)) throw new TypeError('The experiment conditions must be an object.');
   const {kick=0,substeps=16,start=45,stop=51}=experiment;
   const keys=compare ? ['kick','substeps','start','stop'] : ['kick','substeps'];
   if (!Number.isFinite(kick) || Math.abs(kick)>300 || ![8,16,32].includes(substeps) ||
       !Number.isInteger(start) || !Number.isInteger(stop) || start<0 || start>=stop || stop>120 ||
-      Object.keys(experiment).some(k=>!keys.includes(k))) throw new RangeError('Geçersiz kuvvet, zaman aralığı veya alt adım.');
-  if (!program || typeof program!=='object' || Array.isArray(program)) throw new TypeError('Hareket programı bir nesne olmalı.');
+      Object.keys(experiment).some(k=>!keys.includes(k))) throw new RangeError('Invalid force, time window or substep count.');
+  if (!program || typeof program!=='object' || Array.isArray(program)) throw new TypeError('The motion program must be an object.');
   const r=repair({objective:'carriage',...program});
   const {options,rig,repaired,movement}=r;
   const varying=repaired?.some(row=>row.payload!==repaired[0].payload);

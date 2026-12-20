@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Eşlik testi · Deney 11</title>
-  <meta name="description" content="Bir görevli, hızı oyunun belirlediği motorlu yük arabasına eşlik ediyor. Aynı manken, aynı klip, aynı hız: ayak kayması önce ve sonra.">
+  <title>Escort test · Study 11</title>
+  <meta name="description" content="A guard escorts a powered cargo cart whose speed the game decides. Same mannequin, same clip, same speed: foot slip before and after.">
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">
     {"imports":{
@@ -17,35 +17,35 @@
 </head>
 <body>
   <header class="mast">
-    <a class="back" href="../../"><span aria-hidden="true">←</span> Deney dizini</a>
-    <p class="title"><b>11</b> Eşlik testi</p>
-    <nav aria-label="Bu sayfada">
-      <a href="#sonuclar">360 istek</a>
-      <a href="#manken">Manken ve el</a>
-      <a href="#oku">Nasıl okunur</a>
+    <a class="back" href="../../"><span aria-hidden="true">←</span> Experiment index</a>
+    <p class="title"><b>11</b> Escort test</p>
+    <nav aria-label="On this page">
+      <a href="#requests">360 requests</a>
+      <a href="#mannequin">Mannequin and hand</a>
+      <a href="#reading">How to read it</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="headline">
       <div class="lead">
-        <h1 id="headline">Hızı oyun belirler. <span>Ayak kaymadan yetişir mi?</span></h1>
-        <p>Bir görevli, motorlu yük arabasının yanında yürüyor. Arabanın hızı oyundan gelir; yürüme klibi ise tek bir tempoda kaydedildi. İki yarıda manken, klip, zemin, ışık, kamera ve saat aynı. Değişen tek şey, adımı hıza uyduran yöntem. <span lang="en">In English, and newer: <a href="../12-ground/?move=caution">Study 12 · Ground lab</a> replays this Caution take at 0.68 m/s with a foot-plant solver that may also turn the limbs.</span></p>
+        <h1 id="headline">The game sets the speed. <span>Can the feet keep up without slipping?</span></h1>
+        <p>A guard walks beside a powered cargo cart. The cart’s speed comes from the game; the walk clip was recorded at a single tempo. In both halves the mannequin, clip, floor, lights, camera and clock are the same. The only thing that changes is the method that fits the stride to the speed. <span>Newer: <a href="../12-ground/?move=caution">Study 12 · Ground lab</a> replays this Caution take at 0.68 m/s with a foot-plant solver that may also turn the limbs.</span></p>
       </div>
 
       <div class="stage" id="stage" data-split="cols" data-state="loading" data-view="wide">
         <canvas id="scene" aria-hidden="true"></canvas>
-        <div id="pad" tabindex="0" role="application" aria-label="Aynı test hattının iki görüntüsü: solda karşılaştırılan yöntem, sağda Motion. Kamerayı iki yarıda birlikte çevirmek için sürükleyin ya da ok tuşlarını kullanın; artı ve eksi yakınlaştırır."></div>
+        <div id="pad" tabindex="0" role="application" aria-label="Two views of the same test lane: the compared method on the left, Motion on the right. Drag or use the arrow keys to turn the camera in both halves together; plus and minus zoom."></div>
         <i class="seam" aria-hidden="true"></i>
 
         <div class="halves">
-          <section class="half" id="left" aria-label="Karşılaştırılan yöntem">
+          <section class="half" id="left" aria-label="Compared method">
             <div class="who">
-              <p class="eyebrow" id="leftTag">Önce</p>
-              <div class="seg" id="versus" role="group" aria-label="Motion’ın karşısındaki yöntem">
-                <button data-versus="raw" aria-pressed="true" title="Klip kaydedildiği tempoda oynar">Sabit 1×</button>
-                <button data-versus="ratio" aria-pressed="false" title="Alışılmış çözüm: tempo, hızların oranına göre ayarlanır">Tempo oranı</button>
-                <button data-versus="plain" aria-pressed="false" title="Adil karşılaştırma: aynı görevi kütüphanesiz çözen bağımsız çözücü">A · Bağımsız çözücü</button>
+              <p class="eyebrow" id="leftTag">Before</p>
+              <div class="seg" id="versus" role="group" aria-label="Method compared against Motion">
+                <button data-versus="raw" aria-pressed="true" title="The clip plays at its recorded tempo">Fixed 1×</button>
+                <button data-versus="ratio" aria-pressed="false" title="The usual fix: tempo is scaled by the ratio of the speeds">Tempo ratio</button>
+                <button data-versus="plain" aria-pressed="false" title="Fair comparison: an independent solver that does the same task without the library">A · Independent solver</button>
               </div>
               <p class="how" id="leftHow"></p>
             </div>
@@ -53,154 +53,154 @@
               <p class="verdict"></p>
               <p class="figure"><strong></strong><span>mm</span></p>
               <i class="meter" aria-hidden="true"><b></b><u></u></i>
-              <p class="cap">en kötü basışta ileri kayma · sınır <span class="limit"></span> mm</p>
+              <p class="cap">forward slip in the worst stance · limit <span class="limit"></span> mm</p>
               <p class="pace"></p>
             </div>
             <i class="tag" hidden></i><i class="tag" hidden></i>
           </section>
           <section class="half" id="right" aria-label="Motion">
             <div class="who">
-              <p class="eyebrow" id="rightTag">Sonra</p>
-              <p class="name">B · Motion ile</p>
-              <p class="how">Aynı klip, aynı pozlar. Tek bir tempo ve en çok 30 mm’lik ileri‑geri gövde payı seçilir.</p>
+              <p class="eyebrow" id="rightTag">After</p>
+              <p class="name">B · With Motion</p>
+              <p class="how">Same clip, same poses. Chooses one tempo and a fore‑aft body offset of up to 30 mm.</p>
             </div>
             <div class="score" id="rightScore" hidden>
               <p class="verdict"></p>
               <p class="figure"><strong></strong><span>mm</span></p>
               <i class="meter" aria-hidden="true"><b></b><u></u></i>
-              <p class="cap">en kötü basışta ileri kayma · sınır <span class="limit"></span> mm</p>
+              <p class="cap">forward slip in the worst stance · limit <span class="limit"></span> mm</p>
               <p class="pace"></p>
             </div>
             <i class="tag" hidden></i><i class="tag" hidden></i>
           </section>
         </div>
 
-        <p class="cue" id="cue" hidden title="Araç ve kamera yalnızca bu hızla ilerler; iki yarıda aynı oyun saati işler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13V8H7l-4 4zM16 11h3l2 2v2h-5"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="17.5" cy="16.5" r="1.8"/></svg><span>Araç</span><b id="cueSpeed"></b><span>m/s</span><em>iki yarıda aynı hız, aynı saat</em></p>
+        <p class="cue" id="cue" hidden title="The cart and the camera travel at this speed only; the same game clock runs in both halves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13V8H7l-4 4zM16 11h3l2 2v2h-5"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="17.5" cy="16.5" r="1.8"/></svg><span>Cart</span><b id="cueSpeed"></b><span>m/s</span><em>same speed, same clock in both halves</em></p>
 
-        <div class="lens" role="group" aria-label="Kamera">
+        <div class="lens" role="group" aria-label="Camera">
           <div class="seg" id="views">
-            <button data-view="wide" aria-pressed="true">Genel</button>
-            <button data-view="feet" aria-pressed="false" title="Tabana yakın, yandan: sabit iğne ile hareketli iğne arasındaki açıklık kaymadır">Ayak</button>
-            <button data-view="hand" aria-pressed="false">El</button>
+            <button data-view="wide" aria-pressed="true">Wide</button>
+            <button data-view="feet" aria-pressed="false" title="Close to the sole, from the side: the gap between the fixed pin and the moving pin is the slip">Feet</button>
+            <button data-view="hand" aria-pressed="false">Hand</button>
           </div>
-          <button id="home" class="icon" hidden title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5V10h5.5M4.6 10a8 8 0 1 1 1.7 6.6"/></svg></button>
+          <button id="home" class="icon" hidden title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5V10h5.5M4.6 10a8 8 0 1 1 1.7 6.6"/></svg></button>
         </div>
 
-        <p id="status" role="status">Manken yükleniyor…</p>
+        <p id="status" role="status">Loading the mannequin…</p>
       </div>
 
       <div class="caption">
         <p id="verdict" role="status"></p>
         <button id="suggest" hidden></button>
-        <ul class="legend" aria-label="Zemindeki işaretler">
-          <li><i class="k-pin"></i>Sabit temas noktası</li>
-          <li><i class="k-live"></i>Tabanın şimdiki yeri</li>
-          <li><i class="k-zone"></i><span id="zone">Sabit noktanın payı</span></li>
-          <li><i class="k-slip"></i>Kayma izi</li>
-          <li><i class="k-grid"></i>Zemin ağı 10 cm</li>
+        <ul class="legend" aria-label="Marks on the floor">
+          <li><i class="k-pin"></i>Fixed contact point</li>
+          <li><i class="k-live"></i>Where the sole is now</li>
+          <li><i class="k-zone"></i><span id="zone">Allowance around the fixed point</span></li>
+          <li><i class="k-slip"></i>Slip trail</li>
+          <li><i class="k-grid"></i>Floor grid 10 cm</li>
         </ul>
       </div>
 
       <div class="deck">
         <div class="group transport">
-          <button id="play" class="icon primary" aria-label="Oynat" title="Oynat ya da duraklat (boşluk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
-          <button id="back" class="icon" aria-label="Bir kare geri" title="Bir kare geri · 1/60 sn (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
-          <button id="fwd" class="icon" aria-label="Bir kare ileri" title="Bir kare ileri · 1/60 sn (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
-          <div class="seg small" id="rate" role="group" aria-label="İzleme hızı">
-            <button data-rate="1" aria-pressed="true" title="Gerçek hız">1×</button>
-            <button data-rate="0.25" aria-pressed="false" title="Ağır çekim: yalnız izleme yavaşlar, ölçüm değişmez">¼×</button>
-            <button data-rate="0.1" aria-pressed="false" title="Ağır çekim: yalnız izleme yavaşlar, ölçüm değişmez">⅒×</button>
+          <button id="play" class="icon primary" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+          <button id="back" class="icon" aria-label="Back one frame" title="Back one frame · 1/60 s (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+          <button id="fwd" class="icon" aria-label="Forward one frame" title="Forward one frame · 1/60 s (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+          <div class="seg small" id="rate" role="group" aria-label="Viewing speed">
+            <button data-rate="1" aria-pressed="true" title="Real time">1×</button>
+            <button data-rate="0.25" aria-pressed="false" title="Slow motion: only viewing slows down, the measurement does not change">¼×</button>
+            <button data-rate="0.1" aria-pressed="false" title="Slow motion: only viewing slows down, the measurement does not change">⅒×</button>
           </div>
         </div>
-        <label class="group scrub"><span class="sr">Çekim zamanı</span><input id="scrub" type="range" min="0" max="12" step="0.001" value="0"><output id="clock" for="scrub"></output></label>
-        <div class="seg" id="clips" role="group" aria-label="Yürüme klibi"></div>
+        <label class="group scrub"><span class="sr">Take time</span><input id="scrub" type="range" min="0" max="12" step="0.001" value="0"><output id="clock" for="scrub"></output></label>
+        <div class="seg" id="clips" role="group" aria-label="Walk clip"></div>
         <div class="group speed">
-          <label class="eyebrow" for="speed">Hız</label>
-          <span class="slide"><input id="speed" type="range" min="0.65" max="2" step="0.01" value="1.28" disabled><i id="native" title="Klibin kaydedildiği ortalama yürüyüş hızı" hidden></i></span>
+          <label class="eyebrow" for="speed">Speed</label>
+          <span class="slide"><input id="speed" type="range" min="0.65" max="2" step="0.01" value="1.28" disabled><i id="native" title="The average walking speed the clip was recorded at" hidden></i></span>
           <output id="speedValue" for="speed"></output>
-          <span class="stops" id="stops" role="group" aria-label="Hazır hızlar"></span>
+          <span class="stops" id="stops" role="group" aria-label="Preset speeds"></span>
         </div>
         <div class="group">
-          <span class="eyebrow" id="tempoLabel" title="Klibin temposunun kaydedilen tempodan en çok ne kadar sapabileceği. Bir sanat yönetimi kararıdır">Tempo payı</span>
+          <span class="eyebrow" id="tempoLabel" title="How far the clip’s tempo may stray from the recorded tempo. An art-direction decision">Tempo allowance</span>
           <div class="seg small" id="tempo" role="group" aria-labelledby="tempoLabel">
-            <button data-profile="locked" aria-pressed="false">±%2</button>
-            <button data-profile="standard" aria-pressed="true">±%20</button>
-            <button data-profile="wide" aria-pressed="false">±%35</button>
+            <button data-profile="locked" aria-pressed="false">±2%</button>
+            <button data-profile="standard" aria-pressed="true">±20%</button>
+            <button data-profile="wide" aria-pressed="false">±35%</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sheet" id="sonuclar" aria-labelledby="resultsTitle">
+    <section class="sheet" id="requests" aria-labelledby="resultsTitle">
       <header>
-        <p class="eyebrow">Ölçüm</p>
-        <h2 id="resultsTitle">360 istek, dört yöntem</h2>
-        <p>Üç klip × 40 araç hızı × 3 tempo payı. Her kare tek bir isteğin sonucudur ve yöntemin kendi beyanından değil, döndürdüğü hareketin taban işaretlerinden ölçülür. Bir kareye tıklayın: yukarıdaki sahne o isteğe geçer.</p>
+        <p class="eyebrow">Measurement</p>
+        <h2 id="resultsTitle">360 requests, four methods</h2>
+        <p>Three clips × 40 cart speeds × 3 tempo allowances. Each cell is the result of one request, measured from the sole markers of the motion the method returned, not from the method’s own report. Click a cell: the scene above switches to that request.</p>
       </header>
-      <div id="results"><p class="pending" role="status">Sonuçlar yükleniyor…</p></div>
+      <div id="results"><p class="pending" role="status">Loading results…</p></div>
     </section>
 
-    <section class="sheet split" id="manken" aria-labelledby="rigTitle">
+    <section class="sheet split" id="mannequin" aria-labelledby="rigTitle">
       <header>
-        <p class="eyebrow">Kıyaslamadan ayrı</p>
-        <h2 id="rigTitle">Manken ve el</h2>
-        <p>GAUGE bu deney için yapılmış özgün bir test mankenidir. Burada puan yok: yalnızca yüzeyin altındaki gerçek iskelet ve parmak eklemlerinin bir kavrama hareketinde nasıl büküldüğü. Parmaklar bir nesneye kendiliğinden uymaz; bu bir eklem denetimidir.</p>
+        <p class="eyebrow">Separate from the benchmark</p>
+        <h2 id="rigTitle">Mannequin and hand</h2>
+        <p>GAUGE is an original test mannequin made for this study. There is no score here: only the real skeleton under the surface and how the finger joints bend in a grip. The fingers do not conform to an object on their own; this is a joint check.</p>
         <dl id="rigFacts"></dl>
         <div class="controls">
-          <div class="row"><span class="eyebrow">Bakış</span>
-            <div class="seg" id="rigView" role="group" aria-label="Bakış">
-              <button data-look="hand" aria-pressed="true">Sol el</button>
-              <button data-look="body" aria-pressed="false">Tüm beden</button>
+          <div class="row"><span class="eyebrow">View</span>
+            <div class="seg" id="rigView" role="group" aria-label="View">
+              <button data-look="hand" aria-pressed="true">Left hand</button>
+              <button data-look="body" aria-pressed="false">Whole body</button>
             </div>
           </div>
-          <div class="row"><span class="eyebrow">Katman</span>
-            <div class="seg" id="rigLayer" role="group" aria-label="Katman">
-              <button data-layer="skin" aria-pressed="false">Yüzey</button>
-              <button data-layer="both" aria-pressed="true">Yüzey + iskelet</button>
-              <button data-layer="bones" aria-pressed="false">İskelet</button>
+          <div class="row"><span class="eyebrow">Layer</span>
+            <div class="seg" id="rigLayer" role="group" aria-label="Layer">
+              <button data-layer="skin" aria-pressed="false">Surface</button>
+              <button data-layer="both" aria-pressed="true">Surface + skeleton</button>
+              <button data-layer="bones" aria-pressed="false">Skeleton</button>
             </div>
           </div>
-          <div class="row"><button id="gripPlay" class="icon" aria-label="Kavramayı oynat" title="Oynat ya da duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
-            <label class="scrub"><span class="sr">Kavrama evresi</span><input id="grip" type="range" min="0" max="1" step="0.001" value="0"><output id="gripValue" for="grip"></output></label>
+          <div class="row"><button id="gripPlay" class="icon" aria-label="Play the grip" title="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+            <label class="scrub"><span class="sr">Grip phase</span><input id="grip" type="range" min="0" max="1" step="0.001" value="0"><output id="gripValue" for="grip"></output></label>
           </div>
         </div>
-        <p class="files"><a href="../../characters/gauge/gauge.blend" download>Blender dosyası <small>gauge.blend</small></a><a href="./gauge.glb" download>Oyun modeli <small>gauge.glb</small></a></p>
+        <p class="files"><a href="../../characters/gauge/gauge.blend" download>Blender file <small>gauge.blend</small></a><a href="./gauge.glb" download>Game model <small>gauge.glb</small></a></p>
       </header>
       <div class="bench">
-        <canvas id="rig" tabindex="0" aria-label="GAUGE mankeninin iskeleti ve kavrayan sol eli. Çevirmek için sürükleyin."></canvas>
-        <p id="rigStatus" role="status">Manken yükleniyor…</p>
+        <canvas id="rig" tabindex="0" aria-label="The skeleton of the GAUGE mannequin and its gripping left hand. Drag to turn."></canvas>
+        <p id="rigStatus" role="status">Loading the mannequin…</p>
       </div>
     </section>
 
-    <section class="sheet" id="oku" aria-labelledby="readTitle">
+    <section class="sheet" id="reading" aria-labelledby="readTitle">
       <header>
-        <p class="eyebrow">Kapsam</p>
-        <h2 id="readTitle">Nasıl okunur</h2>
+        <p class="eyebrow">Scope</p>
+        <h2 id="readTitle">How to read it</h2>
       </header>
       <div class="columns">
         <article>
-          <h3>Aynı olan</h3>
-          <p>Tek bir sahne vardır: aynı zemin, aynı araç, aynı ışıklar. İki manken aynı noktada durur ve aynı kamera sahneyi iki kez çizer. Araç ve kamera yalnızca oyun hızıyla ilerler; hiçbir yöntem oyun saatine ya da araca dokunamaz. Yeni bir istek çekimi baştan başlatır.</p>
+          <h3>What is the same</h3>
+          <p>There is one scene: the same floor, the same cart, the same lights. The two mannequins stand at the same spot and the same camera draws the scene twice. The cart and the camera travel at the game speed only; no method can touch the game clock or the cart. A new request restarts the take.</p>
         </article>
         <article>
-          <h3>Ölçülen</h3>
-          <p>Her basışta önce topuk, sonra ön ayak kilitlenir. Dört temas bölümünün her birinde taban noktasının <b>ileri yöndeki</b> en uzak iki konumu arasındaki fark ölçülür ve en kötüsü gösterilir. 10 mm’yi aşan istek kalır. <b>Kayıtlı karelerde ölçülür; ara kareler dahil değil.</b> Zemindeki iz ve iğneler gerçek ölçektedir; hiçbir şey büyütülmez.</p>
+          <h3>What is measured</h3>
+          <p>In each stance the heel is locked first, then the forefoot. In each of the four contact segments the difference between the sole point’s two farthest positions <b>in the forward direction</b> is measured, and the worst one is shown. A request over 10 mm fails. <b>Measured at the recorded frames; in-between frames are not included.</b> The trail and pins on the floor are at true scale; nothing is exaggerated.</p>
         </article>
         <article>
-          <h3>İddia edilmeyen</h3>
-          <p>Ölçüm tek eksenlidir: yana ve yukarı kayma, kuvvet, denge, dönüş ve hız geçişi kapsam dışıdır. Yürüyüş bu deney için üretildi; her oyun klibi için genelleme değildir. A ve B aynı modelin iki bağımsız oturumudur: bir çift deneme, geliştirici verimi ölçümü değil. Reddedilen bir isteğin görüntüsü tanılamadır, çözüm değildir.</p>
+          <h3>What is not claimed</h3>
+          <p>The measurement has one axis: sideways and vertical slip, force, balance, turning and speed transitions are out of scope. The walk was generated for this study; it does not generalize to every game clip. A and B are two independent sessions of the same model: one pair of attempts, not a measure of developer productivity. The picture of a refused request is a diagnostic, not a solution.</p>
         </article>
       </div>
-      <ul class="shelf" aria-label="Dosyalar">
-        <li><a href="./README.md"><b>README.md</b><span>Yöntem, protokol ve kendi oyununa alma</span></a></li>
-        <li><a href="../../exports/motion-stride-0.1.0.tgz" download><b>motion-stride-0.1.0.tgz</b><span>Kurulabilir paket, MIT</span></a></li>
-        <li><a href="./gauge.glb" download><b>gauge.glb</b><span>Oyun modeli ve dört klip</span></a></li>
-        <li><a href="../../characters/gauge/gauge.blend" download><b>gauge.blend</b><span>Düzenlenebilir Blender dosyası</span></a></li>
-        <li><a href="./results.json"><b>results.json</b><span>Bütün satırlar ve özetler</span></a></li>
-        <li><a href="../10-stride/"><b>Deney 10</b><span>Adım sözleşmesi: yöntemin dayandığı çalışma</span></a></li>
+      <ul class="shelf" aria-label="Files">
+        <li><a href="./README.md"><b>README.md</b><span>Method, protocol and bringing it into your own game</span></a></li>
+        <li><a href="../../exports/motion-stride-0.1.0.tgz" download><b>motion-stride-0.1.0.tgz</b><span>Installable package, MIT</span></a></li>
+        <li><a href="./gauge.glb" download><b>gauge.glb</b><span>Game model and four clips</span></a></li>
+        <li><a href="../../characters/gauge/gauge.blend" download><b>gauge.blend</b><span>Editable Blender file</span></a></li>
+        <li><a href="./results.json"><b>results.json</b><span>All rows and digests</span></a></li>
+        <li><a href="../10-stride/"><b>Study 10</b><span>Stride contract: the work the method rests on</span></a></li>
       </ul>
     </section>
   </main>
-  <noscript><p class="plain">Karşılaştırma için JavaScript gerekir.</p></noscript>
+  <noscript><p class="plain">The comparison needs JavaScript.</p></noscript>
 </body>
 </html>

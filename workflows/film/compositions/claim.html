@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #claim-label {
+      position: absolute;
+      left: 900px;
+      top: 190px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #4b5156;
+    }
+    #claim-from {
+      position: absolute;
+      left: 900px;
+      top: 250px;
+      font-weight: 700;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      color: #d1320f;
+      white-space: nowrap;
+    }
+    #claim-to {
+      position: absolute;
+      left: 900px;
+      top: 366px;
+      font-weight: 800;
+      font-size: 184px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #claim-from span,
+    #claim-to span {
+      display: inline-block;
+    }
+    #claim-same {
+      position: absolute;
+      left: 904px;
+      top: 580px;
+      font-weight: 500;
+      font-size: 44px;
+      line-height: 1.2;
+      color: #4b5156;
+    }
+  </style>
+  <div id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <p id="claim-label" class="clip" data-start="0.7" data-duration="3.05" data-track-index="0"><span id="claim-label-in">Left sole slide, one step</span></p>
+    <p id="claim-from" class="clip" data-start="0.7" data-duration="3.05" data-track-index="1">
+      <span class="claim-w">from</span> <span class="claim-w" data-mm="01 Raw.left">240.40</span> <span class="claim-w">mm</span>
+    </p>
+    <p id="claim-to" class="clip" data-start="0.95" data-duration="2.8" data-track-index="2">
+      <span class="claim-v">to</span> <span class="claim-v" data-mm="03 Left foot report.left">3.65</span> <span class="claim-v">mm</span>
+    </p>
+    <p id="claim-same" class="clip" data-start="1.25" data-duration="2.5" data-track-index="3">
+      <span id="claim-same-in" style="display: block">Same rig, same 0.62 m of travel, same clock</span>
+    </p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Word by word, blurred to sharp, no travel.
+      tl.fromTo("#claim-label-in", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0.7);
+      tl.fromTo(".claim-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.067 }, 0.7);
+      tl.fromTo(".claim-v", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.067 }, 0.95);
+      tl.fromTo("#claim-same-in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.25);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["claim"] = tl;
+    })();
+  </script>
+</template>

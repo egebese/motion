@@ -142,6 +142,38 @@ namespace MotionGround.Demo
             text.text = name;
         }
 
+        // A small studio for the glossy finishes to mirror: dark floor, cool
+        // sky, a softbox beside the key light, a strip behind the actors and
+        // a tall window ahead of them that streaks the visor.
+        static Cubemap Studio(Vector3 key, Vector3 strip)
+        {
+            const int size = 32;
+            var cube = new Cubemap(size,TextureFormat.RGB24,true) { name = "Studio" };
+            var pixels = new Color[size*size];
+            Color floor = new Color32(36,50,68,255), sky = new Color32(128,158,190,255);
+            Color box = new Color32(255,246,232,255), rim = new Color32(150,205,235,255);
+            for (int face = 0; face < 6; ++face)
+            {
+                for (int row = 0; row < size; ++row)
+                    for (int col = 0; col < size; ++col)
+                    {
+                        float u = (col+.5f)*2/size - 1, v = (row+.5f)*2/size - 1;
+                        Vector3 d = (face switch { 0 => new Vector3(1,-v,-u), 1 => new Vector3(-1,-v,u), 2 => new Vector3(u,1,v),
+                                                   3 => new Vector3(u,-1,-v), 4 => new Vector3(u,-v,1), _ => new Vector3(-u,-v,-1) }).normalized;
+                        Color c = Color.Lerp(floor,sky,Ease(-.08f,.6f,d.y));
+                        float azimuth = Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg, elevation = Mathf.Asin(d.y)*Mathf.Rad2Deg;
+                        float window = (1 - Ease(5,11,Mathf.Abs(azimuth-30))) * Ease(0,8,elevation) * (1 - Ease(38,50,elevation));
+                        c = Color.Lerp(c,box,.85f*window);
+                        c = Color.Lerp(c,rim,Ease(.9f,.97f,Vector3.Dot(d,strip)));
+                        pixels[row*size+col] = Color.Lerp(c,box,Ease(.78f,.9f,Vector3.Dot(d,key)));
+                    }
+                cube.SetPixels(pixels,(CubemapFace)face);
+            }
+            cube.Apply(true);
+            AssetDatabase.CreateAsset(cube,Folder + "Studio.cubemap");
+            return cube;
+        }
+
         static void Stage(Take take)
         {
             var deck = Node(null,"Fixed ground | 10 cm divisions");
@@ -158,8 +190,8 @@ namespace MotionGround.Demo
             Part(deck,"Ground",cube,floor,new(0,-.06f,0)).localScale = new(40,.10f,40);
             // Positions are world-fixed. The track motif repeats after one
             // whole stride, so the camera and both walkers can wrap together.
-            var small = new List<CombineInstance>();
-            var major = new List<CombineInstance>();
+            var small = new List<Vector3>();
+            var major = new List<Vector3>();
             var travel = Node(null,"Tracking camera");
             var carriage = Node(travel,"Dolly");
             for (int lane = 0; lane < 2; ++lane)
@@ -171,19 +203,26 @@ namespace MotionGround.Demo
                     bool longTick = tick%3 == 0;
                     for (int side = -1; side <= 1; side += 2)
                     {
-                        float length = longTick ? .414f : .116f;
-                        var center = offset + new Vector3(side*(.42f - length*.5f),.0007f,tick*.1f);
-                        var scale = new Vector3(length,.001f,longTick ? .009f : .006f);
-                        (longTick ? major : small).Add(new CombineInstance { mesh = cube,
-                            transform = Matrix4x4.TRS(center,Quaternion.identity,scale) });
+                        float length = longTick ? .414f : .116f, half = longTick ? .0045f : .003f;
+                        var center = offset + new Vector3(side*(.42f - length*.5f),.0012f,tick*.1f);
+                        var marks = longTick ? major : small;
+                        marks.Add(center + new Vector3(-length/2,0,-half));
+                        marks.Add(center + new Vector3(-length/2,0,half));
+                        marks.Add(center + new Vector3(length/2,0,half));
+                        marks.Add(center + new Vector3(length/2,0,-half));
                     }
                 }
                 Label(carriage,offset + Vector3.up*2.01f,lane == 0 ? "RAW" : "MOTION GROUND",lane == 0 ? "FFAD75" : "8AE8D5");
             }
-            void Marks(string name, List<CombineInstance> parts, Material ink)
+            // One painted quad per division.
+            void Marks(string name, List<Vector3> corners, Material ink)
             {
                 var ticks = new Mesh { name = name };
-                ticks.CombineMeshes(parts.ToArray());
+                var index = new int[corners.Count/4*6];
+                for (int q = 0; q < corners.Count/4; ++q)
+                    for (int k = 0; k < 6; ++k) index[q*6+k] = q*4 + "012023"[k] - '0';
+                ticks.SetVertices(corners);
+                ticks.SetTriangles(index,0);
                 AssetDatabase.CreateAsset(ticks, Folder + name + ".asset");
                 Part(deck,name,ticks,ink).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
             }
@@ -203,9 +242,14 @@ namespace MotionGround.Demo
                 AnimationCurve.Linear(0,0,(float)(take.frames-1)/take.fps,Travel));
             Play(travel,SaveLoop(follow));
             RenderSettings.skybox = null;
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color32(123,136,155,255);
-            RenderSettings.reflectionIntensity = 0;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            // Upward faces keep the floor's flat level; sides and undersides fall off.
+            RenderSettings.ambientSkyColor = new Color32(123,136,155,255);
+            RenderSettings.ambientEquatorColor = new Color32(98,108,126,255);
+            RenderSettings.ambientGroundColor = new Color32(58,62,72,255);
+            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
+            RenderSettings.customReflectionTexture = Studio(new Vector3(3,6,4).normalized,new Vector3(-2,3,-5).normalized);
+            RenderSettings.reflectionIntensity = 1;
             void Lamp(string name, Vector3 at, Color color, float power, bool shadows)
             {
                 var light = Node(null,name,at).gameObject.AddComponent<Light>();
@@ -217,6 +261,8 @@ namespace MotionGround.Demo
             }
             Lamp("Key",new(3,6,4),new Color32(255,239,221,255),.9f,true);
             Lamp("Edge",new(-2,3,-5),new Color32(180,218,255,255),.68f,false);
+            // Low kicker from behind the camera side keeps dark gear off the backdrop.
+            Lamp("Rim",new(5,1.4f,-4.5f),new Color32(170,214,255,255),.5f,false);
         }
 
         public static void Build()

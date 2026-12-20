@@ -1,0 +1,8 @@
+{
+  "PROTOCOL.md": "5e66bc3a90bdb7f332e2a277e597e632f52c74ba2f7e4dd596b6b9f3766c2c2b",
+  "bench.mjs": "ac55a53dc2fa84cf2e48a2a40fc2a43d12577f11fd5caedd814735eabb403918",
+  "motion.mjs": "5d3ed61cbd9ce76d0ed54eea097efa2dccce43ef38399da727a1a5857c7da698",
+  "metrics.mjs": "143f89a3fa30126e9a5c3d609a39f3d0b930cdccfcca71737c6d8fbfd452b9ca",
+  "evaluate.mjs": "ac553e8b416c00a43b1e1346788c3335843173bf022b818a9941c5cbac68943d",
+  "../../benchmarks/field-score.mjs": "3cf1eb5c90034e27c65cca71fe07502b886036337ed71b362974e3883ae54c82"
+}

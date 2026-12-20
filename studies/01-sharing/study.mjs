@@ -2,9 +2,9 @@ import {solve} from './solver.mjs';
 
 export const defaults = {stride: 0.56, rise: 0.12, height: 0.90, reference: 'chord', sourceRate: 0.18};
 export const rigs = [
-  {name: 'Kısa', thigh: 0.36, shin: 0.44, kneeMin: 8, kneeMax: 125, rate: 0.36},
-  {name: 'Orta', thigh: 0.48, shin: 0.46, kneeMin: 8, kneeMax: 105, rate: 0.32},
-  {name: 'Uzun', thigh: 0.58, shin: 0.50, kneeMin: 8, kneeMax: 78, rate: 0.28},
+  {name: 'Short', thigh: 0.36, shin: 0.44, kneeMin: 8, kneeMax: 125, rate: 0.36},
+  {name: 'Medium', thigh: 0.48, shin: 0.46, kneeMin: 8, kneeMax: 105, rate: 0.32},
+  {name: 'Tall', thigh: 0.58, shin: 0.50, kneeMin: 8, kneeMax: 78, rate: 0.28},
 ];
 const fps = 60, frames = 2 * fps + 1;
 const phase = Array.from({length: frames}, (_, t) => 0.5 - 0.32 * Math.cos(Math.PI * t / fps));

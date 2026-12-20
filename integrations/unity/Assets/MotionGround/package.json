@@ -1,0 +1,34 @@
+{
+  "name": "com.motion.ground",
+  "version": "0.3.0-rc.8",
+  "displayName": "Motion Ground",
+  "description": "Offline contact detection and repair for Generic animation hierarchies. Requires a separate Motion Ground native library (ABI 1).",
+  "unity": "6000.3",
+  "author": { "name": "Motion contributors" },
+  "license": "MIT",
+  "keywords": ["animation", "inverse-kinematics", "foot-sliding"],
+  "dependencies": {
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "files": [
+    "package.json.meta",
+    "LICENSE.md.meta",
+    "README.md.meta",
+    "MotionGround.Runtime.asmdef",
+    "MotionGround.Runtime.asmdef.meta",
+    "GroundRig.cs",
+    "GroundRig.cs.meta",
+    "GroundSolver.cs",
+    "GroundSolver.cs.meta",
+    "Editor.meta",
+    "Editor/MotionGround.Editor.asmdef",
+    "Editor/MotionGround.Editor.asmdef.meta",
+    "Editor/GroundBatch.cs",
+    "Editor/GroundBatch.cs.meta",
+    "Editor/GroundCheck.cs",
+    "Editor/GroundCheck.cs.meta",
+    "Editor/GroundClip.cs",
+    "Editor/GroundClip.cs.meta"
+  ]
+}

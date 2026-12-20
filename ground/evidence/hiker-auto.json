@@ -1,0 +1,254 @@
+{
+  "schema": "motion-ground/1",
+  "command": "fix",
+  "inputSha256": "b9501891adfc528f7c5d33271a71b4cdb183371b30353892eb239ceb0e3d33fd",
+  "units": {
+    "time": "s",
+    "speed": "m/s",
+    "position": "m",
+    "acceleration": "m/s²",
+    "displacement": "mm",
+    "angle": "deg"
+  },
+  "clips": [
+    {
+      "name": "walk",
+      "duration": 1.0333333015441895,
+      "status": "repaired",
+      "source": "automatic",
+      "detection": {
+        "chains": [
+          [
+            "thigh_L",
+            "calf_L",
+            "foot_L"
+          ],
+          [
+            "thigh_R",
+            "calf_R",
+            "foot_R"
+          ],
+          [
+            "upperarm_L",
+            "forearm_L",
+            "hand_L"
+          ],
+          [
+            "upperarm_R",
+            "forearm_R",
+            "hand_R"
+          ]
+        ],
+        "frames": 249,
+        "looped": true,
+        "travel": "provided",
+        "spans": [
+          {
+            "chain": 0,
+            "first": 16,
+            "last": 152
+          },
+          {
+            "chain": 1,
+            "first": 0,
+            "last": 32
+          },
+          {
+            "chain": 1,
+            "first": 136,
+            "last": 248
+          }
+        ],
+        "method": "plant",
+        "refusal": null,
+        "recovered": [
+          "left"
+        ]
+      },
+      "stride": [
+        0,
+        0,
+        0.6199999809265136
+      ],
+      "issues": [
+        {
+          "side": "left",
+          "start": 0.06666666461575416,
+          "end": 0.6333333138496645,
+          "slideMm": 388.92479985278777,
+          "penetrationMm": 9.851918365217434,
+          "first": 16,
+          "last": 152
+        },
+        {
+          "side": "right",
+          "start": 0.5666666492339103,
+          "end": 1.1666666307756979,
+          "slideMm": 365.4839347714836,
+          "penetrationMm": 16.630209497075686,
+          "first": 136,
+          "last": 280
+        }
+      ],
+      "reasons": [],
+      "before": {
+        "contacts": [
+          {
+            "side": "left",
+            "start": 0.06666666461575416,
+            "end": 0.6333333138496645,
+            "probe": {
+              "landmark": "toe_L",
+              "type": "skin",
+              "mesh": 0,
+              "vertex": 4926
+            },
+            "slideMm": 388.92479985278777,
+            "penetrationMm": 9.851918365217434
+          },
+          {
+            "side": "right",
+            "start": 0.5666666492339103,
+            "end": 1.1666666307756979,
+            "probe": {
+              "landmark": "toe_R",
+              "type": "skin",
+              "mesh": 0,
+              "vertex": 5830
+            },
+            "slideMm": 365.4839347714836,
+            "penetrationMm": 16.630209497075686
+          }
+        ],
+        "peakSlideMm": 388.92479985278777,
+        "penetrationMm": 16.630209497075686,
+        "sole": {
+          "peakAccel": 118.05633848410763,
+          "rmsAccel": 26.78621990424924,
+          "peakStepMm": 54.02116641617904,
+          "seamMm": 0.000023841857821338408,
+          "seamVelocityMps": 1.2675526590692847
+        },
+        "sampleHz": 60.000001845821316,
+        "pelvis": {
+          "peakAccel": 8.700726342630224,
+          "rmsAccel": 3.3477175220585322,
+          "peakStepMm": 11.0018648743197,
+          "seamMm": 0.00002384185793236071,
+          "seamVelocityMps": 0.22359890744563815
+        },
+        "ankle": {
+          "peakAccel": 95.03571968366136,
+          "rmsAccel": 21.333617470431975,
+          "peakStepMm": 53.31035594451782,
+          "seamMm": 0.00002384185793236071,
+          "seamVelocityMps": 0.941916849715238
+        },
+        "knee": {
+          "peakAccel": 105.39681962415506,
+          "rmsAccel": 26.235297519305764,
+          "peakStepMm": 39.24417081432334,
+          "seamMm": 0.00002384185793236071,
+          "seamVelocityMps": 0.29245725472036194
+        },
+        "seamMm": 0.00002384185793236071,
+        "netTravel": [
+          0,
+          0,
+          0.6200000047683716
+        ],
+        "peakPelvisEditMm": 0,
+        "verticalEditMm": 0,
+        "reversedFrames": 0,
+        "pelvisEditAccel": 0,
+        "peakPoseEditDeg": 0,
+        "rmsPoseEditDeg": 0
+      },
+      "after": {
+        "contacts": [
+          {
+            "side": "left",
+            "start": 0.06666666461575416,
+            "end": 0.6333333138496645,
+            "probe": {
+              "landmark": "toe_L",
+              "type": "skin",
+              "mesh": 0,
+              "vertex": 4926
+            },
+            "slideMm": 0.0054082562856839,
+            "penetrationMm": 9.815458827002207
+          },
+          {
+            "side": "right",
+            "start": 0.5666666492339103,
+            "end": 1.1666666307756979,
+            "probe": {
+              "landmark": "toe_R",
+              "type": "skin",
+              "mesh": 0,
+              "vertex": 5830
+            },
+            "slideMm": 0.0001187645801918998,
+            "penetrationMm": 16.610431978050727
+          }
+        ],
+        "peakSlideMm": 0.0054082562856839,
+        "penetrationMm": 16.610431978050727,
+        "sole": {
+          "peakAccel": 96.9759461105859,
+          "rmsAccel": 23.53381554957683,
+          "peakStepMm": 39.53243977232699,
+          "seamMm": 0.00008268941620754242,
+          "seamVelocityMps": 0.24020746238292762
+        },
+        "sampleHz": 60.000001845821316,
+        "pelvis": {
+          "peakAccel": 8.700726342630224,
+          "rmsAccel": 3.3477175220585322,
+          "peakStepMm": 11.0018648743197,
+          "seamMm": 0.00002384185793236071,
+          "seamVelocityMps": 0.22359890744563815
+        },
+        "ankle": {
+          "peakAccel": 72.8428939301067,
+          "rmsAccel": 19.18513569927774,
+          "peakStepMm": 38.26572640101317,
+          "seamMm": 0.00007337295172755156,
+          "seamVelocityMps": 0.5087745447947614
+        },
+        "knee": {
+          "peakAccel": 75.92651051767014,
+          "rmsAccel": 18.423886620541218,
+          "peakStepMm": 25.557739286982386,
+          "seamMm": 0.00004381716753489583,
+          "seamVelocityMps": 0.7750187646317566
+        },
+        "seamMm": 0.00007337295172755156,
+        "netTravel": [
+          0,
+          0,
+          0.6200000047683716
+        ],
+        "peakPelvisEditMm": 0,
+        "verticalEditMm": 0,
+        "reversedFrames": 0,
+        "pelvisEditAccel": 0,
+        "peakPoseEditDeg": 44.64066178954425,
+        "rmsPoseEditDeg": 15.794054926528949
+      },
+      "attempts": [
+        {
+          "strategy": "standard-skin",
+          "peakSlideMm": 0.0054082562856839,
+          "reasons": []
+        }
+      ],
+      "index": 2
+    }
+  ],
+  "outputSha256": "f7226026e792c1d0925af010270514a1ea0b44164b2f00462c4dab3e74e3f77f",
+  "edited": [
+    2
+  ]
+}

@@ -3,10 +3,13 @@
 // in this tab and nothing leaves it. No number shown here is a score: a
 // stranger's file has no labels, so the page reports what was decided, which
 // method the library used or that it stepped aside, and what the solver says
-// about its own targets, and leaves the judgement to the two figures.
+// about its own targets, and leaves the judgement to the two figures. Only a
+// built-in example whose clip is known is measured, on its skin, in each run.
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {autoRepair} from '../../ground/clip.mjs';
+import {doctor} from '../../ground/doctor.mjs';
 import {measurePair} from '../../research/ground-force/replay.mjs';
+import {measureWalk} from './people.mjs';
 import {createPair, viewNames} from './pair.mjs';
 import {readGlb, writeGlb} from './glb.mjs';
 import {mm, count, escape} from './format.mjs';
@@ -20,7 +23,10 @@ const FRAME = 1 / 60, HZ = 240, MOST = 8191, SLOWEST = 30;
 // `source` is the speed a game walk was made for, before its path was edited.
 // `game` names such a walk to the replay that measures it on its skin; those
 // rigs are small under bulky shells, so the camera frames their surface too.
+// `walk` names the one clip of a built-in person whose soles are measured.
 const examples = {
+  hiker: {url: new URL('./people/hiker.glb', import.meta.url), name: 'hiker.glb', origin: 'Hiker, in hiking boots', clip: 'walk', options: {loop: 'yes', travel: 'speed', method: 'doctor'}, speed: 1, walk: 'walk'},
+  casual: {url: new URL('./people/casual.glb', import.meta.url), name: 'casual.glb', origin: 'Casual Walker, in white trainers', clip: 'walk', options: {loop: 'yes', travel: 'speed', method: 'doctor'}, speed: 1, walk: 'walk'},
   caution: {url: new URL('../11-escort/gauge.glb', import.meta.url), name: 'gauge.glb', origin: 'the lab’s mannequin', clip: 'Caution', options: {loop: 'yes', travel: 'speed'}, speed: .68},
   astronaut: {url: new URL('../../research/ground-force/travel.glb', import.meta.url), name: 'travel.glb', origin: 'Astronaut, a walk made for 1.2 m/s', clip: 'Accelerate', source: 1.2, game: 'astronaut'},
   knight: {url: new URL('../../research/ground-force/travel-knight.glb', import.meta.url), name: 'travel-knight.glb', origin: 'Knight, a walk made for 1.0 m/s', clip: 'Accelerate', source: 1, game: 'knight'},
@@ -29,11 +35,16 @@ const examples = {
 // The two measures of a game walk, each a mean in mm. They pull apart: locking
 // the feet lowers the first, keeping the walk's own movement lowers the second.
 const measures = [['slide', 'Sole slide'], ['recovery', '<i>Original-</i>motion error']];
-// The four ways to ask, as options of autoRepair. The last two take no travel
-// hint: one reads the path change from the poses, the other from the clip's
-// own moving parent and the one speed given here.
+// The ways to ask. Four are options of autoRepair; the last two of those take
+// no travel hint: one reads the path change from the poses, the other from the
+// clip's own moving parent and the one speed given here. Doctor is the
+// library's own second opinion on Auto: it may recover a support the speed
+// test dropped, measures its result on the skin and hands back the clip
+// unchanged when a check fails. Auto stays the plain call, so the two can be
+// told apart on the same clip.
 const methods = {
   auto: {label: 'Auto', ask: () => ({})},
+  doctor: {label: 'Doctor', ask: () => ({})},
   lock: {label: 'Lock feet', ask: () => ({preserveRoll: false})},
   preserve: {label: 'Preserve motion', ask: () => ({preserveRoll: true})},
   source: {label: 'Original speed', ask() {
@@ -52,8 +63,37 @@ const kinds = {
   motion: {name: 'Motion preserved', tag: 'slide kept', short: 'kept'},
   bypass: {name: 'Not repaired', tag: 'stepped aside', short: 'aside'},
   refused: {name: 'Not repaired', tag: 'refused', short: 'refused'},
+  // The doctor's two ways of changing nothing: its own checks vetoed the result, or there was nothing to repair.
+  vetoed: {name: 'Not repaired', tag: 'vetoed by its checks', short: 'vetoed'},
+  steady: {name: 'Left as it is', tag: 'within tolerance', short: 'as is'},
 };
 const kindOf = detection => detection.method === 'bypass' ? 'bypass' : detection.method === 'plant' ? 'pins' : 'motion';
+/** A run of this kind handed the clip back as it was: the right half plays the raw clip and there is nothing to keep. */
+const untouched = kind => kind === 'bypass' || kind === 'vetoed' || kind === 'steady';
+// The doctor's reasons, in the page's words. A reason on one foot is said of that foot.
+const vetoes = {
+  'residual-slide': 'sole would still slide 10 mm or more',
+  'contact-regression': 'sole would slide more than it did',
+  'increased-penetration': 'sole would sink more than 3 mm deeper into the floor',
+  'insufficient-improvement': 'The worst slide would fall by less than a tenth',
+  'cycle-discontinuity': 'The loop would no longer close on itself',
+  'trajectory-change': 'The travel per lap would change',
+  'pelvis-disruption': 'The pelvis would be moved too far, or backwards against its travel',
+  'pelvis-acceleration': 'The pelvis would jolt',
+  'knee-acceleration': 'A knee would snap',
+  'ankle-acceleration': 'An ankle would snap',
+  'style-change': 'The pose would be turned too far from the original',
+  'no-foot-support': 'No planted foot was found to check',
+  'already-within-tolerance': 'Every support already slides less than 10 mm',
+  'ambiguous-stride': 'The two feet disagree about the stride',
+  'no-support': 'No planted foot or hand was found',
+  airborne: 'The clip was given as airborne',
+};
+function reasonText(code) {
+  const [, side, rest] = /^(left|right)-(.+)$/.exec(code) ?? [];
+  const text = vetoes[side ? rest : code];
+  return text ? (side ? `The ${side} ${text}` : text) : `The doctor gave “${code}”`;
+}
 const refusals = {
   'insufficient-walk-evidence': 'Keeping the walk’s own movement without a hint needs a clip that does not loop, a forefoot joint on both feet and enough clean supports per foot to read the path change from, and this clip did not give that',
   'ambiguous-stride': 'The clip walks in place and its two feet disagree about the stride, so no travel was assumed and nothing was held. Set a speed on the left',
@@ -73,6 +113,18 @@ let file = null, picked = -1, result = null, info = {run: 1, laps: 1, tall: 0}, 
 // What each method came to on the clip and options last run, shown on its button.
 let tried = {key: '', tags: {}};
 let settle = 2, last = performance.now(), scrubbing = false, seen = true;
+// The picture's box guards a stranger's figure against clipping and leaves a built-in person small in it.
+// Their walk is framed closer in the views of the whole body, by what each view has to spare under the
+// names and figures along its top; `lens` is the factor now on the camera.
+const CLOSER = {body: 1.3, side: 1.15};
+let lens = 1;
+/** Puts the closer framing on or takes it off. `fresh` says the camera was just put back, which undid it. */
+function frame(fresh = false) {
+  const want = result?.close ? CLOSER[state.view] ?? 1 : 1;
+  if (fresh) lens = 1;
+  if (want !== lens) pair.zoom(want / lens);
+  lens = want;
+}
 
 function press(group, key, value) {
   for (const button of group.querySelectorAll(`button[data-${key}]`)) button.setAttribute('aria-pressed', String(button.dataset[key] === String(value)));
@@ -90,18 +142,20 @@ function stageSays(kind, text) {
   $('status').textContent = text;
 }
 // The names on the picture: what a half shows and, for a run, what the library reports it did.
-// A measured half carries its two means under its name, `score` beside the `other` half's.
-function title(side, eyebrow, kind = '', score = null, other = null) {
+// A measured half carries its `figures` under its name: a term, millimetres, and whether that is the lower of the two halves.
+function title(side, eyebrow, kind = '', figures = null) {
   const half = $(side), tally = half.querySelector('.tally');
   half.dataset.kind = kind;
   half.querySelector('.eyebrow').textContent = eyebrow;
   half.querySelector('.name').innerHTML = kind ? `${kinds[kind].name} <small>${kinds[kind].tag}</small>` : side === 'left' ? 'Raw clip' : 'Repaired <small>no labels</small>';
-  tally.hidden = !score;
-  tally.innerHTML = score ? measures.map(([key, term]) => `<div${score[key] <= other[key] + .05 ? ' class="low"' : ''}><dt>${term}</dt><dd>${mm(score[key])} <small>mm</small></dd></div>`).join('') : '';
+  tally.hidden = !figures;
+  tally.innerHTML = figures ? figures.map(([term, value, low]) => `<div${low ? ' class="low"' : ''}><dt>${term}</dt><dd>${mm(value)} <small>mm</small></dd></div>`).join('') : '';
   clearance();
 }
+// The figures of one half beside the other's: the lower of each pair is marked, and two within 0.05 mm both are.
+const rank = (mine, other) => mine.map(([term, value], i) => [term, value, value <= other[i][1] + .05]);
 // The figures are framed clear of what is written along the top of the halves:
-// the names, and on a measured pair the two means under them.
+// the names, and on a measured pair the millimetres under them.
 function clearance() {
   const top = host.getBoundingClientRect().top;
   pair.headroom(Math.max(76, ...['left', 'right'].map(side => $(side).querySelector('.who').getBoundingClientRect().bottom - top + 12)));
@@ -112,10 +166,17 @@ function advise(text = '') {
 }
 // A run that stepped aside left the clip as it was, so there is nothing to keep.
 function shelf() {
-  const note = $('downloadNote');
-  $('download').disabled = !result || result.kind === 'bypass';
+  const note = $('downloadNote'), idle = !!result && untouched(result.kind);
+  $('download').disabled = !result || idle;
   note.classList.remove('bad');
-  note.textContent = result?.kind === 'bypass' ? 'Nothing was repaired in this run, so there is no repaired clip to download.' : usual;
+  note.textContent = idle ? 'Nothing was repaired in this run, so there is no repaired clip to download.' : usual;
+}
+/** The speeds to try are offered for a built-in person's walk only; the one in use is marked. */
+function paces() {
+  const group = $('paces');
+  group.hidden = !file?.walk || state.travel !== 'speed';
+  const now = $('speed').valueAsNumber;
+  for (const button of group.querySelectorAll('button')) button.setAttribute('aria-pressed', String(Math.abs(Number(button.dataset.speed) - now) < .005));
 }
 
 // ── File and clips ─────────────────────────────────────────────────────────
@@ -123,7 +184,7 @@ function shelf() {
 function forget() {
   result = null;
   pair.clear();
-  for (const id of ['found', 'solver', 'facts', 'gist']) $(id).hidden = true;
+  for (const id of ['found', 'solver', 'facts', 'gist', 'walk', 'gate']) $(id).hidden = true;
   $('resultKind').textContent = 'Result';
   $('resultTitle').textContent = 'Nothing repaired yet';
   $('moveText').textContent = 'The facts of the repair appear here: what was found, how the clip travels, and what the solver reports.';
@@ -199,8 +260,8 @@ async function take(files) {
   await open(models[0].name, await models[0].arrayBuffer(), '', all.filter(blob => !model(blob)));
 }
 
-/** Loads one of the built-in `examples` by key and repairs its clip. */
-async function runExample(id = 'caution') {
+/** Loads one of the built-in `examples` by key and repairs its clip. `asked` replaces the starting speed of a person's walk. */
+async function runExample(id = 'caution', asked = 0) {
   const example = examples[id], mine = ++ticket;
   say(`Loading ${escape(example.name)}…`);
   try {
@@ -213,11 +274,13 @@ async function runExample(id = 'caution') {
     return mine === ticket && say(`The example could not load: ${escape(error.message)}`, true);
   }
   // What is known about this clip is set as an option, exactly as a visitor would.
-  pick(file.clips.findIndex(clip => clip.name === example.clip));
   file.game = example.game;
-  if (example.speed) $('speed').value = example.speed.toFixed(2);
+  file.walk = example.walk;
+  if (example.speed) $('speed').value = (example.walk && asked > 0 ? asked : example.speed).toFixed(2);
   if (example.source) $('source').value = example.source.toFixed(2);
   choose(example.options ?? {});
+  // The options are laid out first: a set speed adds a row, and the picked clip is scrolled into what is left of the list.
+  pick(file.clips.findIndex(clip => clip.name === example.clip));
   repair();
 }
 
@@ -238,6 +301,7 @@ function choose(patch) {
   }
   $('against').value = state.against;
   for (const option of $('against').options) option.disabled = option.value === state.method || barred(option.value);
+  paces();
   advise();
 }
 
@@ -263,10 +327,21 @@ function settings(clip, method) {
   return options;
 }
 
-/** One method on one clip: the library's answer, and which of the three `kinds` it is. */
+/**
+ * One method on one clip: the library's answer, and which of the `kinds` it is. The doctor's answer comes with its
+ * `report`; a clip it handed back unchanged is `vetoed` or `steady`, never a repair. A rig it cannot read is an error
+ * here, as it is for the other methods.
+ */
 async function solve(clip, method) {
-  const options = settings(clip, method), made = await autoRepair(file.scene, clip, options);
-  return {method, options, made, kind: kindOf(made.detection)};
+  const options = settings(clip, method);
+  if (method !== 'doctor') {
+    const made = await autoRepair(file.scene, clip, options);
+    return {method, options, made, kind: kindOf(made.detection)};
+  }
+  const {take: made, report} = await doctor(file.scene, clip, {speed: options.speed, looped: options.looped});
+  if (report.detection.method === 'unsupported') throw new Error(report.reasons[0]);
+  const kind = report.status === 'repaired' ? kindOf(made.detection) : made.detection.method === 'bypass' ? 'bypass' : report.status === 'unchanged' ? 'steady' : 'vetoed';
+  return {method, options, made, report, kind};
 }
 
 // Two runs can share the picture when they carry the clip along the same path.
@@ -347,23 +422,34 @@ function account(solution, frames, chains) {
 
 /** Shows `run` on the right, beside the raw clip or the run `beside`. `again` keeps the clock and the camera of the clip already shown. */
 function present(run, beside, clip, name, again) {
-  const {made, options, method, kind} = run, {label} = methods[method];
+  const {made, options, method, kind, report} = run, {label} = methods[method];
   const d = made.detection, hz = Math.round((d.frames - 1) / clip.duration), metres = made.stride.length(), speed = metres / clip.duration;
   // Copies at rest before anything plays: one to write the download from, one to stand beside the result as the raw clip.
   const rest = clone(made.root);
   const left = beside ? {root: beside.made.root, clip: beside.made.clip, spans: beside.made.detection.spans} : {root: clone(made.root), clip: made.rawClip};
   // Only a bundled game walk on its own authored path has a reference to be measured against; no upload does.
   const scores = file.game && options.speed === undefined && !d.looped && d.travel === 'authored' ? measurePair(file.game, file.scene, clip, beside?.made ?? null, made) : null;
+  // A built-in person's walk is measured on the soles, raw against this run, before the picture plays the result.
+  // Another clip, another method on the left or a run that changed nothing has no such before and after.
+  // A run the doctor handed back unchanged is measured too: its two columns are then the same clip, and say so.
+  const walking = file.walk === clip.name, feet = walking && !beside && kind !== 'bypass' ? measureWalk(file.scene, clip, made) : null;
+  const recovered = report?.detection.recovered ?? [], whyNot = report ? report.reasons.map(reasonText) : [];
+  const tallies = scores ? ['left', 'right'].map(half => measures.map(([key, term]) => [term, scores[half][key]]))
+    : feet ? ['rawMm', 'fixedMm'].map(key => feet.map(foot => [`${foot.side} sole<i> drift</i>`, foot[key]])) : null;
   // A rig outside the standard chain is answered by the library's adapter for non-standard legs. Every chain it
   // reports is a leg, whatever their number, and a leg of one rigid bone is reported as that bone alone.
   const shaped = d.adapter === 'surface', legs = shaped ? d.chains.length : 2, arms = d.chains.length - legs;
-  info = pair.load({figures: [left, {root: made.root, clip: made.clip}], chains: d.chains, legs, spans: d.spans, frames: d.frames, duration: clip.duration, looped: d.looped, stride: made.stride, fitSurface: !!file.game || shaped, follow: !!file.game, hold: again});
-  result = {made, rest, name, source: clip, method, kind, scores, note: {source: file.name, clip: name, looped: d.looped, travel: d.travel, stride: made.stride.toArray(), hz, method: d.method}};
-  title('left', beside ? `After · ${methods[beside.method].label}` : 'Before', beside?.kind, scores?.left, scores?.right);
-  title('right', `After · ${label}`, kind, scores?.right, scores?.left);
+  // A built-in character is framed by its skin; a stranger's file, whose vertex count is unknown, by its joints.
+  const skinned = !!file.game || !!file.walk || shaped;
+  info = pair.load({figures: [left, {root: made.root, clip: made.clip}], chains: d.chains, legs, spans: d.spans, frames: d.frames, duration: clip.duration, looped: d.looped, stride: made.stride, fitSurface: skinned, follow: !!file.game, hold: again});
+  result = {made, rest, name, source: clip, method, kind, scores, feet, close: walking, note: {source: file.name, clip: name, looped: d.looped, travel: d.travel, stride: made.stride.toArray(), hz, method: d.method}};
+  frame();
+  title('left', beside ? `After · ${methods[beside.method].label}` : 'Before', beside?.kind, tallies && rank(tallies[0], tallies[1]));
+  title('right', `After · ${label}`, kind, tallies && rank(tallies[1], tallies[0]));
 
   const limbs = new Set(d.spans.map(s => s.chain)).size;
   const reason = kind === 'bypass' ? refusals[d.refusal] ?? `The library gave “${d.refusal}” as its reason` : '';
+  const regained = recovered.length ? ` At this speed Auto’s speed test dropped the ${recovered.join(' and the ')} support; the doctor put it back from the clip’s own in-place gait, as occupancy only.` : '';
   const travel = {
     authored: `${metres.toFixed(2)} m per pass, as the clip moves`,
     estimated: `${speed.toFixed(2)} m/s, estimated from the planted feet`,
@@ -383,27 +469,46 @@ function present(run, beside, clip, name, again) {
   $('gist').innerHTML = {
     pins: shaped
       ? `<b>Planted legs are held by a projection.</b> This rig is outside the standard hip, knee and foot chain, so the library’s adapter for non-standard looping legs answered: a geometry-aware projection in JavaScript, not the general rigid solver. Each planted leg is held at one spot on the floor for as long as it is planted.${method === 'auto' ? ' This is what Auto chose for this clip.' : ''}`
-      : `<b>Planted points are pinned.</b> Each is held at one spot on the floor for as long as it is planted. Roll or slide the original walk had on purpose goes with the rest.${method === 'auto' ? ' This is what Auto chose for this clip.' : ''}`,
+      : `<b>Planted points are pinned.</b> Each is held at one spot on the floor for as long as it is planted. Roll or slide the original walk had on purpose goes with the rest.${method === 'auto' ? ' This is what Auto chose for this clip.' : report ? `${escape(regained)} The result passed every check of the doctor’s report below.` : ''}`,
     motion: `<b>The walk’s own movement is kept, slide included.</b> The feet go where the original walk would have put them along the new path. Where that walk rolled or slid, this does too: nothing is pinned to the floor. ${options.sourceSpeed ? `The path change was read from the moving parent node and ${options.sourceSpeed.toFixed(2)} m/s.` : 'The path change was read from the poses alone.'}${method === 'auto' ? ' This is what Auto chose for this clip.' : ''}`,
     bypass: `<b>${escape(label)} stepped aside: nothing was changed.</b> ${escape(reason)}. The right half plays the clip as it is, and this run is not a repair.`,
+    vetoed: `<b>The doctor vetoed its own repair: nothing was changed.</b> ${escape(whyNot.join('. '))}. The right half plays the clip as it is, and this run is not a repair. What the attempt measured is in the doctor’s report below.`,
+    steady: '<b>The doctor found nothing to repair: nothing was changed.</b> Every support it checked already slides less than 10 mm at this travel. The right half plays the clip as it is.',
   }[kind];
   $('facts').hidden = false;
   $('facts').innerHTML = [
     ['Method asked', options.sourceSpeed ? `${label}, ${options.sourceSpeed.toFixed(2)} m/s` : label],
     ['Library reports', d.refusal ? `${d.method}: ${d.refusal}` : shaped ? `${d.method}, by its ${d.adapter} adapter` : d.method],
+    ...report ? [['Doctor reports', `${report.status}${report.reasons.length ? `: ${report.reasons.join(', ')}` : ''}`]] : [],
     ['Clip', `${clip.duration.toFixed(2)} s ${d.looped ? 'loop' : 'one-shot'}, ${options.looped === undefined ? 'detected' : 'as chosen'}`],
     ['World travel', travel],
     ['Sampled', `${count(d.frames)} poses at ${hz} Hz`],
     ['Limbs read', `${plural(legs, 'leg')}${arms > 0 ? `, ${plural(arms, 'arm')}` : ''}${shaped ? ', non-standard rig' : ''}`],
     ['Planted spans', `${count(d.spans.length)} on ${plural(limbs, 'limb')}`],
-    [file.game || shaped ? 'Figure height' : 'Skeleton height', `${info.tall.toFixed(2)} m`],
+    [skinned ? 'Figure height' : 'Skeleton height', `${info.tall.toFixed(2)} m`],
   ].map(([term, value]) => `<div><dt>${term}</dt><dd>${escape(value)}</dd></div>`).join('');
   $('caution').textContent = info.tall < .5 || info.tall > 3
-    ? `The ${file.game || shaped ? 'figure' : 'skeleton'} spans ${info.tall.toPrecision(3)} in the file’s units. Motion Ground reads them as metres with the floor at height 0; if this character is not that tall in metres, the result means little.`
+    ? `The ${skinned ? 'figure' : 'skeleton'} spans ${info.tall.toPrecision(3)} in the file’s units. Motion Ground reads them as metres with the floor at height 0; if this character is not that tall in metres, the result means little.`
     : '';
 
-  // A run that stepped aside holds nothing: no spans to list and no targets to account for.
-  $('found').hidden = $('solver').hidden = kind === 'bypass';
+  // The measured walk: one row per foot, its window on the cycle with the clock over it, and the two figures of this run.
+  $('walk').hidden = !feet;
+  if (feet) {
+    $('walkAt').textContent = `this run, ${speed.toFixed(2)} m/s`;
+    $('walkAfter').textContent = label;
+    $('feet').innerHTML = feet.map(foot => `<tr><th scope="row">${foot.side} <small>ticks ${foot.from} to ${foot.to} of 24</small><i aria-hidden="true"><b style="left:${(foot.from / 24 * 100).toFixed(2)}%;width:${((foot.to - foot.from) / 24 * 100).toFixed(2)}%"></b><u></u></i></th>`
+      + ['rawMm', 'fixedMm'].map((key, i) => `<td${foot[key] <= foot[i ? 'rawMm' : 'fixedMm'] + .05 ? ' class="low"' : ''}>${mm(foot[key])} <span>mm</span></td>`).join('') + '</tr>').join('');
+    // A foot the run left as it was, or made worse, is said so in words: two equal figures are easy to read past.
+    const stuck = feet.filter(foot => foot.fixedMm > foot.rawMm - .05).map(foot => foot.side.toLowerCase());
+    $('walkMiss').textContent = untouched(kind) ? 'This run changed nothing, so both columns are the raw clip.' : stuck.length ? `This run did not reduce the drift of the ${stuck.join(' or the ')} sole.` : '';
+    $('walkNote').innerHTML = `<b>Sole drift</b> is how far one point of the shoe sole spreads over the floor inside a fixed window of this walk’s cycle. The point is picked once on the file’s skin and followed in both halves, on the same clock at ${speed.toFixed(2)} m/s, anew in every run. <b>It checks foot placement only:</b> ${kind === 'motion' ? 'this run keeps the walk’s own foot movement, so drift the walk had is kept too, and no' : 'no'} other fault of the animation is looked for or repaired.`;
+  }
+
+  gate(report, kind, speed, clip.duration);
+  // A run that stepped aside holds nothing: no spans to list and no targets to account for. One the doctor
+  // handed back unchanged still found its plants, yet none of the solver's targets is in what plays.
+  $('found').hidden = kind === 'bypass';
+  $('solver').hidden = untouched(kind);
   // A lane is named by the last joint of its chain. On a non-standard rig that joint is where the ring is drawn,
   // not the surface that meets the floor, and for a leg of one bone it is the hip itself.
   $('ringKey').lastChild.textContent = shaped ? 'Ring: under the last joint of a leg held as planted, not its contact surface' : 'Ring: a limb the detector holds as planted';
@@ -411,7 +516,9 @@ function present(run, beside, clip, name, again) {
     `<b style="left:${(s.first / (d.frames - 1) * 100).toFixed(2)}%;width:${((s.last - s.first) / (d.frames - 1) * 100).toFixed(2)}%"></b>`).join('')}<u></u></i></div>`).join('')
     + (d.looped && d.spans.length ? '<p>A plant that crosses the loop’s seam shows as two bars and counts as two spans.</p>' : '');
 
-  const sum = account(made.solution, d.frames, d.chains.length);
+  // A take that was refined after the solve carries no solver rows of its own, so there is nothing of the solver's to report.
+  const sum = made.solution ? account(made.solution, d.frames, d.chains.length) : {planted: NaN, shift: NaN, limited: NaN, left: NaN};
+  if (!made.solution) $('solver').hidden = true;
   // The adapter moves no body and so reports no shift of it.
   $('report').innerHTML = [
     ['Planted', count(sum.planted), 'Limb-samples the solver held: one limb at one sampled pose'],
@@ -421,12 +528,15 @@ function present(run, beside, clip, name, again) {
   ].map(([term, value, title]) => `<div title="${title}"><dt>${term}</dt><dd>${value}</dd></div>`).join('');
   $('solverNote').innerHTML = `<b>Target residual is not foot slide.</b> It is the distance from a planted point to the target the solver set for it, by the ${shaped ? 'adapter' : 'solver'}’s own account. ${kind === 'motion'
     ? 'Here the targets move as the original walk’s feet did, so a residual near zero says that movement was reproduced, slide included, not that the feet stand still.'
-    : 'Here each target is one spot on the floor, yet nothing is measured on the mesh.'} Judge the result with the two figures and the grid under their feet.`;
+    : feet ? 'Here each target is one spot on the floor; what the skin did there is the sole drift measured above.' : 'Here each target is one spot on the floor, yet nothing is measured on the mesh.'} Judge the result with the two figures and the grid under their feet.`;
 
   const sides = beside ? `Left is ${methods[beside.method].label}, right ${label}, on the same clip and path.` : 'Left is the clip as it is in the file, right the same poses after the run.';
   // A measured pair has its figures on the picture; the caption only says what they are.
   const measured = scores && `Means on the same points of the skin over ${scores.windows} fixed intervals, not the target residual. Two goals compete: locking lowers slide, preserving lowers error.`;
-  $('verdict').innerHTML = measured ? `<b>${kind === 'bypass' ? `${label} stepped aside, so nothing was changed.` : 'Sole slide and original-motion error, in mm.'}</b> ${measured}` : {
+  $('verdict').innerHTML = measured ? `<b>${kind === 'bypass' ? `${label} stepped aside, so nothing was changed.` : 'Sole slide and original-motion error, in mm.'}</b> ${measured}`
+    : kind === 'vetoed' ? `<b>The doctor vetoed its own repair, so nothing was changed.</b> ${escape(whyNot.join('. '))}. The right half plays the clip as it is: a refusal, not a repair.`
+    : kind === 'steady' ? '<b>The doctor found nothing to repair, so nothing was changed.</b> The right half plays the clip as it is.'
+    : feet ? `<b>Sole drift per foot, in mm: raw clip, then ${escape(label)}.</b> One point of each shoe sole, followed on the skin of both halves at ${speed.toFixed(2)} m/s. Foot placement only.${escape(regained)}` : {
     pins: `<b>${plural(d.spans.length, 'planted span')} pinned on ${limbs} of ${plural(d.chains.length, 'limb')}, with no labels given.</b> ${sides} There is no score here: slow it down and watch the feet against the grid.`,
     motion: `<b>The walk’s own movement kept over ${plural(d.spans.length, 'planted span')}, slide included.</b> ${sides} The feet on the right are not pinned: they move on the grid as the original walk’s did.`,
     bypass: `<b>${label} stepped aside, so nothing was changed.</b> The right half plays the clip as it is: an abstention, not a repair. ${d.refusal !== 'no-support' ? ''
@@ -440,6 +550,39 @@ function present(run, beside, clip, name, again) {
   settle = 45;
 }
 
+// The doctor's own account of a run: its verdict, every reason, and the slide it measured on the supports it
+// detected, before and after. After a veto the last column is what the discarded attempt measured.
+function gate(report, kind, speed, duration) {
+  $('gate').hidden = !report;
+  if (!report) return;
+  const {before, after, attempt, status, reasons} = report, shown = attempt ?? after, d = report.detection;
+  const verdict = kind === 'bypass' ? 'Refused' : {repaired: 'Repaired', unchanged: 'Unchanged', refused: 'Vetoed'}[status];
+  $('gate').dataset.status = kind === 'bypass' ? 'refused' : status;
+  $('gateAt').textContent = `its own measurements, ${speed.toFixed(2)} m/s`;
+  $('gateStatus').innerHTML = `<b>${verdict}</b> ${{
+    repaired: 'The result passed every check and is what the right half plays.',
+    unchanged: 'Nothing needed repair; the clip was handed back as it is.',
+    refused: kind === 'bypass' ? 'No support could be read, so nothing was attempted.' : 'A check failed, so the attempt was discarded and the clip handed back as it is.',
+  }[status]}`;
+  $('gateWhy').innerHTML = reasons.map(code => `<li>${escape(reasonText(code))} <code>${escape(code)}</code></li>`).join('');
+  $('gateAfter').textContent = attempt ? 'Attempt, discarded' : 'After';
+  $('gateRows').innerHTML = before.contacts.map((contact, i) => {
+    const then = shown?.contacts[i], better = then && then.slideMm < contact.slideMm - .05;
+    const held = d.recovered?.includes(contact.side) ? ' · recovered' : '';
+    return `<tr><th scope="row">${contact.side === 'left' ? 'Left' : 'Right'} <small>${contact.start.toFixed(2)} to ${contact.end.toFixed(2)} s${held}</small><i aria-hidden="true">`
+      + [0, -duration].map(shift => `<b style="left:${(Math.max(0, contact.start + shift) / duration * 100).toFixed(2)}%;width:${(Math.max(0, Math.min(duration, contact.end + shift) - Math.max(0, contact.start + shift)) / duration * 100).toFixed(2)}%"></b>`).join('')
+      + `<u></u></i></th><td${better ? '' : ' class="low"'}>${mm(contact.slideMm)} <span>mm</span></td><td${better ? ' class="low"' : ''}>${then ? `${mm(then.slideMm)} <span>mm</span>` : '—'}</td></tr>`;
+  }).join('') || '<tr><th scope="row">No support was found</th><td>—</td><td>—</td></tr>';
+  const pair = (term, a, b, unit, title) => `<div title="${title}"><dt>${term}</dt><dd>${a} → ${b} ${unit}</dd></div>`;
+  $('gateFacts').innerHTML = !shown || !before.contacts.length ? '' : [
+    pair('Worst slide', mm(before.peakSlideMm), mm(shown.peakSlideMm), 'mm', 'The largest slide over all supports the doctor checked. It vetoes 10 mm or more on any of them'),
+    ...before.seamMm === null ? [] : [pair('Loop seam', mm(before.seamMm), mm(shown.seamMm), 'mm', 'How far pelvis, knees and ankles are from closing the loop after one lap of travel')],
+    `<div title="The largest move of the body between raw and result, and its vertical part. Vetoed above 61 mm, or 45 mm vertically"><dt>Pelvis edit</dt><dd>${mm(shown.peakPelvisEditMm)} mm, ${mm(shown.verticalEditMm)} up or down</dd></div>`,
+    `<div title="How far the leg joints were turned from the original pose: the largest turn of one joint and the root mean square over all. Vetoed above 60° or 22°"><dt>Pose edit</dt><dd>${shown.peakPoseEditDeg.toFixed(1)}° peak, ${shown.rmsPoseEditDeg.toFixed(1)}° rms</dd></div>`,
+  ].join('');
+  $('gateNote').innerHTML = `<b>These are the doctor’s windows and probes, not the fixed ones of the sole drift.</b> It follows a low skin vertex near each foot’s landmark through every support it detected${d.recovered?.length ? `, the ${d.recovered.join(' and ')} one recovered from the in-place gait,` : ''} and so reads more of the cycle, release included. That is why its figures are larger. Auto under the picture is the same repair without the recovery and without the veto.`;
+}
+
 // ── Clock and picture ──────────────────────────────────────────────────────
 
 function clock(place) {
@@ -447,7 +590,7 @@ function clock(place) {
   const lap = result?.made.detection.looped ? ` · lap ${Math.min(info.laps, Math.floor(state.time / result.made.clip.duration) + 1)} of ${info.laps}` : '';
   $('clock').textContent = `${state.time.toFixed(2)} s${lap}`;
   $('scrub').style.setProperty('--at', `${state.time / info.run * 100}%`);
-  $('lanes').style.setProperty('--at', `${place * 100}%`);
+  for (const id of ['lanes', 'feet', 'gateRows']) $(id).style.setProperty('--at', `${place * 100}%`);
 }
 
 function tick(now) {
@@ -527,6 +670,15 @@ $('opts').addEventListener('submit', event => {
   event.preventDefault();
   repair();
 });
+// A speed to try is one press: it is written where a typed speed goes and the chosen method runs again.
+$('paces').addEventListener('click', event => {
+  const speed = event.target.closest('button')?.dataset.speed;
+  if (!speed) return;
+  $('speed').value = speed;
+  paces();
+  if (picked >= 0) repair();
+});
+$('speed').addEventListener('input', paces);
 
 // Beside the picture a method is a switch: once this file has had a run, choosing another runs it at once.
 const live = () => picked >= 0 && (!!result || host.dataset.state === 'error');
@@ -548,7 +700,7 @@ $('against').addEventListener('change', event => {
 
 $('download').addEventListener('click', async () => {
   const button = $('download'), note = $('downloadNote');
-  if (!result || result.kind === 'bypass') return;
+  if (!result || untouched(result.kind)) return;
   const {made, rest, name} = result;
   button.disabled = true;
   note.classList.remove('bad');
@@ -566,7 +718,7 @@ $('download').addEventListener('click', async () => {
     note.textContent = `The GLB could not be written: ${error.message}`;
     console.error(error);
   }
-  button.disabled = !result || result.kind === 'bypass';
+  button.disabled = !result || untouched(result.kind);
   setTimeout(() => {
     if (!note.classList.contains('bad')) shelf();
   }, 8000);
@@ -577,18 +729,21 @@ $('views').addEventListener('click', event => {
   if (!viewNames.includes(name)) return;
   state.view = name;
   pair.setView(name);
+  frame(true);
   press($('views'), 'view', name);
   $('home').disabled = true;
   settle = 45;
 });
 $('home').addEventListener('click', () => {
   pair.home();
+  frame(true);
   $('home').disabled = true;
   settle = 45;
 });
 $('zoomIn').addEventListener('click', () => { pair.zoom(1.25); $('home').disabled = false; settle = 45; });
 $('zoomOut').addEventListener('click', () => { pair.zoom(.8); $('home').disabled = false; settle = 45; });
 pair.onmove = back => {
+  if (back === true) frame(true);
   $('home').disabled = back === true;
   settle = 45;
 };
@@ -631,8 +786,10 @@ clock(0);
 requestAnimationFrame(tick);
 // A file chosen while the page was still loading comes before the example in the link.
 // The link names a built-in example by its key; any other value is the mannequin.
+// It may also give the speed a built-in person's walk starts at, in m/s; anything else is ignored.
 const wanted = new URLSearchParams(location.search).get('example');
-if (!fromInput() && wanted !== null) runExample(Object.hasOwn(examples, wanted) ? wanted : 'caution');
+const pace = Number(new URLSearchParams(location.search).get('speed'));
+if (!fromInput() && wanted !== null) runExample(Object.hasOwn(examples, wanted) ? wanted : 'caution', pace > 0 && pace <= 5 ? pace : 0);
 
 // A handle for manual checks from the console.
 window.groundTry = {state, pair, seek, play, runExample, get file() { return file; }, get result() { return result; }, get info() { return info; }};

@@ -7,9 +7,9 @@ import {plan as motion} from './motion.mjs';
 import clips from './clips.json' with {type:'json'};
 
 const presets = {
-  Patrol:  {label:'Devriye', speed:1.28},
-  Caution: {label:'Temkinli', speed:.68},
-  March:   {label:'Hızlı adım', speed:1.85},
+  Patrol:  {label:'Patrol', speed:1.28},
+  Caution: {label:'Caution', speed:.68},
+  March:   {label:'March', speed:1.85},
 };
 export const profiles = Object.freeze({locked:.02, standard:.20, wide:.35});
 const margin = 1e-8;

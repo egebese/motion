@@ -1,9 +1,19 @@
 ---
 name: motion
-description: Author, repair, inspect and package a planted weight-transfer program with the local Motion studies. Diagnose static holds separately from reduced-order recovery.
+description: Investigate foot-slide reports on animated characters with Motion Ground, or author, inspect and package a planted weight-transfer program with the local Motion studies.
 ---
 
 # Motion research operator
+
+## Foot sliding on an animated character
+
+1. Reproduce the report on the original GLB. Record the clip, ground plane, scale, movement speed, loop, character side, contact point and time range. Convert frames with the original frame rate and time origin. Do not assume a screen-left boot is the character's left boot.
+2. Confirm the intended support. If no interval is known, compare a separate `autoRepair` bake on the same travel path and clock. Its inferred contacts are a proposal, not a diagnosis. Do not pin intentional slides or turn a weight-paint issue into a contact edit.
+3. For an explicit interval and side, use the [single-foot example](../../ground/README.md#working-from-a-foot-slide-report) on a compatible chain. Protect the other leg and body path, use the requested world travel just once and retain the original. Different rigs need their own bindings. Do not apply a toe window to a heel pivot without checking it.
+4. Remeasure the same point on the skinned shoe in both playbacks using the original window. Inspect the other foot, the start and release, loop seam, knee motion and any clamped samples. If the clip was already inside tolerance, report that. A smaller slide does not establish physical balance or a better-looking animation.
+5. Reproduce the two supplied human examples with `node --test --test-name-pattern="single reported sliding foot" tests/ground-field.test.mjs`. For a new report, include the new character, baseline and measured result separately. Do not present this fixture as evidence for a different model.
+
+## Synthetic weight transfer
 
 **Forward execution is a separate gate.** Use the [Study 05 procedure](../../studies/05-forward/README.md) for a `motion` or `carriage` request. Do not pass off a successful `verify` bundle as a simulated trajectory. Read `reason` before interpreting `baseline`, `direct` and `feedback`. Verify the finite trace with `auditForward`, compare worst substep errors to the locked gates, and inspect both signs of the same disturbance. Report exclusions separately from actual losses of contact. The standard [forward benchmark](../../benchmarks/forward.mjs) retains both programs for every input.
 

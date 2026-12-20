@@ -11,7 +11,9 @@ const base=fileURLToPath(new URL('../',import.meta.url)),out=join(base,'exports'
 const stage=mkdtempSync(join(base,'.pack-ground-')),kit=join(stage,'motion-ground');
 const target=join(stage,'target'),npm=join(stage,'js'),rust=join(stage,'rust');
 const version=readFileSync(join(base,'ground/Cargo.toml'),'utf8').match(/^version = "([^"]+)"$/m)[1];
-const crate=`motion-ground-${version}.crate`,tgz=`motion-ground-${version}.tgz`;
+const jsVersion='0.3.0-rc.9'; // Inspector release; the frozen ABI and Rust kernel are unchanged.
+const crate=`motion-ground-${version}.crate`,tgz=`motion-ground-${jsVersion}.tgz`;
+const unity=`com.motion.ground-${version}.tgz`,unreal=`MotionGround-${version}-Mac-arm64.zip`;
 const copy=(from,to)=>{
   mkdirSync(dirname(to),{recursive:true});
   cpSync(from,to,{recursive:true,filter:p=>{
@@ -27,16 +29,20 @@ const dir=join(base,'ground');
 try {
   mkdirSync(out,{recursive:true});
   for(const name of ['src','Cargo.toml','Cargo.lock','tests','motion_ground.h','ABI.md','examples','GETTING_STARTED.md']) copy(join(dir,name),join(rust,name));
-  for(const name of ['wasm.mjs','rig.mjs','clip.mjs','anatomy.mjs','surface.mjs','motion_ground.wasm','ABI.md','THIRD_PARTY.md']) copy(join(dir,name),join(npm,name));
+  for(const name of ['wasm.mjs','rig.mjs','clip.mjs','anatomy.mjs','surface.mjs','motion_ground.wasm','ABI.md','THIRD_PARTY.md',
+    'doctor.mjs','review.mjs','travel.mjs','continuous.mjs','quality.mjs','files.mjs','export.mjs','commands.mjs','cli.mjs','mcp.mjs']) copy(join(dir,name),join(npm,name));
+  copy(join(base,'skills/motion-ground/SKILL.md'),join(npm,'skills/motion-ground/SKILL.md'));
   for(const dest of [rust,npm]) copy(join(base,'LICENSE'),join(dest,'LICENSE'));
   copy(join(dir,'GETTING_STARTED.md'),join(npm,'README.md'));
   file(join(npm,'package.json'),{
-    name:'motion-ground',version,type:'module',license:'MIT',
-    description:'Detect and repair foot and hand contacts with Rust / WebAssembly',
+    name:'motion-ground',version:jsVersion,type:'module',license:'MIT',
+    bin:{motion:'./cli.mjs'},engines:{node:'>=22.12'},
+    description:'Inspect, repair and verify animated GLB foot contacts with a local CLI, MCP server and Three.js adapter',
     keywords:['animation','foot-sliding','gltf','three','wasm','ik'],
     sideEffects:false,publishConfig:{tag:'beta',access:'public'},
-    exports:{'.':'./wasm.mjs','./three':'./clip.mjs','./rig':'./rig.mjs','./motion_ground.wasm':'./motion_ground.wasm'},
-    peerDependencies:{three:'^0.187.0'},peerDependenciesMeta:{three:{optional:true}}
+    exports:{'.':'./wasm.mjs','./three':'./clip.mjs','./rig':'./rig.mjs','./motion_ground.wasm':'./motion_ground.wasm',
+      './doctor':'./doctor.mjs','./review':'./review.mjs','./travel':'./travel.mjs','./commands':'./commands.mjs'},
+    dependencies:{three:manifest.dependencies.three}
   });
   execFileSync('npm',['pack','--ignore-scripts','--pack-destination',out],{cwd:npm,stdio:'inherit'});
   execFileSync('cargo',['package','--offline','--allow-dirty','--target-dir',target],{cwd:rust,stdio:'inherit'});
@@ -45,6 +51,12 @@ try {
 } finally {rmSync(stage,{recursive:true,force:true});}
 
 function assembleKit() {
+  execFileSync('npm',['pack','./integrations/unity/Assets/MotionGround','--ignore-scripts','--pack-destination',out],{cwd:base,stdio:'inherit'});
+  const mac=join(base,'ground/libmotion_ground.dylib');
+  execFileSync('python3',[join(base,'integrations/unreal/ground/install.py'),stage,'--mac',mac,
+    createHash('sha256').update(readFileSync(mac)).digest('hex')],{stdio:'inherit'});
+  execFileSync('zip',['-qrX',unreal,'MotionGround'],{cwd:stage});
+  copy(join(stage,unreal),join(out,unreal));
   for(const name of ['LICENSE','.gitignore','.github/workflows/ground.yml','BETA.md','ground','characters/gauge','studies/11-escort','exports/motion-stride-0.1.0.tgz',
     'studies/12-ground','tests/ground.test.mjs','tests/ground-clip.test.mjs','tests/ground-auto.test.mjs',
     'benchmarks/field-protocol.mjs','benchmarks/field-score.mjs','benchmarks/field-source.mjs','benchmarks/ground-field.mjs',
@@ -53,7 +65,9 @@ function assembleKit() {
     'research/ground-blind/inputs.json','research/ground-blind/replay.mjs','research/ground-blind/followup.json',
     'research/ground-blind/flow.json','research/ground-blind/rc8.json','research/ground-blind/flow-rc8.json',
     'exports/motion-ground-0.3.0-rc.6.tgz','exports/motion-ground-0.3.0-rc.7.tgz',
-    'tests/ground-native.test.mjs',
+    'tests/ground-native.test.mjs','tests/ground-doctor.test.mjs','tests/ground-mcp.test.mjs','tests/ground-files.test.mjs',
+    'tests/ground-scenarios.test.mjs','tests/ground-travel.test.mjs','workflows/ground-abi.py','skills/motion-ground','research/agent-repair',
+    'research/ground-release','research/ground-external',`exports/${unity}`,`exports/${unreal}`,
     'exports/motion-ground-0.3.0-rc.1.tgz','exports/motion-ground-0.3.0-rc.2.tgz',
     'exports/motion-ground-0.3.0-rc.3.tgz','exports/motion-ground-0.3.0-rc.4.tgz',
     'exports/motion-ground-0.3.0-rc.5.tgz','benchmarks/ground-flow.mjs',
@@ -99,6 +113,7 @@ function assembleKit() {
     const folder=join(kit,'demos',host),archive=folder+'.zip';
     copy(join(base,'demos',host),folder);
     for(const name of ['LICENSE','ground/THIRD_PARTY.md']) copy(join(base,name),join(folder,basename(name)));
+    if(host==='blender') copy(join(base,'integrations/blender/ground/GPL-3.0.txt'),join(folder,'GPL-3.0.txt'));
     execFileSync('zip',['-qrX',archive,host],{cwd:dirname(folder)});
     copy(archive,join(base,'demos',host+'.zip'));
   }
@@ -107,7 +122,7 @@ function assembleKit() {
   staticSite(base,kit,site,crate,tgz);
   execFileSync('zip',['-qrX',join(stage,web),'.'],{cwd:site});
   for(const path of [zip,web]) copy(join(stage,path),join(out,path));
-  const checks=[zip,web,crate,tgz].map(name=>createHash('sha256').update(readFileSync(join(out,name))).digest('hex')+'  '+name);
+  const checks=[zip,web,crate,tgz,unity,unreal].map(name=>createHash('sha256').update(readFileSync(join(out,name))).digest('hex')+'  '+name);
   writeFileSync(join(out,'motion-ground.sha256'),checks.join('\n')+'\n');
   console.log(checks.join('\n'));
 }

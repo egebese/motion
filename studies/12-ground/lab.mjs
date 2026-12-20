@@ -203,7 +203,7 @@ async function history11(move) {
   if (!move.clip) return;
   const link = `../11-escort/?clip=${encodeURIComponent(move.clip)}&v=${move.speed}&tempo=standard&vs=raw`;
   const now = take?.move.id === move.id ? ` Here, at ${travelWord()}${take.detection ? ' and with automatic contacts' : ''}: <b>${mm(score(take.metrics.raw))} → ${mm(score(take.metrics.ground))} mm</b> in the whole ground plane.` : '';
-  const frame = text => `<p class="eyebrow">Same clip in Study 11</p><p>${text}${now} Motion Ground may turn the limbs; Study 11 could not. Read this as a different contract with more freedom, not a like-for-like win.</p><a href="${link}">Open it in Study 11 <small>archived, Turkish</small></a>`;
+  const frame = text => `<p class="eyebrow">Same clip in Study 11</p><p>${text}${now} Motion Ground may turn the limbs; Study 11 could not. Read this as a different contract with more freedom, not a like-for-like win.</p><a href="${link}">Open it in Study 11 <small>archived</small></a>`;
   box.innerHTML = frame('Study 11 kept every joint angle: it chose one tempo and a body shift of at most 30 mm, and accepted a plant that stayed within <b>10 mm</b>, measured forwards only.');
   try {
     legacy ??= fetch('../11-escort/results.json').then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))));

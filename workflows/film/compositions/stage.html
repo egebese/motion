@@ -1,0 +1,366 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #e9e7e1;
+    }
+    #stage-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .stage-gauge {
+      position: absolute;
+      color: #14171a;
+      font-family: "Roboto Condensed", sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stage-label {
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #4b5156;
+    }
+    .stage-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 10px;
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+    .stage-figure b {
+      font-weight: 700;
+    }
+    .stage-figure i {
+      font-style: normal;
+      letter-spacing: 0;
+      color: #4b5156;
+    }
+    .stage-slide b {
+      color: #d1320f;
+    }
+    .stage-note {
+      margin-top: 18px;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.2;
+      color: #4b5156;
+    }
+
+    /* Shot 1: the bug, counted while it happens. */
+    #stage-g1-in {
+      left: 1100px;
+      top: 356px;
+    }
+    #stage-g1-in .stage-figure {
+      font-size: 190px;
+    }
+    #stage-g1-in .stage-figure i {
+      font-size: 66px;
+    }
+
+    /* Shot 3: the automatic take, one gauge per shoe. */
+    #stage-g3r-in {
+      left: 1100px;
+      top: 344px;
+    }
+    #stage-g3l-in {
+      left: 1100px;
+      top: 512px;
+    }
+    #stage-g3r-in .stage-figure,
+    #stage-g3l-in .stage-figure {
+      font-size: 128px;
+    }
+    #stage-g3r-in .stage-figure i,
+    #stage-g3l-in .stage-figure i {
+      font-size: 52px;
+    }
+    #stage-g4-in .stage-figure {
+      font-size: 190px;
+    }
+    #stage-g4-in .stage-figure i {
+      font-size: 66px;
+    }
+
+    /* Shot 4: the reported interval on the walk cycle, then the same gauge again. */
+    #stage-bar-in {
+      left: 1100px;
+      top: 356px;
+      width: 624px;
+    }
+    #stage-bar-track {
+      position: relative;
+      height: 34px;
+      margin-top: 20px;
+      background: rgba(20, 23, 26, 0.12);
+    }
+    #stage-bar-fill {
+      position: absolute;
+      left: 12.5%;
+      width: 33.3333%;
+      top: 0;
+      bottom: 0;
+      background: #14171a;
+    }
+    #stage-bar-head {
+      position: absolute;
+      left: -3px;
+      top: -14px;
+      width: 6px;
+      height: 62px;
+      background: #d1320f;
+    }
+    #stage-bar-ticks {
+      position: relative;
+      height: 40px;
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1;
+      color: #4b5156;
+    }
+    #stage-bar-ticks span {
+      position: absolute;
+      top: 0;
+    }
+    #stage-g4-in {
+      left: 1100px;
+      top: 356px;
+    }
+
+    /* Shot 5: one gauge per band. */
+    .stage-band {
+      right: 192px;
+      text-align: right;
+    }
+    .stage-band .stage-figure {
+      justify-content: flex-end;
+      margin-top: 0;
+      font-size: 116px;
+    }
+    .stage-band .stage-figure i {
+      font-size: 48px;
+    }
+    #stage-b0-in {
+      top: 110px;
+    }
+    #stage-b1-in {
+      top: 470px;
+    }
+    #stage-b2-in {
+      top: 830px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="stage" data-width="1920" data-height="1080">
+    <canvas
+      id="stage-canvas"
+      class="clip"
+      data-start="0"
+      data-duration="29.2"
+      data-track-index="0"
+      data-layout-allow-overflow
+      width="1920"
+      height="1080"
+    ></canvas>
+
+    <div id="stage-g1" class="clip" data-start="0" data-duration="3.3" data-track-index="1">
+      <div id="stage-g1-in" class="stage-gauge stage-slide">
+        <p class="stage-label">Left sole slide, this step</p>
+        <p class="stage-figure"><b data-mm="01 Raw.left" data-read="0.0">240.40</b><i>mm</i></p>
+      </div>
+    </div>
+
+    <div id="stage-g3r" class="clip" data-start="7" data-duration="5.4" data-track-index="1">
+      <div id="stage-g3r-in" class="stage-gauge">
+        <p class="stage-label">Right sole slide</p>
+        <p class="stage-figure"><b data-mm="02 Automatic.right" data-read="1.1">0.70</b><i>mm</i></p>
+      </div>
+    </div>
+    <div id="stage-g3l" class="clip" data-start="8.6" data-duration="3.8" data-track-index="2">
+      <div id="stage-g3l-in" class="stage-gauge stage-slide">
+        <p class="stage-label">Left sole slide</p>
+        <p class="stage-figure"><b data-mm="02 Automatic.left" data-read="1.0">240.39</b><i>mm</i></p>
+      </div>
+    </div>
+
+    <div id="stage-bar" class="clip" data-start="12.75" data-duration="2.65" data-track-index="1">
+      <div id="stage-bar-in" class="stage-gauge">
+        <p class="stage-label">One walk cycle, 24 frames</p>
+        <div id="stage-bar-track">
+          <div id="stage-bar-fill"></div>
+          <div id="stage-bar-head"></div>
+        </div>
+        <div id="stage-bar-ticks">
+          <span style="left: 0">0</span>
+          <span style="left: 12.5%">3</span>
+          <span style="left: 45.8333%">11</span>
+          <span style="left: 100%; transform: translateX(-100%)">24</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-g4" class="clip" data-start="15.6" data-duration="2.8" data-track-index="1">
+      <div id="stage-g4-in" class="stage-gauge">
+        <p class="stage-label">Left sole slide</p>
+        <p class="stage-figure"><b data-mm="03 Left foot report.left" data-read="2.0">3.65</b><i>mm</i></p>
+        <p class="stage-note">Right sole unchanged: <b data-mm="03 Left foot report.right">0.70</b> mm</p>
+      </div>
+    </div>
+
+    <div id="stage-b0" class="clip" data-start="18.4" data-duration="3" data-track-index="1">
+      <div id="stage-b0-in" class="stage-gauge stage-band stage-slide">
+        <p class="stage-figure"><b data-mm="01 Raw.left" data-read="0.0">240.40</b><i>mm</i></p>
+      </div>
+    </div>
+    <div id="stage-b1" class="clip" data-start="18.4" data-duration="3" data-track-index="2">
+      <div id="stage-b1-in" class="stage-gauge stage-band stage-slide">
+        <p class="stage-figure"><b data-mm="02 Automatic.left" data-read="1.0">240.39</b><i>mm</i></p>
+      </div>
+    </div>
+    <div id="stage-b2" class="clip" data-start="18.4" data-duration="3" data-track-index="3">
+      <div id="stage-b2-in" class="stage-gauge stage-band">
+        <p class="stage-figure"><b data-mm="03 Left foot report.left" data-read="2.0">3.65</b><i>mm</i></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const D = 29.2;
+      const CYCLE = 1.0333333015441895; // seconds: one walk cycle, 0.62 m of travel at 0.60 m/s
+
+      // The walk. Each entry restarts it at `phase` (in cycles) and plays it at
+      // the given share of real time, ramping linearly between [second, speed] pairs.
+      const WALK = [
+        { at: 0, phase: 0.106, speed: [[0, 0.3], [3.3, 0.3], [3.9, 1], [7, 1]] },
+        { at: 7, phase: 0.59, speed: [[7, 0.3], [18.4, 0.3]] },
+        { at: 18.4, phase: 0.05, speed: [[18.4, 0.4], [21.85, 0.4], [22.45, 1], [D, 1]] },
+      ];
+      // The edit. `since`: plants before this phase leave no mark. `count`: the
+      // gauges are zeroed here. `ghost`: the take whose earlier marks stay down.
+      const CUTS = [
+        { at: 0, take: 0, since: -1, count: 0.106, ghost: -1, ghostSince: 0 },
+        { at: 7, take: 1, since: -0.41, count: 0.59, ghost: -1, ghostSince: 0 },
+        { at: 14.5, take: 2, since: 2.7673, count: 2.7673, ghost: 1, ghostSince: -0.41 },
+        { at: 18.4, take: -1, since: -1, count: 0.05, ghost: -1, ghostSince: 0 },
+      ];
+
+      function phaseAt(t) {
+        let walk = WALK[0];
+        for (const w of WALK) if (t >= w.at) walk = w;
+        let phase = walk.phase;
+        for (let i = 1; i < walk.speed.length; i++) {
+          const [t0, s0] = walk.speed[i - 1];
+          const [t1, s1] = walk.speed[i];
+          if (t <= t0) break;
+          const end = Math.min(t, t1);
+          const s = s0 + ((s1 - s0) * (end - t0)) / (t1 - t0);
+          phase += (((s0 + s) / 2) * (end - t0)) / CYCLE;
+        }
+        return phase;
+      }
+
+      // Camera and bands: the only values the timeline tweens.
+      const view = {
+        t: 0,
+        b0: 1, b1: 0, b2: 0,
+        lock: 1, az: 0.42, el: 0.13, dist: 1.75, lookY: 0.27, fov: 30, lead: -0.38, side: 0.1,
+      };
+
+      const root = document.querySelector('[data-composition-id="stage"]');
+      const gauges = Array.from(root.querySelectorAll("[data-read]")).map((el) => {
+        const [take, foot] = el.dataset.read.split(".").map(Number);
+        return { el, take, foot };
+      });
+      const head = root.querySelector("#stage-bar-head");
+      const KEYS = Object.keys(view);
+
+      let stage = null;
+      let drawn = "";
+      function draw() {
+        if (!stage) return;
+        const key = KEYS.map((k) => view[k]).join();
+        if (key === drawn) return;
+        drawn = key;
+        let cut = CUTS[0];
+        for (const c of CUTS) if (view.t >= c.at) cut = c;
+        const phase = phaseAt(view.t);
+        const bands = cut.take < 0 ? [view.b0, view.b1, view.b2] : [0, 1, 2].map((i) => (i === cut.take ? 1 : 0));
+        const read = stage.render({ ...cut, ...Object.fromEntries(KEYS.map((k) => [k, view[k]])), phase, bands });
+        for (const g of gauges) g.el.textContent = read[g.take][g.foot].toFixed(2);
+        head.style.transform = "translateX(" + ((phase - Math.floor(phase)) * 624).toFixed(2) + "px)";
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.stage = import(new URL("assets/stage.js", document.baseURI).href)
+        .then((m) =>
+          fetch(new URL("assets/evidence/measured.json", document.baseURI))
+            .then((r) => r.json())
+            .then((measured) =>
+              m.build({
+                canvas: root.querySelector("#stage-canvas"),
+                glb: new URL("assets/evidence/hiker-report.glb", document.baseURI).href,
+                measured,
+              }),
+            ),
+        )
+        .then((built) => {
+          stage = built;
+          window.__filmStage = built;
+          draw();
+        });
+
+      // The timeline draws after every tween has moved; a seek that fires no
+      // timeline callback still reaches the stage through hf-seek.
+      window.addEventListener("hf-seek", draw);
+      const tl = gsap.timeline({ paused: true, onUpdate: draw });
+      tl.to(view, { t: D, duration: D, ease: "none" }, 0);
+
+      // 3.3 s: pull back from the shoe to the whole walk, at game speed.
+      tl.to(view, { lock: 0, az: 0.5, el: 0.07, dist: 4.3, lookY: 0.84, lead: -0.85, side: 0, duration: 0.7, ease: "power2.inOut" }, 3.3);
+      // 7 s: cut to the shoes again for the automatic take.
+      tl.set(view, { lock: 1, az: 0.5, el: 0.15, dist: 1.85, lookY: 0.26, lead: -0.32, side: 0.05 }, 7);
+      // 14.5 s: a new angle for the new take.
+      tl.set(view, { az: 0.3, el: 0.17, dist: 1.95, lookY: 0.25, lead: -0.44 }, 14.5);
+      // 18.4 s: three bands, one camera.
+      tl.set(view, { b0: 1, b1: 1, b2: 1, lock: 1, az: 0.3, el: 0.2, dist: 2.3, lookY: 0.1, lead: -0.36, side: 0.05 }, 18.4);
+      // 21.4 s: the bands close on the reported take, which walks on at game speed.
+      tl.to(view, { b0: 0, b1: 0, duration: 0.45, ease: "power3.inOut" }, 21.4);
+      tl.to(view, { lock: 0, az: 0.5, el: 0.07, dist: 4.3, lookY: 0.84, lead: -0.85, side: 0, duration: 0.9, ease: "power2.inOut" }, 21.85);
+
+      // Gauges arrive with their plant and leave with their shot.
+      const arrive = (id, at) =>
+        tl.fromTo(id, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, at);
+      const leave = (id, at) => tl.to(id, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, at);
+      leave("#stage-g1-in", 3.12);
+      arrive("#stage-g3r-in", 7.05);
+      arrive("#stage-g3l-in", 8.65);
+      leave("#stage-g3r-in", 12.22);
+      leave("#stage-g3l-in", 12.22);
+      arrive("#stage-bar-in", 12.8);
+      leave("#stage-bar-in", 15.25);
+      arrive("#stage-g4-in", 15.62);
+      leave("#stage-g4-in", 18.22);
+      arrive("#stage-b0-in", 18.5);
+      arrive("#stage-b1-in", 18.58);
+      arrive("#stage-b2-in", 18.66);
+      leave("#stage-b0-in", 21.24);
+      leave("#stage-b1-in", 21.24);
+      leave("#stage-b2-in", 21.24);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>

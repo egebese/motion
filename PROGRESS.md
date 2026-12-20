@@ -1,5 +1,7 @@
 # Motion · research checkpoint · 2026-12-20
 
+**[12 · private research preview](BETA.md).** Local GLB inspection, guarded repair, file comparison and MCP are available. The [external gate](research/ground-external/README.md) failed; known gameplay edits are a separate task. [Three games](studies/12-ground/scenarios.html) expose contact labels and failures. [Prior art](research/ground-release/PRIOR_ART.md) rules out a first-of-kind claim for measured rollback.
+
 **[12 · RC8 regression](research/ground-blind/rc8.json).** Same 14 clips and 8 characters, 14 lower peaks below 10 mm. The largest was 3.21 mm. Not a new blind test. See [whole-step regressions](research/ground-blind/flow-rc8.json) and [native paired scenes](BETA.md#native-comparisons).
 
 **[12 · RC7 beta](BETA.md).** First use on [eight external characters](research/ground-blind/README.md): 1/14 clips passed on frozen RC6. After supporting additional leg chains, 5/14 passed on those **same** inputs. The four new passes belong to one Godot third-person player. The browser-exported run reopens with the measured sole correction. This is a compatibility improvement, not a new independent test or a universal controller.

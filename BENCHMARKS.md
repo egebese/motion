@@ -1,5 +1,7 @@
 # Ground repair on the same actor
 
+[External recordings and transfers](research/ground-external/README.md) · [Same-model developer comparison](research/agent-repair/README.md). Separate the unlabelled first attempt, known-velocity adaptation and labelled IK. None measures animation preference.
+
 [Study 12](ground/RESULTS.md) · [force-label protocol, skin replay and exclusions](research/ground-force/README.md) · [pivot sensitivity](research/ground-force/stress.json). Use `npm run bench:ground:game` for the three repeated imports; `bench:ground:force` and `bench:ground:paths` for 179 walking recordings with controlled synthetic edits; `bench:ground:stress` for pivot and world-frame controls. Count the same stance once **per condition**, not as a new person. Numeric cross-host replication uses `npm run bench:ground:walk:hosts`, one editor at a time.
 
 # Escort at a game-prescribed speed
@@ -316,7 +318,7 @@ Each row below covers the same 30 `(stride,rise)` pairs. “Shared” means feas
 
 At the repository root, `npm test`, `npm run bench`, `node benchmarks/sharing.mjs --csv > /path/to/repeat.csv` then `cmp benchmarks/sharing.csv /path/to/repeat.csv`. The CSV uses 9 decimal places of precision rounded numerically; empty result cells mean unavailable. `lower`/`upper` are `rigIndex:leg:sampleIndex`, zero-based. All `Edit` and `Radius` quantities are dimensionless fractions of that rig's total leg length, not percentages or metres. `Mm` denotes millimetres. Timings are intentionally separate from the reproducible file.
 
-Recorded CSV SHA-256: `d0483c1e2c651d299dea55fd274e1db8298b09a1055bf4b7b561bd3307d8893f`.
+Recorded CSV SHA-256: `0c9a33f3d712b82063c64f3f7703066cd89e012b50ebf52e3609fe143f7f1d86`.
 
 **Local run:** Node v26.13.1, Apple M5 Pro, darwin arm64. Following the grid, 30 additional untimed warm-ups and 100 timed invocations of the default whole `run()` via `performance.now()`: **p50 0.333 ms, p95 0.431 ms** (nearest rank). Includes the family solve for all three rigs, four sets of 121 poses per rig and FK; excludes rendering, JSON, benchmark metrics, oracle, file I/O and graphics. This is neither single-frame latency nor browser/GPU throughput. No process-isolation, memory or power claim. Expect timing variation. See [limitations](LIMITATIONS.md).
 
@@ -351,7 +353,7 @@ At 56 cm / 12 cm, 75 kg, +65 N, μ=.55 and 24 cm soles, both methods pass all 12
 
 ### Reproduction
 
-`npm run bench:load` prints full and paired counts and peak demand at the reference settings. `node benchmarks/load.mjs --csv` emits the deterministic data, SHA-256 `86472e20607a284050c080e1b88df925106ef69a62f8520a69a032c7499e4172`. Filter `onlyThisPasses` to non-empty values before computing paired totals. The [independent oracle](tests/load-oracle.test.mjs) solves a small selection of frames by vertex enumeration, not the entire grid. The [edge cases](tests/load.test.mjs) include point soles, zero friction, both signs of limiting shear, scale invariance and missing family paths.
+`npm run bench:load` prints full and paired counts and peak demand at the reference settings. `node benchmarks/load.mjs --csv` emits the deterministic data, SHA-256 `9ec102b6b099ddf5fa865f3c0b779a40f4fba7d7f1e050c39b0849fd6249a3fd`. Filter `onlyThisPasses` to non-empty values before computing paired totals. The [independent oracle](tests/load-oracle.test.mjs) solves a small selection of frames by vertex enumeration, not the entire grid. The [edge cases](tests/load.test.mjs) include point soles, zero friction, both signs of limiting shear, scale invariance and missing family paths.
 
 One local run (Node v26.13.1, Apple M5 Pro, darwin arm64): **p50 0.711 ms, p95 1.823 ms** over 100 default `run()` calls after 30 warm-ups following the sweep. Includes generation of Study 01's poses and all 363 frozen checks for the chosen path mode. Excludes on-demand minimum-strength bisection, drawing, independent oracle and file I/O. Timings are not per-frame latencies or a browser, memory or GPU measurement.
 

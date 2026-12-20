@@ -1,0 +1,5188 @@
+{
+  "node": "v26.13.1",
+  "freeze": "bb932010c0ef095a620666de5767a221a42d01cba5ac124252f050056e1709fe",
+  "attemptsSha256": "c9047fed331760859124e4fd1d842d51ccc4d941bd0e293fc6002bf43227c191",
+  "valid": true,
+  "population": {
+    "selected": 693,
+    "gaits": 576,
+    "controls": 117,
+    "motions": 693,
+    "gaitMotions": 576,
+    "measuredNativeGaits": 576,
+    "actors": 1,
+    "styles": 99,
+    "movements": {
+      "SR": 99,
+      "BW": 99,
+      "FR": 99,
+      "BR": 99,
+      "ID": 99,
+      "FW": 99,
+      "SW": 99
+    },
+    "controlsByType": {
+      "idle": 99,
+      "hop": 12,
+      "jump": 6
+    },
+    "characters": 64,
+    "imported": 64,
+    "rigFamilies": {
+      "polygonal-mind-mixamo": 64
+    },
+    "bones": {
+      "33": 1,
+      "52": 1,
+      "55": 1,
+      "65": 61
+    },
+    "bindFingerprints": 64,
+    "meshFingerprints": 64,
+    "charactersPaired": 63,
+    "charactersAllPass": 0
+  },
+  "cohortMet": true,
+  "meetsTargets": false,
+  "gait": {
+    "native": {
+      "attempts": 576,
+      "coverage": {
+        "reference-ready": 576
+      },
+      "untreated": {
+        "attempts": 576,
+        "statuses": {
+          "untreated": 576
+        },
+        "measured": 576,
+        "passed": 3,
+        "passRate": 0.005208333333333333,
+        "under10": 3,
+        "improved": 0,
+        "regressed": 0,
+        "initiallyBadRecovered": 0,
+        "peakMm": {
+          "n": 576,
+          "median": 424.28924645095793,
+          "p95": 1220.4888085238752
+        },
+        "damage": {
+          "good": 3,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 576,
+          "median": 427.13037047069434,
+          "p95": 745.2619404278892
+        },
+        "peakStepMm": {
+          "n": 576,
+          "median": 65.08750876047756,
+          "p95": 105.97838322592246
+        },
+        "peakDeltaVelocity": {
+          "n": 576,
+          "median": 1.0923612373181832,
+          "p95": 1.754818134562006
+        },
+        "peakRootEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 0
+        },
+        "withReversals": 0,
+        "increasedJerk": 0,
+        "meetsTargets": false
+      },
+      "ik": {
+        "attempts": 576,
+        "statuses": {
+          "ik": 576
+        },
+        "measured": 576,
+        "passed": 133,
+        "passRate": 0.2309027777777778,
+        "under10": 133,
+        "improved": 354,
+        "regressed": 183,
+        "initiallyBadRecovered": 130,
+        "peakMm": {
+          "n": 576,
+          "median": 433.7388334763736,
+          "p95": 1227.0312443345254
+        },
+        "damage": {
+          "good": 3,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 576,
+          "median": 1277.5604311810425,
+          "p95": 2030.3157863836075
+        },
+        "peakStepMm": {
+          "n": 576,
+          "median": 68.62705332971159,
+          "p95": 109.76739230901791
+        },
+        "peakDeltaVelocity": {
+          "n": 576,
+          "median": 2.6120387491894848,
+          "p95": 5.1530414231422075
+        },
+        "peakRootEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 576,
+          "median": 57.511266409785456,
+          "p95": 125.51423313155266
+        },
+        "withReversals": 0,
+        "increasedJerk": 576,
+        "meetsTargets": false
+      },
+      "referenceIK": {
+        "attempts": 576,
+        "statuses": {
+          "ik": 576
+        },
+        "measured": 576,
+        "passed": 558,
+        "passRate": 0.96875,
+        "under10": 558,
+        "improved": 576,
+        "regressed": 0,
+        "initiallyBadRecovered": 555,
+        "peakMm": {
+          "n": 576,
+          "median": 0.000004849599806198749,
+          "p95": 0.000030637940723008075
+        },
+        "damage": {
+          "good": 3,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 576,
+          "median": 1700.5297683238941,
+          "p95": 5477.013580231062
+        },
+        "peakStepMm": {
+          "n": 576,
+          "median": 124.46850413367274,
+          "p95": 337.87284122386836
+        },
+        "peakDeltaVelocity": {
+          "n": 576,
+          "median": 5.419422644913669,
+          "p95": 15.839765357094768
+        },
+        "peakRootEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 576,
+          "median": 292.314595503567,
+          "p95": 842.216830231761
+        },
+        "withReversals": 0,
+        "increasedJerk": 576,
+        "meetsTargets": false
+      },
+      "auto": {
+        "attempts": 576,
+        "statuses": {
+          "baked": 576
+        },
+        "measured": 576,
+        "passed": 58,
+        "passRate": 0.10069444444444445,
+        "under10": 58,
+        "improved": 172,
+        "regressed": 135,
+        "initiallyBadRecovered": 55,
+        "peakMm": {
+          "n": 576,
+          "median": 433.2333106496242,
+          "p95": 1220.4888224098443
+        },
+        "damage": {
+          "good": 3,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 576,
+          "median": 559.3134947809758,
+          "p95": 1229.161523975243
+        },
+        "peakStepMm": {
+          "n": 576,
+          "median": 67.77069622764807,
+          "p95": 110.22539777990866
+        },
+        "peakDeltaVelocity": {
+          "n": 576,
+          "median": 1.288232487823405,
+          "p95": 2.302153859842898
+        },
+        "peakRootEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 27.1385909599578
+        },
+        "peakProbeEditMm": {
+          "n": 576,
+          "median": 40.242328860547985,
+          "p95": 124.26423892072185
+        },
+        "withReversals": 6,
+        "increasedJerk": 354,
+        "contactProxy": {
+          "clips": 576,
+          "tp": 178908,
+          "fp": 42952,
+          "fn": 20439,
+          "tn": 104453,
+          "missed": 536,
+          "extra": 233,
+          "precision": 0.8064004327053097,
+          "recall": 0.8974702403346928
+        },
+        "meetsTargets": false
+      },
+      "doctor": {
+        "attempts": 576,
+        "statuses": {
+          "repaired": 439,
+          "refused": 137
+        },
+        "measured": 576,
+        "passed": 107,
+        "passRate": 0.1857638888888889,
+        "under10": 107,
+        "improved": 251,
+        "regressed": 187,
+        "initiallyBadRecovered": 104,
+        "peakMm": {
+          "n": 576,
+          "median": 430.9807010876962,
+          "p95": 1251.342409998734
+        },
+        "damage": {
+          "good": 3,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 576,
+          "median": 548.8386157277912,
+          "p95": 1076.03023555028
+        },
+        "peakStepMm": {
+          "n": 576,
+          "median": 68.79816861706169,
+          "p95": 110.20318788032827
+        },
+        "peakDeltaVelocity": {
+          "n": 576,
+          "median": 1.2780403738797275,
+          "p95": 2.0847398213986628
+        },
+        "peakRootEditMm": {
+          "n": 576,
+          "median": 0,
+          "p95": 10.260100446723456
+        },
+        "peakProbeEditMm": {
+          "n": 576,
+          "median": 47.98369498183156,
+          "p95": 76.88390432744806
+        },
+        "withReversals": 0,
+        "increasedJerk": 439,
+        "contactProxy": {
+          "clips": 576,
+          "tp": 178908,
+          "fp": 42952,
+          "fn": 20439,
+          "tn": 104453,
+          "missed": 536,
+          "extra": 233,
+          "precision": 0.8064004327053097,
+          "recall": 0.8974702403346928
+        },
+        "meetsTargets": false
+      },
+      "doctorVs": {
+        "untreated": {
+          "paired": 576,
+          "better": 251,
+          "worse": 187,
+          "deltaMm": {
+            "n": 576,
+            "median": 0,
+            "p95": 37.86296570955278
+          }
+        },
+        "ik": {
+          "paired": 576,
+          "better": 225,
+          "worse": 300,
+          "deltaMm": {
+            "n": 576,
+            "median": 1.0729206143004433,
+            "p95": 28.402055230214273
+          }
+        },
+        "referenceIK": {
+          "paired": 576,
+          "better": 0,
+          "worse": 535,
+          "deltaMm": {
+            "n": 576,
+            "median": 430.98069586957115,
+            "p95": 1216.230047458775
+          }
+        },
+        "auto": {
+          "paired": 576,
+          "better": 205,
+          "worse": 199,
+          "deltaMm": {
+            "n": 576,
+            "median": 0,
+            "p95": 40.86597860403435
+          }
+        }
+      }
+    },
+    "transfer": {
+      "attempts": 576,
+      "coverage": {
+        "reference-ready": 567,
+        "transfer-error": 9
+      },
+      "untreated": {
+        "attempts": 576,
+        "statuses": {
+          "untreated": 567,
+          "transfer-error": 9
+        },
+        "measured": 567,
+        "passed": 1,
+        "passRate": 0.001736111111111111,
+        "under10": 1,
+        "improved": 0,
+        "regressed": 0,
+        "initiallyBadRecovered": 0,
+        "peakMm": {
+          "n": 567,
+          "median": 327.2798532105174,
+          "p95": 944.5396598418888
+        },
+        "damage": {
+          "good": 1,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 567,
+          "median": 357.39525206073915,
+          "p95": 719.0455828265332
+        },
+        "peakStepMm": {
+          "n": 567,
+          "median": 50.76417213776575,
+          "p95": 86.2391076765551
+        },
+        "peakDeltaVelocity": {
+          "n": 567,
+          "median": 0.9421437952468976,
+          "p95": 1.8556355096702986
+        },
+        "peakRootEditMm": {
+          "n": 567,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 567,
+          "median": 0,
+          "p95": 0
+        },
+        "withReversals": 0,
+        "increasedJerk": 0,
+        "meetsTargets": false
+      },
+      "ik": {
+        "attempts": 576,
+        "statuses": {
+          "ik": 489,
+          "bypass": 78,
+          "transfer-error": 9
+        },
+        "measured": 567,
+        "passed": 110,
+        "passRate": 0.1909722222222222,
+        "under10": 110,
+        "improved": 308,
+        "regressed": 148,
+        "initiallyBadRecovered": 109,
+        "peakMm": {
+          "n": 567,
+          "median": 333.90251989074443,
+          "p95": 949.6804491693175
+        },
+        "damage": {
+          "good": 1,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 567,
+          "median": 976.9920032884015,
+          "p95": 1843.2124529104494
+        },
+        "peakStepMm": {
+          "n": 567,
+          "median": 55.07844474577851,
+          "p95": 96.96265059135769
+        },
+        "peakDeltaVelocity": {
+          "n": 567,
+          "median": 2.1300753445986227,
+          "p95": 4.56922751922429
+        },
+        "peakRootEditMm": {
+          "n": 567,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 567,
+          "median": 55.362093312889975,
+          "p95": 155.45823408368037
+        },
+        "withReversals": 0,
+        "increasedJerk": 489,
+        "meetsTargets": false
+      },
+      "referenceIK": {
+        "attempts": 576,
+        "statuses": {
+          "ik": 567,
+          "transfer-error": 9
+        },
+        "measured": 567,
+        "passed": 549,
+        "passRate": 0.953125,
+        "under10": 549,
+        "improved": 567,
+        "regressed": 0,
+        "initiallyBadRecovered": 548,
+        "peakMm": {
+          "n": 567,
+          "median": 0.000020490963193772274,
+          "p95": 0.0077370697790777295
+        },
+        "damage": {
+          "good": 1,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 567,
+          "median": 1371.3411958134288,
+          "p95": 4146.090806063939
+        },
+        "peakStepMm": {
+          "n": 567,
+          "median": 97.78460618842635,
+          "p95": 259.499770385675
+        },
+        "peakDeltaVelocity": {
+          "n": 567,
+          "median": 4.15190629408299,
+          "p95": 13.022688835607436
+        },
+        "peakRootEditMm": {
+          "n": 567,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 567,
+          "median": 217.58927082406436,
+          "p95": 617.0065858739773
+        },
+        "withReversals": 0,
+        "increasedJerk": 567,
+        "meetsTargets": false
+      },
+      "auto": {
+        "attempts": 576,
+        "statuses": {
+          "baked": 489,
+          "bypass": 78,
+          "transfer-error": 9
+        },
+        "measured": 567,
+        "passed": 2,
+        "passRate": 0.003472222222222222,
+        "under10": 2,
+        "improved": 181,
+        "regressed": 162,
+        "initiallyBadRecovered": 2,
+        "peakMm": {
+          "n": 567,
+          "median": 338.5461120715147,
+          "p95": 950.2214774599167
+        },
+        "damage": {
+          "good": 1,
+          "harmed": 1,
+          "missing": 0,
+          "harmRate": 1,
+          "observedRate": 1
+        },
+        "rmsJerk": {
+          "n": 567,
+          "median": 484.370431449411,
+          "p95": 1042.3934280749493
+        },
+        "peakStepMm": {
+          "n": 567,
+          "median": 55.395052487184614,
+          "p95": 98.42906594572949
+        },
+        "peakDeltaVelocity": {
+          "n": 567,
+          "median": 1.216296209413585,
+          "p95": 2.327842194564464
+        },
+        "peakRootEditMm": {
+          "n": 567,
+          "median": 7.458434863397791,
+          "p95": 34.23062832658818
+        },
+        "peakProbeEditMm": {
+          "n": 567,
+          "median": 53.63105559108994,
+          "p95": 157.99804935694445
+        },
+        "withReversals": 8,
+        "increasedJerk": 387,
+        "contactProxy": {
+          "clips": 567,
+          "tp": 151328,
+          "fp": 37847,
+          "fn": 44447,
+          "tn": 107712,
+          "missed": 1421,
+          "extra": 186,
+          "precision": 0.7999365666710717,
+          "recall": 0.7729689694802707
+        },
+        "meetsTargets": false
+      },
+      "doctor": {
+        "attempts": 576,
+        "statuses": {
+          "repaired": 364,
+          "refused": 203,
+          "transfer-error": 9
+        },
+        "measured": 567,
+        "passed": 71,
+        "passRate": 0.1232638888888889,
+        "under10": 71,
+        "improved": 218,
+        "regressed": 145,
+        "initiallyBadRecovered": 70,
+        "peakMm": {
+          "n": 567,
+          "median": 332.50480403360257,
+          "p95": 944.5384686024951
+        },
+        "damage": {
+          "good": 1,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 567,
+          "median": 405.83002799419114,
+          "p95": 789.4337773619818
+        },
+        "peakStepMm": {
+          "n": 567,
+          "median": 53.27751514133061,
+          "p95": 90.30862787938503
+        },
+        "peakDeltaVelocity": {
+          "n": 567,
+          "median": 1.0334547526270972,
+          "p95": 1.8833330433125604
+        },
+        "peakRootEditMm": {
+          "n": 567,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 567,
+          "median": 38.010923516579034,
+          "p95": 67.01630539566696
+        },
+        "withReversals": 0,
+        "increasedJerk": 362,
+        "contactProxy": {
+          "clips": 567,
+          "tp": 151328,
+          "fp": 37847,
+          "fn": 44447,
+          "tn": 107712,
+          "missed": 1421,
+          "extra": 186,
+          "precision": 0.7999365666710717,
+          "recall": 0.7729689694802707
+        },
+        "meetsTargets": false
+      },
+      "doctorVs": {
+        "untreated": {
+          "paired": 567,
+          "better": 218,
+          "worse": 145,
+          "deltaMm": {
+            "n": 567,
+            "median": 0,
+            "p95": 36.503402938183
+          }
+        },
+        "ik": {
+          "paired": 567,
+          "better": 160,
+          "worse": 315,
+          "deltaMm": {
+            "n": 567,
+            "median": 1.9595255623251306,
+            "p95": 33.358143549867464
+          }
+        },
+        "referenceIK": {
+          "paired": 567,
+          "better": 0,
+          "worse": 566,
+          "deltaMm": {
+            "n": 567,
+            "median": 332.5047640638452,
+            "p95": 926.4016809226571
+          }
+        },
+        "auto": {
+          "paired": 567,
+          "better": 303,
+          "worse": 155,
+          "deltaMm": {
+            "n": 567,
+            "median": -2.0141703137748834,
+            "p95": 33.26844809746322
+          }
+        }
+      }
+    }
+  },
+  "control": {
+    "native": {
+      "attempts": 117,
+      "coverage": {
+        "reference-ready": 103,
+        "no-bilateral-reference": 14
+      },
+      "untreated": {
+        "attempts": 117,
+        "statuses": {
+          "untreated": 117
+        },
+        "measured": 103,
+        "passed": 91,
+        "passRate": 0.7777777777777778,
+        "under10": 91,
+        "improved": 0,
+        "regressed": 0,
+        "initiallyBadRecovered": 0,
+        "peakMm": {
+          "n": 103,
+          "median": 1.128262000895617,
+          "p95": 23.877484545921696
+        },
+        "damage": {
+          "good": 91,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 117,
+          "median": 3.012453879774122,
+          "p95": 841.2750036965202
+        },
+        "peakStepMm": {
+          "n": 117,
+          "median": 0.5268765784380169,
+          "p95": 82.53611928301288
+        },
+        "peakDeltaVelocity": {
+          "n": 117,
+          "median": 0.007950305735350443,
+          "p95": 1.8833631867248801
+        },
+        "peakRootEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 0
+        },
+        "withReversals": 0,
+        "increasedJerk": 0,
+        "meetsTargets": false
+      },
+      "ik": {
+        "attempts": 117,
+        "statuses": {
+          "bypass": 73,
+          "ik": 44
+        },
+        "measured": 103,
+        "passed": 27,
+        "passRate": 0.23076923076923078,
+        "under10": 100,
+        "improved": 30,
+        "regressed": 0,
+        "initiallyBadRecovered": 9,
+        "peakMm": {
+          "n": 103,
+          "median": 0.7449041771116489,
+          "p95": 2.36640815292101
+        },
+        "damage": {
+          "good": 91,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 117,
+          "median": 3.1061706735898746,
+          "p95": 1449.8420399243255
+        },
+        "peakStepMm": {
+          "n": 117,
+          "median": 0.529916224045452,
+          "p95": 90.53216498979124
+        },
+        "peakDeltaVelocity": {
+          "n": 117,
+          "median": 0.007983476815898144,
+          "p95": 3.026706224962684
+        },
+        "peakRootEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 74.69740904817385
+        },
+        "withReversals": 0,
+        "increasedJerk": 27,
+        "meetsTargets": false
+      },
+      "referenceIK": {
+        "attempts": 117,
+        "statuses": {
+          "ik": 117
+        },
+        "measured": 103,
+        "passed": 103,
+        "passRate": 0.8803418803418803,
+        "under10": 103,
+        "improved": 103,
+        "regressed": 0,
+        "initiallyBadRecovered": 12,
+        "peakMm": {
+          "n": 103,
+          "median": 5.774743096712882e-7,
+          "p95": 0.000008151666767062158
+        },
+        "damage": {
+          "good": 91,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 117,
+          "median": 3.3242445428355456,
+          "p95": 913.0809434402347
+        },
+        "peakStepMm": {
+          "n": 117,
+          "median": 0.6345238388930684,
+          "p95": 82.53611928301288
+        },
+        "peakDeltaVelocity": {
+          "n": 117,
+          "median": 0.009007577724837599,
+          "p95": 2.0964241980544136
+        },
+        "peakRootEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 117,
+          "median": 0.7985378263367362,
+          "p95": 66.4557353240105
+        },
+        "withReversals": 0,
+        "increasedJerk": 39,
+        "meetsTargets": false
+      },
+      "auto": {
+        "attempts": 117,
+        "statuses": {
+          "bypass": 73,
+          "baked": 44
+        },
+        "measured": 103,
+        "passed": 25,
+        "passRate": 0.21367521367521367,
+        "under10": 98,
+        "improved": 27,
+        "regressed": 0,
+        "initiallyBadRecovered": 7,
+        "peakMm": {
+          "n": 103,
+          "median": 0.7637512407416794,
+          "p95": 2.8132064224600812
+        },
+        "damage": {
+          "good": 91,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 117,
+          "median": 3.012453879774122,
+          "p95": 1217.4469048078065
+        },
+        "peakStepMm": {
+          "n": 117,
+          "median": 0.529916224045452,
+          "p95": 98.62811532188428
+        },
+        "peakDeltaVelocity": {
+          "n": 117,
+          "median": 0.007950305735350443,
+          "p95": 2.525054999010126
+        },
+        "peakRootEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 8.794061632534305
+        },
+        "peakProbeEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 78.40164018492727
+        },
+        "withReversals": 0,
+        "increasedJerk": 22,
+        "contactProxy": {
+          "clips": 117,
+          "tp": 18226,
+          "fp": 1732,
+          "fn": 44026,
+          "tn": 6450,
+          "missed": 146,
+          "extra": 11,
+          "precision": 0.9132177572903096,
+          "recall": 0.2927777420805757
+        },
+        "meetsTargets": false
+      },
+      "doctor": {
+        "attempts": 117,
+        "statuses": {
+          "refused": 82,
+          "unchanged": 20,
+          "repaired": 15
+        },
+        "measured": 103,
+        "passed": 25,
+        "passRate": 0.21367521367521367,
+        "under10": 98,
+        "improved": 8,
+        "regressed": 0,
+        "initiallyBadRecovered": 7,
+        "peakMm": {
+          "n": 103,
+          "median": 1.0118348952893734,
+          "p95": 8.989687055721234
+        },
+        "damage": {
+          "good": 91,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 117,
+          "median": 3.012453879774122,
+          "p95": 1130.268025855371
+        },
+        "peakStepMm": {
+          "n": 117,
+          "median": 0.5268765784380169,
+          "p95": 85.34110465563043
+        },
+        "peakDeltaVelocity": {
+          "n": 117,
+          "median": 0.007950305735350443,
+          "p95": 2.100066288429832
+        },
+        "peakRootEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 117,
+          "median": 0,
+          "p95": 46.85138840109325
+        },
+        "withReversals": 0,
+        "increasedJerk": 13,
+        "contactProxy": {
+          "clips": 117,
+          "tp": 18226,
+          "fp": 1732,
+          "fn": 44026,
+          "tn": 6450,
+          "missed": 146,
+          "extra": 11,
+          "precision": 0.9132177572903096,
+          "recall": 0.2927777420805757
+        },
+        "meetsTargets": false
+      },
+      "doctorVs": {
+        "untreated": {
+          "paired": 103,
+          "better": 8,
+          "worse": 0,
+          "deltaMm": {
+            "n": 103,
+            "median": 0,
+            "p95": 0
+          }
+        },
+        "ik": {
+          "paired": 103,
+          "better": 1,
+          "worse": 24,
+          "deltaMm": {
+            "n": 103,
+            "median": 0,
+            "p95": 6.577919695774454
+          }
+        },
+        "referenceIK": {
+          "paired": 103,
+          "better": 0,
+          "worse": 98,
+          "deltaMm": {
+            "n": 103,
+            "median": 1.011833752355112,
+            "p95": 8.989683902877722
+          }
+        },
+        "auto": {
+          "paired": 103,
+          "better": 1,
+          "worse": 22,
+          "deltaMm": {
+            "n": 103,
+            "median": 0,
+            "p95": 3.9884456332884377
+          }
+        }
+      }
+    },
+    "transfer": {
+      "attempts": 117,
+      "coverage": {
+        "reference-ready": 101,
+        "no-bilateral-reference": 14,
+        "transfer-error": 2
+      },
+      "untreated": {
+        "attempts": 117,
+        "statuses": {
+          "untreated": 115,
+          "transfer-error": 2
+        },
+        "measured": 101,
+        "passed": 80,
+        "passRate": 0.6837606837606838,
+        "under10": 80,
+        "improved": 0,
+        "regressed": 0,
+        "initiallyBadRecovered": 0,
+        "peakMm": {
+          "n": 101,
+          "median": 2.1366293017478193,
+          "p95": 54.35762462684559
+        },
+        "damage": {
+          "good": 80,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 115,
+          "median": 2.9124614382025706,
+          "p95": 677.6004633494395
+        },
+        "peakStepMm": {
+          "n": 115,
+          "median": 0.4403029354572318,
+          "p95": 64.4895348143571
+        },
+        "peakDeltaVelocity": {
+          "n": 115,
+          "median": 0.007469033576905602,
+          "p95": 1.6470952944470971
+        },
+        "peakRootEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 0
+        },
+        "withReversals": 0,
+        "increasedJerk": 0,
+        "meetsTargets": false
+      },
+      "ik": {
+        "attempts": 117,
+        "statuses": {
+          "bypass": 80,
+          "ik": 35,
+          "transfer-error": 2
+        },
+        "measured": 101,
+        "passed": 20,
+        "passRate": 0.17094017094017094,
+        "under10": 93,
+        "improved": 22,
+        "regressed": 0,
+        "initiallyBadRecovered": 13,
+        "peakMm": {
+          "n": 101,
+          "median": 1.53636063349991,
+          "p95": 42.42758532060144
+        },
+        "damage": {
+          "good": 80,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 115,
+          "median": 2.915716935040068,
+          "p95": 1153.592722249158
+        },
+        "peakStepMm": {
+          "n": 115,
+          "median": 0.45392360111697344,
+          "p95": 65.96108268815361
+        },
+        "peakDeltaVelocity": {
+          "n": 115,
+          "median": 0.007770299156945959,
+          "p95": 2.241224556266944
+        },
+        "peakRootEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 75.44774438155787
+        },
+        "withReversals": 0,
+        "increasedJerk": 26,
+        "meetsTargets": false
+      },
+      "referenceIK": {
+        "attempts": 117,
+        "statuses": {
+          "ik": 115,
+          "transfer-error": 2
+        },
+        "measured": 101,
+        "passed": 101,
+        "passRate": 0.8632478632478633,
+        "under10": 101,
+        "improved": 101,
+        "regressed": 0,
+        "initiallyBadRecovered": 21,
+        "peakMm": {
+          "n": 101,
+          "median": 0.000010804320843088334,
+          "p95": 0.00002529389441486346
+        },
+        "damage": {
+          "good": 80,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 115,
+          "median": 3.594248817589651,
+          "p95": 826.2782835001711
+        },
+        "peakStepMm": {
+          "n": 115,
+          "median": 0.5748582436532723,
+          "p95": 64.4895348143571
+        },
+        "peakDeltaVelocity": {
+          "n": 115,
+          "median": 0.009196599208123305,
+          "p95": 1.988215794066863
+        },
+        "peakRootEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 115,
+          "median": 1.7416121389022643,
+          "p95": 63.211470149028
+        },
+        "withReversals": 0,
+        "increasedJerk": 49,
+        "meetsTargets": false
+      },
+      "auto": {
+        "attempts": 117,
+        "statuses": {
+          "bypass": 80,
+          "baked": 35,
+          "transfer-error": 2
+        },
+        "measured": 101,
+        "passed": 13,
+        "passRate": 0.1111111111111111,
+        "under10": 88,
+        "improved": 20,
+        "regressed": 2,
+        "initiallyBadRecovered": 8,
+        "peakMm": {
+          "n": 101,
+          "median": 1.9020310567559087,
+          "p95": 42.42758532060144
+        },
+        "damage": {
+          "good": 80,
+          "harmed": 2,
+          "missing": 0,
+          "harmRate": 0.025,
+          "observedRate": 0.025
+        },
+        "rmsJerk": {
+          "n": 115,
+          "median": 2.9124614382025706,
+          "p95": 957.758094552446
+        },
+        "peakStepMm": {
+          "n": 115,
+          "median": 0.46483674873613584,
+          "p95": 71.49938971211799
+        },
+        "peakDeltaVelocity": {
+          "n": 115,
+          "median": 0.007469033576905602,
+          "p95": 2.2061130211782203
+        },
+        "peakRootEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 10.636500774973706
+        },
+        "peakProbeEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 68.55888106544576
+        },
+        "withReversals": 0,
+        "increasedJerk": 21,
+        "contactProxy": {
+          "clips": 115,
+          "tp": 13772,
+          "fp": 1254,
+          "fn": 47276,
+          "tn": 6928,
+          "missed": 187,
+          "extra": 6,
+          "precision": 0.9165446559297218,
+          "recall": 0.2255929760188704
+        },
+        "meetsTargets": false
+      },
+      "doctor": {
+        "attempts": 117,
+        "statuses": {
+          "refused": 93,
+          "repaired": 13,
+          "unchanged": 9,
+          "transfer-error": 2
+        },
+        "measured": 101,
+        "passed": 19,
+        "passRate": 0.1623931623931624,
+        "under10": 92,
+        "improved": 13,
+        "regressed": 0,
+        "initiallyBadRecovered": 12,
+        "peakMm": {
+          "n": 101,
+          "median": 1.911511969546829,
+          "p95": 42.42758532060144
+        },
+        "damage": {
+          "good": 80,
+          "harmed": 0,
+          "missing": 0,
+          "harmRate": 0,
+          "observedRate": 0
+        },
+        "rmsJerk": {
+          "n": 115,
+          "median": 2.9124614382025706,
+          "p95": 776.2573034234598
+        },
+        "peakStepMm": {
+          "n": 115,
+          "median": 0.4403029354572318,
+          "p95": 70.32981194915533
+        },
+        "peakDeltaVelocity": {
+          "n": 115,
+          "median": 0.007469033576905602,
+          "p95": 1.6395762581392348
+        },
+        "peakRootEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 0
+        },
+        "peakProbeEditMm": {
+          "n": 115,
+          "median": 0,
+          "p95": 34.09178874960608
+        },
+        "withReversals": 0,
+        "increasedJerk": 9,
+        "contactProxy": {
+          "clips": 115,
+          "tp": 13772,
+          "fp": 1254,
+          "fn": 47276,
+          "tn": 6928,
+          "missed": 187,
+          "extra": 6,
+          "precision": 0.9165446559297218,
+          "recall": 0.2255929760188704
+        },
+        "meetsTargets": false
+      },
+      "doctorVs": {
+        "untreated": {
+          "paired": 101,
+          "better": 13,
+          "worse": 0,
+          "deltaMm": {
+            "n": 101,
+            "median": 0,
+            "p95": 0
+          }
+        },
+        "ik": {
+          "paired": 101,
+          "better": 1,
+          "worse": 21,
+          "deltaMm": {
+            "n": 101,
+            "median": 0,
+            "p95": 6.690364582279729
+          }
+        },
+        "referenceIK": {
+          "paired": 101,
+          "better": 0,
+          "worse": 101,
+          "deltaMm": {
+            "n": 101,
+            "median": 1.9115061731364256,
+            "p95": 42.4275458905908
+          }
+        },
+        "auto": {
+          "paired": 101,
+          "better": 10,
+          "worse": 8,
+          "deltaMm": {
+            "n": 101,
+            "median": 0,
+            "p95": 2.9697977433437313
+          }
+        }
+      }
+    },
+    "byType": {
+      "idle": {
+        "native": {
+          "attempts": 99,
+          "coverage": {
+            "reference-ready": 97,
+            "no-bilateral-reference": 2
+          },
+          "untreated": {
+            "attempts": 99,
+            "statuses": {
+              "untreated": 99
+            },
+            "measured": 97,
+            "passed": 91,
+            "passRate": 0.9191919191919192,
+            "under10": 91,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 97,
+              "median": 1.0927482524447312,
+              "p95": 20.158353949888635
+            },
+            "damage": {
+              "good": 91,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 99,
+              "median": 2.539517544215179,
+              "p95": 106.6196334816272
+            },
+            "peakStepMm": {
+              "n": 99,
+              "median": 0.3851493931171403,
+              "p95": 14.682365628057099
+            },
+            "peakDeltaVelocity": {
+              "n": 99,
+              "median": 0.00606362906569167,
+              "p95": 0.37836507391457447
+            },
+            "peakRootEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 99,
+            "statuses": {
+              "bypass": 73,
+              "ik": 26
+            },
+            "measured": 97,
+            "passed": 22,
+            "passRate": 0.2222222222222222,
+            "under10": 95,
+            "improved": 24,
+            "regressed": 0,
+            "initiallyBadRecovered": 4,
+            "peakMm": {
+              "n": 97,
+              "median": 0.7637512407416794,
+              "p95": 2.36640815292101
+            },
+            "damage": {
+              "good": 91,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 99,
+              "median": 2.5846615019690513,
+              "p95": 106.5932144324164
+            },
+            "peakStepMm": {
+              "n": 99,
+              "median": 0.39531878851366,
+              "p95": 16.961524523850407
+            },
+            "peakDeltaVelocity": {
+              "n": 99,
+              "median": 0.006122461695945228,
+              "p95": 0.45481910367457246
+            },
+            "peakRootEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 12.070695405400798
+            },
+            "withReversals": 0,
+            "increasedJerk": 9,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 99,
+            "statuses": {
+              "ik": 99
+            },
+            "measured": 97,
+            "passed": 97,
+            "passRate": 0.9797979797979798,
+            "under10": 97,
+            "improved": 97,
+            "regressed": 0,
+            "initiallyBadRecovered": 6,
+            "peakMm": {
+              "n": 97,
+              "median": 5.203191379363537e-7,
+              "p95": 0.000006522142352018109
+            },
+            "damage": {
+              "good": 91,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 99,
+              "median": 2.58133981317238,
+              "p95": 106.5932144324164
+            },
+            "peakStepMm": {
+              "n": 99,
+              "median": 0.40465014088936535,
+              "p95": 16.961524523850407
+            },
+            "peakDeltaVelocity": {
+              "n": 99,
+              "median": 0.006368122084472413,
+              "p95": 0.45481910367457246
+            },
+            "peakRootEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 99,
+              "median": 0.6614804095311186,
+              "p95": 12.070695405400798
+            },
+            "withReversals": 0,
+            "increasedJerk": 21,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 99,
+            "statuses": {
+              "bypass": 73,
+              "baked": 26
+            },
+            "measured": 97,
+            "passed": 22,
+            "passRate": 0.2222222222222222,
+            "under10": 95,
+            "improved": 24,
+            "regressed": 0,
+            "initiallyBadRecovered": 4,
+            "peakMm": {
+              "n": 97,
+              "median": 0.7637512407416794,
+              "p95": 2.36640815292101
+            },
+            "damage": {
+              "good": 91,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 99,
+              "median": 2.539517544215179,
+              "p95": 101.0769999494161
+            },
+            "peakStepMm": {
+              "n": 99,
+              "median": 0.39531878851366,
+              "p95": 16.913134623068387
+            },
+            "peakDeltaVelocity": {
+              "n": 99,
+              "median": 0.00606362906569167,
+              "p95": 0.37701715808719344
+            },
+            "peakRootEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 2.0575599365723063
+            },
+            "peakProbeEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 10.1903168314219
+            },
+            "withReversals": 0,
+            "increasedJerk": 6,
+            "contactProxy": {
+              "clips": 99,
+              "tp": 14859,
+              "fp": 105,
+              "fn": 44013,
+              "tn": 621,
+              "missed": 146,
+              "extra": 0,
+              "precision": 0.9929831595829992,
+              "recall": 0.25239502649816553
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 99,
+            "statuses": {
+              "refused": 75,
+              "unchanged": 20,
+              "repaired": 4
+            },
+            "measured": 97,
+            "passed": 22,
+            "passRate": 0.2222222222222222,
+            "under10": 95,
+            "improved": 4,
+            "regressed": 0,
+            "initiallyBadRecovered": 4,
+            "peakMm": {
+              "n": 97,
+              "median": 1.0118348952893734,
+              "p95": 5.733438270749686
+            },
+            "damage": {
+              "good": 91,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 99,
+              "median": 2.539517544215179,
+              "p95": 101.0769999494161
+            },
+            "peakStepMm": {
+              "n": 99,
+              "median": 0.3851493931171403,
+              "p95": 16.913134623068387
+            },
+            "peakDeltaVelocity": {
+              "n": 99,
+              "median": 0.00606362906569167,
+              "p95": 0.43746707037023125
+            },
+            "peakRootEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 99,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 2,
+            "contactProxy": {
+              "clips": 99,
+              "tp": 14859,
+              "fp": 105,
+              "fn": 44013,
+              "tn": 621,
+              "missed": 146,
+              "extra": 0,
+              "precision": 0.9929831595829992,
+              "recall": 0.25239502649816553
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 97,
+              "better": 4,
+              "worse": 0,
+              "deltaMm": {
+                "n": 97,
+                "median": 0,
+                "p95": 0
+              }
+            },
+            "ik": {
+              "paired": 97,
+              "better": 0,
+              "worse": 22,
+              "deltaMm": {
+                "n": 97,
+                "median": 0,
+                "p95": 5.733437063496947
+              }
+            },
+            "referenceIK": {
+              "paired": 97,
+              "better": 0,
+              "worse": 95,
+              "deltaMm": {
+                "n": 97,
+                "median": 1.011833752355112,
+                "p95": 5.733437063496947
+              }
+            },
+            "auto": {
+              "paired": 97,
+              "better": 0,
+              "worse": 22,
+              "deltaMm": {
+                "n": 97,
+                "median": 0,
+                "p95": 5.733337799527366
+              }
+            }
+          }
+        },
+        "transfer": {
+          "attempts": 99,
+          "coverage": {
+            "reference-ready": 95,
+            "no-bilateral-reference": 2,
+            "transfer-error": 2
+          },
+          "untreated": {
+            "attempts": 99,
+            "statuses": {
+              "untreated": 97,
+              "transfer-error": 2
+            },
+            "measured": 95,
+            "passed": 80,
+            "passRate": 0.8080808080808081,
+            "under10": 80,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 95,
+              "median": 1.911511969546829,
+              "p95": 54.35762462684559
+            },
+            "damage": {
+              "good": 80,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 97,
+              "median": 2.2347204980610242,
+              "p95": 62.801526583322236
+            },
+            "peakStepMm": {
+              "n": 97,
+              "median": 0.29634398160415276,
+              "p95": 10.89970998543854
+            },
+            "peakDeltaVelocity": {
+              "n": 97,
+              "median": 0.005186829277517826,
+              "p95": 0.178795689026288
+            },
+            "peakRootEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 99,
+            "statuses": {
+              "bypass": 78,
+              "ik": 19,
+              "transfer-error": 2
+            },
+            "measured": 95,
+            "passed": 16,
+            "passRate": 0.16161616161616163,
+            "under10": 89,
+            "improved": 17,
+            "regressed": 0,
+            "initiallyBadRecovered": 9,
+            "peakMm": {
+              "n": 95,
+              "median": 1.5384122266527764,
+              "p95": 30.637573139092833
+            },
+            "damage": {
+              "good": 80,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 97,
+              "median": 2.2372932843163658,
+              "p95": 95.032226619182
+            },
+            "peakStepMm": {
+              "n": 97,
+              "median": 0.3107664339191198,
+              "p95": 9.317091940599633
+            },
+            "peakDeltaVelocity": {
+              "n": 97,
+              "median": 0.005227047914301762,
+              "p95": 0.3076635115033272
+            },
+            "peakRootEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 18.611309268056218
+            },
+            "withReversals": 0,
+            "increasedJerk": 10,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 99,
+            "statuses": {
+              "ik": 97,
+              "transfer-error": 2
+            },
+            "measured": 95,
+            "passed": 95,
+            "passRate": 0.9595959595959596,
+            "under10": 95,
+            "improved": 95,
+            "regressed": 0,
+            "initiallyBadRecovered": 15,
+            "peakMm": {
+              "n": 95,
+              "median": 0.00001015971834571537,
+              "p95": 0.00002507070684791067
+            },
+            "damage": {
+              "good": 80,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 97,
+              "median": 2.558845390518483,
+              "p95": 116.44057546696126
+            },
+            "peakStepMm": {
+              "n": 97,
+              "median": 0.3973821392522058,
+              "p95": 9.41525742557994
+            },
+            "peakDeltaVelocity": {
+              "n": 97,
+              "median": 0.00633208745756172,
+              "p95": 0.3464542164418207
+            },
+            "peakRootEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 97,
+              "median": 1.137272143237944,
+              "p95": 32.062405840298084
+            },
+            "withReversals": 0,
+            "increasedJerk": 31,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 99,
+            "statuses": {
+              "bypass": 78,
+              "baked": 19,
+              "transfer-error": 2
+            },
+            "measured": 95,
+            "passed": 12,
+            "passRate": 0.12121212121212122,
+            "under10": 87,
+            "improved": 15,
+            "regressed": 2,
+            "initiallyBadRecovered": 7,
+            "peakMm": {
+              "n": 95,
+              "median": 1.8235623224942297,
+              "p95": 30.637573139092833
+            },
+            "damage": {
+              "good": 80,
+              "harmed": 2,
+              "missing": 0,
+              "harmRate": 0.025,
+              "observedRate": 0.025
+            },
+            "rmsJerk": {
+              "n": 97,
+              "median": 2.2347204980610242,
+              "p95": 62.801526583322236
+            },
+            "peakStepMm": {
+              "n": 97,
+              "median": 0.3294242974559852,
+              "p95": 7.162936743394451
+            },
+            "peakDeltaVelocity": {
+              "n": 97,
+              "median": 0.005186829277517826,
+              "p95": 0.17714875226987561
+            },
+            "peakRootEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 5.7914178832813015
+            },
+            "peakProbeEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 15.606853088165451
+            },
+            "withReversals": 0,
+            "increasedJerk": 5,
+            "contactProxy": {
+              "clips": 97,
+              "tp": 10741,
+              "fp": 86,
+              "fn": 46927,
+              "tn": 640,
+              "missed": 159,
+              "extra": 0,
+              "precision": 0.9920568948000369,
+              "recall": 0.18625580911424014
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 99,
+            "statuses": {
+              "refused": 79,
+              "repaired": 9,
+              "unchanged": 9,
+              "transfer-error": 2
+            },
+            "measured": 95,
+            "passed": 16,
+            "passRate": 0.16161616161616163,
+            "under10": 89,
+            "improved": 9,
+            "regressed": 0,
+            "initiallyBadRecovered": 9,
+            "peakMm": {
+              "n": 95,
+              "median": 1.8545859539696599,
+              "p95": 30.637573139092833
+            },
+            "damage": {
+              "good": 80,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": 0,
+              "observedRate": 0
+            },
+            "rmsJerk": {
+              "n": 97,
+              "median": 2.2347204980610242,
+              "p95": 62.801526583322236
+            },
+            "peakStepMm": {
+              "n": 97,
+              "median": 0.29634398160415276,
+              "p95": 13.780663414814683
+            },
+            "peakDeltaVelocity": {
+              "n": 97,
+              "median": 0.005186829277517826,
+              "p95": 0.3057247678403941
+            },
+            "peakRootEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 97,
+              "median": 0,
+              "p95": 11.613117553404626
+            },
+            "withReversals": 0,
+            "increasedJerk": 5,
+            "contactProxy": {
+              "clips": 97,
+              "tp": 10741,
+              "fp": 86,
+              "fn": 46927,
+              "tn": 640,
+              "missed": 159,
+              "extra": 0,
+              "precision": 0.9920568948000369,
+              "recall": 0.18625580911424014
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 95,
+              "better": 9,
+              "worse": 0,
+              "deltaMm": {
+                "n": 95,
+                "median": 0,
+                "p95": 0
+              }
+            },
+            "ik": {
+              "paired": 95,
+              "better": 0,
+              "worse": 17,
+              "deltaMm": {
+                "n": 95,
+                "median": 0,
+                "p95": 6.690364582279729
+              }
+            },
+            "referenceIK": {
+              "paired": 95,
+              "better": 0,
+              "worse": 95,
+              "deltaMm": {
+                "n": 95,
+                "median": 1.854572834167681,
+                "p95": 30.63755968315398
+              }
+            },
+            "auto": {
+              "paired": 95,
+              "better": 7,
+              "worse": 6,
+              "deltaMm": {
+                "n": 95,
+                "median": 0,
+                "p95": 2.557810184789992
+              }
+            }
+          }
+        }
+      },
+      "hop": {
+        "native": {
+          "attempts": 12,
+          "coverage": {
+            "no-bilateral-reference": 12
+          },
+          "untreated": {
+            "attempts": 12,
+            "statuses": {
+              "untreated": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 752.4361467836068,
+              "p95": 1034.2464976198498
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 73.0931920226856,
+              "p95": 105.58698238096615
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.7990512348355474,
+              "p95": 2.0958789134407074
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 12,
+            "statuses": {
+              "ik": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 1303.9238339415592,
+              "p95": 1591.008452076643
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 78.90780674415547,
+              "p95": 107.56407739116231
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 2.6680466301383756,
+              "p95": 3.149784693399398
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 41.04940743490839,
+              "p95": 137.3129370773138
+            },
+            "withReversals": 0,
+            "increasedJerk": 12,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 12,
+            "statuses": {
+              "ik": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 831.6632927490398,
+              "p95": 1166.1230005673053
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 73.13253824314596,
+              "p95": 105.58698238096615
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.79655789908258,
+              "p95": 3.6999447516424753
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 14.035191065138667,
+              "p95": 85.83072544627515
+            },
+            "withReversals": 0,
+            "increasedJerk": 12,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 12,
+            "statuses": {
+              "baked": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 1120.5867990015706,
+              "p95": 1332.000419610257
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 84.06197432394222,
+              "p95": 112.63182754587697
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 2.2553247709590893,
+              "p95": 2.7218281021812807
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 1.0564255901794246,
+              "p95": 9.667738358909157
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 41.45225311444259,
+              "p95": 130.33746500794146
+            },
+            "withReversals": 0,
+            "increasedJerk": 12,
+            "contactProxy": {
+              "clips": 12,
+              "tp": 1959,
+              "fp": 779,
+              "fn": 10,
+              "tn": 4476,
+              "missed": 0,
+              "extra": 5,
+              "precision": 0.7154857560262966,
+              "recall": 0.9949212798374809
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 12,
+            "statuses": {
+              "refused": 5,
+              "repaired": 7
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 940.1571228286389,
+              "p95": 1332.000419610257
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 82.65948163763345,
+              "p95": 112.63182754587697
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.9624569010201403,
+              "p95": 2.6810971928120733
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 2.381544696682387
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 32.19076234628593,
+              "p95": 130.33746500794146
+            },
+            "withReversals": 0,
+            "increasedJerk": 7,
+            "contactProxy": {
+              "clips": 12,
+              "tp": 1959,
+              "fp": 779,
+              "fn": 10,
+              "tn": 4476,
+              "missed": 0,
+              "extra": 5,
+              "precision": 0.7154857560262966,
+              "recall": 0.9949212798374809
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "ik": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "referenceIK": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "auto": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            }
+          }
+        },
+        "transfer": {
+          "attempts": 12,
+          "coverage": {
+            "no-bilateral-reference": 12
+          },
+          "untreated": {
+            "attempts": 12,
+            "statuses": {
+              "untreated": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 564.7807665649883,
+              "p95": 1522.0043202842025
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 61.104192652425056,
+              "p95": 160.6876872974965
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.4590985824849816,
+              "p95": 3.4882006955906824
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 12,
+            "statuses": {
+              "ik": 11,
+              "bypass": 1
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 969.3486750719771,
+              "p95": 2388.835979573138
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 61.892331790975646,
+              "p95": 167.79883585261297
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 2.036537424434297,
+              "p95": 5.6401527232748645
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 36.71216381311789,
+              "p95": 82.09316745817688
+            },
+            "withReversals": 0,
+            "increasedJerk": 11,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 12,
+            "statuses": {
+              "ik": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 647.6214315652498,
+              "p95": 1672.3252322597439
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 61.104192652425056,
+              "p95": 160.6876872974965
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.5912970137922016,
+              "p95": 3.4488501575283816
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 28.83335506304558,
+              "p95": 63.211470149028
+            },
+            "withReversals": 0,
+            "increasedJerk": 12,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 12,
+            "statuses": {
+              "baked": 11,
+              "bypass": 1
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 830.0927421796694,
+              "p95": 1841.3674341816986
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 68.9545259399342,
+              "p95": 177.77540062068306
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.8508060374471462,
+              "p95": 4.450446447944809
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 5.351506998042747,
+              "p95": 12.534708013947045
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 37.87926747562311,
+              "p95": 87.82266796790623
+            },
+            "withReversals": 0,
+            "increasedJerk": 11,
+            "contactProxy": {
+              "clips": 12,
+              "tp": 1786,
+              "fp": 608,
+              "fn": 183,
+              "tn": 4647,
+              "missed": 11,
+              "extra": 3,
+              "precision": 0.746031746031746,
+              "recall": 0.9070594210259014
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 12,
+            "statuses": {
+              "refused": 12
+            },
+            "measured": 0,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 12,
+              "median": 564.7807665649883,
+              "p95": 1522.0043202842025
+            },
+            "peakStepMm": {
+              "n": 12,
+              "median": 61.104192652425056,
+              "p95": 160.6876872974965
+            },
+            "peakDeltaVelocity": {
+              "n": 12,
+              "median": 1.4590985824849816,
+              "p95": 3.4882006955906824
+            },
+            "peakRootEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 12,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "contactProxy": {
+              "clips": 12,
+              "tp": 1786,
+              "fp": 608,
+              "fn": 183,
+              "tn": 4647,
+              "missed": 11,
+              "extra": 3,
+              "precision": 0.746031746031746,
+              "recall": 0.9070594210259014
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "ik": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "referenceIK": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            },
+            "auto": {
+              "paired": 0,
+              "better": 0,
+              "worse": 0,
+              "deltaMm": {
+                "n": 0,
+                "median": null,
+                "p95": null
+              }
+            }
+          }
+        }
+      },
+      "jump": {
+        "native": {
+          "attempts": 6,
+          "coverage": {
+            "reference-ready": 6
+          },
+          "untreated": {
+            "attempts": 6,
+            "statuses": {
+              "untreated": 6
+            },
+            "measured": 6,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 6,
+              "median": 20.534330388241944,
+              "p95": 107.39579964928504
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 652.5920722304119,
+              "p95": 1023.8935359303729
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 64.43521860874945,
+              "p95": 85.15466331470523
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.3188644578464248,
+              "p95": 1.9805853857679845
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 6,
+            "statuses": {
+              "ik": 6
+            },
+            "measured": 6,
+            "passed": 5,
+            "passRate": 0.8333333333333334,
+            "under10": 5,
+            "improved": 6,
+            "regressed": 0,
+            "initiallyBadRecovered": 5,
+            "peakMm": {
+              "n": 6,
+              "median": 0.000010858502890752165,
+              "p95": 88.16150916959195
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 1457.959863112152,
+              "p95": 1942.6201983874441
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 69.78074244336179,
+              "p95": 90.53216498979124
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 2.736437819868564,
+              "p95": 3.239683738614258
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 42.9642472369836,
+              "p95": 57.750703900724716
+            },
+            "withReversals": 0,
+            "increasedJerk": 6,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 6,
+            "statuses": {
+              "ik": 6
+            },
+            "measured": 6,
+            "passed": 6,
+            "passRate": 1,
+            "under10": 6,
+            "improved": 6,
+            "regressed": 0,
+            "initiallyBadRecovered": 6,
+            "peakMm": {
+              "n": 6,
+              "median": 0.000009737787698703087,
+              "p95": 0.00001544955273660319
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 723.4596809819427,
+              "p95": 1048.0771119384633
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 67.43524741434356,
+              "p95": 85.15466331470523
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.5644603518008644,
+              "p95": 2.4484230585386166
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 14.098543336146351,
+              "p95": 89.57832511107416
+            },
+            "withReversals": 0,
+            "increasedJerk": 6,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 6,
+            "statuses": {
+              "baked": 6
+            },
+            "measured": 6,
+            "passed": 3,
+            "passRate": 0.5,
+            "under10": 3,
+            "improved": 3,
+            "regressed": 0,
+            "initiallyBadRecovered": 3,
+            "peakMm": {
+              "n": 6,
+              "median": 6.9413157242875405,
+              "p95": 107.39594606030926
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 877.1239632035324,
+              "p95": 1497.6632506430344
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 73.24079000188351,
+              "p95": 90.19723392103248
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.5593851727092116,
+              "p95": 2.5465085197996253
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 8.794061632534305
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 23.125118556705296,
+              "p95": 48.99728369447898
+            },
+            "withReversals": 0,
+            "increasedJerk": 4,
+            "contactProxy": {
+              "clips": 6,
+              "tp": 1408,
+              "fp": 848,
+              "fn": 3,
+              "tn": 1353,
+              "missed": 0,
+              "extra": 6,
+              "precision": 0.624113475177305,
+              "recall": 0.9978738483345145
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 6,
+            "statuses": {
+              "repaired": 4,
+              "refused": 2
+            },
+            "measured": 6,
+            "passed": 3,
+            "passRate": 0.5,
+            "under10": 3,
+            "improved": 4,
+            "regressed": 0,
+            "initiallyBadRecovered": 3,
+            "peakMm": {
+              "n": 6,
+              "median": 6.941313667138816,
+              "p95": 86.85017649811356
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 1097.325744908371,
+              "p95": 1497.6632506430344
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 73.24050549611106,
+              "p95": 90.19723392103248
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.8104847075514052,
+              "p95": 2.5465085197996253
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 8.794061632534305
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 38.18529487975028,
+              "p95": 48.99728369447898
+            },
+            "withReversals": 0,
+            "increasedJerk": 4,
+            "contactProxy": {
+              "clips": 6,
+              "tp": 1408,
+              "fp": 848,
+              "fn": 3,
+              "tn": 1353,
+              "missed": 0,
+              "extra": 6,
+              "precision": 0.624113475177305,
+              "recall": 0.9978738483345145
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 6,
+              "better": 4,
+              "worse": 0,
+              "deltaMm": {
+                "n": 6,
+                "median": -17.12610429170179,
+                "p95": 0
+              }
+            },
+            "ik": {
+              "paired": 6,
+              "better": 1,
+              "worse": 2,
+              "deltaMm": {
+                "n": 6,
+                "median": 0.0008783743552143776,
+                "p95": 23.877473054623177
+              }
+            },
+            "referenceIK": {
+              "paired": 6,
+              "better": 0,
+              "worse": 3,
+              "deltaMm": {
+                "n": 6,
+                "median": 6.941305930425086,
+                "p95": 86.85016724284911
+              }
+            },
+            "auto": {
+              "paired": 6,
+              "better": 1,
+              "worse": 0,
+              "deltaMm": {
+                "n": 6,
+                "median": 0,
+                "p95": 0.00002676104865884099
+              }
+            }
+          }
+        },
+        "transfer": {
+          "attempts": 6,
+          "coverage": {
+            "reference-ready": 6
+          },
+          "untreated": {
+            "attempts": 6,
+            "statuses": {
+              "untreated": 6
+            },
+            "measured": 6,
+            "passed": 0,
+            "passRate": 0,
+            "under10": 0,
+            "improved": 0,
+            "regressed": 0,
+            "initiallyBadRecovered": 0,
+            "peakMm": {
+              "n": 6,
+              "median": 42.501929676355346,
+              "p95": 118.7265022774724
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 606.2005849811924,
+              "p95": 760.1849371612042
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 45.61708808199738,
+              "p95": 64.4895348143571
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.36126188038304,
+              "p95": 1.792836414381013
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "withReversals": 0,
+            "increasedJerk": 0,
+            "meetsTargets": false
+          },
+          "ik": {
+            "attempts": 6,
+            "statuses": {
+              "ik": 5,
+              "bypass": 1
+            },
+            "measured": 6,
+            "passed": 4,
+            "passRate": 0.6666666666666666,
+            "under10": 4,
+            "improved": 5,
+            "regressed": 0,
+            "initiallyBadRecovered": 4,
+            "peakMm": {
+              "n": 6,
+              "median": 0.000031977143950982376,
+              "p95": 92.11971298887656
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 1174.9430718734907,
+              "p95": 1661.7221423048443
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 54.56161965191022,
+              "p95": 64.4895348143571
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.9565399233927414,
+              "p95": 2.990325000634437
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 52.08155634285147,
+              "p95": 78.46313977162262
+            },
+            "withReversals": 0,
+            "increasedJerk": 5,
+            "meetsTargets": false
+          },
+          "referenceIK": {
+            "attempts": 6,
+            "statuses": {
+              "ik": 6
+            },
+            "measured": 6,
+            "passed": 6,
+            "passRate": 1,
+            "under10": 6,
+            "improved": 6,
+            "regressed": 0,
+            "initiallyBadRecovered": 6,
+            "peakMm": {
+              "n": 6,
+              "median": 0.000023896617619237372,
+              "p95": 0.0000400047300337176
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 821.2303772252238,
+              "p95": 898.4114816132524
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 45.61708808199738,
+              "p95": 64.4895348143571
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.4939460086140297,
+              "p95": 2.5511134667075015
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 31.83351356698212,
+              "p95": 87.55357229129618
+            },
+            "withReversals": 0,
+            "increasedJerk": 6,
+            "meetsTargets": false
+          },
+          "auto": {
+            "attempts": 6,
+            "statuses": {
+              "baked": 5,
+              "bypass": 1
+            },
+            "measured": 6,
+            "passed": 1,
+            "passRate": 0.16666666666666666,
+            "under10": 1,
+            "improved": 5,
+            "regressed": 0,
+            "initiallyBadRecovered": 1,
+            "peakMm": {
+              "n": 6,
+              "median": 14.268431120936981,
+              "p95": 75.30658833527643
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 823.318353710273,
+              "p95": 973.3880318500579
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 55.70899560205697,
+              "p95": 71.42262478626301
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.862284261172454,
+              "p95": 2.494981388193452
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 4.492836357390092,
+              "p95": 11.122178830635349
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 51.585446455404934,
+              "p95": 68.55888106544576
+            },
+            "withReversals": 0,
+            "increasedJerk": 5,
+            "contactProxy": {
+              "clips": 6,
+              "tp": 1245,
+              "fp": 560,
+              "fn": 166,
+              "tn": 1641,
+              "missed": 17,
+              "extra": 3,
+              "precision": 0.6897506925207756,
+              "recall": 0.8823529411764706
+            },
+            "meetsTargets": false
+          },
+          "doctor": {
+            "attempts": 6,
+            "statuses": {
+              "repaired": 4,
+              "refused": 2
+            },
+            "measured": 6,
+            "passed": 3,
+            "passRate": 0.5,
+            "under10": 3,
+            "improved": 4,
+            "regressed": 0,
+            "initiallyBadRecovered": 3,
+            "peakMm": {
+              "n": 6,
+              "median": 23.068424055662945,
+              "p95": 90.59495123460687
+            },
+            "damage": {
+              "good": 0,
+              "harmed": 0,
+              "missing": 0,
+              "harmRate": null,
+              "observedRate": null
+            },
+            "rmsJerk": {
+              "n": 6,
+              "median": 640.6551098258878,
+              "p95": 854.0751763943578
+            },
+            "peakStepMm": {
+              "n": 6,
+              "median": 52.7564392657573,
+              "p95": 72.50181465787304
+            },
+            "peakDeltaVelocity": {
+              "n": 6,
+              "median": 1.3763805359321035,
+              "p95": 1.6766558717700915
+            },
+            "peakRootEditMm": {
+              "n": 6,
+              "median": 0,
+              "p95": 0
+            },
+            "peakProbeEditMm": {
+              "n": 6,
+              "median": 36.94051347473407,
+              "p95": 56.44567337637041
+            },
+            "withReversals": 0,
+            "increasedJerk": 4,
+            "contactProxy": {
+              "clips": 6,
+              "tp": 1245,
+              "fp": 560,
+              "fn": 166,
+              "tn": 1641,
+              "missed": 17,
+              "extra": 3,
+              "precision": 0.6897506925207756,
+              "recall": 0.8823529411764706
+            },
+            "meetsTargets": false
+          },
+          "doctorVs": {
+            "untreated": {
+              "paired": 6,
+              "better": 4,
+              "worse": 0,
+              "deltaMm": {
+                "n": 6,
+                "median": -25.66258840032822,
+                "p95": 0
+              }
+            },
+            "ik": {
+              "paired": 6,
+              "better": 1,
+              "worse": 4,
+              "deltaMm": {
+                "n": 6,
+                "median": 3.6260344927343446,
+                "p95": 41.825424733035284
+              }
+            },
+            "referenceIK": {
+              "paired": 6,
+              "better": 0,
+              "worse": 6,
+              "deltaMm": {
+                "n": 6,
+                "median": 23.068400159045325,
+                "p95": 90.59493055190808
+              }
+            },
+            "auto": {
+              "paired": 6,
+              "better": 3,
+              "worse": 2,
+              "deltaMm": {
+                "n": 6,
+                "median": -2.6191595365076634,
+                "p95": 29.73203437827847
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "byModel": [
+    {
+      "id": "pm-002",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "b66d6cbd4f7f01ea16fe465ddbe2eb391261a62969fb06111c034af18d4fc5a6",
+      "hips": "vis_char_002mixamorigHips",
+      "legs": [
+        [
+          "vis_char_002mixamorigLeftUpLeg",
+          "vis_char_002mixamorigLeftLeg",
+          "vis_char_002mixamorigLeftFoot",
+          "vis_char_002mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_002mixamorigRightUpLeg",
+          "vis_char_002mixamorigRightLeg",
+          "vis_char_002mixamorigRightFoot",
+          "vis_char_002mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.623736192116397,
+      "bind": "aaf92f7b028b92994cff6edf593926316196d4954f9eec2c8f5a9f8417afedc1",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-003",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "62f4d953534310e8af7b6ca3967e1c10be7902cf8e6690de3a8a772d4473fcc8",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6292056417750895,
+      "bind": "285a94465a88c8dd348348674bf3c04215ad59fa7b8c525a1a14ebe93f940ac4",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-004",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "c11bbb84acba60bb1a82079ba718021c3984d58906bcc628e87016b779585f93",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 52,
+      "legM": 0.6195782854707019,
+      "bind": "1d54cc9ef39cd551287e602ee2ab689db6a8fae47bd41381fd678dcec3e6564a",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-005",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "b20ef9dd3a083521290702567a6c7abbca1a334fb14c9d7d4cc1b28fa0fb1ae6",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6186684841724044,
+      "bind": "2cf05dc7583ccc267062e9918873f749475aafcf41b34a24e64da79e51ac7e84",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-006",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "cd5894d8175c4b68f02e7bef9f14e00d21b2335cb122d9c97b013fb1b8d3e0bc",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.5641220796699626,
+      "bind": "8939455e69e2697f175453497bd596a5c2fe85fee80cba5d78dab1a087d96514",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-007",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2e7da0bd3918df6f8ecada7e61bd64399b25576b3a705c2e8fb2b3a269714ab2",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6279613433432031,
+      "bind": "f07efe97cd448ac6f0cd798de829616716f695d1b30646d141adc1d82b89845b",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-008",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2af324564076c272921f65c104a7089509f232bbc13d9b76cefcfeb992f996cd",
+      "hips": "vis_char_008mixamorigHips",
+      "legs": [
+        [
+          "vis_char_008mixamorigLeftUpLeg",
+          "vis_char_008mixamorigLeftLeg",
+          "vis_char_008mixamorigLeftFoot",
+          "vis_char_008mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_008mixamorigRightUpLeg",
+          "vis_char_008mixamorigRightLeg",
+          "vis_char_008mixamorigRightFoot",
+          "vis_char_008mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6377955444512812,
+      "bind": "f9b9a0e3959844793b5a0d3ede879ff7d15be6331e1794f727ae988e6455a526",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-009",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "b268fafe16d400d413cd2aafa59d49e56bd658416e4962c5966fdb4e731790aa",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6349844711647041,
+      "bind": "08c728f9ed806bc7e968dbf01514b69c016fb9f202fbcf41342f60cedb58529c",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-010",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "d6a47f96580ae019a11958ff59f35191fbad5e3d84a99ce535933d7699c98a65",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6984882394540012,
+      "bind": "5946c85539487f6ca62b96d70bd93c36bd2bffa2f8997956734c177303303551",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-011",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "4b93baed69142499b49f05f1c3e299e6089569b25b8809bc233d2fc0bb69ba50",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.3206296262757961,
+      "bind": "8f097e196b21dc09665fe1b6bdfd9046b6bafdc5b2690acd6ea3549aed08e4da",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-012",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "e24446352b46867e8385760995788652371223e3258dddaf9828fffa0566148d",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.8822669983023262,
+      "bind": "0399e265218cfe034a6d14d5bb6fba43964463f319961bc60115939631165b8a",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-013",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "08e58b0a2e94321602ea318546e5af37d88acf2b137d279089580a080ede5566",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.9858579091084481,
+      "bind": "0a2d0616f57881399f1062fdbd8b9281f8e1c9437556c81eb28d28c402d29e3c",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-014",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2aea950c062f899b0fd08a2e4b1d2a6005ebf7c48334110e0ce7a2c3fcd01b92",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.73708154874522,
+      "bind": "5db045b807ddd2efcab572ac1e23e49a729bd2760fef1496c4984a2aa177c9ce",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-015",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "98e3bffd5ffc8d62d65e7eb74355c1ff0ecab288173fe36effab95619b59b32a",
+      "hips": "vis_char_015mixamorigHips",
+      "legs": [
+        [
+          "vis_char_015mixamorigLeftUpLeg",
+          "vis_char_015mixamorigLeftLeg",
+          "vis_char_015mixamorigLeftFoot",
+          "vis_char_015mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_015mixamorigRightUpLeg",
+          "vis_char_015mixamorigRightLeg",
+          "vis_char_015mixamorigRightFoot",
+          "vis_char_015mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.5667656728757073,
+      "bind": "58ecce46215ac6c7d966513c58b46088a47fdfec23ba2424203ea07b6e3e6179",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-016",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "754ec469fc731621ab5b14ab1b933a8adb4ff6f281412ff1fc731a2f090f4332",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6671279787802423,
+      "bind": "762ce8bfd4b256b75321c777938711c7da7ba1be50056ae2e467bff12452c266",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-017",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "ff977b4890f2e13d173595de3edbc07e04895a435d552151c93ea733357538e1",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7132221945785493,
+      "bind": "baef22ee141aabc5d1a13547232962255d1513aaa64e7ce1098567f17548de5e",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-018",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2a1a151b3ef6640d261785ba10ee6910db1ccf3146d867b9d6e30e67442df8ea",
+      "hips": "vis_char_018mixamorigHips",
+      "legs": [
+        [
+          "vis_char_018mixamorigLeftUpLeg",
+          "vis_char_018mixamorigLeftLeg",
+          "vis_char_018mixamorigLeftFoot",
+          "vis_char_018mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_018mixamorigRightUpLeg",
+          "vis_char_018mixamorigRightLeg",
+          "vis_char_018mixamorigRightFoot",
+          "vis_char_018mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6900601069293937,
+      "bind": "de1ef9ec14aeeaa7326fd536795709c6154c58b9c067fbfccd2b70f91e1db1f6",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-019",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2e45793696083f82bb07aabc0d92c79f60f9486b9add986639e7731e47bab81e",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7361705094005607,
+      "bind": "021ce5dc873da555fc5c24cf4b5558578b9a47df871537a95a2c9825404beade",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-020",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "50aab0f5ceb99fab37f8cf8f5501937b617b9d7b8884f43823a7a7700f32abbd",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7897752291484059,
+      "bind": "b19becbd2a78bb51b8b48f01849d07d4ce438353141f62e529d0c926a911a6ba",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-021",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "5d3069ca8179a171caa58051267a0c1aee8f68d53ff5e8c7924f571ba14a94d6",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7898035941270379,
+      "bind": "ec1852df7fa08edd312db5ac36343caff9a66eadb17799b69ec9f4b1ae2f3f15",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-022",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "6bb3a8adfc041d5f082462de6f08e7e95a8ecaa3d90844598c6189e48c21d5e3",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 1.000224449811308,
+      "bind": "8575d45ac1d824a4a6ec5a6ea4a41a93511cfd0eff274d4a5c72bbc383cb606a",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-023",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "a08dba1172d2abbc0f8bed794c48a6342e46419f74394fe36d6baaed18ded5c1",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6280236415001061,
+      "bind": "9ff158e60cadc509577f76639a0f6a4635a1cdc6838c33683532e8cf1af01ba8",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-024",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "4ddb9e3764d7d460ab404240b1926d3fb929829876c460b8d6e8893802e0e2f4",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.5993936122372103,
+      "bind": "d06a8f5717192ce2ebc023db9aa370507bd711e4cb6f31e11ec4a80a271287c5",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-025",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "24d579142d22d63f46bbe07e9a86eb9f032259149dd06af2b3dc871ce57b2c63",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.5871368781709646,
+      "bind": "ce4185b35dcd8ca84da07e77c945a5d311dd3d9353fe946e1e13090df360f169",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-026",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "44c484d19b74d7640e4b119918f5c3436a39d2da75f1bcf8cd3290ae97bcab83",
+      "hips": "vis_char_026mixamorigHips",
+      "legs": [
+        [
+          "vis_char_026mixamorigLeftUpLeg",
+          "vis_char_026mixamorigLeftLeg",
+          "vis_char_026mixamorigLeftFoot",
+          "vis_char_026mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_026mixamorigRightUpLeg",
+          "vis_char_026mixamorigRightLeg",
+          "vis_char_026mixamorigRightFoot",
+          "vis_char_026mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.5789049884560493,
+      "bind": "80d63b572656c0f7fdc1f9dffff88b33d65587f50e64f16ee140f0af7d6cea2e",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-027",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "dec8de4ce261a607c0a2e1f8dc37ff7593853c9d6de95a83d3066696ddd80252",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.767188502787091,
+      "bind": "3f628f0c621430875d35b985fd99e3115ebf08b8acbfa0b3e5b55b16e8a1262c",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-028",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "c211d257c754f4738d3fe9fa3c39914d702048db539fa3924757531b615ae788",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7647694127370515,
+      "bind": "6bc83c5106b3c8008a04e20171478da7ef2e286a0fc5efc2578ac1510b755efa",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-029",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "c4a8c207dfcdb2dc82ff04ffe798351c77a2233ffe7de2246fbcb814faae7c0a",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7085395814828348,
+      "bind": "1136491c8c59fae50b3f637ee96f7fe5cbe1c6f556a9685195bdbe78b5b9de0c",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-030",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "2e9055f522d40d13c9a22c50aee5d903f5810d96e4dc9f38e14738ea55d56fcc",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.736528529779522,
+      "bind": "52ece3059889c786aad31f61546a6c670d8ab177461ac498998dc66bf775cff1",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-031",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "33a619a4466fb63d7194ebac5709b23adbab0090c8e46a888e9860c4f0f4755f",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6555968234327609,
+      "bind": "e7b0467c148307e37a0e9643b1bdafcd21d7bb37ac15e5703b0df238b551650d",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-032",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "27b501e266f851e916f4cb12eb8ba8a919d7d67f0b15b59a24b81b4105085344",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7249198083751595,
+      "bind": "e65f17f3c2c13f294f3e3e1681a080945180db1598868c2a6fe896ccdd0a36c3",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 4,
+      "allPass": false
+    },
+    {
+      "id": "pm-033",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "6c1bc6212c3a6dfde954cc040d6a0ff6559170f3b967c01c91145b112927460c",
+      "hips": "vis_char_033mixamorigHips",
+      "legs": [
+        [
+          "vis_char_033mixamorigLeftUpLeg",
+          "vis_char_033mixamorigLeftLeg",
+          "vis_char_033mixamorigLeftFoot",
+          "vis_char_033mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_033mixamorigRightUpLeg",
+          "vis_char_033mixamorigRightLeg",
+          "vis_char_033mixamorigRightFoot",
+          "vis_char_033mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6590281562737241,
+      "bind": "e7ca83f187390440ec931811d0968ecc8e07dc19de14d8615aec5c02d13e3eec",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-034",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "49972c9eb8cf6391c0045687ef93dc41914f233ff6e1b74dba787916050de1cd",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6430296605356399,
+      "bind": "d1b17993131669b3ea2e08ae72b28b08b43ccd1772690c0d620b03a347a83b0a",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-035",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "546017287d329a4024e33ef5369adf1e15eb0d7da989c2daf5f4553677ea54a7",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6577256182821024,
+      "bind": "2a501e28334ad34b9b8a86a85b58de690b1bbaccb7ab754701c60f0f6edf9445",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-036",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "35ef61fa23a8e3c1b59e6d6ef73ffc9571f1847a88046ddc88bf4fe3caad5aa8",
+      "hips": "vis_char_36mixamorigHips",
+      "legs": [
+        [
+          "vis_char_36mixamorigLeftUpLeg",
+          "vis_char_36mixamorigLeftLeg",
+          "vis_char_36mixamorigLeftFoot",
+          "vis_char_36mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_36mixamorigRightUpLeg",
+          "vis_char_36mixamorigRightLeg",
+          "vis_char_36mixamorigRightFoot",
+          "vis_char_36mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.718590428461255,
+      "bind": "c008ce8cca70709bea77501f91bce686e42badc71ed1e71d44be2955e1be6ff9",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    },
+    {
+      "id": "pm-037",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "54c4452befb418aabae2d0b776f7dcef1f42ab44e9b4d795eb0ea75868f18b09",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7153106192531812,
+      "bind": "1dc77c54ba48fd6df210f792c6c4cbb5501a7e2964c9d6ffa8e79a816c63da20",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-038",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "1cc5f525c75253040c182875a86b771c4dd04e218e66aa3cd996eb8f2a909175",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6723018621279875,
+      "bind": "c9d0236326bda33cd9066c316ff9901ff64a0a6b231bb6f69e8d0d766cd78527",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-039",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "ad111c6c6d92933b6533797eaa135ea02c929b1b04f401b44cdbe20668aa9150",
+      "hips": "vis_char_039mixamorigHips",
+      "legs": [
+        [
+          "vis_char_039mixamorigLeftUpLeg",
+          "vis_char_039mixamorigLeftLeg",
+          "vis_char_039mixamorigLeftFoot",
+          "vis_char_039mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_039mixamorigRightUpLeg",
+          "vis_char_039mixamorigRightLeg",
+          "vis_char_039mixamorigRightFoot",
+          "vis_char_039mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6616232298826121,
+      "bind": "143d1ac3042423d5c04d0e16742bf51433d5b7c7c5350f62eb16c8235ac106d9",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-040",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "214b38425db1109bb68dfe4644b4f14775898366a22e05921bfa303a3eb88298",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6679972213520986,
+      "bind": "4dcc4b447c30bfa63a5b4c8920b3e0878c7430db9004e6ece16faef76c05795f",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-041",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "e552000e678d48ce339f2c2bab1c69c53eaba4af9426d0d0b8ef84a8a4ab9920",
+      "hips": "vis_char_041mixamorigHips",
+      "legs": [
+        [
+          "vis_char_041mixamorigLeftUpLeg",
+          "vis_char_041mixamorigLeftLeg",
+          "vis_char_041mixamorigLeftFoot",
+          "vis_char_041mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_041mixamorigRightUpLeg",
+          "vis_char_041mixamorigRightLeg",
+          "vis_char_041mixamorigRightFoot",
+          "vis_char_041mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6216133041868276,
+      "bind": "1afd22c3e90af283ca0f2ea14374670714d7ef385a0bcf991a6dec75a7b13a33",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-042",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "c112cd956fb8f93fcde1d5e836647bd43a506235a7dfab028e3f0c9e84848203",
+      "hips": "vis_char_042mixamorigHips",
+      "legs": [
+        [
+          "vis_char_042mixamorigLeftUpLeg",
+          "vis_char_042mixamorigLeftLeg",
+          "vis_char_042mixamorigLeftFoot",
+          "vis_char_042mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_042mixamorigRightUpLeg",
+          "vis_char_042mixamorigRightLeg",
+          "vis_char_042mixamorigRightFoot",
+          "vis_char_042mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.761697310023589,
+      "bind": "618aec8afdb82706466a71fb37a824ecb636079494e94fbf4f114487e042b6fa",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-043",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "05d43f74f5968e07e074e721427282e2e62640ba180233ec1a6d3665ae98c407",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6989343177988557,
+      "bind": "2229e67a844bc6bbe57ee9c8e16aa6391a0de233ec69a9ea47b6ec69cf88a6f4",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-044",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "dbcedef17c136ae70c6f06f23e18b5d0dd773b5aa4177dc3acd2d01a47f55f38",
+      "hips": "vis_char_044mixamorigHips",
+      "legs": [
+        [
+          "vis_char_044mixamorigLeftUpLeg",
+          "vis_char_044mixamorigLeftLeg",
+          "vis_char_044mixamorigLeftFoot",
+          "vis_char_044mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_044mixamorigRightUpLeg",
+          "vis_char_044mixamorigRightLeg",
+          "vis_char_044mixamorigRightFoot",
+          "vis_char_044mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7683716818612414,
+      "bind": "4f3478be3e3c099358fca4b88dcad0dd8228022b4ddb3b670b73d85e827ea1b2",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-045",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "d58e0a6c96e6202bd13fe4dc352990eca7afec57dbf1ca220640e5af5b76a521",
+      "hips": "vis_char_045mixamorigHips",
+      "legs": [
+        [
+          "vis_char_045mixamorigLeftUpLeg",
+          "vis_char_045mixamorigLeftLeg",
+          "vis_char_045mixamorigLeftFoot",
+          "vis_char_045mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_045mixamorigRightUpLeg",
+          "vis_char_045mixamorigRightLeg",
+          "vis_char_045mixamorigRightFoot",
+          "vis_char_045mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.30116836144994974,
+      "bind": "a1eb09504d31c0c688e78538877db48e8612b93646c5c144fab5f8d9925f1222",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-046",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "41b7a4bcc729eb3974bb5758147a214020c210e38d87630f3eb498d4dec5c5b9",
+      "hips": "vis_char_046mixamorigHips",
+      "legs": [
+        [
+          "vis_char_046mixamorigLeftUpLeg",
+          "vis_char_046mixamorigLeftLeg",
+          "vis_char_046mixamorigLeftFoot",
+          "vis_char_046mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_046mixamorigRightUpLeg",
+          "vis_char_046mixamorigRightLeg",
+          "vis_char_046mixamorigRightFoot",
+          "vis_char_046mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.3123391282951004,
+      "bind": "7e576504db6f2dc85f101bfff57c2ce2c909fb42012b5ca871d20817fc400a3d",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-047",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "d5a47a56c725ef76f1bae794fb2d086798817dd1aefefba6e667780247d43682",
+      "hips": "vis_char_047mixamorigHips",
+      "legs": [
+        [
+          "vis_char_047mixamorigLeftUpLeg",
+          "vis_char_047mixamorigLeftLeg",
+          "vis_char_047mixamorigLeftFoot",
+          "vis_char_047mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_047mixamorigRightUpLeg",
+          "vis_char_047mixamorigRightLeg",
+          "vis_char_047mixamorigRightFoot",
+          "vis_char_047mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.31307202653296423,
+      "bind": "f21bb0594f78dc4a70d1d9c83d3bbec82c0376e7107b4a0daf830cc2b23b9df2",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-048",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "c34d0a14a575fc3809f8189b7ad975af8e08f194c097fc269b4b92eac5ca05b8",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.32420683593475486,
+      "bind": "a6ee6f7a54b63d01d6d55ee222f60dc0afd381a014559f898e051cd3620f39d6",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-049",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "abcbd4b8656873356ad39e98c004efc7a2f5392e7b13104fa8c96ace04d08375",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 33,
+      "legM": 0.8143505247756622,
+      "bind": "d3cb8daf6dc1d3946f21e786ff36f53b9af0551601ac1ed45a0e11728c234239",
+      "gaits": 9,
+      "paired": 0,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-050",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "493e808a0558ddc048f12201cb5fc3ca0d8743160f29d5823fb04eb2d49e6709",
+      "hips": "vis_char_050mixamorigHips",
+      "legs": [
+        [
+          "vis_char_050mixamorigLeftUpLeg",
+          "vis_char_050mixamorigLeftLeg",
+          "vis_char_050mixamorigLeftFoot",
+          "vis_char_050mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_050mixamorigRightUpLeg",
+          "vis_char_050mixamorigRightLeg",
+          "vis_char_050mixamorigRightFoot",
+          "vis_char_050mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.9399052038347764,
+      "bind": "84c7cf2b103fcc3ec74266c1bf43ec80d014b3cb7081fe8793d14d799fe2bfc7",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-051",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "351e62c5890d1bfa579b4935e83112fd5d3373747bbfd6993e824058382ec7d6",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 55,
+      "legM": 0.32339169683413804,
+      "bind": "5675edcd5ad8e43a1b3604df0b9ab61e663e5f657c2c22c971907972dabb874e",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-052",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "9d918a5a4690e904f48057f8b4f7b17936791727e944ae249db9e45542065f2d",
+      "hips": "vis_char_052mixamorigHips",
+      "legs": [
+        [
+          "vis_char_052mixamorigLeftUpLeg",
+          "vis_char_052mixamorigLeftLeg",
+          "vis_char_052mixamorigLeftFoot",
+          "vis_char_052mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_052mixamorigRightUpLeg",
+          "vis_char_052mixamorigRightLeg",
+          "vis_char_052mixamorigRightFoot",
+          "vis_char_052mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.29300075733036635,
+      "bind": "8845103b49c7f31296159550c974b127e80dee6e1b2edafd1eac5e4776ece2a6",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-053",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "96894980e7969f8faf7613b82a9b4accf2a6f4435ecc1ce0caa44c9abb7a8e3c",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7625327240160411,
+      "bind": "5d68d99405884d257258cae8934c02e451d39aaa15d2309ecbb4e8bd5d38e9d0",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 4,
+      "allPass": false
+    },
+    {
+      "id": "pm-054",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "6307425dac1ee8b79b564fb1bd75342b2ed4653f2329405b1fd660737b1b6a2d",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 1.417926408241911,
+      "bind": "1eefeaf586b85be9f818d467489407d836292fe03321c4c2b388ca731ffeee20",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-055",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "d881a48017b1ff6192a77c202934997a0e8b571c40e40fb30fb09518f291ec03",
+      "hips": "vis_char_055vis_char_055mixamorigHips",
+      "legs": [
+        [
+          "vis_char_055vis_char_055mixamorigLeftUpLeg",
+          "vis_char_055vis_char_055mixamorigLeftLeg",
+          "vis_char_055vis_char_055mixamorigLeftFoot",
+          "vis_char_055vis_char_055mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_055vis_char_055mixamorigRightUpLeg",
+          "vis_char_055vis_char_055mixamorigRightLeg",
+          "vis_char_055vis_char_055mixamorigRightFoot",
+          "vis_char_055vis_char_055mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6799774704104415,
+      "bind": "849f7a44de6b30ed482004852d0ce5f78ab8f2612a419f1c27cc661521ff9b51",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-056",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "8ca018b586d8dab6b8d27630f9d4086e564214aaa05b94be8bc1c98f47a8d6f2",
+      "hips": "vis_char_056mixamorigHips",
+      "legs": [
+        [
+          "vis_char_056mixamorigLeftUpLeg",
+          "vis_char_056mixamorigLeftLeg",
+          "vis_char_056mixamorigLeftFoot",
+          "vis_char_056mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_056mixamorigRightUpLeg",
+          "vis_char_056mixamorigRightLeg",
+          "vis_char_056mixamorigRightFoot",
+          "vis_char_056mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7322985152282727,
+      "bind": "64034787b78c14e76921ad9263613058a1ed9b6010b575c3f9833b43479fde7c",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-057",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "873293265c567e5bf247bbed6ffa6b0cdccfff7889c9940abb1cc76f570dbf7e",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6889334515686591,
+      "bind": "83238d67d177c03f52bfc989ff033dc1378ba6b00e0392eec64db242cc7dadea",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-058",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "8f1de5ec0934b569d9d18460da5f0b8cb79407636b2659bb380692f0cc0fddc4",
+      "hips": "vis_char_058mixamorigHips",
+      "legs": [
+        [
+          "vis_char_058mixamorigLeftUpLeg",
+          "vis_char_058mixamorigLeftLeg",
+          "vis_char_058mixamorigLeftFoot",
+          "vis_char_058mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_058mixamorigRightUpLeg",
+          "vis_char_058mixamorigRightLeg",
+          "vis_char_058mixamorigRightFoot",
+          "vis_char_058mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7082314255008192,
+      "bind": "9a54ad4c93a5afb69feeb9500d0001099a4a66a8237d72f2f27d4331b778fb7e",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-059",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "ab3d80bf8565fb9e7ae946967136eff66f506ab9158309ff047b5b3e0b4dfc6f",
+      "hips": "vis_char_059mixamorigHips",
+      "legs": [
+        [
+          "vis_char_059mixamorigLeftUpLeg",
+          "vis_char_059mixamorigLeftLeg",
+          "vis_char_059mixamorigLeftFoot",
+          "vis_char_059mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_059mixamorigRightUpLeg",
+          "vis_char_059mixamorigRightLeg",
+          "vis_char_059mixamorigRightFoot",
+          "vis_char_059mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7190668156266278,
+      "bind": "0e7ffca5b0d74762215f83b14a08931628d145c2c378dc58b64026ae4b9e6c36",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 1,
+      "allPass": false
+    },
+    {
+      "id": "pm-060",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "75b4a56632dd4e7016602573cc9967c5d975fe4c2addc895b7c406e48160dc9a",
+      "hips": "vis_char_060mixamorigHips",
+      "legs": [
+        [
+          "vis_char_060mixamorigLeftUpLeg",
+          "vis_char_060mixamorigLeftLeg",
+          "vis_char_060mixamorigLeftFoot",
+          "vis_char_060mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_060mixamorigRightUpLeg",
+          "vis_char_060mixamorigRightLeg",
+          "vis_char_060mixamorigRightFoot",
+          "vis_char_060mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6957068131622278,
+      "bind": "58026c9d477d80e6663f8446650c632a4f524afee32c879efa816b9126c2e2e5",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-061",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "ddf0bdfc53b35525cea1fc3debbfb6b857ce7229e5d658eeee83e736a5bd1b5b",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7216134418125587,
+      "bind": "c7c0560e4e604e3d5e16e571877e487e945fd61d6665e7e304f54ca669090875",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-062",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "78710202629f279918c6f42fbdf9651cc617605ebec26f6bdfbb0d48ffbfd378",
+      "hips": "mixamorigHips",
+      "legs": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot",
+          "mixamorigLeftToeBase"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot",
+          "mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7123901116463317,
+      "bind": "b8d7b0c1bd43f0967d1bdca90d5f03f33053359a6e1d8f38de25f554ce139d5b",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 2,
+      "allPass": false
+    },
+    {
+      "id": "pm-063",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "24a2077513db2845641c925581f36c6d8dd18b581a0ef7552977b4528392a151",
+      "hips": "vis_char_063mixamorigHips",
+      "legs": [
+        [
+          "vis_char_063mixamorigLeftUpLeg",
+          "vis_char_063mixamorigLeftLeg",
+          "vis_char_063mixamorigLeftFoot",
+          "vis_char_063mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_063mixamorigRightUpLeg",
+          "vis_char_063mixamorigRightLeg",
+          "vis_char_063mixamorigRightFoot",
+          "vis_char_063mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.6853251042453299,
+      "bind": "0d259e34d6dd338e51ad8bae7ccfef15e4a944dbfa3952989fd7bef621566395",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-064",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "48771b7bde85234256393b50b7abcf4c85af91ae7e9ee28daf470fc51b904cbe",
+      "hips": "vis_char_064mixamorigHips",
+      "legs": [
+        [
+          "vis_char_064mixamorigLeftUpLeg",
+          "vis_char_064mixamorigLeftLeg",
+          "vis_char_064mixamorigLeftFoot",
+          "vis_char_064mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_064mixamorigRightUpLeg",
+          "vis_char_064mixamorigRightLeg",
+          "vis_char_064mixamorigRightFoot",
+          "vis_char_064mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7294230369066823,
+      "bind": "87652a8eb2430fa89e97cd37fd46a64fed1fdeb1ccf1798be7db616424a25d0b",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 0,
+      "allPass": false
+    },
+    {
+      "id": "pm-065",
+      "rigFamily": "polygonal-mind-mixamo",
+      "geometry": "e62dc893bfd0aba0217636f1289c64e2f00a0acf491d05b1fead7e6773005638",
+      "hips": "vis_char_065mixamorigHips",
+      "legs": [
+        [
+          "vis_char_065mixamorigLeftUpLeg",
+          "vis_char_065mixamorigLeftLeg",
+          "vis_char_065mixamorigLeftFoot",
+          "vis_char_065mixamorigLeftToeBase"
+        ],
+        [
+          "vis_char_065mixamorigRightUpLeg",
+          "vis_char_065mixamorigRightLeg",
+          "vis_char_065mixamorigRightFoot",
+          "vis_char_065mixamorigRightToeBase"
+        ]
+      ],
+      "bones": 65,
+      "legM": 0.7715937971825215,
+      "bind": "9a25879addbbdc5fcf1370ab13517417e99d52fb99783914a5947c69a16d0898",
+      "gaits": 9,
+      "paired": 9,
+      "passed": 3,
+      "allPass": false
+    }
+  ]
+}

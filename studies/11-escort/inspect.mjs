@@ -5,7 +5,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = id => document.getElementById(id);
-const tr = (value, digits) => value.toLocaleString('tr-TR', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const num = (value, digits) => value.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
 
 export function showRig(lab, still) {
   const canvas = $('rig'), bench = canvas.parentElement;
@@ -111,7 +111,7 @@ export function showRig(lab, still) {
   function play(on) {
     playing = on;
     $('gripPlay').classList.toggle('playing', on);
-    $('gripPlay').setAttribute('aria-label', on ? 'Kavramayı duraklat' : 'Kavramayı oynat');
+    $('gripPlay').setAttribute('aria-label', on ? 'Pause the grip' : 'Play the grip');
   }
 
   function tick(now) {
@@ -126,7 +126,7 @@ export function showRig(lab, still) {
         joints.geometry.attributes.position.needsUpdate = true;
         renderer.render(scene, camera);
         $('grip').value = phase;
-        $('gripValue').textContent = `${tr(phase * lab.inspectClip, 2)} / ${tr(lab.inspectClip, 2)} sn`;
+        $('gripValue').textContent = `${num(phase * lab.inspectClip, 2)} / ${num(lab.inspectClip, 2)} s`;
       }
     }
     requestAnimationFrame(tick);
@@ -144,7 +144,7 @@ export function showRig(lab, still) {
   new ResizeObserver(resize).observe(bench);
   new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; dirty = true; }).observe(bench);
 
-  $('rigFacts').innerHTML = `<div><dt>Kemik</dt><dd>${lab.rig.bones}</dd></div><div><dt>Parmak kemiği</dt><dd>${lab.rig.digits}</dd></div><div><dt>Kavrama döngüsü</dt><dd>${tr(lab.inspectClip, 1)} sn</dd></div>`;
+  $('rigFacts').innerHTML = `<div><dt>Bones</dt><dd>${lab.rig.bones}</dd></div><div><dt>Finger bones</dt><dd>${lab.rig.digits}</dd></div><div><dt>Grip loop</dt><dd>${num(lab.inspectClip, 1)} s</dd></div>`;
   $('rigStatus').textContent = '';
   resize();
   play(playing);

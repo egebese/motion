@@ -50,6 +50,58 @@ test('the Courier is one skinned mesh on its own bones, and its walk is a closed
   mixer.uncacheRoot(scene);
 });
 
+test('every bone carries skin, each finger has three jointed bones that curl, and each finish draws its own triangles', () => {
+  const {scene, mesh} = figure, {bones} = mesh.skeleton, {geometry} = mesh;
+  const weight = geometry.getAttribute('skinWeight'), index = geometry.getAttribute('skinIndex'), used = new Set();
+  for (let i = 0; i < weight.count; i++) for (let k = 0; k < 4; k++) if (weight.getComponent(i, k) > 0) used.add(index.getComponent(i, k));
+  for (const [i, bone] of bones.entries()) assert(used.has(i), `${bone.name} moves no skin`);
+  for (const side of 'LR') for (const name of ['Thumb', 'Index', 'Middle', 'Ring', 'Little']) {
+    let parent = scene.getObjectByName(`Hand${side}`);
+    for (let i = 1; i <= 3; i++) {
+      const bone = scene.getObjectByName(`${name}${i}${side}`), track = clip.tracks.find(item => item.name === `${bone.name}.quaternion`);
+      assert.equal(bone.parent, parent);
+      // Keyed away from the straight rest pose.
+      assert(Math.abs(track.values[3]) < .9999, `${bone.name} stays straight`);
+      parent = bone;
+    }
+  }
+  assert.equal(geometry.groups.length, mesh.material.length);
+  assert.equal(geometry.groups.reduce((sum, group) => sum + group.count, 0), geometry.getIndex().count);
+  assert(geometry.groups.every((group, i) => group.materialIndex === i && group.count > 0));
+});
+
+test('the pad is tread that rests on the floor, no skin goes lower, and both figures wear the same skin', () => {
+  const {scene, mesh, probes} = figure, {bones} = mesh.skeleton, position = mesh.geometry.getAttribute('position');
+  const weight = mesh.geometry.getAttribute('skinWeight'), index = mesh.geometry.getAttribute('skinIndex'), v = new Vector3();
+  // At rest each pad sits on the floor under the toe pad, the left the mirror of the right, and moves with its toe bone alone.
+  probes.forEach(({pad, under}, f) => {
+    assert(Math.abs(position.getX(pad) - (f ? -.095 : .095)) < 1e-6 && Math.abs(position.getY(pad)) < 1e-6 && Math.abs(position.getZ(pad) - .16) < 1e-6);
+    assert.equal(bones[index.getX(pad)].name, `Toe${'LR'[f]}`);
+    assert.equal(weight.getX(pad), 1);
+    assert(under.includes(pad) && under.every(i => Math.abs(position.getY(i)) < 1e-6));
+  });
+  assert.equal(probes[0].under.length, probes[1].under.length);
+  for (let i = 0; i < position.count; i++) assert(position.getY(i) > -1e-6, `vertex ${i} rests under the floor`);
+  // Through the cycle the lowest skin of the whole figure is that tread: what is measured is what is seen to touch.
+  const mixer = new AnimationMixer(scene);
+  mixer.clipAction(clip).setLoop(LoopRepeat, Infinity).play();
+  for (let k = 0; k < 32; k++) {
+    mixer.setTime(k / 32 * clip.duration);
+    scene.updateMatrixWorld(true);
+    let tread = Infinity, any = Infinity;
+    for (const {under} of probes) for (const j of under) tread = Math.min(tread, mesh.getVertexPosition(j, v).y);
+    for (let i = 0; i < position.count; i++) any = Math.min(any, mesh.getVertexPosition(i, v).y);
+    assert(tread - any < 1e-4, `key ${k}: skin ${1000 * (tread - any)} mm under the tread`);
+  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(scene);
+  // The untreated and the repaired figure are drawn from one geometry and one set of materials.
+  for (const {mesh: drawn} of cast.figures) {
+    assert.equal(drawn.geometry, mesh.geometry);
+    assert(drawn.material.every((material, i) => material === mesh.material[i]));
+  }
+});
+
 test('the planted windows come from the untouched clip: half a cycle each, half a cycle apart', () => {
   const [left, right] = windows;
   for (const {from, to} of windows) assert(to - from > .4 && to - from < .6);

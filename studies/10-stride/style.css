@@ -1,4 +1,4 @@
-/* Deney 10 · extensions to the instrument styles of Deney 01, 03 and 05. */
+/* Study 10 · extensions to the instrument styles of Study 01, 03 and 05. */
 #layout button { min-width: 0 }
 /* One implicit column would grow to its widest unbreakable child and push the
    bench past a narrow screen; these tracks may shrink to the viewport instead. */

@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #end-ground {
+      position: absolute;
+      inset: 0;
+    }
+    #end-ground-in {
+      position: absolute;
+      inset: 0;
+      background: #f2f1ed;
+    }
+    #end-lockup {
+      position: absolute;
+      left: 0;
+      top: 270px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+    }
+    #end-mark {
+      width: 136px;
+      height: 136px;
+      overflow: visible;
+      fill: none;
+      stroke: #00675e;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #end-mark circle {
+      fill: #f2f1ed;
+    }
+    #end-word {
+      font-weight: 800;
+      font-size: 118px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #end-word-in {
+      display: inline-block;
+    }
+    #end-version {
+      position: absolute;
+      left: 0;
+      top: 432px;
+      width: 1920px;
+      text-align: center;
+      font-weight: 500;
+      font-size: 44px;
+      line-height: 1;
+      color: #4b5156;
+    }
+    #end-cta {
+      position: absolute;
+      left: 0;
+      top: 570px;
+      width: 1920px;
+      text-align: center;
+    }
+    #end-cta-line {
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    #end-cta-code {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 20px 30px 22px;
+      border-radius: 10px;
+      background: #14171a;
+      color: #f2f1ed;
+      font: 500 34px/1 "JetBrains Mono", monospace;
+      white-space: pre;
+    }
+    #end-credit {
+      position: absolute;
+      left: 0;
+      top: 900px;
+      width: 1920px;
+      text-align: center;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.3;
+      color: #4b5156;
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-ground" class="clip" data-start="0" data-duration="4.3" data-track-index="0"><div id="end-ground-in"></div></div>
+    <div id="end-lockup" class="clip" data-start="0.35" data-duration="3.95" data-track-index="1">
+      <!-- The Motion mark, as drawn in the repository's index.html. -->
+      <svg id="end-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <path id="end-mark-path" d="M3 29 14 8l8 20L33 7M3 19h30" pathLength="100" />
+        <circle class="end-dot" cx="14" cy="8" r="3" />
+        <circle class="end-dot" cx="22" cy="28" r="3" />
+      </svg>
+      <div id="end-word"><span id="end-word-in">Motion Ground</span></div>
+    </div>
+    <p id="end-version" class="clip" data-start="0.9" data-duration="3.4" data-track-index="2"><span id="end-version-in">0.3.0-rc.8</span></p>
+    <div id="end-cta" class="clip" data-start="1.15" data-duration="3.15" data-track-index="3">
+      <div id="end-cta-in">
+        <p id="end-cta-line">Repair your own GLB</p>
+        <p id="end-cta-code">npm start  # then open /studies/12-ground/try.html</p>
+      </div>
+    </div>
+    <p id="end-credit" class="clip" data-start="0.9" data-duration="3.4" data-track-index="4">
+      <span id="end-credit-in" style="display: block">Hiker by tevy.dev, CC0 1.0. One walk at 0.60 m/s, flat ground.</span>
+    </p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // The paper follows the walker across the frame.
+      tl.fromTo("#end-ground-in", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.45, ease: "power2.inOut" }, 0);
+      // The mark is drawn, its two joints land, the name wipes in beside it.
+      tl.fromTo("#end-mark-path", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 0.35);
+      tl.fromTo(".end-dot", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out", stagger: 0.1 }, 0.62);
+      tl.fromTo("#end-word-in", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 0.6);
+      tl.fromTo("#end-version-in", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.9);
+      tl.fromTo("#end-cta-in", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 1.15);
+      tl.fromTo("#end-credit-in", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

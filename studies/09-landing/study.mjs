@@ -60,7 +60,7 @@ function simulate(mj,model,data,buffers,o,allowStep) {
     else mj.mj_step2(model,data);
     const total=s[0]+s[1],speed=Math.hypot(s[2],s[3]);
     if (!Number.isFinite(total+speed+utilization+q[0]+q[1]) || Math.abs(data.time-Math.min(k+1,steps)/hz)>1e-8)
-      throw new Error(`MuJoCo: sayısal kararsızlık veya yeniden başlatma, adım ${k}.`);
+      throw new Error(`MuJoCo: numerical instability or a restart, step ${k}.`);
     impulse.sensorErrorN=Math.max(impulse.sensorErrorN,Math.abs(total-reaction[1]));
     metrics.peakSpeed=Math.max(metrics.peakSpeed,speed);
     metrics.peakUtilization=Math.max(metrics.peakUtilization,utilization);
@@ -143,10 +143,10 @@ function simulate(mj,model,data,buffers,o,allowStep) {
 }
 
 export async function run(settings={}) {
-  if (!settings || typeof settings!=='object' || Array.isArray(settings)) throw new TypeError('Deney koşulları bir nesne olmalı.');
+  if (!settings || typeof settings!=='object' || Array.isArray(settings)) throw new TypeError('The experiment conditions must be an object.');
   const {kick=120,substeps=16,sole=.12}=settings;
   if (!Number.isFinite(kick) || Math.abs(kick)>300 || ![8,16,32].includes(substeps) || ![.12,.24].includes(sole) ||
-      Object.keys(settings).some(k=>!['kick','substeps','sole'].includes(k))) throw new RangeError('Geçersiz kuvvet, taban veya alt adım.');
+      Object.keys(settings).some(k=>!['kick','substeps','sole'].includes(k))) throw new RangeError('Invalid force, sole or substeps.');
   const options={kick,substeps,start:30,stop:36,kickHeight:.36,mass:75,mu:.55,sole,ankleRange:60,
     payload:0,offset:0,rise:0,stance:[0,0],cap:[...legCap,...legCap]};
   const mj=await getEngine();

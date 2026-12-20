@@ -1,20 +1,20 @@
 // The measured sweep, read from results.json as published. This file only
 // lays the numbers out; it derives nothing except counts of the listed rows.
-const tr = (value, digits = 1) => value.toLocaleString('tr-TR', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const num = (value, digits = 1) => value.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
 const order = ['raw', 'ratio', 'plain', 'motion'];
 const names = {
-  raw: ['Sabit 1×', 'klip olduğu gibi'], ratio: ['Tempo oranı', 'alışılmış çözüm'],
-  plain: ['A · Bağımsız çözücü', 'kütüphanesiz, baştan'], motion: ['B · Motion ile', 'motion-stride paketi'],
+  raw: ['Fixed 1×', 'clip as is'], ratio: ['Tempo ratio', 'the usual fix'],
+  plain: ['A · Independent solver', 'from scratch, no library'], motion: ['B · With Motion', 'motion-stride package'],
 };
-const short = {raw: '1×', ratio: 'Oran', plain: 'A', motion: 'B'};
-const tempo = {locked: '±%2', standard: '±%20', wide: '±%35'};
+const short = {raw: '1×', ratio: 'Ratio', plain: 'A', motion: 'B'};
+const tempo = {locked: '±2%', standard: '±20%', wide: '±35%'};
 
 export async function showResults(root, sheet, labels, pick) {
   let data;
   try {
     data = await sheet;
   } catch (error) {
-    root.innerHTML = `<p class="pending">Sonuçlar okunamadı: ${error.message}</p>`;
+    root.innerHTML = `<p class="pending">The results could not be read: ${error.message}</p>`;
     return;
   }
   const {total, methods, pairs, coverage, rows} = data, label = id => labels.get(id) ?? id;
@@ -26,22 +26,22 @@ export async function showResults(root, sheet, labels, pick) {
     const m = methods[key], [name, note] = names[key];
     return `<tr class="${key}"><th scope="row">${name}<small>${note}</small></th>
       <td class="passes"><b>${m.passes}</b><span>/ ${total}</span><i style="--f:${m.passes / total}"></i></td>
-      <td>${tr(m.medianSlipMm)}<span> mm</span></td><td>${tr(m.maxSlipMm, 0)}<span> mm</span></td>
-      <td>${m.medianPaceChangePct === null ? '<span>geçen yok</span>' : `%${tr(m.medianPaceChangePct)}`}</td>
+      <td>${num(m.medianSlipMm)}<span> mm</span></td><td>${num(m.maxSlipMm, 0)}<span> mm</span></td>
+      <td>${m.medianPaceChangePct === null ? '<span>none pass</span>' : `${num(m.medianPaceChangePct)}%`}</td>
       <td>${coverage[key]}<span> / ${queries}</span></td>
-      <td>${m.codeLines === null ? '<span>—</span>' : `${m.codeLines}<span> satır</span>`}</td></tr>`;
+      <td>${m.codeLines === null ? '<span>—</span>' : `${m.codeLines}<span> lines</span>`}</td></tr>`;
   }).join('');
 
   const split = pairs.onlyPlain || pairs.onlyMotion;
   const duel = `${split
-    ? `<b>A ve B ayrışıyor.</b> ${pairs.both} istekte ikisi de geçti, ${pairs.neither} istekte ikisi de kaldı; yalnız A ${pairs.onlyPlain}, yalnız B ${pairs.onlyMotion} istekte geçti.`
-    : `<b>A ile B berabere.</b> ${pairs.both} istekte ikisi de geçti, ${pairs.neither} istekte ikisi de kaldı; yalnız birinin geçtiği istek yok. Motion burada bağımsız çözücüden daha iyi ölçmüyor.`}
-    Gönderilen kod A’da ${methods.plain.codeLines}, B’de ${methods.motion.codeLines} satır. B hazır paketi kullanır: çözücü mantığı yok olmadı, pakete taşındı.`;
+    ? `<b>A and B diverge.</b> Both passed on ${pairs.both} requests and both failed on ${pairs.neither}; A alone passed on ${pairs.onlyPlain}, B alone on ${pairs.onlyMotion}.`
+    : `<b>A and B tie.</b> Both passed on ${pairs.both} requests and both failed on ${pairs.neither}; there is no request that only one of them passed. Motion does not measure better than the independent solver here.`}
+    The submitted code is ${methods.plain.codeLines} lines for A and ${methods.motion.codeLines} for B. B uses the ready-made package: the solver logic did not disappear, it moved into the package.`;
 
   // The practical question: with clip choice allowed, how many game speeds are served?
   const served = profiles.map(profile => {
     const hit = new Set(rows.filter(row => row.profile === profile && row.motion.accepted).map(row => row.velocity));
-    return `<li><b>${hit.size}<span> / ${speeds}</span></b><p><strong>${tempo[profile]} tempo payı</strong>${hit.size === speeds ? 'Her araç hızında' : 'araç hızında'} üç klipten en az biri geçiyor.</p></li>`;
+    return `<li><b>${hit.size}<span> / ${speeds}</span></b><p><strong>${tempo[profile]} tempo allowance</strong>${hit.size === speeds ? 'At every cart speed' : 'cart speeds where'} at least one of the three clips passes.</p></li>`;
   }).join('');
 
   const index = new Map();
@@ -50,23 +50,23 @@ export async function showResults(root, sheet, labels, pick) {
     index.set(`${id}|${profile}`, list);
     const lines = order.map(key => `<div class="line"><span>${short[key]}</span>${list.map(([row, i]) => {
       const r = row[key], heat = Math.min(1, Math.max(.26, .26 + .74 * Math.log(r.slipMm / 10) / Math.log(60)));
-      return `<i data-row="${i}" data-method="${key}" class="${r.accepted ? 'ok' : 'no'}" style="--a:${heat.toFixed(2)}" title="${label(id)} · ${tr(row.velocity, 2)} m/s · ${tempo[profile]} · ${names[key][0]}: ${tr(r.slipMm)} mm, ${r.accepted ? 'geçti' : 'kaldı'}"></i>`;
+      return `<i data-row="${i}" data-method="${key}" class="${r.accepted ? 'ok' : 'no'}" style="--a:${heat.toFixed(2)}" title="${label(id)} · ${num(row.velocity, 2)} m/s · ${tempo[profile]} · ${names[key][0]}: ${num(r.slipMm)} mm, ${r.accepted ? 'pass' : 'fail'}"></i>`;
     }).join('')}</div>`).join('');
     const lo = list[0][0].velocity, hi = list.at(-1)[0].velocity;
     return `<figure><figcaption><b>${label(id)}</b> ${tempo[profile]}<span>${list.filter(([row]) => row.motion.accepted).length} / ${list.length}</span></figcaption>${lines}
-      <p class="axis"><span>${tr(lo, 2)}</span><span>araç hızı · m/s</span><span>${tr(hi, 2)}</span></p></figure>`;
+      <p class="axis"><span>${num(lo, 2)}</span><span>cart speed · m/s</span><span>${num(hi, 2)}</span></p></figure>`;
   }).join('')).join('');
 
   root.innerHTML = `
     <div class="ledger"><table>
-      <thead><tr><th scope="col">Yöntem</th><th scope="col">Geçen istek</th><th scope="col" title="Kalanlar dahil bütün isteklerde">Ortanca kayma</th><th scope="col">En kötü</th>
-        <th scope="col" title="Geçen isteklerde, kaydedilen tempodan sapmanın ortancası">Tempo değişimi</th><th scope="col" title="Hız × tempo payı çiftlerinden, üç klipten en az birinin geçtiği kaç tane var">Klip seçimiyle</th><th scope="col" title="Gönderilen kaynak, yorum ve boş satırlar dahil; paket hariç">Gönderilen kod</th></tr></thead>
+      <thead><tr><th scope="col">Method</th><th scope="col">Requests passed</th><th scope="col" title="Over all requests, failures included">Median slip</th><th scope="col">Worst</th>
+        <th scope="col" title="Median deviation from the recorded tempo, over the requests that pass">Tempo change</th><th scope="col" title="How many of the speed × tempo-allowance pairs have at least one of the three clips passing">With clip choice</th><th scope="col" title="Submitted source, including comments and blank lines; excluding the package">Submitted code</th></tr></thead>
       <tbody>${ledger}</tbody></table></div>
     <p class="duel">${duel}</p>
     <ul class="served">${served}</ul>
-    <div class="mapHead"><h3>İstek haritası</h3><p class="mapKey"><span><i class="ok"></i>Geçti</span><span><i class="no" style="--a:.3"></i><i class="no" style="--a:.65"></i><i class="no" style="--a:1"></i>Kaldı · koyulaştıkça kayma artar</span><span><i class="now"></i>Sahnedeki istek</span></p></div>
+    <div class="mapHead"><h3>Request map</h3><p class="mapKey"><span><i class="ok"></i>Pass</span><span><i class="no" style="--a:.3"></i><i class="no" style="--a:.65"></i><i class="no" style="--a:1"></i>Fail · darker means more slip</span><span><i class="now"></i>Request on stage</span></p></div>
     <div class="maps" style="--cols:${clips.length}">${panels}</div>
-    <p class="fine">A ve B, aynı modelin (GPT‑6.3 Astra) aynı görev metniyle çalışan iki bağımsız oturumudur: bir çift uygulama denemesi. ${total} satır ${total} ayrı model çağrısı ya da kullanıcı değildir; aynı iki çözümün ${clips.length} klip × ${speeds} hız × ${profiles.length} tempo payı ızgarasında taranmasıdır. Kayma yalnız ileri yönde ölçülür.</p>`;
+    <p class="fine">A and B are two independent sessions of the same model (GPT‑6.3 Astra) working from the same task text: one pair of implementation attempts. The ${total} rows are not ${total} separate model calls or users; they are the same two solutions swept over a grid of ${clips.length} clips × ${speeds} speeds × ${profiles.length} tempo allowances. Slip is measured in the forward direction only.</p>`;
 
   root.addEventListener('click', event => {
     const cell = event.target.closest('i[data-row]');

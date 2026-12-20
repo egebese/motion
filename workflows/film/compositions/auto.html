@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #auto-take {
+      position: absolute;
+      left: 1100px;
+      top: 110px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #4b5156;
+    }
+    .auto-title {
+      position: absolute;
+      left: 1100px;
+      top: 160px;
+      width: 640px;
+      font-weight: 700;
+      font-size: 80px;
+      line-height: 1;
+      letter-spacing: -0.012em;
+    }
+    .auto-title span {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="auto" data-width="1920" data-height="1080">
+    <p id="auto-take" class="clip" data-start="0" data-duration="5.4" data-track-index="0"><span id="auto-take-in">02 Automatic &middot; 0.3&times; speed</span></p>
+    <h1 id="auto-t1" class="auto-title clip" data-start="0.1" data-duration="2.75" data-track-index="1">
+      <span class="auto-w1">It</span> <span class="auto-w1">holds</span> <span class="auto-w1">the</span> <span class="auto-w1">right</span> <span class="auto-w1">foot</span>
+    </h1>
+    <h1 id="auto-t2" class="auto-title clip" data-start="2.95" data-duration="2.45" data-track-index="1">
+      <span class="auto-w2">and</span> <span class="auto-w2">misses</span> <span class="auto-w2">the</span> <span class="auto-w2">left</span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#auto-take-in", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0.05);
+      // Words turn from light grey to ink in place.
+      tl.fromTo(".auto-w1", { opacity: 0, color: "#b9b7b0" }, { opacity: 1, color: "#14171a", duration: 0.22, ease: "power2.out", stagger: 0.08 }, 0.1);
+      tl.to("#auto-t1", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.68);
+      tl.fromTo(".auto-w2", { opacity: 0, color: "#b9b7b0" }, { opacity: 1, color: "#14171a", duration: 0.22, ease: "power2.out", stagger: 0.08 }, 2.95);
+      tl.to(["#auto-t2", "#auto-take-in"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 5.22);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["auto"] = tl;
+    })();
+  </script>
+</template>

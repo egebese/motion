@@ -1,76 +1,48 @@
-#pragma once
-
-#include "CoreMinimal.h"
+#include "MotionGround.h"
 #include "HAL/PlatformProcess.h"
+#include "Interfaces/IPluginManager.h"
 #include "Misc/Paths.h"
+#include "Modules/ModuleManager.h"
 
-// Header-only UE 5 adapter. The caller owns the module lifetime and all UE data.
-// Supply world transforms in centimetres, +X forward, +Y right and +Z up.
 namespace MotionGround
 {
-    enum class EMode : uint32 { Root = 0, RootAndIK = 1, IK = 2 };
-    enum class EStatus : uint32
+    IModule& IModule::Get()
     {
-        Ok = 0, InvalidOptions = 1, InvalidSample = 2, BufferMismatch = 3,
-        InvalidLoop = 4, NotLoaded = 5, WrongABI = 6
-    };
+        return FModuleManager::LoadModuleChecked<IModule>(TEXT("MotionGround"));
+    }
 
-    enum class EMarker : uint32 { SolePair = 0, Toe = 1, Palm = 2, Ankle = 3 };
-
-    struct FOptions
+    class FNativeModule final : public IModule
     {
-        bool bLooped = false;
-        EMode Mode = EMode::RootAndIK;
-        uint32 BlendFrames = 4;
-        double MaxRootCm = 10.0;
-        double MaxLimbCm = 20.0;
-        TOptional<double> DetectHz; // unset = use authored supports
-        double FloorCm = 0.0;
-    };
-
-    struct FSample
-    {
-        FTransform Upper = FTransform::Identity;  // hip or shoulder
-        FTransform Lower = FTransform::Identity;  // knee or elbow
-        FTransform Distal = FTransform::Identity; // ankle or wrist
-        FVector Marker = FVector::ZeroVector;
-        TOptional<FVector> PreviousMarker; // old marker at this same sample on a switch
-        bool bPlanted = false;
-        double TargetHeightCm = 0.0;
-        EMarker Kind = EMarker::SolePair;
-        TOptional<FVector> Forefoot; // required for automatic SolePair; Marker is the heel
-    };
-
-    struct FSolvedChain
-    {
-        FTransform Upper, Lower, Distal; // Already include the shared root translation.
-        FVector DesiredDeltaCm;
-        double ResidualCm;
-        double Fraction;
-        bool bClamped;
-    };
-
-    struct FTake
-    {
-        TArray<FVector> RootDeltaCm; // Once per frame, for the whole character.
-        TArray<FSolvedChain> Chains; // Frame-major like the input.
-    };
-
-    class FSolver final
-    {
-    public:
-        FSolver() = default;
-        FSolver(const FSolver&) = delete;
-        FSolver& operator=(const FSolver&) = delete;
-        ~FSolver()
+        virtual void StartupModule() override
         {
-            if (Handle) FPlatformProcess::FreeDllHandle(Handle);
+            const TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("MotionGround"));
+            if (!Plugin)
+            {
+                UE_LOG(LogTemp, Error, TEXT("Motion Ground plugin directory unavailable"));
+                return;
+            }
+            const FString Path = FPaths::ConvertRelativePathToFull(
+                FPaths::Combine(Plugin->GetBaseDir(), TEXT(MOTION_GROUND_LIBRARY)));
+            LoadStatus = Load(Path);
+            if (LoadStatus != EStatus::Ok)
+            {
+                UE_LOG(LogTemp, Error, TEXT("Motion Ground native load failed (status %u): %s"),
+                    static_cast<uint32>(LoadStatus), *Path);
+            }
         }
 
-        // Load once at startup. Destroy only after all worker calls have returned.
+        virtual void ShutdownModule() override
+        {
+            LoadStatus = EStatus::NotLoaded;
+            if (Handle) FPlatformProcess::FreeDllHandle(Handle);
+            Handle = nullptr;
+        }
+
+        virtual EStatus GetLoadStatus() const override { return LoadStatus; }
+
         EStatus Load(const FString& AbsoluteLibrary)
         {
-            if (Handle || FPaths::IsRelative(AbsoluteLibrary)) return EStatus::InvalidOptions;
+            if (!FPaths::FileExists(AbsoluteLibrary)) return EStatus::NotLoaded;
             void* Module = FPlatformProcess::GetDllHandle(*AbsoluteLibrary);
             if (!Module) return EStatus::NotLoaded;
             const auto Version = reinterpret_cast<FVersion>(FPlatformProcess::GetDllExport(Module, TEXT("mg_version")));
@@ -88,11 +60,10 @@ namespace MotionGround
             return EStatus::Ok;
         }
 
-        // An entire sampled take, not a causal per-tick filter. On failure Out is unchanged.
-        EStatus SolveTake(TConstArrayView<FSample> Samples, int32 ChainCount,
-                          const FOptions& Options, FTake& Out) const
+        virtual EStatus SolveTake(TConstArrayView<FSample> Samples, int32 ChainCount,
+                                  const FOptions& Options, FTake& Out) const override
         {
-            if (!Handle) return EStatus::NotLoaded;
+            if (LoadStatus != EStatus::Ok) return LoadStatus;
             if (ChainCount < 1 || ChainCount > 8 || Samples.Num() % ChainCount != 0)
                 return EStatus::InvalidOptions;
             const int32 Frames = Samples.Num() / ChainCount;
@@ -172,6 +143,7 @@ namespace MotionGround
         using FBuffer = double* (*)(uint32, uint32);
         using FDetect = uint32 (*)(uint32, uint32, uint32, double, double);
         using FSolve = uint32 (*)(uint32, uint32, uint32, uint32, uint32, double, double);
+        EStatus LoadStatus = EStatus::NotLoaded;
         void* Handle = nullptr;
         FBuffer RequestBuffer = nullptr;
         FDetect DetectBuffer = nullptr;
@@ -190,3 +162,5 @@ namespace MotionGround
         }
     };
 }
+
+IMPLEMENT_MODULE(MotionGround::FNativeModule, MotionGround)

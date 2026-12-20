@@ -82,8 +82,8 @@ function panel(ctx,width,height,pair,trial,sample,color,time,view) {
   arrow(ctx,center+Math.sign(v)*r,top,Math.sign(v)*Math.min(Math.abs(v)*size*.6,room),0,amber);
   ctx.restore();
   ctx.fillStyle = ended ? alert : color;
-  const state = ended ? `Son · ${sample.t.toFixed(3).replace('.',',')} s` : recovered ? 'Eşik içinde' :
-    swing ? 'Savurma' : landed ? 'Yeni destek' : modes[mode];
+  const state = ended ? `End · ${sample.t.toFixed(3)} s` : recovered ? 'Within thresholds' :
+    swing ? 'Swing' : landed ? 'New support' : modes[mode];
   ctx.fillText(state,Math.max(62,Math.min(width-62,center)),top-r-12);
   // The capture point sits on the floor axis, pinned to the edge when off-panel.
   const u = Math.max(10,Math.min(width-10,X(xi)));
@@ -91,7 +91,7 @@ function panel(ctx,width,height,pair,trial,sample,color,time,view) {
   line(ctx,u,floor+5,u,floor+17,amber,1.5);
   diamond(ctx,u,floor+21);
   ctx.fillStyle = inside ? muted : alert;
-  ctx.fillText(`ξ ${label(100*xi)} cm · ${width<225 ? '' : 'destek '}${inside ? 'içinde' : 'dışında'}`,cx,floor+45);
+  ctx.fillText(`ξ ${label(100*xi)} cm · ${inside ? 'inside' : 'outside'}${width<225 ? '' : ' support'}`,cx,floor+45);
 }
 
 export function diagrams(canvas,graph) {
@@ -146,7 +146,7 @@ export function diagrams(canvas,graph) {
     for (let i=0;i<=ticks;i++) {
       const t = i*duration/ticks;
       chart.textAlign = i===0 ? 'left' : i===ticks ? 'right' : 'center';
-      chart.fillText(`${Number(t.toFixed(3)).toString().replace('.',',')} s`,X(t),h-7);
+      chart.fillText(`${Number(t.toFixed(3))} s`,X(t),h-7);
     }
     const {landing} = main;
     if (landing) {

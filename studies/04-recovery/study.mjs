@@ -7,17 +7,17 @@ export const ranges = Object.freeze({mass:[40,120], height:[.6,1.3], sole:[0,.36
 const eps = 1e-12;
 
 function resolve(settings) {
-  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new TypeError('Bir ayar nesnesi gerekli.');
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new TypeError('A settings object is required.');
   const o = {...defaults,...settings};
   for (const key of Object.keys(o)) {
-    if (!Object.hasOwn(ranges,key)) throw new RangeError(`Bilinmeyen ayar: ${key}`);
+    if (!Object.hasOwn(ranges,key)) throw new RangeError(`Unknown setting: ${key}`);
     const [min,max] = ranges[key];
-    if (!Number.isFinite(o[key]) || o[key] < min || o[key] > max) throw new RangeError(`${key}: ${min}–${max} aralığında sayı gerekli.`);
+    if (!Number.isFinite(o[key]) || o[key] < min || o[key] > max) throw new RangeError(`${key}: a number in the range ${min}–${max} is required.`);
   }
-  if (!Number.isInteger(o.rate)) throw new RangeError('rate: tam sayı gerekli.');
+  if (!Number.isInteger(o.rate)) throw new RangeError('rate: an integer is required.');
   for (const key of ['delay','duration']) {
     const ticks = o[key]*o.rate;
-    if (Math.abs(ticks - Math.round(ticks)) > 1e-9) throw new RangeError(`${key} × rate tam sayı olmalı.`);
+    if (Math.abs(ticks - Math.round(ticks)) > 1e-9) throw new RangeError(`${key} × rate must be an integer.`);
   }
   return o;
 }

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Three Games · Motion Ground</title>
+  <meta name="description" content="Three small playable games, each shown twice side by side: a third-person aim walk and crouch at changing speeds, an action RPG that plays one clip on bodies with different leg lengths, and a tactical crawl with hands and feet on the floor. One character, one input log, one path and one clock per game; the only difference between the halves is the Motion Ground repair, and the slide of every planted contact is measured on both while you play.">
+  <link rel="stylesheet" href="./scenarios.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="./scenarios.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="brand"><b>Motion Ground</b><span>Research preview</span></p>
+    <nav aria-label="Motion Ground">
+      <a href="./play.html">Gate Run</a>
+      <a href="./try.html?example=hiker" title="Opens Repair your own GLB with a detailed human walk, raw beside repaired.">Human walks</a>
+      <a href="./native.html">Native character</a>
+      <a href="./field.html">Field study</a>
+      <a href="./">Ground lab</a>
+      <a class="own" href="#numbers">The numbers <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="lead">
+        <h1 id="headline">Three games, played twice. <span>One difference.</span></h1>
+        <p>Each game runs once and is drawn twice: one character, one input log, one path, one clock, one camera. Left, the clips as the game plays them; right, the same clips after Motion Ground repaired them. <span class="rest">Every repair ran when the game was chosen: nothing is solved while you play, and the millimetres are read off both figures at every planted hand and foot.</span></p>
+      </div>
+
+      <div class="console" id="console" data-mode="demo" data-state="loading" data-game="action">
+        <div class="games" id="games" role="tablist" aria-label="Game"></div>
+
+        <div class="strip" aria-label="Course">
+          <p class="clock"><output id="clock">0.0</output><small>s</small></p>
+          <p class="mode" id="mode" aria-live="polite">Loading</p>
+          <div class="track" id="track" role="img" aria-label="The lane from the start plate to the pad, with the character’s place and what stands along it">
+            <i class="runner" id="runner"></i>
+          </div>
+          <p class="call" id="call" aria-live="polite"></p>
+          <ul class="goals" id="goals" aria-label="Objectives"></ul>
+        </div>
+
+        <div class="stage" id="stage" tabindex="-1" role="application" aria-label="The game, drawn twice. The keys are listed under the picture.">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="halves">
+            <section class="half" id="left" data-side="raw" aria-label="Untreated">
+              <div class="who">
+                <p class="tag">Untreated</p>
+                <p class="note" id="note0">Clips as the game plays them</p>
+                <p class="figure"><strong id="mm0">—</strong><span>mm<small id="last0">last stance</small></span></p>
+                <p class="sum" id="sum0">No stance scored yet</p>
+              </div>
+            </section>
+            <section class="half" id="right" data-side="fixed" aria-label="Motion Ground">
+              <div class="who">
+                <p class="tag" id="rightTag">Motion Ground</p>
+                <p class="note" id="note1">Baked once, when the game was chosen</p>
+                <p class="figure"><strong id="mm1">—</strong><span>mm<small id="last1">last stance</small></span></p>
+                <p class="sum" id="sum1">No stance scored yet</p>
+              </div>
+            </section>
+          </div>
+          <i class="seam" aria-hidden="true"></i>
+
+          <p class="count" id="count" aria-live="assertive"></p>
+          <p class="tip" id="tip"></p>
+
+          <div class="card" id="card" role="dialog" aria-labelledby="cardTitle" hidden>
+            <p class="eyebrow" id="cardKind"></p>
+            <h2 id="cardTitle"></h2>
+            <p id="cardText"></p>
+            <ul class="checks" id="cardGoals"></ul>
+            <dl class="pairs" id="cardNumbers"></dl>
+            <p class="fine" id="cardFine"></p>
+            <div class="row">
+              <button type="button" class="go" id="again">Reset <kbd>R</kbd></button>
+              <button type="button" id="redo">Redo, same inputs <kbd>E</kbd></button>
+              <button type="button" id="watch">Auto-demo</button>
+            </div>
+          </div>
+          <p role="status" id="status">Loading GAUGE…</p>
+        </div>
+
+        <div class="deck">
+          <div class="moves">
+            <div class="paces" id="paces" role="group" aria-label="Pace"></div>
+            <div class="acts" id="acts" role="group" aria-label="Action"></div>
+          </div>
+          <div class="tools">
+            <button type="button" class="go" id="play">Play it yourself <kbd>Enter</kbd></button>
+            <button type="button" id="reset" title="Start this game again (R)">Reset</button>
+            <button type="button" id="replay" title="Play your last run again from its input log, in slow motion (E)" disabled>Redo</button>
+            <button type="button" id="pause" aria-pressed="false" title="Pause (P)">Pause</button>
+            <div class="seg" id="rate" role="group" aria-label="Speed of the auto-demo and of a redo. A run you play is always at full speed.">
+              <button type="button" data-rate="1" aria-pressed="true">1×</button>
+              <button type="button" data-rate="0.5" aria-pressed="false">½×</button>
+              <button type="button" data-rate="0.25" aria-pressed="false">¼×</button>
+            </div>
+            <div class="seg" id="views" role="group" aria-label="Camera, the same for both halves">
+              <button type="button" data-view="chase" aria-pressed="true" title="Behind the character (V)">Chase</button>
+              <button type="button" data-view="side" aria-pressed="false" title="Square to the lane (V)">Side</button>
+              <button type="button" data-view="feet" aria-pressed="false" title="Close on the floor (V)">Feet</button>
+            </div>
+            <div class="seg labelled" id="builds" role="group" aria-label="Body" hidden></div>
+            <div class="seg labelled" id="contacts" role="group" aria-label="Where Motion Ground gets its contacts">
+              <button type="button" data-contacts="labelled" aria-pressed="true" title="Motion Ground is given the contact labels the movement was authored with">Authored</button>
+              <button type="button" data-contacts="auto" aria-pressed="false" title="Motion Ground finds the plants itself from joint positions. The authored labels are then used only to measure">Automatic</button>
+            </div>
+          </div>
+          <p class="keys" id="keys"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="how" aria-labelledby="howTitle">
+      <header>
+        <p class="eyebrow">What you are looking at</p>
+        <h2 id="howTitle">One game, drawn twice</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>What is the same</h3>
+          <p>The model, the game state, your input, the lane, everything that stands along it, the clock, the tempo of every clip and the camera. There is one simulation, stepped 120 times a second, and both figures are posed from its one state. <b id="sameNote">The input log of the run on screen is listed below with its fingerprint.</b> A redo plays that same log again.</p>
+        </article>
+        <article>
+          <h3>What differs</h3>
+          <p>Only the clips. The left figure plays each movement as the lab’s catalogue authored it, carried at the speed this game asks for. For the right, the lab’s engine handed each of those clips to the Motion Ground solver once, when the game was chosen, and baked the answer. <b id="bakeNote"></b> After that both halves only play clips back. The repaired body is the same body: its pelvis is moved by a few centimetres at most, which the table gives.</p>
+        </article>
+        <article>
+          <h3>Where the contacts come from</h3>
+          <p id="contactNote"></p>
+        </article>
+      </div>
+
+      <div class="ledger" id="numbers">
+        <div class="tableWrap">
+          <table aria-describedby="tableNote">
+            <thead>
+              <tr><th scope="col">Pace or action</th><th scope="col">Movement and game speed</th><th scope="col">Contacts</th><th scope="col" colspan="2">Engine, at the bake <small>worst plant, mm</small></th><th scope="col" colspan="3">This run <small>mean per stance, mm</small></th></tr>
+              <tr class="sub"><th></th><th></th><th></th><th>Untreated</th><th>Repaired</th><th>Stances</th><th>Untreated</th><th>Repaired</th></tr>
+            </thead>
+            <tbody id="rows"><tr><td colspan="8">Measured when a game has loaded.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="fine" id="tableNote">“At the bake” is the engine’s own measure of each baked clip: the widest spread of any contact point over one of its authored plants, in-between samples included. “This run” is what the meter on this page read while the game ran: the auto-demo until you play. A stance is one limb on the floor from landing to leaving; where a foot rolls from heel to sole to ball each part follows its own point and the stance takes the largest. A change of pace or an action is a short cross-fade that the game does on both halves; the library never saw that blend, both figures slide in it, and a stance it touches is scored for neither. <span id="cutNote"></span></p>
+      </div>
+
+      <div class="proof">
+        <div class="snippet">
+          <p class="eyebrow">Same-input check <small id="proofMode"></small></p>
+          <dl class="facts" id="proof"></dl>
+        </div>
+        <div class="snippet">
+          <p class="eyebrow">Input log <small id="logCount"></small></p>
+          <ol class="log" id="log"></ol>
+          <p class="fine">Seconds on the game clock, then what was asked for. This is all a run is: reset and the same list gives the same run, tick for tick, on both halves.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="games-sheet" aria-labelledby="gamesTitle">
+      <header>
+        <p class="eyebrow">The three games</p>
+        <h2 id="gamesTitle">What each one asks of a clip</h2>
+      </header>
+      <div class="columns" id="briefs"></div>
+    </section>
+
+    <section class="sheet" id="limits" aria-labelledby="limitsTitle">
+      <header>
+        <p class="eyebrow">Scope</p>
+        <h2 id="limitsTitle">What this page does not show</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>Straight lanes, set speeds</h3>
+          <p>The library edits a clip for a path that is known when it is baked. Each pace here is one clip baked for one speed along a straight lane on a flat floor. A game that turns freely, changes speed continuously or walks on slopes needs its own answer between those bakes; here that answer is a plain cross-fade, in which both halves slide and nothing is scored.</p>
+        </article>
+        <article>
+          <h3>Hands and feet, not knees</h3>
+          <p>A contact is the end of a limb: a foot or a hand. A planted knee is not something the solver can hold. That is why the hands-and-knees crawl of the tactical game runs only at the speed it was authored for, where both halves are the same clip. <b>Measured for this page:</b> carried 1.6 times faster, that crawl’s palms slide 156 mm untreated and are held after repair, while its knees drift 153 mm untreated and 184 mm after it. The low crawl, on palms and forefeet, has no such gap.</p>
+        </article>
+        <article>
+          <h3>Labels where they exist</h3>
+          <p>The catalogue’s movements carry their author’s contact labels, and <b>Authored</b> gives them to the solver. Most files have none; <b>Automatic</b> is that case, and it is not as good: on these games it steps aside on the fastest crawl and misreads the bodies with rebuilt legs, whose soles ride a centimetre off the floor at toe-off. The table shows every such result as it is. Low slide also says nothing about balance, weight or style.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <p>GAUGE, its movements, the props and the courses were made for this project. Motion Ground is MIT licensed; all notices are in the <a href="../../ground/THIRD_PARTY.md">third-party notices</a>.</p>
+    <p>This page loads nothing from outside this site and sends nothing anywhere.</p>
+  </footer>
+  <noscript><p class="plain">This page needs JavaScript, WebGL and WebAssembly.</p></noscript>
+</body>
+</html>

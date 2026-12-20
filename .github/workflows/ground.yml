@@ -4,7 +4,20 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            library: libmotion_ground.so
+            installer: --linux
+          - os: windows-latest
+            library: motion_ground.dll
+            installer: --win64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 10
     env:
       CARGO_BUILD_JOBS: '2'
@@ -18,9 +31,25 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: cargo test --locked --offline --manifest-path ground/Cargo.toml
       - run: cargo run --locked --offline --manifest-path ground/Cargo.toml --example contact
+      - name: Build and exercise the native ABI, then provision the Unreal module
+        run: |
+          cargo build --locked --offline --manifest-path ground/Cargo.toml --release
+          lib="ground/target/release/${{ matrix.library }}"
+          mkdir native
+          python workflows/ground-abi.py "$lib" > native/verification.json
+          cat native/verification.json
+          sha=$(python -c 'import json;print(json.load(open("native/verification.json"))["sha256"])')
+          python integrations/unreal/ground/install.py native/Plugins "${{ matrix.installer }}" "$lib" "$sha"
+          cp "$lib" ground/motion_ground.h ground/ABI.md ground/THIRD_PARTY.md LICENSE native/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-ground-${{ runner.os }}-x64
+          path: native/
+          if-no-files-found: error
       - name: Test the distributed Wasm and actual GLBs
         run: node --test --test-concurrency=1 tests/ground*.test.mjs research/ground-force/bench.test.mjs
       - name: Rebuild the kernel from source and exercise the same API
+        if: runner.os == 'Linux'
         run: |
           rustup target add wasm32-unknown-unknown
           cargo build --locked --offline --manifest-path ground/Cargo.toml --release --target wasm32-unknown-unknown

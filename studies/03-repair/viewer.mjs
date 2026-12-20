@@ -18,13 +18,14 @@ const legLength = rig => rig.thigh + rig.shin;
 const cm = n => `${signed(n * 100, 2)} cm`;
 const strength = n => `${fmt(n, 3)}×`;
 const units = (n, unit) => `${fmt(n, Number.isInteger(n) ? 0 : 2)} ${unit}`;
+const framesOf = n => `${n} ${n === 1 ? 'frame' : 'frames'}`;
 const status = row => row?.status ?? 'unavailable';
 const required = new WeakMap();
 const peakFrame = ({baseline, repaired, stats}) => {
   if (!stats.peakEdit) return null;
   return repaired.findIndex(({pose}, i) => Math.abs(pose.height - baseline[i].pose.height) === stats.peakEdit);
 };
-let settings = validated({}), title = 'Varsayılan', result, frame = 60;
+let settings = validated({}), title = 'Default', result, frame = 60;
 let compare = 'repaired', prefer = 'repaired', inspected = 1;
 let playing = null, clock, lastTick, periodStart, draws;
 let solving = false, requested = false, revision = 0, pendingTrace;
@@ -34,7 +35,7 @@ let moving = null;
 const patience = 300;
 // The static study is the program without `objective`; the others are opt-in.
 // `carriage` is a different synthetic anatomy, not a better rigid solver.
-const solvers = {static: 'Sabit pozlar', motion: 'İvmeli hareket', carriage: 'Kayar gövde'};
+const solvers = {static: 'Fixed poses', motion: 'Accelerated motion', carriage: 'Sliding body'};
 const chosen = () => settings.objective ?? 'static';
 const shown = () => result.options.objective ?? 'static';
 
@@ -45,7 +46,7 @@ function pause() {
   if (playing !== null) cancelAnimationFrame(playing);
   playing = null;
   $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Oynat');
+  $('play').setAttribute('aria-label', $('play').title = 'Play');
   text('fps', '');
 }
 function seek(t) {
@@ -64,14 +65,14 @@ function tick(now) {
   }
   playing = requestAnimationFrame(tick);
 }
-$('fps').title = 'Saniyede çizilen farklı kare sayısı; örnekleme daima 60 Hz';
-$('drawTime').title = 'Son sahnenin çizim komutları için geçen süre; GPU süresi değil';
+$('fps').title = 'Distinct frames drawn per second; sampling is always 60 Hz';
+$('drawTime').title = 'Time spent on the draw commands of the last scene; not GPU time';
 $('play').onclick = () => {
   if (!result) return;
   if (playing !== null) return pause();
   clock = frame; draws = 0; lastTick = periodStart = performance.now();
   $('play').classList.add('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label', $('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('prev').onclick = () => seek(frame - 1);
@@ -92,7 +93,7 @@ function need(row) {
 function reactions(row) {
   return {loads: row?.loads ?? need(row)?.loads, assumed: row?.status === 'torque'};
 }
-const jointNames = {hip: 'Kalça', knee: 'Diz', ankle: 'Bilek'};
+const jointNames = {hip: 'Hip', knee: 'Knee', ankle: 'Ankle'};
 const torqueCells = {};
 for (const [joint, label] of Object.entries(jointNames)) {
   const tr = $('loads').tBodies[0].insertRow();
@@ -113,18 +114,18 @@ for (const [key, {short, color}] of Object.entries(paths)) {
 function readings(id, row, before, dynamic = 'ok') {
   const verdict = status(row), held = verdict === 'ok';
   // A frozen hold that fails, or was never scored, as motion is not announced as a pass.
-  const label = !row ? id === 'b' && result.diagnosis ? 'Onarım reddedildi' : 'Yol yok'
+  const label = !row ? id === 'b' && result.diagnosis ? 'Repair refused' : 'No path'
     : !held || dynamic === 'ok' ? states[verdict][2]
-    : dynamic === 'unknown' ? motionStates.unknown[2] : `İvmeli hata · ${motionStates[dynamic][0]}`;
+    : dynamic === 'unknown' ? motionStates.unknown[2] : `Motion failed · ${motionStates[dynamic][0]}`;
   text(id + 'State', label);
   $(id + 'State').classList.toggle('bad', !held || (dynamic !== 'ok' && dynamic !== 'unknown'));
   $(id + 'State').classList.toggle('unscored', held && dynamic === 'unknown');
   let note = '';
   if (row) {
-    note = `Kalça ${fmt(row.pose.hip[1], 3)} m`;
+    note = `Hip ${fmt(row.pose.hip[1], 3)} m`;
     if (before) note += ` · ${cm(row.pose.hip[1] - before.pose.hip[1])}`;
-    if (row.pose.carriage !== undefined) note += ` · Ray ${cm(row.pose.carriage)}`;
-  } else if (result.diagnosis) note = `K${frameName(result.diagnosis.frame)} · ${reasons[result.diagnosis.reason]}`;
+    if (row.pose.carriage !== undefined) note += ` · Rail ${cm(row.pose.carriage)}`;
+  } else if (result.diagnosis) note = `F${frameName(result.diagnosis.frame)} · ${reasons[result.diagnosis.reason]}`;
   text(id + 'Note', note);
 }
 function inspect(row, {loads, assumed}) {
@@ -145,32 +146,32 @@ function inspect(row, {loads, assumed}) {
   const verdict = status(row);
   let note;
   switch (verdict) {
-    case 'ok': note = `${moving?.statuses ? 'Donmuş poz için geçerli' : 'Geçerli'} bir tork dağılımı. Gereken en düşük çarpan ≈ ${strength(need(row).scale)}.`; break;
-    case 'torque': note = `Varsayımsal torklar: en az ≈ ${strength(need(row).scale)} gerekiyor; mevcut ${strength(o.strength)}.`; break;
-    case 'friction': note = `İtme ${units(Math.abs(row.push), 'N')}, iki tabanın toplam sürtünme sınırı ${fmt(o.mu * 9.81 * (o.mass + row.payload), 1)} N.`; break;
-    case 'ankle': note = `Kaval eğimi arkada ${signed(row.angles.rear)}°, önde ${signed(row.angles.front)}°. Sınır ±${o.ankleRange}°. Tork sınanmadı.`; break;
-    case 'support': note = 'Sınırsız torkla bile iki tabanda denge sağlayan temas tepkisi yok.'; break;
-    case 'unavailable': note = 'Poz olmadığı için eklem torku hesaplanmadı.'; break;
+    case 'ok': note = `${moving?.statuses ? 'A torque distribution valid for the frozen pose' : 'A valid torque distribution'}. Smallest multiplier needed ≈ ${strength(need(row).scale)}.`; break;
+    case 'torque': note = `Hypothetical torques: at least ≈ ${strength(need(row).scale)} is needed; current ${strength(o.strength)}.`; break;
+    case 'friction': note = `Push ${units(Math.abs(row.push), 'N')}; the combined friction limit of the two soles is ${fmt(o.mu * 9.81 * (o.mass + row.payload), 1)} N.`; break;
+    case 'ankle': note = `Shin tilt is ${signed(row.angles.rear)}° at the rear and ${signed(row.angles.front)}° at the front. Limit ±${o.ankleRange}°. Torque was not tested.`; break;
+    case 'support': note = 'Even with unlimited torque, no contact reaction balances the body on the two soles.'; break;
+    case 'unavailable': note = 'There is no pose, so joint torque was not computed.'; break;
   }
   text('frameNote', note); $('frameNote').classList.toggle('bad', verdict !== 'ok');
-  text('activeLoad', row ? `İtme ${units(row.push, 'N')} · Yük ${units(row.payload, 'kg')}` : '');
+  text('activeLoad', row ? `Push ${units(row.push, 'N')} · Load ${units(row.payload, 'kg')}` : '');
   $('forceKey').hidden = !row || !stage.show.forces;
   const both = stage.show.side && result.baseline && compare;
   const dashed = both ? result.baseline[frame].status === 'torque' || result[compare][frame].status === 'torque' : assumed;
   // The arrows are always the frozen-pose forces; no inertial force is drawn.
-  const frozen = moving ? 'statik ' : '';
-  text('forceText', dashed ? `Kesikli ${frozen}tepki: varsayımsal` : both ? moving ? 'Statik kuvvetler' : 'Kuvvetler' : `${inspected ? 'B' : 'A'} ${frozen}kuvvetleri`);
-  $('forceKey').title = moving ? 'Oklar donmuş pozun statik kuvvetleridir. İvmeli sınamanın eylemsizlik kuvvetleri çizilmez.' : '';
+  const frozen = moving ? 'static ' : '';
+  text('forceText', dashed ? `Dashed ${frozen}reaction: hypothetical` : both ? moving ? 'Static forces' : 'Forces' : `${inspected ? 'B' : 'A'} ${frozen}forces`);
+  $('forceKey').title = moving ? 'The arrows are the static forces of the frozen pose. The inertial forces of the acceleration test are not drawn.' : '';
   $('forceKey').classList.toggle('assumed', dashed);
 }
 const motionNotes = {
-  ok: 'Uygun. Komşu karelerden hesaplanan ivmelerle de tutuluyor.',
-  unknown: 'Sınanamadı. Uç karede ya da yük kütlesinin değiştiği aralıkta ivme hesaplanmaz; başarı sayılmaz.',
-  torque: 'Tork yetersiz. İvmeler eklenince hiçbir temas dağılımı eklem torku sınırlarına sığmıyor.',
-  support: 'Destek yetersiz. İvmeler eklenince iki tabanda dengeyi sağlayan temas tepkisi yok.',
-  friction: 'Sürtünme yetersiz. İtme ile yatay ivmenin toplamı anlık sürtünme sınırını aşıyor.',
-  liftoff: 'Zeminden kalkış. Düşey ivme toplam normal kuvveti sıfıra ya da altına indiriyor.',
-  ankle: 'Bilek sınırı aşıldı. İvmeli tork sınanmadı.',
+  ok: 'Passed. It also holds with the accelerations computed from the neighbouring frames.',
+  unknown: 'Untestable. No acceleration is computed on an end frame or across a change in load mass; it does not count as a pass.',
+  torque: 'Insufficient torque. With the accelerations added, no contact distribution fits within the joint torque limits.',
+  support: 'Insufficient support. With the accelerations added, no contact reaction balances the body on the two soles.',
+  friction: 'Insufficient friction. The push plus the horizontal acceleration exceeds the instantaneous friction limit.',
+  liftoff: 'Liftoff from the ground. The vertical acceleration brings the total normal force to zero or below.',
+  ankle: 'Ankle limit exceeded. Torque with accelerations was not tested.',
 };
 // The verdicts belong to the repaired plan, whichever path B currently shows.
 function motionFrame() {
@@ -178,10 +179,10 @@ function motionFrame() {
   $('motionFrame').hidden = !statuses;
   if (!statuses) return;
   const verdict = statuses[frame], {failures} = moving;
-  text('motionFrame', `Onarılan yol · ivmeli sınama: ${motionNotes[verdict]}`);
+  text('motionFrame', `Repaired path · acceleration test: ${motionNotes[verdict]}`);
   $('motionFrame').classList.toggle('bad', verdict !== 'ok' && verdict !== 'unknown');
   const at = failures.indexOf(frame);
-  text('failAt', at < 0 ? `${failures.length} hatalı kare` : `${at + 1} / ${failures.length} · ${motionStates[verdict][0]}`);
+  text('failAt', at < 0 ? `${framesOf(failures.length)} failed` : `${at + 1} / ${failures.length} · ${motionStates[verdict][0]}`);
 }
 function showFrame() {
   if (!result) return;
@@ -190,38 +191,38 @@ function showFrame() {
   readings('a', a); readings('b', b, a, compare === 'repaired' ? moving?.statuses?.[frame] : undefined);
   motionFrame();
   text('frame', frameName(frame)); text('seconds', `${fmt(frame / result.fps)} s`);
-  text('where', `${result.rig.name} · K${frameName(frame)}`);
+  text('where', `${result.rig.name} · F${frameName(frame)}`);
   $('scrub').value = frame;
-  $('scrub').setAttribute('aria-valuetext', `Kare ${frame}. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
+  $('scrub').setAttribute('aria-valuetext', `Frame ${frame}. A: ${$('aState').textContent}. B: ${$('bState').textContent}.`);
   $('prev').disabled = frame === 0; $('next').disabled = frame === result.frames - 1;
   for (const [key, cells] of Object.entries(pathCells)) {
     const row = result[key]?.[frame], verdict = status(row), demand = need(row);
     cells.tr.classList.toggle('selected', key === (inspected ? compare : 'baseline'));
     cells.hold.className = !row ? 'none' : verdict === 'ok' ? 'hold' : 'bad';
-    cells.hold.textContent = !row && key === 'repaired' ? 'Ret' : states[verdict][0];
+    cells.hold.textContent = !row && key === 'repaired' ? 'Refused' : states[verdict][0];
     cells.need.textContent = demand ? strength(demand.scale) : '—';
   }
-  text('delta', a && b ? `B − A · Kalça ${cm(b.pose.hip[1] - a.pose.hip[1])} · KM ${cm(b.com[1] - a.com[1])}${
-    b.pose.carriage === undefined ? '' : ` · Gövde rayı ${cm(b.pose.carriage)}`}` : '');
+  text('delta', a && b ? `B − A · Hip ${cm(b.pose.hip[1] - a.pose.hip[1])} · CoM ${cm(b.com[1] - a.com[1])}${
+    b.pose.carriage === undefined ? '' : ` · Body rail ${cm(b.pose.carriage)}`}` : '');
   inspect(inspected ? b : a, hints[inspected]);
   const duration = stage.seek(frame, hints, inspected);
-  if (duration && (playing === null || !draws)) text('drawTime', `Çizim ${fmt(duration, 1)} ms`);
+  if (duration && (playing === null || !draws)) text('drawTime', `Draw ${fmt(duration, 1)} ms`);
   timeline.seek(frame);
 }
 
-const reasons = {unavailable: 'Başlangıç yolu yok', friction: 'Sürtünme yetersiz', noCandidate: 'Uygun yükseklik yok', rate: 'Hız sınırı', carriage: 'Ray yolu bulunamadı'};
+const reasons = {unavailable: 'No starting path', friction: 'Insufficient friction', noCandidate: 'No feasible height', rate: 'Rate limit', carriage: 'No rail path found'};
 function explainFailure({reason, frame: t, counts, rig}) {
-  const where = `${t}. kare`;
+  const where = `Frame ${t}`;
   // Unproven unless the solver also returned an exclusion certificate.
-  if (reason === 'carriage') return `${where}: Doğrulanmış bir ray yolu bulunamadı.${moving?.exclusion ? '' : ' Bu bir arama sonucudur; kayar gövdeyle çözümün olanaksız olduğunu göstermez.'}`;
-  if (reason === 'unavailable') return `${where}: ${rig} iskeletin kinematik sınırları çelişiyor. ${result.independent ? 'B yalnızca bağımsız referanstır; başlangıç yolunun yerine geçmez.' : 'Yük sınaması yapılamadı.'}`;
+  if (reason === 'carriage') return `${where}: no verified rail path was found.${moving?.exclusion ? '' : ' This is a search result; it does not show that a solution with the sliding body is impossible.'}`;
+  if (reason === 'unavailable') return `${where}: the kinematic limits of the ${rig} skeleton conflict. ${result.independent ? 'B is an independent reference only; it does not replace the starting path.' : 'The load test could not be run.'}`;
   if (reason === 'friction') {
     const {push, payload} = result.baseline[t], {mass, mu} = result.options;
-    return `${where}: ${units(Math.abs(push), 'N')} itme, ${fmt(mu * 9.81 * (mass + payload), 1)} N sürtünme sınırını aşıyor. Yüksekliği değiştirmek yetmez.`;
+    return `${where}: a push of ${units(Math.abs(push), 'N')} exceeds the friction limit of ${fmt(mu * 9.81 * (mass + payload), 1)} N. Changing the height is not enough.`;
   }
   const details = Object.entries(counts).map(([k, n]) => `${states[k][0]}: ${n}`).join(' · ');
-  const cause = reason === 'rate' ? 'Önceki kareden hız sınırı içinde ulaşılabilen bir devam yok.' : 'Bu pay ve ızgaradaki hiçbir aday tutulamadı.';
-  return `${where}: ${cause} Bu ret, tüm ara yüksekliklerin olanaksız olduğunu göstermez.${details ? ' Elenenler: ' + details + '.' : ''}`;
+  const cause = reason === 'rate' ? 'no continuation can be reached from the previous frame within the rate limit.' : 'no candidate within this margin and grid could be held.';
+  return `${where}: ${cause} This refusal does not show that every intermediate height is impossible.${details ? ' Rejected: ' + details + '.' : ''}`;
 }
 function cost(label, value, tip) {
   const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -235,7 +236,7 @@ function visit(t) {
 }
 function jump(label, t) {
   const button = document.createElement('button'), at = document.createElement('b');
-  at.textContent = `K${frameName(t)} ↗`; button.append(label, at);
+  at.textContent = `F${frameName(t)} ↗`; button.append(label, at);
   button.onclick = () => visit(t);
   $('proof').append(button);
 }
@@ -253,8 +254,8 @@ function assess({movement, frames}) {
   const ok = counts.ok ?? 0, unknown = counts.unknown ?? 0;
   return {previous, exclusion, statuses, counts, failures, ok, unknown, scorable: frames - unknown};
 }
-// Rounded down: a partial result never reads as %100.
-const share = (n, of) => n === of ? '%100' : `%${fmt(Math.floor(1000 * n / of) / 10, 1)}`;
+// Rounded down: a partial result never reads as 100%.
+const share = (n, of) => n === of ? '100%' : `${fmt(Math.floor(1000 * n / of) / 10, 1)}%`;
 function score(id, n, of) {
   const known = n !== null && of > 0;
   text(id + 'Score', known ? `${n} / ${of}` : '—');
@@ -262,25 +263,25 @@ function score(id, n, of) {
   $(id + 'Bar').classList.toggle('off', !known);
   $(id + 'Bar').classList.toggle('short', known && n < of);
 }
-const rail = 'Kayar gövde ayrı bir yapay anatomidir: üst gövde, yük ve itme noktasıyla birlikte, kalçaya bağlı ±18 cm’lik bir bel rayında en çok 0,75 m/s hız ve 5 m/s² ivmeyle kayar. Rijit gövdeli sonuçların yerine geçmez; aradaki fark salt bir yükseklik kazanımı değildir.';
+const rail = 'The sliding body is a separate synthetic anatomy: the upper body, together with the load and the push point, slides on a ±18 cm waist rail fixed to the hip, at up to 0.75 m/s and 5 m/s². It does not replace the rigid-body results; the difference between them is not purely a gain from height.';
 function reportMotion() {
   const m = moving, railed = shown() === 'carriage';
   $('motion').hidden = !m;
   document.body.classList.toggle('moving', Boolean(m?.statuses));
   if (!m) return;
   const {statuses, previous, exclusion, failures} = m;
-  text('beforeName', railed ? 'Sabit pozlar · rijit' : solvers.static); text('afterName', solvers[shown()]);
+  text('beforeName', railed ? 'Fixed poses · rigid' : solvers.static); text('afterName', solvers[shown()]);
   for (const id of ['scored', 'unscored', 'failures', 'hops']) $(id).hidden = !statuses;
   for (const row of document.querySelectorAll('.score')) row.hidden = !statuses;
-  text('excluded', exclusion ? `K${frameName(exclusion.frame)}: sayısal aralık sertifikası, izinli yükseklik payının${railed ? ' ve ray kaymasının' : ''} tamamında statik tutuşu dışlıyor. Bu programda eksiksiz bir plan yok; %100 olanaksız.` : '');
+  text('excluded', exclusion ? `F${frameName(exclusion.frame)}: a numerical interval certificate rules out a static hold over the whole allowed height margin${railed ? ' and rail travel' : ''}. This program has no complete plan; 100% is impossible.` : '');
   if (!statuses) return;
-  text('scored', m.scorable ? `İvmeli sınama · ${m.scorable} sınanabilen kare` : 'İvmeli sınama · sınanabilen kare yok');
+  text('scored', m.scorable ? `Acceleration test · ${m.scorable} testable` : 'Acceleration test · none testable');
   score('before', previous, m.scorable); score('after', m.ok, m.scorable);
-  text('unscored', `${m.unknown} kare sınanamadı. Paydaya girmez, başarı sayılmaz.`);
+  text('unscored', `Untestable frames: ${m.unknown}. Left out of the denominator; not counted as passes.`);
   const kinds = Object.keys(motionStates).filter(key => key !== 'ok' && key !== 'unknown' && m.counts[key]);
   // Nothing scored is neither a failure nor a pass.
-  text('failures', failures.length ? `Kalan hata · ${kinds.map(key => `${motionStates[key][0]} ${m.counts[key]}`).join(' · ')}`
-    : m.scorable ? 'Sınanan karelerde hata kalmadı.' : 'Sınanabilen kare yok. Hareket olarak sınanmadı; başarı sayılmaz.');
+  text('failures', failures.length ? `Still failed · ${kinds.map(key => `${motionStates[key][0]} ${m.counts[key]}`).join(' · ')}`
+    : m.scorable ? 'No tested frame failed.' : 'No testable frame. Not tested as motion; does not count as a pass.');
   $('failures').classList.toggle('bad', failures.length > 0);
   $('hops').hidden = !failures.length;
 }
@@ -291,60 +292,60 @@ function hop(direction) {
 $('failPrev').onclick = () => hop(-1);
 $('failNext').onclick = () => hop(1);
 function explainMotion({ok, unknown, scorable, failures, previous}) {
-  if (!scorable) return 'Hiçbir karede ivme hesaplanamadı. Plan 121 statik tutuşu korur; hareket olarak sınanmış sayılmaz.';
+  if (!scorable) return 'No acceleration could be computed on any frame. The plan keeps the 121 static holds; it does not count as tested as motion.';
   const versus = previous === null ? ''
-    : shown() === 'carriage' ? ` Rijit gövdeli sabit pozlar çözümü ${previous} karede uygundu; anatomi farklı olduğundan fark doğrudan kazanım sayılmaz.`
-    : ok > previous ? ` Sabit pozlar çözümüne göre ${ok - previous} kare kazanıldı.`
-    : ok < previous ? ` Sabit pozlar çözümüne göre ${previous - ok} kare kaybedildi.` : ' Sabit pozlar çözümüne göre kazanım yok.';
-  if (failures.length) return `${failures.length} kare ivmelerle tutulamıyor. Plan 121 statik tutuşun tümünü korur, ama hareket olarak tam geçerli değildir.${versus}`;
-  return `Sınanabilen ${scorable} karenin tümü ivmelerle de uygun.${versus} Sınanamayan ${unknown} kare başarı sayılmaz.`;
+    : shown() === 'carriage' ? ` The rigid-body fixed-poses solution passed on ${framesOf(previous)}; because the anatomy differs, the difference does not count as a direct gain.`
+    : ok > previous ? ` Gain over the fixed-poses solution: ${framesOf(ok - previous)}.`
+    : ok < previous ? ` Loss against the fixed-poses solution: ${framesOf(previous - ok)}.` : ' No gain over the fixed-poses solution.';
+  if (failures.length) return `Frames that cannot be held with accelerations: ${failures.length}. The plan keeps all 121 static holds, but it is not fully valid as motion.${versus}`;
+  return `All ${framesOf(scorable)} that can be tested also passed with accelerations.${versus} Untestable frames (${unknown}) do not count as passes.`;
 }
-const comparator = 'Bağımsız yol, başlangıca göre aynı değişim payıyla her karede sınırlandırılır. Başlangıç yoksa yalnızca referanstır.';
+const comparator = 'The independent path is limited on every frame by the same edit margin around the start. Without a start it is a reference only.';
 function report(dynamics) {
   const {rig, stats: s, baseline, frames, diagnosis: d} = result;
   // Set only for a motion plan that exists; every other case reads as the static study.
   const m = !d && moving?.statuses ? moving : null;
   const partial = Boolean(m?.failures.length), unscored = Boolean(m && !m.scorable);
-  text('verdict', d ? 'Onarım reddedildi' : m ? unscored ? 'İvmeler sınanamadı' : partial ? 'Kısmi sonuç' : 'Sınanan kareler uygun'
-    : s.before ? 'Onarım başarılı' : 'Değişiklik gerekmiyor');
-  text('tag', `${rig.name} · ${frames} kare`);
+  text('verdict', d ? 'Repair refused' : m ? unscored ? 'Accelerations untestable' : partial ? 'Partial result' : 'Tested frames passed'
+    : s.before ? 'Repair succeeded' : 'No change needed');
+  text('tag', `${rig.name} · ${frames} frames`);
   $('radius').classList.toggle('bad', Boolean(d)); $('radius').classList.toggle('partial', partial);
   $('radius').classList.toggle('unscored', unscored);
-  text('radius', d ? reasons[d.reason] : m ? unscored ? 'Sınanabilen kare yok' : `${m.ok} / ${m.scorable}` : percent(s.peakEdit));
-  text('units', d ? '' : m ? unscored ? 'ivmeli sınama yapılamadı · başarı sayılmaz' : `sınanabilen kare ivmelerle uygun · ${share(m.ok, m.scorable)}`
-    : `L · en çok ${fmt(100 * legLength(rig) * s.peakEdit)} cm`);
+  text('radius', d ? reasons[d.reason] : m ? unscored ? 'No testable frame' : `${m.ok} / ${m.scorable}` : percent(s.peakEdit));
+  text('units', d ? '' : m ? unscored ? 'acceleration test could not run · not a pass' : `frames passed with accelerations · ${share(m.ok, m.scorable)}`
+    : `L · at most ${fmt(100 * legLength(rig) * s.peakEdit)} cm`);
   reportMotion(); text('anatomy', shown() === 'carriage' ? rail : '');
   $('costs').replaceChildren(); $('proof').replaceChildren();
   const failed = n => n === null ? '—' : `${n} / ${frames}`;
-  cost('Tutulamayan · önce', failed(s.before));
-  cost(baseline ? 'Bağımsız · aynı pay' : 'Bağımsız · referans', failed(s.independent), comparator);
-  cost('Tutulamayan · onarım', failed(s.after));
+  cost('Not held · before', failed(s.before));
+  cost(baseline ? 'Independent · same margin' : 'Independent · reference', failed(s.independent), comparator);
+  cost('Not held · repair', failed(s.after));
   if (!d) {
-    if (m) cost('En büyük değişim', `${percent(s.peakEdit)} L · ${fmt(100 * legLength(rig) * s.peakEdit)} cm`);
+    if (m) cost('Largest edit', `${percent(s.peakEdit)} L · ${fmt(100 * legLength(rig) * s.peakEdit)} cm`);
     if (shown() === 'carriage') {
       const reach = result.repaired.reduce((peak, {pose}) => Math.max(peak, Math.abs(pose.carriage ?? 0)), 0);
-      cost('En büyük ray kayması / sınır', `${fmt(100 * reach, 1)} / 18 cm`);
+      cost('Largest rail travel / limit', `${fmt(100 * reach, 1)} / 18 cm`);
     }
-    cost('Değişimin RMS değeri', `${percent(s.rmsEdit)} L`, 'Karelerdeki değişimlerin karelerinin ortalamasının karekökü (RMS).');
-    cost('En yüksek hız / sınır', `${fmt(s.peakSpeed, 3)} / ${fmt(rig.rate)} L/s`);
-    cost('En büyük ayak hatası', `${s.peakFootMm > 0 && s.peakFootMm < .001 ? '<0,001' : fmt(s.peakFootMm, 3)} mm`);
-    if (s.extraFromSource !== null) cost('Ortak kaynaktan en çok sapma', `${percent(s.extraFromSource)} L`);
+    cost('RMS edit', `${percent(s.rmsEdit)} L`, 'Root mean square (RMS) of the per-frame edits.');
+    cost('Peak rate / limit', `${fmt(s.peakSpeed, 3)} / ${fmt(rig.rate)} L/s`);
+    cost('Largest foot error', `${s.peakFootMm > 0 && s.peakFootMm < .001 ? '<0.001' : fmt(s.peakFootMm, 3)} mm`);
+    if (s.extraFromSource !== null) cost('Max deviation from shared source', `${percent(s.extraFromSource)} L`);
   }
-  cost('Taranan aday', count(s.visited));
-  if (dynamics) cost('İvmelerle uygun', dynamics.unknown === frames ? 'Sınanamadı' : `${dynamics.ok} / ${frames - dynamics.unknown}`);
-  text('dynamicNote', m ? 'İvmeler, aynı 60 Hz örneklemede ters dinamik sınamasıdır. Uç kareler ve yük kütlesinin değiştiği aralıklar sınanamaz. İleri benzetim ya da denge garantisi değildir.'
-    : d && moving ? d.reason === 'carriage' ? 'Ray yolu doğrulanamadığı için plan gösterilmiyor; ivmeli sınama yapılmadı.'
-      : `${solvers[shown()]} çözücüsü statik tutuşları gevşetmez. Statik onarım reddedildiği için plan üretilmedi.`
-    : dynamics ? 'İvmeler ayrı bir ters dinamik sınamasıdır. Uç kareler ve yük kütlesinin değiştiği aralıklar atlanır. Denge garantisi vermez.' : '');
-  text('explain', d ? explainFailure(d) : m ? explainMotion(m) : s.before ? 'Seçilen iskelette bütün pozlar tutulabiliyor. Taranan yollar içinde en büyük yükseklik değişimi en aza indirildi.' : 'Başlangıçtaki tüm pozlar zaten tutulabiliyor. Arama yapılmadı.');
-  if (m?.failures.length) jump('İlk ivmeli hata', m.failures[0]);
-  if (moving?.exclusion && moving.exclusion.frame !== d?.frame) jump('Statik olarak dışlanan kare', moving.exclusion.frame);
-  if (d) jump('Ret karesine git', d.frame);
+  cost('Candidates scanned', count(s.visited));
+  if (dynamics) cost('Passed with accelerations', dynamics.unknown === frames ? 'Untestable' : `${dynamics.ok} / ${frames - dynamics.unknown}`);
+  text('dynamicNote', m ? 'Accelerations are an inverse-dynamics test at the same 60 Hz sampling. End frames and intervals where the load mass changes cannot be tested. This is not a forward simulation or a guarantee of balance.'
+    : d && moving ? d.reason === 'carriage' ? 'No plan is shown because the rail path could not be verified; the acceleration test was not run.'
+      : `The ${solvers[shown()]} solver does not relax the static holds. No plan was produced because the static repair was refused.`
+    : dynamics ? 'Accelerations are a separate inverse-dynamics test. End frames and intervals where the load mass changes are skipped. It gives no guarantee of balance.' : '');
+  text('explain', d ? explainFailure(d) : m ? explainMotion(m) : s.before ? 'Every pose of the selected skeleton can be held. Among the scanned paths, the largest height edit was minimized.' : 'Every starting pose can already be held. No search was run.');
+  if (m?.failures.length) jump('First failure with accelerations', m.failures[0]);
+  if (moving?.exclusion && moving.exclusion.frame !== d?.frame) jump('Statically excluded frame', moving.exclusion.frame);
+  if (d) jump('Go to the refused frame', d.frame);
   if (s.before) {
     const first = baseline.findIndex(row => row.status !== 'ok');
-    if (d?.frame !== first) jump('İlk tutulamayan poz', first);
+    if (d?.frame !== first) jump('First pose not held', first);
   }
-  if (s.peakEdit) jump('En büyük düzeltme', peakFrame(result));
+  if (s.peakEdit) jump('Largest correction', peakFrame(result));
 }
 function selectInspection(i) {
   inspected = i;
@@ -357,10 +358,10 @@ function comparePaths() {
   compare = own && prefer === 'independent' ? 'independent' : repaired ? 'repaired' : own ? 'independent' : '';
   const choices = $('compareTo');
   choices.options[0].disabled = !repaired; choices.options[1].disabled = !own;
-  choices.options[1].textContent = baseline ? 'Bağımsız' : 'Referans';
+  choices.options[1].textContent = baseline ? 'Independent' : 'Reference';
   choices.value = compare; choices.disabled = !(repaired && own);
   choices.title = comparator;
-  text('aName', options.mode === 'adapted' ? 'Ortak eğri' : 'Bağımsız');
+  text('aName', options.mode === 'adapted' ? 'Shared curve' : 'Independent');
   $('inspectA').disabled = !baseline; $('inspectB').disabled = !compare;
   $('side').disabled = !baseline || !compare;
   $('ownKey').hidden = options.mode === 'independent';
@@ -388,8 +389,8 @@ function comparePaths() {
   }
   timeline.set({rows, frames, fps, budget: options.budget, events: options.events, peak: peakFrame(result), motion: scored?.statuses ?? null});
   stage.set({a: baseline, b: result[compare], options});
-  text('stamp', !baseline ? independent ? 'Başlangıç yok · Yalnızca referans' : 'Kinematik yol yok' : !repaired ? 'Onarım reddedildi'
-    : !scored ? 'Sabit pozlar · Gerçek ölçek' : scored.scorable ? `${solvers[shown()]} · ${scored.ok} / ${scored.scorable} kare uygun` : `${solvers[shown()]} · Sınanabilen kare yok`);
+  text('stamp', !baseline ? independent ? 'No start · Reference only' : 'No kinematic path' : !repaired ? 'Repair refused'
+    : !scored ? 'Fixed poses · True scale' : scored.scorable ? `${solvers[shown()]} · ${scored.ok} / ${scored.scorable} frames passed` : `${solvers[shown()]} · No testable frame`);
   $('stamp').classList.toggle('bad', !repaired || Boolean(scored?.failures.length));
   pressed('overlap', !stage.show.side || $('side').disabled); pressed('side', stage.show.side && !$('side').disabled);
   selectInspection(!compare ? 0 : !baseline ? 1 : inspected);
@@ -409,7 +410,7 @@ function spawn() {
   worker = new Worker(new URL('./worker.mjs', import.meta.url), {type: 'module'});
   worker.onmessage = receive;
   worker.onerror = () => {
-    const message = 'Hesaplama işçisi durdu. Sayfayı yenileyin.';
+    const message = 'The solver worker stopped. Reload the page.';
     stop(message); solveError(message);
   };
 }
@@ -421,21 +422,21 @@ function stop(message) {
 // changed: abandon it, so the newest program never queues behind a discarded one.
 function supersede() {
   if (!solving || !requested || !worker) return;
-  stop('Hesaplama yeniden başlatıldı. İzi yeniden isteyin.');
-  try { spawn(); } catch (err) { return solveError(`Hesaplama başlatılamadı: ${err.message}`); }
+  stop('The computation was restarted. Request the trace again.');
+  try { spawn(); } catch (err) { return solveError(`Could not start the computation: ${err.message}`); }
   solve();
 }
 function request() {
   pause(); revision++; requested = true;
-  if (!worker) return solveError('Hesaplama işçisi kullanılamıyor. Sayfayı yenileyin.');
+  if (!worker) return solveError('The solver worker is unavailable. Reload the page.');
   // Until the answer arrives the display is marked stale; after a solver switch
   // it is another solver's result and says so at once.
   const wanted = chosen(), switching = Boolean(result) && wanted !== shown();
   document.body.classList.add('pending'); document.body.classList.toggle('switching', switching);
-  $('solveTime').classList.add('busy'); text('solveTime', 'Hesaplanıyor…');
-  notice(!result ? wanted === 'static' ? 'Program hesaplanıyor…' : `${solvers[wanted]} hesaplanıyor…`
-    : switching ? `Gösterilen sonuç ${solvers[shown()]} çözümü · ${solvers[wanted]} hesaplanıyor…`
-    : 'Önceki sonuç gösteriliyor · Hesaplanıyor…');
+  $('solveTime').classList.add('busy'); text('solveTime', 'Computing…');
+  notice(!result ? wanted === 'static' ? 'Computing the program…' : `Computing ${solvers[wanted]}…`
+    : switching ? `Showing the ${solvers[shown()]} solution · Computing ${solvers[wanted]}…`
+    : 'Showing the previous result · Computing…');
   if (solving) {
     clearTimeout(impatient);
     impatient = setTimeout(supersede, Math.max(0, patience - (performance.now() - sent)));
@@ -443,8 +444,8 @@ function request() {
   solve();
 }
 function solveError(message) {
-  text('solveTime', 'Hesaplanamadı');
-  notice(`${message}${result ? ' Önceki sonuç gösteriliyor.' : ''}`, true);
+  text('solveTime', 'Not computed');
+  notice(`${message}${result ? ' Showing the previous result.' : ''}`, true);
 }
 function receive({data}) {
   if (data.id === 'trace') {
@@ -458,14 +459,14 @@ function receive({data}) {
   if (data.error) return solveError(data.error);
   document.body.classList.remove('pending', 'switching');
   result = data.result; moving = assess(result);
-  notice(''); text('solveTime', `Çözüm ${data.ms < 10000 ? `${fmt(data.ms, 1)} ms` : `${fmt(data.ms / 1000, 1)} s`}`);
-  $('solveTime').title = 'Arka planda run() süresi. Aktarım, ters dinamik sınaması ve çizim hariç.';
+  notice(''); text('solveTime', `Solve ${data.ms < 10000 ? `${fmt(data.ms, 1)} ms` : `${fmt(data.ms / 1000, 1)} s`}`);
+  $('solveTime').title = 'Time of run() in the background. Excludes transfer, the inverse-dynamics test and drawing.';
   text('last', frameName(result.frames - 1)); $('scrub').max = result.frames - 1;
   report(data.dynamics); comparePaths();
 }
 function exportTrace(program) {
   return new Promise((resolve, reject) => {
-    if (!worker) return reject(new Error('Hesaplama işçisi başlatılamadı.'));
+    if (!worker) return reject(new Error('Could not start the solver worker.'));
     pendingTrace = {resolve, reject};
     worker.postMessage({id: 'trace', kind: 'trace', settings: program});
   });
@@ -487,24 +488,24 @@ function controls(parent, specs, source = () => settings) {
     });
   }
 }
-controls('repair', [['budget', 'Değişim payı', 0, .12, .005, n => `${percent(n)} L`]]);
+controls('repair', [['budget', 'Edit margin', 0, .12, .005, n => `${percent(n)} L`]]);
 controls('load', [
-  ['push', 'Yatay itme', -400, 400, 1, n => units(n, 'N')],
-  ['mass', 'Beden kütlesi', 40, 120, 1, n => units(n, 'kg')],
-  ['payload', 'Taşınan yük', 0, 40, 1, n => units(n, 'kg')],
-  ['offset', 'Yük ötelemesi', -.4, .4, .01, metres],
-  ['strength', 'Tork çarpanı', .1, 3, .01, n => `${fmt(n)}×`],
+  ['push', 'Horizontal push', -400, 400, 1, n => units(n, 'N')],
+  ['mass', 'Body mass', 40, 120, 1, n => units(n, 'kg')],
+  ['payload', 'Carried load', 0, 40, 1, n => units(n, 'kg')],
+  ['offset', 'Load offset', -.4, .4, .01, metres],
+  ['strength', 'Torque multiplier', .1, 3, .01, n => `${fmt(n)}×`],
 ]);
 controls('terrain', [
-  ['mu', 'Sürtünme μ', 0, 1.2, .01, n => fmt(n)],
-  ['sole', 'Taban boyu', 0, .36, .01, metres],
-  ['ankleRange', 'Bilek sınırı', 0, 90, 1, n => `±${n}°`],
-  ['stride', 'Hedef aralığı', .25, .85, .01, metres],
-  ['rise', 'Basamak', 0, .36, .01, metres],
+  ['mu', 'Friction μ', 0, 1.2, .01, n => fmt(n)],
+  ['sole', 'Sole length', 0, .36, .01, metres],
+  ['ankleRange', 'Ankle limit', 0, 90, 1, n => `±${n}°`],
+  ['stride', 'Target spacing', .25, .85, .01, metres],
+  ['rise', 'Step height', 0, .36, .01, metres],
 ]);
 controls('bodyControls', [
-  ['thigh', 'Uyluk', .25, .7, .01, metres], ['shin', 'Kaval', .25, .7, .01, metres],
-  ['kneeMax', 'Diz üst sınırı', 40, 150, 1, n => `${n}°`],
+  ['thigh', 'Thigh', .25, .7, .01, metres], ['shin', 'Shin', .25, .7, .01, metres],
+  ['kneeMax', 'Knee max', 40, 150, 1, n => `${n}°`],
 ], () => settings.bodies[settings.rig]);
 const tabs = settings.bodies.map(({name}, i) => {
   const tab = document.createElement('button'); tab.textContent = name;
@@ -518,10 +519,10 @@ function sync() {
   for (const button of $('solver').children) button.setAttribute('aria-pressed', button.value === chosen());
   $('mode').value = settings.mode; $('step').value = String(settings.step);
   text('activeName', title); $('activeName').title = title;
-  text('bodyName', `${rig.name} iskelet`); text('length', `L = ${metres(length)}`);
-  text('fixed', `En az ${rig.kneeMin}° diz bükümü · Hız sınırı ${fmt(rig.rate)} L/s. Uzunluk değişiklikleri çözümü etkiler.`);
-  text('eventSummary', `${settings.events.length} yük aralığı`);
-  text('budgetNote', `Her karede en çok ±${fmt(settings.budget * length * 100)} cm değişim. Daha küçük ızgara adımı daha çok yüksekliği sınar.`);
+  text('bodyName', `${rig.name} skeleton`); text('length', `L = ${metres(length)}`);
+  text('fixed', `At least ${rig.kneeMin}° of knee flexion · Rate limit ${fmt(rig.rate)} L/s. Changing the lengths affects the solution.`);
+  text('eventSummary', `Load intervals: ${settings.events.length}`);
+  text('budgetNote', `At most ±${fmt(settings.budget * length * 100)} cm of edit on every frame. A smaller grid step tests more heights.`);
 }
 function change() {
   $('activeName').classList.add('dirty'); sync(); request();
@@ -557,7 +558,7 @@ $('camera').onchange = e => stage.orbit(...angles[e.target.value]);
 $('home').onclick = () => { stage.view.zoom = 1; stage.orbit(...angles.quarter); };
 $('focus').onclick = () => stage.zoom(stage.view.zoom > 1 ? 1 : 2.6);
 if (!stage.webgl) {
-  text('cameraTip', 'WebGL 2 yok · Çizgi görünümü');
+  text('cameraTip', 'No WebGL 2 · Line view');
   $('skin').disabled = $('tint').disabled = true;
 }
 function apply(program, name) {
@@ -570,12 +571,12 @@ $('editEvents').onclick = () => { pause(); openEditor(true); };
 $('reset').onclick = () => {
   frame = 60; $('speed').value = '1';
   for (const key of ['joints', 'forces', 'trails']) { stage.show[key] = true; pressed(key, true); }
-  stage.show.side = false; $('skin').value = 'manken'; $('tint').value = 'teal';
-  stage.reskin('manken', 'teal'); $('home').onclick();
+  stage.show.side = false; $('skin').value = 'mannequin'; $('tint').value = 'teal';
+  stage.reskin('mannequin', 'teal'); $('home').onclick();
   const url = new URL(location.href);
   url.hash = ''; url.searchParams.delete('solver');
   if (url.href !== location.href) history.replaceState(null, '', url);
-  apply(validated({}), 'Varsayılan');
+  apply(validated({}), 'Default');
 };
 function replay() {
   pause();
@@ -583,10 +584,10 @@ function replay() {
     const parsed = fromHash(location.hash);
     const program = validated(withSolver(parsed.program ?? {}, location.search));
     frame = parsed.frame ?? 60;
-    apply(program, parsed.program ? 'Bağlantıdan' : 'Varsayılan');
+    apply(program, parsed.program ? 'From link' : 'Default');
   } catch (err) {
     revision++; requested = false;
-    solveError(`Program açılmadı: ${err.message}`);
+    solveError(`Could not open the program: ${err.message}`);
   }
 }
 const observer = new ResizeObserver(() => { stage.resize(); timeline.resize(); });
@@ -596,4 +597,4 @@ try {
   spawn();
   window.addEventListener('hashchange', replay);
   replay();
-} catch (err) { solveError(`Hesaplama başlatılamadı: ${err.message}`); }
+} catch (err) { solveError(`Could not start the computation: ${err.message}`); }

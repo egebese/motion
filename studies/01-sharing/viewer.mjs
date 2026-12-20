@@ -3,12 +3,12 @@ import {defaults, rigs, run} from './study.mjs';
 
 const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
-const fmt = (n, digits = 2) => n.toFixed(digits).replace('.', ',');
+const fmt = (n, digits = 2) => n.toFixed(digits);
 function percent(n) {
   const p = n * 100;
-  if (p === 0) return '%0';
-  if (p < .01) return '%' + (p < .0001 ? p.toExponential(1) : p.toPrecision(2)).replace('.', ',');
-  return `%${fmt(p)}`;
+  if (p === 0) return '0%';
+  if (p < .01) return `${p < .0001 ? p.toExponential(1) : p.toPrecision(2)}%`;
+  return `${fmt(p)}%`;
 }
 function displayCost(id, n) {
   text(id, percent(n));
@@ -116,7 +116,7 @@ if (renderer) {
   floor.rotation.x = -Math.PI / 2;
   floor.castShadow = false;
 } else {
-  text('cameraTip', 'WebGL 2 yok · Çizgi görünümü');
+  text('cameraTip', 'No WebGL 2 · Line view');
 }
 
 function link(item, a, b, radius) {
@@ -309,10 +309,10 @@ function resize() {
 
 function reading(id, pose) {
   const miss = pose.error > 1e-8;
-  const amount = miss && pose.error < .00005 ? '<0,1' : fmt(pose.error * 1000, 1);
-  text(id + 'Error', `${miss ? 'Hata' : 'Temas'} · ${amount} mm`);
+  const amount = miss && pose.error < .00005 ? '<0.1' : fmt(pose.error * 1000, 1);
+  text(id + 'Error', `${miss ? 'Error' : 'Contact'} · ${amount} mm`);
   $(id + 'Error').classList.toggle('bad', miss);
-  text(id + 'Rate', pose.rateError > 1e-8 ? `Hız aşımı +${fmt(pose.rateError, 3)} L/s` : '');
+  text(id + 'Rate', pose.rateError > 1e-8 ? `Over rate limit +${fmt(pose.rateError, 3)} L/s` : '');
 }
 function showFrame() {
   reading('a', current.nominal[frame]); reading('b', comparison[frame]);
@@ -333,14 +333,14 @@ function pause() {
   if (playing) cancelAnimationFrame(playing);
   playing = false;
   $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Oynat');
+  $('play').setAttribute('aria-label', $('play').title = 'Play');
 }
 function seek(t) { pause(); frame = t; showFrame(); }
 $('play').onclick = () => {
   if (playing) return pause();
   clock = frame; lastTick = performance.now();
   $('play').classList.add('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label', $('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('scrub').oninput = e => seek(e.target.valueAsNumber);
@@ -389,20 +389,20 @@ function report() {
     displayCost('editCost', edit);
     displayCost('lockedCost', locked);
     text('explain', radius === 0
-      ? 'İskeletlere ayrı düzeltme gerekmiyor. Yine de ortak eğriyi değiştirmek gerekebilir.'
-      : 'Ortak eğri düzenlendikten sonra iskeletler için gereken en küçük uyarlama payı.');
+      ? 'No skeleton needs a correction of its own. The shared curve may still have to change.'
+      : 'The smallest adaptation margin the skeletons need once the shared curve has been edited.');
   } else {
-    text('radius', 'Çözüm yok');
+    text('radius', 'No solution');
     $('radius').removeAttribute('title');
-    text('explain', `Tek başına bile çözülemeyen iskelet: ${failures.map(c => c.rig.name).join(', ')}. Uyarlama kullanılamaz.`);
+    text('explain', `Unsolvable even on its own: ${failures.map(c => c.rig.name).join(', ')}. Adaptation cannot be used.`);
   }
   const proof = $('proof'); proof.replaceChildren();
   function jump(i, t, label, bound) {
     const button = document.createElement('button');
     button.textContent = label;
     const target = document.createElement('b');
-    target.textContent = `${bound} · K${frameName(t)} ↗`;
-    button.append(target); button.title = `${bodies[i].name} · ${t}. kareye git`;
+    target.textContent = `${bound} · F${frameName(t)} ↗`;
+    button.append(target); button.title = `${bodies[i].name} · Go to frame ${t}`;
     button.onclick = () => {
       pause(); selected = i; frame = t; inspect();
       if (matchMedia('(max-width: 880px)').matches) viewport.scrollIntoView({block: 'center'});
@@ -411,28 +411,28 @@ function report() {
   }
   if (witness) {
     const summary = document.createElement('p');
-    summary.textContent = `Sınırlar · ${feasible ? 'hız sınırı sonrası fark' : 'çelişki'} ${percent(witness.gap)}`;
+    summary.textContent = `Bounds · ${feasible ? 'gap after the rate limit' : 'contradiction'} ${percent(witness.gap)}`;
     summary.title = String(witness.gap); proof.append(summary);
     for (const side of ['lower', 'upper']) {
       const {rig, frame: t, leg} = witness[side];
       const lower = side === 'lower';
       const value = cases[rig][lower ? 'low' : 'high'][t];
-      jump(rig, t, `${lower ? 'Alt' : 'Üst'} · ${bodies[rig].name} · ${leg === 'rear' ? 'arka' : 'ön'}`, fmt(value, 4));
+      jump(rig, t, `${lower ? 'Lower' : 'Upper'} · ${bodies[rig].name} · ${leg === 'rear' ? 'rear' : 'front'}`, fmt(value, 4));
     }
   } else if (!feasible) {
     cases.forEach((c, i) => {
       const t = c.high.findIndex(h => !Number.isFinite(h));
-      if (t >= 0) jump(i, t, `${c.rig.name} · Yatay erişim yok`, 'İlk');
+      if (t >= 0) jump(i, t, `${c.rig.name} · No horizontal reach`, 'First');
     });
   }
 }
 const terrain = [
-  ['stride', 'Hedef aralığı', .25, .85, .01, 'm'], ['rise', 'Basamak', 0, .36, .01, 'm'],
-  ['height', 'Nominal h', .68, .96, .01, 'L'], ['sourceRate', 'Kaynak hızı', 0, .24, .01, 'L/s'],
+  ['stride', 'Target spacing', .25, .85, .01, 'm'], ['rise', 'Step height', 0, .36, .01, 'm'],
+  ['height', 'Nominal h', .68, .96, .01, 'L'], ['sourceRate', 'Source rate', 0, .24, .01, 'L/s'],
 ];
 const anatomy = [
-  ['thigh', 'Uyluk', .30, .65, .01, 'm'], ['shin', 'Kaval', .30, .65, .01, 'm'],
-  ['kneeMax', 'Diz üst sınırı', 60, 145, 1, '°'],
+  ['thigh', 'Thigh', .30, .65, .01, 'm'], ['shin', 'Shin', .30, .65, .01, 'm'],
+  ['kneeMax', 'Knee max', 60, 145, 1, '°'],
 ];
 const fields = [];
 function controls(parent, specs, source) {
@@ -466,8 +466,8 @@ function inspect() {
   tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === selected));
   for (const field of fields) field();
   $('reference').value = options.reference;
-  text('bodyName', `${rig.name} iskelet`); text('length', `L = ${fmt(rig.thigh + rig.shin)} m`);
-  text('fixed', `En az ${rig.kneeMin}° diz bükümü · Hız sınırı ${fmt(rig.rate)} L/s`);
+  text('bodyName', `${rig.name} skeleton`); text('length', `L = ${fmt(rig.thigh + rig.shin)} m`);
+  text('fixed', `At least ${rig.kneeMin}° of knee flexion · Rate limit ${fmt(rig.rate)} L/s`);
   for (const opt of $('mode').options) opt.disabled = !current[opt.value];
   $('mode').value = current[preferredMode] ? preferredMode : 'greedy';
   comparison = current[$('mode').value];
@@ -510,7 +510,7 @@ function parse() {
   if (!data || Object.keys(data).length !== 2 || !validate(data.options, terrain, 1) ||
       !['rear', 'chord'].includes(data.options.reference) || !Array.isArray(data.bodies) ||
       data.bodies.length !== bodies.length || !data.bodies.every(b => validate(b, anatomy))) {
-    text('invalid', 'Geçersiz ayar. Alanları ve sürgü sınırlarını kontrol edin. Metre değerleri iki ondalık, açılar tam sayı olmalı.');
+    text('invalid', 'Invalid settings. Check the fields and the slider limits. Metre values take two decimals; angles must be whole numbers.');
     return null;
   }
   text('invalid', ''); return data;
@@ -526,7 +526,7 @@ $('apply').onclick = () => {
 };
 $('download').onclick = () => {
   const data = parse(); if (!data) return;
-  const a = document.createElement('a'); a.download = 'deney-01.json';
+  const a = document.createElement('a'); a.download = 'study-01.json';
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };

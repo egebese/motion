@@ -108,6 +108,18 @@ export async function readGlb(buffer, images = []) {
   }
 }
 
+// Shared by the single-clip download and the three-take report study.
+export function createExporter(credit) {
+  const exporter = new GLTFExporter();
+  exporter.setTextureUtils({decompress: rgbaTexture});
+  if (typeof credit === 'string') {
+    exporter.register(writer => ({afterParse() {
+      writer.json.asset.copyright = `${credit} Motion Ground adjusted pose tracks and baked travel.`;
+    }}));
+  }
+  return exporter;
+}
+
 /**
  * Writes `root` with the one animation `clip` as a binary glTF.
  *
@@ -144,13 +156,6 @@ export async function writeGlb(root, clip, note) {
   for (let i = 2; names.has(copy.name); i++) copy.name = `MotionGround${i}`;
   const out = new AnimationClip(clip.name, clip.duration, tracks);
   out.userData = {motionGround: note};
-  const exporter = new GLTFExporter();
-  exporter.setTextureUtils({decompress: rgbaTexture});
-  const credit = copy.children[0]?.userData.attribution;
-  if (typeof credit === 'string') {
-    exporter.register(writer => ({afterParse() {
-      writer.json.asset.copyright = `${credit} Motion Ground adjusted pose tracks and baked travel.`;
-    }}));
-  }
+  const exporter = createExporter(copy.children[0]?.userData.attribution);
   return exporter.parseAsync(copy, {binary: true, animations: [out], onlyVisible: false});
 }

@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Roboto Condensed", sans-serif;
+      color: #14171a;
+    }
+    #report-take {
+      position: absolute;
+      left: 1100px;
+      top: 110px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #4b5156;
+    }
+    .report-title {
+      position: absolute;
+      left: 1100px;
+      top: 160px;
+      width: 640px;
+      font-weight: 700;
+      font-size: 80px;
+      line-height: 1;
+      letter-spacing: -0.012em;
+    }
+    #report-code {
+      position: absolute;
+      left: 1008px;
+      top: 516px;
+    }
+    #report-code-in {
+      display: inline-block;
+      padding: 22px 24px 24px;
+      border-radius: 10px;
+      background: #14171a;
+      color: #f2f1ed;
+      font: 500 29px/1.5 "JetBrains Mono", monospace;
+      white-space: pre;
+    }
+    #report-code-in span {
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="report" data-width="1920" data-height="1080">
+    <h1 id="report-t1" class="report-title clip" data-start="0.2" data-duration="2.8" data-track-index="0">
+      <span id="report-t1-in" style="display: block">Report the foot and the frames</span>
+    </h1>
+    <div id="report-code" class="clip" data-start="0.45" data-duration="2.55" data-track-index="1">
+      <div id="report-code-in"><span id="report-code-1">chains:[['thigh_L','calf_L','foot_L']],</span><span id="report-code-2">if(24*u&lt;3 || 24*u&gt;11) return [null];</span></div>
+    </div>
+    <p id="report-take" class="clip" data-start="3.2" data-duration="2.8" data-track-index="2"><span id="report-take-in">03 Left foot report &middot; 0.3&times; speed</span></p>
+    <h1 id="report-t2" class="report-title clip" data-start="3.2" data-duration="2.8" data-track-index="0">
+      <span id="report-t2-in" style="display: block">The reported foot holds</span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // The whole line sharpens at once.
+      tl.fromTo("#report-t1-in", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.2);
+      tl.fromTo("#report-code-in", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 0.45);
+      tl.fromTo("#report-code-1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "steps(39)" }, 0.5);
+      tl.fromTo("#report-code-2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.34, ease: "steps(36)" }, 0.86);
+      tl.to(["#report-t1-in", "#report-code-in"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.85);
+      tl.fromTo(["#report-take-in", "#report-t2-in"], { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.22);
+      tl.to(["#report-take-in", "#report-t2-in"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 5.82);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["report"] = tl;
+    })();
+  </script>
+</template>

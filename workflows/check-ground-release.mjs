@@ -42,13 +42,29 @@ try {
     assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),sha,name);
     return path;
   });
-  assert.equal(new Set(files).size,4);
-  const tgz=files.find(f=>f.endsWith('.tgz')), crate=files.find(f=>f.endsWith('.crate'));
+  assert.equal(new Set(files).size,6);
+  const tgz=files.find(f=>basename(f).startsWith('motion-ground-') && f.endsWith('.tgz')),crate=files.find(f=>f.endsWith('.crate'));
   const id=basename(crate,'.crate');
-  assert.equal(basename(tgz,'.tgz'),id);
+  const upm=files.find(f=>basename(f).startsWith('com.motion.ground-'));
+  const plugin=files.find(f=>f.endsWith('-Mac-arm64.zip'));
+  assert.equal(basename(upm),id.replace('motion-ground-','com.motion.ground-')+'.tgz');
+  const upmInfo=JSON.parse(execFileSync('tar',['-xOzf',upm,'package/package.json']));
+  assert.equal(upmInfo.name,'com.motion.ground');
+  assert.equal('motion-ground-'+upmInfo.version,id);
+  assert(execFileSync('tar',['-xOzf',upm,'package/LICENSE.md'],{encoding:'utf8'}).includes('Permission is hereby granted'));
+  run(work,'unzip','-q',plugin);
+  const native=join(work,'MotionGround/Source/ThirdParty/Mac/libmotion_ground.dylib');
+  assert.equal(createHash('sha256').update(readFileSync(native)).digest('hex'),read(native+'.sha256').trim());
+  inspect(join(work,'MotionGround'));
+  for(const name of ['LICENSE','THIRD_PARTY.md']) assert(existsSync(join(work,'MotionGround/Resources',name)));
   run(work,'unzip','-q',join(output,'motion-ground.zip'));
   run(work,'unzip','-q',join(output,'motion-ground-site.zip'),'-d',site);
   inspect(kit);inspect(site);
+  assert(read(join(site,'ground/THIRD_PARTY.md')).includes('Emscripten authors'));
+  assert(existsSync(join(kit,'demos/blender/GPL-3.0.txt')));
+  for(const path of [upm,plugin]) assert(readFileSync(join(kit,'exports',basename(path))).equals(readFileSync(path)));
+  for(const f of readdirSync(join(kit,'research/ground-external'),{recursive:true}))
+    assert(!/\.(?:bvh|glb|vrm|fbx|zip|npz)$/i.test(f),'External holdout media: '+f);
   for(const host of ['blender','unity','unreal']) {
     const path=join('demos',host+'.zip');
     assert(readFileSync(join(site,path)).equals(readFileSync(join(kit,path))),`Mismatched ${host} demo`);
@@ -86,7 +102,19 @@ try {
   // Cargo needs the registry index even with zero dependencies. A dry run
   // packages and builds the crate, then stops before the upload.
   run(join(kit,'ground'),'cargo','publish','--dry-run','--registry','crates-io','--locked');
-  run(app,'npm','install',tgz,'three@0.187.0',...npmFlags);
+  run(app,'npm','install',tgz,...npmFlags);
+  const binary=join(app,'node_modules/.bin/motion');
+  const asset=join(kit,'studies/12-ground/people/hiker.glb');
+  const options=['--speed','0.6','--clip','walk'];
+  const command=(...args)=>JSON.parse(execFileSync(binary,args,{cwd:app}));
+  const inspected=command('inspect',asset,...options);
+  const fixed=command('fix',asset,'-o','avatar.glb',...options);
+  const compared=command('compare',asset,'avatar.glb',...options);
+  assert.deepEqual(compared.clips[0].before,inspected.clips[0].before);
+  assert.deepEqual(compared.clips[0].after,fixed.clips[0].after);
+  assert(fixed.clips[0].status==='repaired' && compared.clips[0].after.peakSlideMm<10);
+  assert(existsSync(join(app,'node_modules/motion-ground/skills/motion-ground/SKILL.md')));
+  assert(!readdirSync(join(app,'node_modules/motion-ground'),{recursive:true}).some(f=>/\.(?:bvh|glb|vrm|fbx|zip|npz)$/i.test(f)));
   run(app,'npm','publish',tgz,'--dry-run','--offline','--tag','beta','--access','public','--ignore-scripts');
   run(app,process.execPath,'--input-type=module','--eval',`
     import assert from 'node:assert/strict';
@@ -94,10 +122,14 @@ try {
     import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
     import {autoRepair} from 'motion-ground/three';
     import {ground} from 'motion-ground';
+    import {adaptTravel} from 'motion-ground/travel';
     const repair=await ground();
     const bytes=readFileSync('../site/research/ground-force/travel-walker.glb');
     const {scene,animations}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
     const brake=animations.find(a=>a.name==='Brake');
+    const adapted=await adaptTravel(scene,brake,[.12,0],{repair});
+    assert(adapted.changed && adapted.clip.duration===brake.duration);
+    assert(adapted.clip.tracks.every(t=>t.values.every(Number.isFinite)));
     for(const [opt,method] of [[{},'plant'],[{sourceSpeed:1},'carrier'],[{grounded:false},'bypass']]) {
       const {detection:d,clip,rawClip,solution}=await autoRepair(scene,brake,{repair,...opt});
       assert.equal(d.method,method);

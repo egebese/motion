@@ -3,7 +3,7 @@
   "status": "ok",
   "scope": "selected rig (motion), all holds and scorable centered stencils only",
   "reviewFrame": 34,
-  "reviewUrl": "http://127.0.0.1:4181/studies/03-repair/#program=%7B%22stride%22%3A0.56%2C%22rise%22%3A0.12%2C%22mass%22%3A75%2C%22push%22%3A65%2C%22mu%22%3A0.55%2C%22strength%22%3A1%2C%22sole%22%3A0.24%2C%22ankleRange%22%3A60%2C%22mode%22%3A%22adapted%22%2C%22rig%22%3A0%2C%22budget%22%3A0.06%2C%22step%22%3A0.0025%2C%22payload%22%3A0%2C%22offset%22%3A0.24%2C%22events%22%3A%5B%5D%2C%22bodies%22%3A%5B%7B%22name%22%3A%22K%C4%B1sa%22%2C%22thigh%22%3A0.36%2C%22shin%22%3A0.44%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A125%2C%22rate%22%3A0.36%7D%2C%7B%22name%22%3A%22Orta%22%2C%22thigh%22%3A0.48%2C%22shin%22%3A0.46%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A105%2C%22rate%22%3A0.32%7D%2C%7B%22name%22%3A%22Uzun%22%2C%22thigh%22%3A0.58%2C%22shin%22%3A0.5%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A78%2C%22rate%22%3A0.28%7D%5D%2C%22objective%22%3A%22motion%22%7D&frame=34",
+  "reviewUrl": "http://127.0.0.1:4181/studies/03-repair/#program=%7B%22stride%22%3A0.56%2C%22rise%22%3A0.12%2C%22mass%22%3A75%2C%22push%22%3A65%2C%22mu%22%3A0.55%2C%22strength%22%3A1%2C%22sole%22%3A0.24%2C%22ankleRange%22%3A60%2C%22mode%22%3A%22adapted%22%2C%22rig%22%3A0%2C%22budget%22%3A0.06%2C%22step%22%3A0.0025%2C%22payload%22%3A0%2C%22offset%22%3A0.24%2C%22events%22%3A%5B%5D%2C%22bodies%22%3A%5B%7B%22name%22%3A%22Short%22%2C%22thigh%22%3A0.36%2C%22shin%22%3A0.44%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A125%2C%22rate%22%3A0.36%7D%2C%7B%22name%22%3A%22Medium%22%2C%22thigh%22%3A0.48%2C%22shin%22%3A0.46%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A105%2C%22rate%22%3A0.32%7D%2C%7B%22name%22%3A%22Tall%22%2C%22thigh%22%3A0.58%2C%22shin%22%3A0.5%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A78%2C%22rate%22%3A0.28%7D%5D%2C%22objective%22%3A%22motion%22%7D&frame=34",
   "selectedStep": 0.0025,
   "attempts": [
     {
@@ -67,7 +67,7 @@
   ],
   "cases": [
     {
-      "rig": "Kısa",
+      "rig": "Short",
       "diagnosis": null,
       "stats": {
         "before": 0,
@@ -91,7 +91,7 @@
       }
     },
     {
-      "rig": "Orta",
+      "rig": "Medium",
       "diagnosis": null,
       "stats": {
         "before": 0,
@@ -115,7 +115,7 @@
       }
     },
     {
-      "rig": "Uzun",
+      "rig": "Tall",
       "diagnosis": null,
       "stats": {
         "before": 0,
@@ -141,7 +141,7 @@
   ],
   "sha256": {
     "request.json": "d1c32957e4597a0955fe7770a8af2134f22dbdad7c5fb8ae602d215e0d8bba30",
-    "program.json": "f8b6ba8b6cb9d0c57ec1a8ed00ac7ce3ec0af9fbf499a4902a57b556e92f63c4",
-    "trace.json": "2397c73d5064a2994ad69f523d73e8911fa4dd921896194e052acb216fa55abd"
+    "program.json": "ae70321413ab0cbcf3a8d688b2b0e212ef014971a5be4343e3e0b4dcd8353891",
+    "trace.json": "5f3aba250db7ba4dadd5d0788f252cd69ffcdf327298f156380e37f9c21bfe4f"
   }
 }

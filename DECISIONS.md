@@ -1,4 +1,6 @@
-# Decision register · 2026-12-19
+# Decision register · 2026-12-20
+
+**Separate diagnosis from travel adaptation.** Preserve the frozen [external first attempt](research/ground-external/README.md). Reject risky continuous edits using whole-take jerk and low-foot chords, even if a selected point is stable. For known game velocity changes preserve the prescribed carrier and score only added displacement against the original, alongside absolute slide. Never substitute that score for unlabelled repair or a blind result. Distribution remains private.
 
 | Decision | Evidence and decisive trade-off | Reopen when |
 |---|---|---|

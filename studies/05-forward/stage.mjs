@@ -324,7 +324,7 @@ export function createStage(viewport, canvas, overlay) {
     const hipBad = row.hipMm > gate.hipMm;
     allowance(a, tolerance.hip * scale, hipBad ? alert : quiet);
     stroke(a, b, paper, 5); stroke(a, b, hipBad ? alert : color, 2.4);
-    if (annotate) label(`Kalça ${fmt(row.hipMm, 1)} mm`, Math.min(a.x, b.x) - Math.max(10, tolerance.hip * scale + 6), a.y, hipBad ? alert : ink, 'right');
+    if (annotate) label(`Hip ${fmt(row.hipMm, 1)} mm`, Math.min(a.x, b.x) - Math.max(10, tolerance.hip * scale + 6), a.y, hipBad ? alert : ink, 'right');
     const driftBad = row.driftMm > gate.driftMm;
     let worst = null, most = -1;
     for (const side of ['rear', 'front']) {
@@ -334,14 +334,14 @@ export function createStage(viewport, canvas, overlay) {
       const moved = Math.abs(pose[side].ankle[0] - plan[side].ankle[0]);
       if (moved > most) { most = moved; worst = from; }
     }
-    if (annotate && worst) label(`Kayma ${fmt(row.driftMm, 1)} mm`, worst.x, worst.y + Math.max(17, tolerance.ankle * scale + 9), driftBad ? alert : ink, 'center');
+    if (annotate && worst) label(`Drift ${fmt(row.driftMm, 1)} mm`, worst.x, worst.y + Math.max(17, tolerance.ankle * scale + 9), driftBad ? alert : ink, 'center');
     // Torso axes: the planned one is upright unless the plan carries a pitch.
     const pitchBad = row.pitchDeg > gate.pitchDeg;
     stroke(project(carried(plan, plan.carriage ?? 0, .16), group), project(carried(plan, plan.carriage ?? 0, .66), group), colours.plan, 1.3, [4, 3]);
     stroke(project(carried(pose, u, .16), group), project(carried(pose, u, .66), group), pitchBad ? alert : color, 1.6);
     if (annotate) {
       const top = project(carried(pose, u + .04, .76), group);
-      label(`Eğim ${signed((pose.pitch ?? 0) * degrees, 1)}°`, top.x, top.y, pitchBad ? alert : ink, 'center');
+      label(`Tilt ${signed((pose.pitch ?? 0) * degrees, 1)}°`, top.x, top.y, pitchBad ? alert : ink, 'center');
     }
     if (!data.railed) return;
     // Rail travel from the pelvis-fixed zero mark; the hollow mark is the plan's.
@@ -361,14 +361,14 @@ export function createStage(viewport, canvas, overlay) {
       const lost = !(total > 0) || normal[i] < .02 * total;
       arrow(a, b, ink);
       ring(a, 3.5, lost ? alert : ink, lost ? '#ffffffde' : paper);
-      if (annotate) label(lost ? `Temas yok · ${fmt(normal[i], 0)} N` : `${fmt(normal[i], 0)} N`, a.x + (i ? 12 : -12), Math.min(a.y, b.y) - 4, lost ? alert : ink, i ? 'left' : 'right');
+      if (annotate) label(lost ? `No contact · ${fmt(normal[i], 0)} N` : `${fmt(normal[i], 0)} N`, a.x + (i ? 12 : -12), Math.min(a.y, b.y) - 4, lost ? alert : ink, i ? 'left' : 'right');
     });
     if (!kickN) return;
     const at = carried(pose, pose.carriage ?? 0, kickHeight);
     const a = project(at, group), b = project([at[0] + kickN * forceScale, at[1], 0], group);
     arrow(a, b, shove);
     // A fractional force keeps its first decimal: 22.5 N is not drawn as 23 N.
-    if (annotate) label(`Beklenmeyen ${signed(kickN, Number.isInteger(kickN) ? 0 : 1)} N`, b.x + (b.x >= a.x ? 8 : -8), b.y - 9, shove, b.x >= a.x ? 'left' : 'right');
+    if (annotate) label(`Unexpected ${signed(kickN, Number.isInteger(kickN) ? 0 : 1)} N`, b.x + (b.x >= a.x ? 8 : -8), b.y - 9, shove, b.x >= a.x ? 'left' : 'right');
   }
 
   function draw() {

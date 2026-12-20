@@ -1,5 +1,7 @@
 # Motion Ground
 
+**Private research preview.** The [external gate](research/ground-external/README.md) failed: 107/576 native and 71/576 transfer passes. Try the [guarded CLI](ground/GETTING_STARTED.md#diagnose-and-repair-a-file) on a copy and check the output. No registry publication or universal repair claim.
+
 **Fix foot sliding without reauthoring your walk cycle.** Give the Three.js adapter a compatible character, a clip and optionally the game's travel. Get a baked clip and a matched untreated clip. Keep the rig, clock and requested path. The rigid-chain solver uses Rust or WebAssembly. A separate geometry-aware Three.js adapter supports additional cyclic rigs. Neither requires a solver during playback.
 
 [Quick start](ground/GETTING_STARTED.md) · [API and limits](ground/README.md) · [Measured results](ground/RESULTS.md) · [New-model test](research/ground-blind/README.md) · [Asset credits](ground/THIRD_PARTY.md)
@@ -19,6 +21,12 @@ Open [the playable comparison](http://127.0.0.1:4181/studies/12-ground/play.html
 
 In **Gate Run**, try **Side** and **¼×** during the auto-demo. The close-ups stop following the character when the shoe plants. The lines show how far a point on the sole moves against the floor. Then take over with **Enter**. Choose **1** halt, **2** creep, **3** walk or **4** run. Walk on blue carpet, creep on planks and time the gates. Press **P** to pause, **V** to replay your inputs and **Esc** for the demo. Changing speed mid-step excludes that incomplete contact from the live mean; see the full table below the course.
 
+[Three games](http://127.0.0.1:4181/studies/12-ground/scenarios.html) share a clock and input log between untreated and edited playback. Select aiming and crouching, leg-length changes, or crawling and kneeling. Press **Enter** to play, **V** to change the camera and **E** to replay. Switch to automatic contacts to see misses that the default authored labels avoid.
+
+### Inspect a foot-slide report
+
+Compare [Hiker](http://127.0.0.1:4181/studies/12-ground/try.html?example=hiker) and [Casual Walker](http://127.0.0.1:4181/studies/12-ground/try.html?example=casual) at 1 m/s. Both examples measure the same shoe vertices before and after automatic repair. The inspection windows are fixed in advance, not chosen by the detector. Switch to the feet view and slow playback to check release as well as stance. The [manual example](ground/README.md#working-from-a-foot-slide-report) shows how to correct just one reported foot. Neither workflow reads a free-form diagnosis.
+
 ## Native comparisons
 
 | Host | Open | Playback |
@@ -32,7 +40,7 @@ The characters are original, not vendor stock assets. The editor scenes contain 
 
 ## Use the library
 
-In a separate app install `npm install /path/to/motion-ground-0.3.0-rc.8.tgz three@0.187.0`. In Rust use the `ground/` crate directly or unpack the `.crate`. The [installation guide](ground/GETTING_STARTED.md) covers the playback clock, Wasm hosting, handling a refusal and a runnable Rust example. See the [Blender](integrations/blender/ground/README.md), [Unity](integrations/unity/README.md) and [Unreal](integrations/unreal/ground/README.md) adapter guides for native workflows. These are sample integrations, not marketplace plugins.
+In a separate app install `npm install /path/to/motion-ground-0.3.0-rc.9.tgz`. In Rust use the `ground/` crate directly or unpack the RC8 `.crate`. The [installation guide](ground/GETTING_STARTED.md) covers the CLI, playback clock, Wasm hosting, refusals and a runnable Rust example. See the [Blender](integrations/blender/ground/README.md), [Unity UPM](integrations/unity/README.md) and [Unreal plugin](integrations/unreal/ground/README.md) guides. These are local development packages, not marketplace listings.
 
 ```js
 import { autoRepair } from 'motion-ground/three';

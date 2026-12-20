@@ -22,34 +22,34 @@ const narrow = matchMedia('(max-width: 680px)');
 const orders = [[1, 0], [0, 1]];
 const ink = '#18292d', dim = '#53666a', red = '#aa3518', indigo = '#475281';
 
-const local = n => String(n).replace('.', ',');
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const mm = (metres, digits = 1) => fmt(metres * 1000, digits);
 const mps = (value, digits = 3) => `${fmt(value, digits)} m/s`;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 // Labels describe the request, never the outcome: the compiler decides that.
 const titles = {
-  walk: 'Varsayılan · döngü çift destekte başlar',
-  fast: 'Aynı anatomi, daha yüksek hız',
-  long: 'Uzun iskelet',
-  seam: 'Dikiş kaydırılmış · aynı yürüyüş, kesim 11',
-  marks: 'İskeletsiz sözleşme · iki işaret',
+  walk: 'Default · loop starts in double support',
+  fast: 'Same anatomy, higher speed',
+  long: 'Tall skeleton',
+  seam: 'Seam moved · same walk, cut 11',
+  marks: 'Contract without a skeleton · two markers',
 };
 const examples = presets.map(example => ({...example, name: titles[example.id] ?? example.id}));
-const names = {'left heel': 'Sol topuk', 'left toe': 'Sol burun', 'right heel': 'Sağ topuk', 'right toe': 'Sağ burun'};
+const names = {'left heel': 'Left heel', 'left toe': 'Left toe', 'right heel': 'Right heel', 'right toe': 'Right toe'};
 const nameOf = name => names[name] ?? name;
 // What a limiting cycle leans on: [short label, sentence].
 const kinds = {
-  offset: ['Kök payı B', 'Kök düzeltmesi dikişteki sıfırdan en çok B kadar uzaklaşabilir; bu döngü o payın tamamını kullanır'],
-  rate: ['Kök hızı U', 'Kök düzeltmesi iki temas örneği arasında U’nun izin verdiğinden hızlı değişemez'],
-  seamRate: ['Dikiş · kök hızı U', 'Kök düzeltmesi dikişte sıfırdır ve oradan U’nun izin verdiğinden hızlı uzaklaşamaz'],
-  seam: ['Dikiş', 'Kök düzeltmesi dikişte sıfıra bağlıdır; bu döngü dikişteki bir temas örneğine dayanır'],
-  contacts: ['Temas zinciri', 'Yalnız temas örnekleri: aynı anda yerde olan işaretler birbirine göre bu hızda bu kadar yol alamaz'],
+  offset: ['Root offset B', 'The root correction may move at most B away from its zero at the seam; this cycle uses that whole allowance'],
+  rate: ['Root rate U', 'Between two contact samples the root correction cannot change faster than U allows'],
+  seamRate: ['Seam · root rate U', 'The root correction is zero at the seam and cannot move away from it faster than U allows'],
+  seam: ['Seam', 'The root correction is pinned to zero at the seam; this cycle rests on a contact sample at the seam'],
+  contacts: ['Contact chain', 'Contact samples alone: markers planted at the same time cannot travel this far relative to one another at this speed'],
 };
 const quantities = [
-  {key: 'slide', name: 'Temas kayması', unit: 'mm'},
-  {key: 'root', name: 'Kök düzeltmesi r', unit: 'mm'},
-  {key: 'rate', name: 'Kökün ileri hızı', unit: 'm/s'},
+  {key: 'slide', name: 'Contact slide', unit: 'mm'},
+  {key: 'root', name: 'Root correction r', unit: 'mm'},
+  {key: 'rate', name: 'Root forward speed', unit: 'm/s'},
 ];
 
 // --- State ---------------------------------------------------------------------
@@ -95,7 +95,7 @@ function pause() {
   playing = null;
   frame = Math.min(last(), Math.round(frame));
   $('play').classList.remove('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Oynat');
+  $('play').setAttribute('aria-label', $('play').title = 'Play');
   text('fps', '');
   showFrame();
 }
@@ -119,13 +119,13 @@ function tick(now) {
   }
   playing = requestAnimationFrame(tick);
 }
-$('fps').title = 'Saniyede çizilen kare; klip örnekleri arasındaki pozlar doğrusal karışımdır';
+$('fps').title = 'Frames drawn per second; poses between clip samples are a linear blend';
 $('play').onclick = () => {
   if (!exp || !answer) return;
   if (playing !== null) return pause();
   clock = frame >= last() ? 0 : frame; draws = 0; lastTick = periodStart = performance.now();
   $('play').classList.add('playing');
-  $('play').setAttribute('aria-label', $('play').title = 'Duraklat');
+  $('play').setAttribute('aria-label', $('play').title = 'Pause');
   playing = requestAnimationFrame(tick);
 };
 $('prev').onclick = () => seek(Math.round(frame) - 1);
@@ -147,18 +147,18 @@ function planted(at) {
 function showSample() {
   const at = Math.floor(frame), {N, dt, contract} = exp;
   text('frame', frameName(at)); text('last', String(last()));
-  text('seconds', `${fmt(at * dt, 3)} s · döngü ${Math.min(loops, Math.floor(at / N) + 1)}/${loops}`);
+  text('seconds', `${fmt(at * dt, 3)} s · loop ${Math.min(loops, Math.floor(at / N) + 1)}/${loops}`);
   $('scrub').value = at;
-  $('scrub').setAttribute('aria-valuetext', `Örnek ${at}, ${fmt(at * dt, 3)} saniye`);
+  $('scrub').setAttribute('aria-valuetext', `Sample ${at}, ${fmt(at * dt, 3)} seconds`);
   const node = $('eventKey');
   node.replaceChildren();
   const down = planted(at);
-  node.append(`Klip karesi ${at % N}/${N} · `);
-  if (!down.length) node.append('yerde işaret yok');
+  node.append(`Clip frame ${at % N}/${N} · `);
+  if (!down.length) node.append('no marker planted');
   down.forEach(({k, a, b}, i) => {
     const bold = document.createElement('b');
     bold.textContent = nameOf(contract.contacts[k].name);
-    node.append(i ? ' · ' : 'yerde: ', bold, ` A ${signed(a * 1000, 1)}${b === null ? '' : ` / B ${signed(b * 1000, 1)}`} mm`);
+    node.append(i ? ' · ' : 'planted: ', bold, ` A ${signed(a * 1000, 1)}${b === null ? '' : ` / B ${signed(b * 1000, 1)}`} mm`);
   });
   plot();
 }
@@ -259,12 +259,12 @@ function curves(x, x0, x1, top, base) {
   };
   if (quantity.key === 'slide') for (const {a, b} of planted(at)) { dot(a * scale, 0); if (b !== null) dot(b * scale, 1); }
   else if (quantity.key === 'root') { dot(0, 0); if (shown) dot(root(at % N) * scale, 1); }
-  const budget = quantity.key === 'slide' ? `±${local(limit)} mm tolerans` : quantity.key === 'root' ? `±${local(limit)} mm pay` : `hız ± ${local(limit)} m/s`;
-  caption(x1 - x0 < 420 ? quantity.name : `${quantity.name} · ${budget} · örnek kareleri`, x0 + 6, top + 7);
+  const budget = quantity.key === 'slide' ? `±${limit} mm tolerance` : quantity.key === 'root' ? `±${limit} mm offset` : `speed ± ${limit} m/s`;
+  caption(x1 - x0 < 420 ? quantity.name : `${quantity.name} · ${budget} · sample frames`, x0 + 6, top + 7);
 }
 function plot() {
   g2.clearRect(0, 0, gw, gh);
-  text('plotName', exp && answer ? 'Ölçüm ve temas pencereleri' : '');
+  text('plotName', exp && answer ? 'Measurement and contact windows' : '');
   $('bandKey').hidden = quantity.key !== 'slide';
   if (!exp || !answer || !gw) return;
   const {contract, N} = exp, x0 = pad.left, x1 = gw - pad.right, total = last();
@@ -284,7 +284,7 @@ function plot() {
   for (let k = 0; k < shownLanes; k++) {
     const lane = lanesTop + pitch * k, {dev} = run.contacts[k];
     g2.fillStyle = dim; g2.textAlign = 'right';
-    g2.fillText(nameOf(contract.contacts[k].name).slice(0, 9), x0 - 7, lane + 4);
+    g2.fillText(nameOf(contract.contacts[k].name).slice(0, 10), x0 - 7, lane + 4);
     for (const first of plants(k)) {
       const from = Math.max(0, first), to = Math.min(total, first + dev.length - 1);
       g2.fillStyle = '#8fcab9';
@@ -324,7 +324,7 @@ function visit(t) {
 function hop(t) {
   const button = document.createElement('button');
   button.textContent = `${frameName(t)} ↗`;
-  button.title = `Örnek ${t}’e git`;
+  button.title = `Go to sample ${t}`;
   button.onclick = () => visit(t);
   return button;
 }
@@ -336,8 +336,8 @@ function listCuts() {
   if (!exp || !answer) return text('cutsNote', '');
   const {map, contract} = exp, hard = limiting(), view = chosen();
   text('cutsNote', map.cuts.length
-    ? `Derleyici arama kutusunu ${map.cuts.length} döngüyle kesti. Her biri, birlikte sağlanamayan temas örneklerinden oluşur ve çokgenin bir kenarını ya da dışında kalan bir doğruyu verir. Birini seçince dayandığı örnekler aşağıda ve zaman çizgisinde işaretlenir.`
-    : 'Derleyici arama kutusunu hiç kesmedi: kutunun tamamı kabul ediliyor.');
+    ? `The compiler cut the search box with ${plural(map.cuts.length, 'cycle')}. Each is made of contact samples that cannot be satisfied together and gives one edge of the polygon or a line that lies outside it. Select one to mark the samples it rests on below and on the timeline.`
+    : 'The compiler did not cut the search box at all: the whole box is accepted.');
   map.cuts.forEach((cut, i) => {
     const button = document.createElement('button'), kind = kinds[kindOf(cut, contract)];
     button.textContent = `${i + 1} · ${kind[0]}`;
@@ -350,15 +350,15 @@ function listCuts() {
   if (!view) return;
   const slack = view.c + view.b * query.blend + view.v * query.speed, head = document.createElement('p'), items = document.createElement('ol');
   const kind = kinds[kindOf(view, contract)];
-  head.append(`${view === hard ? 'Sorguyu sınırlayan döngü' : 'Seçili döngü'} · ${kind[0]}. ${kind[1]}. Bu sorguda `);
+  head.append(`${view === hard ? 'Cycle limiting the query' : 'Selected cycle'} · ${kind[0]}. ${kind[1]}. In this query: `);
   const amount = document.createElement('b');
-  amount.textContent = slack < 0 ? `${mm(-slack, 2)} mm eksik` : `${mm(slack, 2)} mm pay kalıyor`;
+  amount.textContent = slack < 0 ? `${mm(-slack, 2)} mm short` : `${mm(slack, 2)} mm to spare`;
   if (slack < 0) amount.className = 'bad';
   head.append(amount, '.');
-  const who = id => id < 0 ? 'Dikiş' : nameOf(contract.contacts[id].name);
+  const who = id => id < 0 ? 'Seam' : nameOf(contract.contacts[id].name);
   for (const step of view.steps) {
     const item = document.createElement('li'), note = document.createElement('small');
-    note.textContent = step.distance > 0 ? `kök yolu ≤ ${mm(step.distance)} mm` : 'aynı kök örneği';
+    note.textContent = step.distance > 0 ? `root travel ≤ ${mm(step.distance)} mm` : 'same root sample';
     item.append(who(step.from), ' ', hop(step.i), ' → ', who(step.to), ' ', hop(step.j), ' ', note);
     items.append(item);
   }
@@ -391,68 +391,68 @@ function report() {
   $('exportRegion').disabled = !exp;
   $('cycleKey').hidden = !chosen();
   if (!exp || !answer) {
-    text('verdict', 'Sözleşme okunamadı');
+    text('verdict', 'Contract could not be read');
     text('radius', '—'); radius.className = 'bad';
-    text('explain', failure ? `${failure.message} Sözleşmeyi JSON düğmesiyle düzeltin ya da Sıfırla’ya basın.` : '');
+    text('explain', failure ? `${failure.message} Fix the contract with the JSON button or press Reset.` : '');
     text('solveTime', '');
     return;
   }
   const {contract, map, clip, ms} = exp, {fit, why, best, before, after, used, range, near, pace, fine, gap, blend, speed, verified} = answer;
-  const e = contract.tolerance, limit = `${local(e * 1000)} mm`;
-  text('tag', `anatomi ${fmt(blend, 2)} · ${mps(speed)}`);
-  text('regionTag', map.vertices.length ? `${map.vertices.length} köşe · ${map.cuts.length} döngü` : 'boş');
-  text('solveTime', `derleme ${fmt(ms, ms < 10 ? 1 : 0)} ms`);
-  $('solveTime').title = 'Bölgenin tamamını derleme süresi; sorgular yeniden çözmez';
-  text('aState', `±${mm(before.half)} mm kayma`);
-  text('aNote', `kök sabit ${mps(speed)}`);
-  text('legendB', fit ? 'B' : 'B · reddedildi');
+  const e = contract.tolerance, limit = `${e * 1000} mm`;
+  text('tag', `anatomy ${fmt(blend, 2)} · ${mps(speed)}`);
+  text('regionTag', map.vertices.length ? `${plural(map.vertices.length, 'vertex', 'vertices')} · ${plural(map.cuts.length, 'cycle')}` : 'empty');
+  text('solveTime', `compile ${fmt(ms, ms < 10 ? 1 : 0)} ms`);
+  $('solveTime').title = 'Time to compile the whole region; queries do not solve again';
+  text('aState', `±${mm(before.half)} mm slide`);
+  text('aNote', `root at constant ${mps(speed)}`);
+  text('legendB', fit ? 'B' : 'B · refused');
   $('legendB').classList.toggle('refused', !fit);
   if (fit) {
     const ok = verified;
-    text('verdict', ok ? 'Kabul edildi' : 'Kabul edildi · ölçüm doğrulamadı');
+    text('verdict', ok ? 'Accepted' : 'Accepted · not confirmed by measurement');
     text('radius', `${mm(before.half)} → ${mm(after.half)} mm`);
     if (!ok) radius.className = 'partial';
-    text('units', 'ileri kayma · en kötü temas, yarı aralık');
-    text('explain', `Kök sabit hızla ilerlerken en kötü temas, kendisine en iyi uyan sabit noktanın çevresinde ±${mm(before.half)} mm kayar. Derlenen kök aynı pozlarla bunu ±${mm(after.half)} mm’ye indirir` +
-      `${after.half > 0 ? `: ${fmt(before.half / after.half, 1)} kat` : ''}. Sözleşme ±${limit} istiyordu; kök, payının ${mm(used.offset)} / ${local(contract.offset * 1000)} mm’sini kullanır.` +
-      (ok ? '' : ' Ancak çizilen konumlardaki ölçüm sözleşme sınırlarından birini aşıyor; bu yanıt doğrulanmış sayılmaz.'));
-    text('bState', `±${mm(after.half)} mm kayma`);
-    text('bNote', `kök düzeltmesi en çok ${mm(used.offset)} mm`);
-    text('stamp', `Kabul · ±${mm(before.half)} → ±${mm(after.half)} mm`);
+    text('units', 'forward slide · worst contact, half range');
+    text('explain', `With the root at constant speed the worst contact slides ±${mm(before.half)} mm around the anchor that fits it best. With the same poses the compiled root brings this down to ±${mm(after.half)} mm` +
+      `${after.half > 0 ? `, a factor of ${fmt(before.half / after.half, 1)}` : ''}. The contract asked for ±${limit}; the root uses ${mm(used.offset)} of its ${contract.offset * 1000} mm offset.` +
+      (ok ? '' : ' However, the measurement on the drawn positions exceeds one of the contract limits; this answer does not count as verified.'));
+    text('bState', `±${mm(after.half)} mm slide`);
+    text('bNote', `root correction at most ${mm(used.offset)} mm`);
+    text('stamp', `Accepted · ±${mm(before.half)} → ±${mm(after.half)} mm`);
   } else {
-    text('verdict', 'Reddedildi');
-    text('radius', 'Kök düzeltmesi yok'); radius.className = 'bad';
+    text('verdict', 'Refused');
+    text('radius', 'No root correction'); radius.className = 'bad';
     $('bState').className = 'reading bad'; $('bNote').className = 'sub bad';
-    text('bState', 'Reddedildi');
+    text('bState', 'Refused');
     $('stamp').classList.add('bad');
     if (why.reason === 'domain' || !best) {
-      text('units', 'sorgu arama kutusunun dışında');
-      text('explain', `Bu sorgu, sözleşmenin aradığı ${fmt(contract.speed[0], 2)}–${fmt(contract.speed[1], 2)} m/s kutusunun ya da 0–1 anatomi aralığının dışında; derleyici burada yanıt vermez.`);
-      text('stamp', 'Reddedildi · arama kutusunun dışında');
+      text('units', 'query outside the search box');
+      text('explain', `This query lies outside the ${fmt(contract.speed[0], 2)}–${fmt(contract.speed[1], 2)} m/s box the contract searches or outside the 0–1 anatomy range; the compiler gives no answer here.`);
+      text('stamp', 'Refused · outside the search box');
     } else {
       const kind = kinds[kindOf(why.cut, contract)];
-      text('units', `sabit hızda ±${mm(before.half)} mm · sınır ±${limit}`);
-      text('explain', `Bu anatomi ve hızda, payı ${local(contract.offset * 1000)} mm’yi ve hızı ${local(contract.rate)} m/s’yi aşmayan hiçbir döngüsel kök, bütün temas örneklerini ±${limit} içinde tutamaz. ` +
-        `Sınırlayan döngü: ${kind[0]}, ${mm(why.deficit, 2)} mm eksik. Bu noktada erişilebilen en küçük tolerans ${mm(best.tolerance, 2)} mm’dir. ` +
-        `B’de çizilen, o en küçük sapmalı köktür (±${mm(after.half)} mm); sözleşmeyi karşılamaz.`);
-      text('bNote', `en iyi kök ±${mm(after.half)} mm > ${limit}`);
-      text('stamp', `Reddedildi · B’deki kök sözleşmeyi karşılamaz (±${mm(after.half)} mm > ${limit})`);
+      text('units', `±${mm(before.half)} mm at constant speed · limit ±${limit}`);
+      text('explain', `At this anatomy and speed, no periodic root whose offset stays within ${contract.offset * 1000} mm and whose rate stays within ${contract.rate} m/s can keep every contact sample within ±${limit}. ` +
+        `Limiting cycle: ${kind[0]}, ${mm(why.deficit, 2)} mm short. The smallest tolerance attainable at this point is ${mm(best.tolerance, 2)} mm. ` +
+        `The root drawn in B is that least-deviation root (±${mm(after.half)} mm); it does not meet the contract.`);
+      text('bNote', `best root ±${mm(after.half)} mm > ${limit}`);
+      text('stamp', `Refused · the root in B does not meet the contract (±${mm(after.half)} mm > ${limit})`);
     }
-    if (near?.anatomy) action('En yakın kabul edilen anatomi', `${fmt(near.blend, 2)} · ${mps(near.speed)}`, () => setQuery(near));
-    else if (near) action('En yakın kabul edilen hız', mps(near.speed), () => setQuery(near));
-    else { const none = document.createElement('p'); none.textContent = 'Bu sözleşmede kabul edilen hiçbir (anatomi, hız) çifti yok.'; $('proof').append(none); }
+    if (near?.anatomy) action('Nearest accepted anatomy', `${fmt(near.blend, 2)} · ${mps(near.speed)}`, () => setQuery(near));
+    else if (near) action('Nearest accepted speed', mps(near.speed), () => setQuery(near));
+    else { const none = document.createElement('p'); none.textContent = 'This contract accepts no (anatomy, speed) pair.'; $('proof').append(none); }
     // A different playback rate is only calculated, never applied here.
     if (why.reason === 'cycle') text('paceNote', pace
-      ? `Hızı korumak için klibi ${fmt(pace.playback, 3)}× oynatın: döngü ${fmt(pace.duration, 3)} s sürer ve ${mps(speed)} bu anatomide kabul edilir (uygun aralık ${fmt(pace.range[0], 3)}–${fmt(pace.range[1], 3)}×). Yalnız hesaptır; bu ekranda uygulanmaz ve 1× sözleşmesi bu hızı reddetmeyi sürdürür.`
-      : `Oynatma hızını değiştirmek de kurtarmıyor: ${local(playback[0])}× ile ${local(playback[1])}× arasında hiçbir hız, bu anatomide ${mps(speed)} için kabul edilmiyor.`);
+      ? `To keep the speed, play the clip at ${fmt(pace.playback, 3)}×: the loop then lasts ${fmt(pace.duration, 3)} s and ${mps(speed)} is accepted at this anatomy (admissible range ${fmt(pace.range[0], 3)}–${fmt(pace.range[1], 3)}×). This is a calculation only; it is not applied on this screen, and the 1× contract still refuses this speed.`
+      : `Changing the playback rate does not help either: no rate between ${playback[0]}× and ${playback[1]}× is accepted for ${mps(speed)} at this anatomy.`);
   }
-  cost('Bu anatomide kabul edilen hızlar', range ? `${fmt(range[0], 3)} – ${fmt(range[1], 3)} m/s` : 'yok',
-    'Bölgenin bu anatomideki dikey kesiti: yeniden çözmeden okunur', !range);
-  if (best) cost('Bu noktada en küçük tolerans', `${mm(best.tolerance, 2)} mm`,
-    'Aynı kök sınırlarıyla bu sorguda erişilebilen en küçük tolerans; derleyicinin ayrı, tam bir çözümüdür. Sözleşmenin toleransından büyükse sorgu reddedilir', best.tolerance > e + 1e-12);
+  cost('Speeds accepted at this anatomy', range ? `${fmt(range[0], 3)} – ${fmt(range[1], 3)} m/s` : 'none',
+    'The vertical section of the region at this anatomy: read off without solving again', !range);
+  if (best) cost('Smallest tolerance at this point', `${mm(best.tolerance, 2)} mm`,
+    'The smallest tolerance attainable for this query under the same root limits; a separate, exact solve by the compiler. The query is refused if it exceeds the contract tolerance', best.tolerance > e + 1e-12);
   if (used) {
-    cost(fit ? 'Kök payı · kullanılan / B' : 'Kök payı · çizilen kök / B', `${mm(used.offset)} / ${local(contract.offset * 1000)} mm`, 'Kök düzeltmesinin dikişteki sıfıra göre en büyük büyüklüğü', used.offset > contract.offset + 1e-9);
-    cost(fit ? 'Kök hızı · kullanılan / U' : 'Kök hızı · çizilen kök / U', `${fmt(used.rate, 3)} / ${local(contract.rate)} m/s`, 'Kök düzeltmesinin iki örnek arasındaki en büyük değişim hızı, dikiş dahil', used.rate > contract.rate + 1e-9);
+    cost(fit ? 'Root offset · used / B' : 'Root offset · drawn root / B', `${mm(used.offset)} / ${contract.offset * 1000} mm`, 'The largest magnitude of the root correction, relative to its zero at the seam', used.offset > contract.offset + 1e-9);
+    cost(fit ? 'Root rate · used / U' : 'Root rate · drawn root / U', `${fmt(used.rate, 3)} / ${contract.rate} m/s`, 'The largest rate of change of the root correction between two samples, seam included', used.rate > contract.rate + 1e-9);
   }
   // Contact witness: slide per contact under each root, and where it peaks.
   const row = (name, a, b, tail, cls) => {
@@ -471,14 +471,14 @@ function report() {
   contract.contacts.forEach(({name}, k) => {
     const a = before.contacts[k], b = after?.contacts[k];
     row(nameOf(name), a.half, b ? b.half : null, hop((inspected && b ? b : a).frame)).title =
-      `${nameOf(name)}: ${contract.contacts[k].x.length} örnek, ${contract.contacts[k].start}. kareden başlar`;
+      `${nameOf(name)}: ${contract.contacts[k].x.length} samples, starting at frame ${contract.contacts[k].start}`;
   });
-  row('En kötü temas', before.half, after ? after.half : null, `sınır ${limit}`, 'strict');
-  if (fine) row('Ara pozlar · 8×', fine.before, fine.after, 'güvence dışı', 'info').title =
-    'Her iki örnek arasına 8 ara poz konarak ölçülen yarı aralık. Sözleşme yalnız örnek karelerini kapsar';
-  text('witnessNote', (fit ? '' : 'B sütunu reddedilen sorgunun en küçük sapmalı köküdür, kabul edilmiş bir yanıt değildir. ') +
-    (clip ? `Konumlar çizilen iskeletin ileri kinematiğinden okunur; sözleşmenin anatomiye göre doğrusal karışımından en büyük farkı ${gap < 1e-12 ? '10⁻¹² m’nin altında' : `${gap.toExponential(1).replace('.', ',')} m`}.`
-      : 'Bu sözleşmenin arkasında iskelet yok; konumlar sözleşmedeki örneklerin anatomiye göre doğrusal karışımıdır.'));
+  row('Worst contact', before.half, after ? after.half : null, `limit ${limit}`, 'strict');
+  if (fine) row('In-between poses · 8×', fine.before, fine.after, 'not guaranteed', 'info').title =
+    'Half range measured with 8 poses inserted between each pair of samples. The contract covers the sample frames only';
+  text('witnessNote', (fit ? '' : 'Column B is the least-deviation root of the refused query, not an accepted answer. ') +
+    (clip ? `Positions are read from the forward kinematics of the drawn skeleton; their largest difference from the contract’s linear blend over anatomy is ${gap < 1e-12 ? 'below 10⁻¹² m' : `${gap.toExponential(1)} m`}.`
+      : 'There is no skeleton behind this contract; positions are the linear blend over anatomy of the samples in the contract.'));
 }
 
 // --- Controls ------------------------------------------------------------------
@@ -489,21 +489,21 @@ function sync() {
   const {tolerance, offset, rate, speed: [low, high]} = source, cut = exp?.cut ?? null;
   $('examples').value = examples.find(e => sameContract(e.contract, source) && Math.abs(e.query.blend - query.blend) < 1e-9 && Math.abs(e.query.speed - query.speed) < 1e-9)?.id ?? '';
   $('blend').value = query.blend; $('blendValue').value = fmt(query.blend, 2);
-  $('blend').setAttribute('aria-valuetext', `${fmt(query.blend, 2)}; 0 kısa iskelet, 1 uzun iskelet`);
+  $('blend').setAttribute('aria-valuetext', `${fmt(query.blend, 2)}; 0 short skeleton, 1 tall skeleton`);
   $('speed').min = low; $('speed').max = high;
   $('speed').value = query.speed; $('speedValue').value = mps(query.speed);
-  $('tolerance').value = tolerance * 1000; $('toleranceValue').value = `${local(+(tolerance * 1000).toFixed(3))} mm`;
-  $('offset').value = offset * 1000; $('offsetValue').value = `${local(+(offset * 1000).toFixed(3))} mm`;
-  $('rate').value = rate; $('rateValue').value = `${local(+rate.toFixed(4))} m/s`;
+  $('tolerance').value = tolerance * 1000; $('toleranceValue').value = `${+(tolerance * 1000).toFixed(3)} mm`;
+  $('offset').value = offset * 1000; $('offsetValue').value = `${+(offset * 1000).toFixed(3)} mm`;
+  $('rate').value = rate; $('rateValue').value = `${+rate.toFixed(4)} m/s`;
   $('cut').disabled = cut === null;
   $('cut').max = gait.frames - 1;
-  $('cut').value = cut ?? 0; $('cutValue').value = cut === null ? '—' : `kare ${cut}`;
-  text('inputTag', exp ? `${source.frames} kare · ${local(source.duration)} s` : '');
+  $('cut').value = cut ?? 0; $('cutValue').value = cut === null ? '—' : `frame ${cut}`;
+  text('inputTag', exp ? `${source.frames} frames · ${source.duration} s` : '');
   text('inputNote', !exp ? '' : cut === null
-    ? 'Bu sözleşme yerleşik yürüyüşün örnekleriyle uyuşmuyor: iskelet çizilmez, döngü kesimi değiştirilemez; yalnız işaretler izlenir. Üç bütçe yine değiştirilebilir.'
-    : 'Her değişiklik bölgenin tamamını yeniden derler. Döngü kesimi hareketi değil, yalnız dikişin yerini değiştirir: aynı yürüyüş, aynı bütçeyle çok farklı bir bölge verebilir.');
-  text('rigNote', cut === null ? 'Açık olan sözleşmenin arkasında iskelet yoktur. Uydurma bir beden çizilmez: her temas, zeminde kendi şeridinde ilerleyen bir işaret olarak gösterilir.'
-    : `Buradaki yürüyüş sentetiktir ve gerçeği bilinir: kısa iskelette topuk ve burun işaretleri dünyada tam yerinde duracak biçimde yazılmış, kökün düzgün olmayan ilerleyişi (en çok ±${mm(amplitude(), 0)} mm) sonradan çıkarılmıştır. Uzun iskelet aynı eklem açılarını ${local(gait.reach)} kat uzun bacak ve ayakla oynatır. Kısa iskelet ${gait.frames} karede ${local(gait.stride)} m yol alır.`);
+    ? 'This contract does not match the samples of the built-in walk: no skeleton is drawn and the loop cut cannot be changed; only the markers are tracked. The three budgets can still be changed.'
+    : 'Every change recompiles the whole region. The loop cut changes only where the seam is, not the motion: the same walk with the same budget can give a very different region.');
+  text('rigNote', cut === null ? 'There is no skeleton behind the open contract. No made-up body is drawn: each contact is shown as a marker travelling in its own lane on the floor.'
+    : `The walk here is synthetic and its ground truth is known: on the short skeleton the heel and toe markers were authored to stay exactly in place in the world, and the root’s non-uniform advance (at most ±${mm(amplitude(), 0)} mm) was removed afterwards. The tall skeleton plays the same joint angles with legs and feet ${gait.reach} times as long. The short skeleton travels ${gait.stride} m in ${gait.frames} frames.`);
   for (const id of ['joints', 'feet']) $(id).disabled = cut === null;
   pressed('slotA', inspected === 0); pressed('slotB', inspected === 1);
   pressed('side', stage.show.side); pressed('overlap', !stage.show.side);
@@ -518,7 +518,7 @@ function refresh() {
   document.body.dataset.state = exp ? 'ready' : 'error';
   answer = exp ? ask(exp, query.blend, query.speed) : null;
   sync();
-  notice(!exp ? 'Sözleşme derlenemedi' : exp.cut === null ? 'İskelet yok · yalnız sözleşmedeki işaretler çizilir' : '', !exp);
+  notice(!exp ? 'The contract could not be compiled' : exp.cut === null ? 'No skeleton · only the markers in the contract are drawn' : '', !exp);
   stage.set(exp ? sceneOf() : null);
   $('scrub').max = last();
   paintRegion(); listCuts(); report();
@@ -572,13 +572,13 @@ stage.onview = () => {
 };
 $('camera').onchange = e => stage.orbit(...angles[e.target.value]);
 $('home').onclick = () => { stage.show.feet = false; pressed('feet', false); stage.view.zoom = 1; stage.orbit(...angles.quarter); };
-if (!stage.webgl) text('cameraTip', 'WebGL 2 yok · Çizgi görünümü');
+if (!stage.webgl) text('cameraTip', 'No WebGL 2 · Line view');
 
 // --- Contract documents ----------------------------------------------------------
 function parse(sourceText) {
   let data;
   try { data = JSON.parse(sourceText); }
-  catch { throw new Error('JSON okunamadı. Tırnakları, virgülleri ve parantezleri kontrol edin.'); }
+  catch { throw new Error('The JSON could not be read. Check the quotes, commas and brackets.'); }
   return checked(data);
 }
 const dialog = $('editor');
@@ -604,29 +604,29 @@ $('file').onchange = async () => {
   $('file').value = '';
   if (!file) return;
   try {
-    if (file.size > 8 * 1024 * 1024) throw new Error('Dosya 8 MB sınırını aşıyor.');
+    if (file.size > 8 * 1024 * 1024) throw new Error('The file exceeds the 8 MB limit.');
     const next = parse(await file.text());
     $('data').value = format(next); $('data').scrollTop = 0;
     text('invalid', '');
-    text('storage', `${file.name} okundu: ${next.contacts.length} temas, ${next.frames} kare. Uygulanınca derlenir.`);
+    text('storage', `Read ${file.name}: ${plural(next.contacts.length, 'contact')}, ${next.frames} frames. It is compiled on Apply.`);
   } catch (err) { text('storage', ''); text('invalid', err.message); }
 };
 $('download').onclick = () => {
   try {
     download('motion-stride-contract.json', format(parse($('data').value)));
-    text('storage', 'Sözleşme indirildi.');
+    text('storage', 'Contract downloaded.');
   } catch (err) { text('invalid', err.message); }
 };
 $('exportRegion').onclick = () => {
   if (!exp) return;
   download('motion-stride-region.json', JSON.stringify(regionDocument(exp)));
-  text('storage', `Ekrandaki sözleşmenin bölgesi indirildi: ${exp.map.vertices.length} köşe, ${exp.map.cuts.length} döngü.`);
+  text('storage', `Region of the contract on screen downloaded: ${plural(exp.map.vertices.length, 'vertex', 'vertices')}, ${plural(exp.map.cuts.length, 'cycle')}.`);
 };
 // Only an accepted query has a root worth playing.
 $('exportRoot').onclick = () => {
   if (!exp || !answer?.fit) return;
   download('motion-stride-root.json', JSON.stringify(rootDocument(exp, answer), null, 1));
-  text('storage', `Kök örnekleri indirildi: anatomi ${fmt(query.blend, 2)}, ${mps(query.speed)}, ${exp.N + 1} örnek.`);
+  text('storage', `Root samples downloaded: anatomy ${fmt(query.blend, 2)}, ${mps(query.speed)}, ${exp.N + 1} samples.`);
 };
 
 // --- Measured data: heel-to-toe roll -------------------------------------------
@@ -641,7 +641,7 @@ $('roll').onclick = async () => {
     const {openRoll} = await import('./rolling.mjs');
     roll = await openRoll($('rollBody'));
   } catch (err) {
-    text('rollStatus', `Veri yüklenemedi: ${err.message}`);
+    text('rollStatus', `Data could not be loaded: ${err.message}`);
     $('rollStatus').className = 'bad';
   }
 };
@@ -674,5 +674,5 @@ defaults();
   const opening = examples.find(example => example.id === wanted) ?? examples[0];
   const number = key => params.has(key) && Number.isFinite(Number(params.get(key))) ? {[key]: Number(params.get(key))} : null;
   apply(opening.contract, {...opening.query, ...number('blend'), ...number('speed')});
-  if (wanted !== null && opening.id !== wanted) notice(`Bilinmeyen örnek: ${wanted}. Varsayılan açıldı.`, true);
+  if (wanted !== null && opening.id !== wanted) notice(`Unknown example: ${wanted}. Opened the default.`, true);
 }

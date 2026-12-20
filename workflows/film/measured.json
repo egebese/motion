@@ -1,0 +1,70 @@
+{
+  "note": "Peak horizontal travel in mm of one sole skin vertex per shoe while that shoe is observed on the ground. Written by workflows/film/measure.mjs; do not edit by hand.",
+  "evidence": {
+    "file": "ground/evidence/hiker-report.glb",
+    "sha256": "40007d95afd612f9bf04031ff9681a4a477927a8182dc70e827032c09d5e309c"
+  },
+  "source": {
+    "file": "studies/12-ground/people/hiker.glb",
+    "sha256": "b9501891adfc528f7c5d33271a71b4cdb183371b30353892eb239ceb0e3d33fd",
+    "clip": "walk"
+  },
+  "speed": 0.6,
+  "duration": 1.0333333015441895,
+  "travel": [
+    0,
+    0,
+    0.62
+  ],
+  "windows": [
+    {
+      "side": "left",
+      "from": 3,
+      "to": 11,
+      "of": 24,
+      "mesh": 0,
+      "vertex": 4926
+    },
+    {
+      "side": "right",
+      "from": 15,
+      "to": 23,
+      "of": 24,
+      "mesh": 0,
+      "vertex": 5830
+    }
+  ],
+  "takes": [
+    "01 Raw",
+    "02 Automatic",
+    "03 Left foot report"
+  ],
+  "shipped": {
+    "01 Raw": {
+      "left": 240.3994,
+      "right": 238.4142
+    },
+    "02 Automatic": {
+      "left": 240.3877,
+      "right": 0.7044
+    },
+    "03 Left foot report": {
+      "left": 3.6497,
+      "right": 0.7044
+    }
+  },
+  "live": {
+    "01 Raw": {
+      "left": 240.3994,
+      "right": 238.4142
+    },
+    "02 Automatic": {
+      "left": 240.3877,
+      "right": 0.7044
+    },
+    "03 Left foot report": {
+      "left": 3.6497,
+      "right": 0.7044
+    }
+  }
+}

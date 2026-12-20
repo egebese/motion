@@ -23,7 +23,7 @@ prep "$bake"
 mkdir "$bake/Assets/Plugins" "$bake/Assets/MotionGround" "$bake/Assets/Comparison"
 cp "$root/ground/libmotion_ground.dylib" "$bake/Assets/Plugins/"
 cp "$solver/GroundRig.cs" "$solver/GroundSolver.cs" "$bake/Assets/MotionGround/"
-cp "$here/Surveyor.cs" "$here/GroundCompare.cs" "$bake/Assets/Editor/"
+cp "$here/Clay.cs" "$here/Surveyor.cs" "$here/GroundCompare.cs" "$bake/Assets/Editor/"
 "$editor" -batchmode -nographics -quit -job-worker-count 1 -projectPath "$bake" \
     -logFile "$job/bake.log" -executeMethod MotionGround.Demo.GroundCompare.Build
 
