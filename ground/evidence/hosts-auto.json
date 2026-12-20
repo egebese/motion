@@ -1,0 +1,35 @@
+{
+  "digest": "cea3e4bc5c96b05c1edc0c3ab790aa93b46cde9c8cd7bcad466c95246423e185",
+  "motions": 161,
+  "cases": 322,
+  "hosts": {
+    "blender": {
+      "digest": "cea3e4bc5c96b05c1edc0c3ab790aa93b46cde9c8cd7bcad466c95246423e185",
+      "version": "5.2.1 LTS",
+      "cases": 322,
+      "values": 9507480,
+      "maxError": 0,
+      "ok": true
+    },
+    "unity": {
+      "digest": "cea3e4bc5c96b05c1edc0c3ab790aa93b46cde9c8cd7bcad466c95246423e185",
+      "version": "6000.3.29f1",
+      "values": 9507480,
+      "cases": 322,
+      "maxError": 0,
+      "ok": true
+    },
+    "unreal": {
+      "digest": "cea3e4bc5c96b05c1edc0c3ab790aa93b46cde9c8cd7bcad466c95246423e185",
+      "version": "5.9.0-61469031+++UE5+Release-5.9",
+      "cases": 322,
+      "values": 9507480,
+      "maxError": 0,
+      "ok": true
+    }
+  },
+  "unityStance": {
+    "automaticRawM": 0.029585544019937515,
+    "automaticFixedM": 1.4901161193847656e-7
+  }
+}

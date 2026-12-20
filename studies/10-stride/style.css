@@ -1,0 +1,158 @@
+/* Deney 10 · extensions to the instrument styles of Deney 01, 03 and 05. */
+#layout button { min-width: 0 }
+/* One implicit column would grow to its widest unbreakable child and push the
+   bench past a narrow screen; these tracks may shrink to the viewport instead. */
+.bench { grid-template-columns: minmax(0, 1fr) }
+.readings { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.readings > div { cursor: pointer }
+.sub { overflow-wrap: anywhere }
+.label small { font: 500 12px system-ui, sans-serif; color: var(--muted) }
+#roll { color: var(--teal); white-space: nowrap }
+#examples { flex: 0 1 270px; min-width: 0; max-width: 100%; min-height: 29px; padding: 0 6px; font-size: 12px; text-overflow: ellipsis }
+.experiment .row { flex: 1 1 200px }
+.experiment .row output { min-width: 74px; font-weight: 600; color: var(--teal) }
+#blendValue { min-width: 36px }
+#stamp { max-width: 96% }
+
+/* Legend of the stage. */
+.key [title] { cursor: help }
+.key .anchor { width: 11px; height: 13px; border-left: 2px solid var(--ink); background: linear-gradient(90deg, #008d7c70 0 100%); margin-left: 4px; transform: translateX(-5px) }
+.key .sweep { width: 16px; border-top: 3px solid #008d7c; border-radius: 2px }
+.key .rule { width: 17px; height: 6px; border-top: 1px solid #6f8a86; background: repeating-linear-gradient(90deg, #6f8a86 0 1px, transparent 1px 4px) }
+
+/* Chart: one quantity over three repeats, then a lane per contact. */
+.chart { --left: 70px; --right: 12px; height: clamp(150px, 19vh, 215px) }
+#quantity { max-width: 170px }
+#tempo { min-height: 28px; padding: 0 4px; font-size: 12px }
+#legend .refused { --c: var(--alert) }
+#legend .refused::before { border-top-style: dashed }
+#legend :is(.band, .planted)::before { width: 12px; height: 7px; border: 0; border-radius: 2px; background: var(--c) }
+#legend .band { --c: #dbe7e2 }
+#legend .planted { --c: #8fcab9 }
+#legend .seam::before { border-top: 0; width: 0; height: 11px; border-left: 2px dotted var(--indigo) }
+#legend .cycle::before { border-top: 0; width: 2px; height: 11px; background: var(--ink) }
+#legend [title] { cursor: help }
+#eventKey { margin-top: 3px; font: 11px/1.5 var(--mono); color: var(--muted); min-height: 17px }
+#eventKey b { color: var(--ink) }
+
+/* Result. */
+#radius { font: 550 25px/1.6 var(--mono); letter-spacing: -.04em }
+#radius.bad { font: 650 21px/1.9 system-ui, sans-serif }
+#explain { margin: 2px 0 8px }
+#costs:not([hidden]) { margin: 5px 0 8px }
+#costs dt[title] { text-decoration: underline dotted #91a7a4; text-underline-offset: 3px; cursor: help }
+#paceNote { margin-top: 9px; padding-left: 8px; border-left: 2px solid #c98a2b; color: var(--ink) }
+#paceNote:empty, #cutsNote:empty, #witnessNote:empty, #inputNote:empty, #rigNote:empty { display: none }
+#proof p { font-weight: 500; color: var(--alert) }
+
+/* Region: the search box at true proportions and the band around the polygon. */
+.plotTitle { margin: 10px 0 3px; text-transform: none; letter-spacing: 0 }
+.plotTitle[title] { cursor: help }
+canvas.plot { display: block; width: 100%; cursor: crosshair; touch-action: none; border-radius: 4px }
+canvas.plot:focus-visible { outline-offset: 1px }
+/* A finger that starts on the small plot may still scroll the page; the tall
+   one takes drags in every direction. */
+#box { height: 132px; touch-action: pan-y }
+#band { height: 168px }
+#regionKey { margin: 6px 0 2px; gap: 3px 11px; flex-wrap: wrap }
+#regionKey .area::before { width: 11px; height: 9px; border: 1.5px solid var(--teal); background: #00675e33; border-radius: 2px }
+#regionKey .span::before { width: 0; height: 11px; border-top: 0; border-left: 4px solid var(--teal) }
+#regionKey .limit::before { border-top: 2px dashed var(--alert) }
+#regionKey .near::before { width: 7px; height: 7px; border: 2px solid var(--teal); border-radius: 50% }
+#cutsNote { margin-top: 8px }
+#cuts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px }
+#cuts:empty { display: none }
+#cuts button { min-height: 26px; padding: 0 8px; font-size: 11px; font-weight: 550; white-space: nowrap }
+#cuts button[aria-pressed=true] { color: #fff; background: var(--indigo); border-color: var(--indigo) }
+#cuts button.limiting { border-color: var(--alert); color: var(--alert) }
+#cuts button.limiting[aria-pressed=true] { color: #fff; background: var(--alert) }
+#cutSteps p { margin-top: 8px; color: var(--ink) }
+#cutSteps ol { margin: 6px 0 0; padding-left: 20px; font-size: 12px; line-height: 2.1 }
+#cutSteps button, #contacts button { min-height: 23px; padding: 0 6px; font: 600 11px var(--mono); color: var(--teal) }
+#cutSteps small { font: 11px var(--mono); color: var(--muted); white-space: nowrap }
+
+/* Contact witness. */
+#contacts { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px }
+#contacts th:first-child { width: 37% }
+#contacts th:last-child { width: 26% }
+#contacts td { padding: 3px 0; text-align: right; font: 600 12px var(--mono); white-space: nowrap }
+#contacts td:last-child { font-weight: 400; font-size: 11px; color: var(--muted) }
+#contacts td.bad { color: var(--alert) }
+#contacts td.none { color: var(--muted) }
+#contacts thead th:nth-child(2) { color: var(--amber) }
+#contacts thead th:nth-child(3) { color: var(--teal) }
+#contacts tr.strict :is(th, td) { padding-top: 6px; border-top: 1px solid var(--line); font-weight: 700 }
+#contacts tr.strict th { color: var(--ink) }
+#contacts tr.info :is(th, td) { font-weight: 400; color: var(--muted) }
+#contacts tr.info td.bad { color: var(--alert) }
+#contacts tr[title] th { cursor: help }
+#witnessNote { margin-top: 7px }
+#inputNote { margin-top: 5px }
+.row[title] span { text-decoration: underline dotted #91a7a4; text-underline-offset: 3px; cursor: help }
+textarea { height: clamp(140px, 36dvh, 420px) }
+dialog a { color: var(--teal) }
+#packageNote { margin-top: 6px }
+
+/* Measured data: a separate, small disclosure. */
+#rollBody > p + p, #rollBody > * + .note { margin-top: 8px }
+#rollBody .note { padding: 0 }
+.rollPick { justify-content: flex-start; flex-wrap: wrap }
+.rollPick select { flex: 1 1 220px; min-width: 0 }
+.rollPick button { font-size: 12px; white-space: nowrap }
+#rollVerdict { margin-top: 12px; font-weight: 600; color: var(--ink) }
+#rollVerdict.bad { color: var(--alert) }
+#rollTable { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 13px }
+#rollTable th:first-child { width: 42% }
+#rollTable td { padding: 4px 0 4px 8px; text-align: right; font: 600 13px var(--mono); white-space: nowrap }
+#rollTable td.bar { width: 30% }
+#rollTable td.ok { color: var(--teal) }
+#rollTable tbody th { cursor: help }
+#rollTable tr.strict th { color: var(--ink); font-weight: 650 }
+#rollTable .bar i { display: block; position: relative; height: 8px; border-radius: 3px; background: #e2eae8 }
+#rollTable .bar i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--f, 0) * 100%); border-radius: 3px; background: var(--indigo) }
+#rollTable tr.strict .bar i::before { background: var(--teal) }
+#rollTable .bar i::after { content: ''; position: absolute; top: -3px; bottom: -3px; left: var(--line); border-left: 1.5px dashed var(--alert) }
+#rollFacts { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin: 10px 0 0; font-size: 12px; color: var(--muted) }
+#rollFacts dd { margin: 0; font: 600 13px/1.4 var(--mono); color: var(--ink); text-align: right }
+#rollFacts dt[title] { text-decoration: underline dotted #91a7a4; text-underline-offset: 3px; cursor: help }
+#rollTempo { margin-top: 10px; padding-left: 8px; border-left: 2px solid #c98a2b; color: var(--ink) }
+#rollTempo.bad { border-left-color: var(--alert) }
+#rollBars { position: relative; display: grid; grid-template-columns: repeat(var(--n, 33), minmax(0, 1fr)); gap: 2px; height: 74px; margin: 2px 0 6px; border-bottom: 1px solid var(--line) }
+#rollBars::after { content: ''; position: absolute; left: 0; right: 0; bottom: var(--line); border-top: 1.5px dashed var(--alert); pointer-events: none }
+#rollBars button { display: flex; align-items: flex-end; min-width: 0; min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 2px 2px 0 0; background: transparent }
+#rollBars i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: var(--teal) }
+#rollBars i[data-pass=false] { background: #cb3915 }
+#rollBars button:hover { background: #e7eeec }
+#rollBars button[aria-current=true] { background: #dcece6; outline: 2px solid var(--ink); outline-offset: 0; z-index: 1 }
+
+/* The legend keeps to one row beside the result panel. */
+@media (min-width: 881px) and (max-width: 1500px) {
+  #cameraTip { display: none }
+}
+@media (min-width: 881px) and (max-width: 1280px) {
+  #roll span { display: none }
+}
+@media (min-width: 881px) and (max-height: 780px) {
+  .chart { height: 146px }
+}
+@media (max-width: 880px) {
+  .chart { height: 176px }
+  #box { height: 150px }
+  #band { height: 190px }
+  #cuts button, #cutSteps button, #contacts button { min-height: 30px }
+}
+@media (max-width: 680px) {
+  #examples { flex-basis: 100% }
+  .chart { --left: 62px; height: 176px }
+  .label small { display: none }
+  #roll svg { display: none }
+  #roll { padding-inline: 8px; font-size: 12px; white-space: normal; line-height: 1.15; text-align: left }
+  #eventKey { font-size: 10px }
+  #rollTable td.bar { display: none }
+}
+/* Ten studies and three buttons share the header row of a phone. */
+@media (max-width: 480px) {
+  .studies a { min-width: 19px }
+  #json { padding-inline: 8px }
+  header { flex-wrap: wrap }
+}

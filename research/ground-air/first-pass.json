@@ -1,0 +1,855 @@
+{
+  "baselineSha256": "4ba55612c46eab7315fffc64bc1d06859720cdb2030f2c6b0403d93887de2ebb",
+  "records": [
+    {
+      "id": "knight-40",
+      "expected": "flight",
+      "duration": 1.0666667222976685,
+      "previous": {
+        "travel": "stationary",
+        "stride": [
+          0,
+          0,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "current": {
+        "travel": "stationary",
+        "stride": [
+          0,
+          0,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6933333694934846
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-walk",
+      "expected": "gait",
+      "duration": 1.0666667222976685,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          8.989090360955743e-9,
+          0,
+          0.7943920648627216
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.38671875,
+        "peakAnkleEditMm": 31.35371179127451
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          8.989090360955743e-9,
+          0,
+          0.7943920648627216
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.38671875,
+        "peakAnkleEditMm": 31.35371179127451
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6933333694934846
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-walk-b",
+      "expected": "gait",
+      "duration": 1.0666667222976685,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          1.1690278967080303e-8,
+          0,
+          0.8420412527931447
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.39453125,
+        "peakAnkleEditMm": 25.931305359080106
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          1.1690278967080303e-8,
+          0,
+          0.8420412527931447
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.39453125,
+        "peakAnkleEditMm": 25.931305359080106
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6933333694934846
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-reverse",
+      "expected": "gait",
+      "duration": 1.0666667222976685,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          -1.0529990390750754e-7,
+          0,
+          -0.7919827092350733
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.392578125,
+        "peakAnkleEditMm": 31.86502461965468
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          -1.0529990390750754e-7,
+          0,
+          -0.7919827092350733
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.392578125,
+        "peakAnkleEditMm": 31.86502461965468
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6933333694934846
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-creep",
+      "expected": "gait",
+      "duration": 1.600000023841858,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          -2.3783902847185345e-8,
+          0,
+          0.8928046746094731
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.41796875,
+        "peakAnkleEditMm": 40.04450403118509
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          -2.3783902847185345e-8,
+          0,
+          0.8928046746094731
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.41796875,
+        "peakAnkleEditMm": 40.04450403118509
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          1.0400000154972078
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-run",
+      "expected": "gait",
+      "duration": 0.800000011920929,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          2.5398966929657263e-7,
+          0,
+          3.613206458548475
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.109375,
+        "peakAnkleEditMm": 5.101356998753748
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          2.5398966929657263e-7,
+          0,
+          3.613206458548475
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.109375,
+        "peakAnkleEditMm": 5.101356998753748
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.5200000077486039
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-run-b",
+      "expected": "gait",
+      "duration": 1.0666667222976685,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          5.31445571994027e-8,
+          0,
+          2.4250494940016925
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.171875,
+        "peakAnkleEditMm": 22.447508183108265
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          5.31445571994027e-8,
+          0,
+          2.4250494940016925
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.171875,
+        "peakAnkleEditMm": 22.447508183108265
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6933333694934846
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-left",
+      "expected": "gait",
+      "duration": 0.800000011920929,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          3.092727859590718,
+          0,
+          1.7728754338141464
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.11458333333333333,
+        "peakAnkleEditMm": 4.721984177378222
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          3.092727859590718,
+          0,
+          1.7728754338141464
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.11458333333333333,
+        "peakAnkleEditMm": 4.721984177378222
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.5200000077486039
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "knight-right",
+      "expected": "gait",
+      "duration": 0.800000011920929,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          -3.0642926857987995,
+          0,
+          1.762947648027017
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.1171875,
+        "peakAnkleEditMm": 4.932305478041933
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          -3.0642926857987995,
+          0,
+          1.762947648027017
+        ],
+        "refusal": null,
+        "footRanges": 2,
+        "footTimeFraction": 0.1171875,
+        "peakAnkleEditMm": 4.932305478041933
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.5200000077486039
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "walker-walk",
+      "expected": "gait",
+      "duration": 2,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          -0.04678513700681397,
+          0,
+          1.854346587836666
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.2125,
+        "peakAnkleEditMm": 34.565124398834236
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          -0.04678513700681397,
+          0,
+          1.854346587836666
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.2125,
+        "peakAnkleEditMm": 34.565124398834236
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          1.3
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "astronaut-4",
+      "expected": "flight",
+      "duration": 0.800000011920929,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          0,
+          0,
+          0.38110634673328025
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.53125,
+        "peakAnkleEditMm": 47.64347548188269
+      },
+      "current": {
+        "travel": "stationary",
+        "stride": [
+          0,
+          0,
+          0
+        ],
+        "refusal": "ambiguous-stride",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": "ambiguous-stride",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.5200000077486039
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "astronaut-walk",
+      "expected": "gait",
+      "duration": 1,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          3.6420586546626055e-8,
+          0,
+          1.2380474085301518
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.2833333333333333,
+        "peakAnkleEditMm": 14.489247884797377
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          3.6420586546626055e-8,
+          0,
+          1.2380474085301518
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.2833333333333333,
+        "peakAnkleEditMm": 14.489247884797377
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.65
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "astronaut-run",
+      "expected": "gait",
+      "duration": 0.6000000238418579,
+      "previous": {
+        "travel": "estimated",
+        "stride": [
+          5.504213484996967e-8,
+          0,
+          2.560263528727896
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.14583333333333334,
+        "peakAnkleEditMm": 11.580819455783201
+      },
+      "current": {
+        "travel": "estimated",
+        "stride": [
+          5.504213484996967e-8,
+          0,
+          2.560263528727896
+        ],
+        "refusal": null,
+        "footRanges": 3,
+        "footTimeFraction": 0.14583333333333334,
+        "peakAnkleEditMm": 11.580819455783201
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.39000001549720764
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "godot-falling",
+      "expected": "flight",
+      "duration": 0.4333333373069763,
+      "previous": {
+        "travel": "authored",
+        "stride": [
+          -0.000005900030215725984,
+          -0.0005923030275059027,
+          -0.00040150042406859497
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "current": {
+        "travel": "authored",
+        "stride": [
+          -0.000005900030215725984,
+          -0.0005923030275059027,
+          -0.00040150042406859497
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.2816666692495346
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "godot-walk",
+      "expected": "gait",
+      "duration": 1.0333333015441895,
+      "previous": {
+        "travel": "authored",
+        "stride": [
+          -0.0001959990088022251,
+          0.0008694285147634595,
+          0.0009314983042019997
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "current": {
+        "travel": "authored",
+        "stride": [
+          -0.0001959990088022251,
+          0.0008694285147634595,
+          0.0009314983042019997
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.6716666460037232
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    },
+    {
+      "id": "godot-run",
+      "expected": "gait",
+      "duration": 0.8333333134651184,
+      "previous": {
+        "travel": "authored",
+        "stride": [
+          -0.0010498992263876343,
+          0.0011925805716817006,
+          0.0016664037700717949
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "current": {
+        "travel": "authored",
+        "stride": [
+          -0.0010498992263876343,
+          0.0011925805716817006,
+          0.0016664037700717949
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "elevated": {
+        "travel": "provided",
+        "stride": [
+          0,
+          -1,
+          0
+        ],
+        "refusal": null,
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      },
+      "veto": {
+        "travel": "provided",
+        "stride": [
+          0,
+          0,
+          0.541666653752327
+        ],
+        "refusal": "airborne",
+        "footRanges": 0,
+        "footTimeFraction": 0,
+        "peakAnkleEditMm": 0
+      }
+    }
+  ],
+  "clipSha256": "9373c59374d00dc140cf27fe82b4b8cf11f6e8c282d5ce7d06dfc625c42fcef4",
+  "wasmSha256": "b3e9240e0ac825d98c6f36b684950b4bf4824f5d2abc4508225f38404656a3f3"
+}

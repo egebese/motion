@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>İvme sınırı · Deney 06</title>
+  <link rel="stylesheet" href="../01-sharing/style.css">
+  <link rel="stylesheet" href="../03-repair/style.css">
+  <link rel="stylesheet" href="../05-forward/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"../../node_modules/three/build/three.module.js"}}
+  </script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body data-state="pending">
+  <header>
+    <a class="catalog" href="../../" title="Deney dizini" aria-label="Deney dizini"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
+    <div class="brand">
+      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini">Deney</a> <a href="../01-sharing/" title="Ortak hareket eğrisi">01</a><a href="../02-load/" title="Yük altında duruş">02</a><a href="../03-repair/" title="Yük altında onarım">03</a><a href="../04-recovery/" title="Dengeye dönüş">04</a><a href="../05-forward/" title="İleri fizik">05</a><a href="./" aria-current="page" title="İvme sınırı">06</a><a href="../07-step/" title="Tek adımla toparlanma">07</a></nav>
+      <h1>İvme sınırı</h1>
+    </div>
+    <div class="switch" id="solver" role="group" aria-label="Deney 03 planı">
+      <button id="solverCarriage" value="carriage" aria-pressed="true" title="Kayar gövde planı: üst gövde ±18 cm’lik bel rayında kayar. Ray sınırları yalnız burada ölçülür">Kayar gövde</button>
+      <button id="solverMotion" value="motion" aria-pressed="false" title="İvmeli hareket planı: rijit gövde, ray yok; yalnız izleme eşikleri">Rijit gövde</button>
+    </div>
+    <button id="reset" title="Varsayılanlara dön" aria-label="Varsayılanlara dön"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="json" title="Hareket programını düzenle, sonucu dışa aktar"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>Program</button>
+  </header>
+  <main>
+    <section class="bench" aria-label="İki denetleyicinin simüle edilen hareketi, eşzamanlı karşılaştırma">
+      <div class="bars">
+        <div class="toolbar">
+          <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="İskelet"></div>
+          <div class="switch" id="trial" role="group" aria-label="İncelenen denetleyici">
+            <button id="trialFeedback" aria-pressed="false" title="A · Deney 05’in temas geri beslemeli denetleyicisi">A · Deney 05</button>
+            <button id="trialGuarded" aria-pressed="true" title="B · Deney 06’nın korumalı denetleyicisi">B · Korumalı</button>
+          </div>
+          <div class="switch" id="layout" role="group" aria-label="Karşılaştırma düzeni">
+            <button id="side" aria-pressed="true" title="İki denetleyicinin gerçek pozlarını, her biri kendi saydam planıyla, yan yana göster">Yan yana</button>
+            <button id="overlap" aria-pressed="false" title="Yalnız incelenen denetleyiciyi saydam planın üstünde göster">Tek</button>
+          </div>
+          <div class="tools">
+            <button id="joints" aria-pressed="true" aria-label="Eklem noktaları ve hata işaretleri" title="Eklem noktaları ve hata işaretleri"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
+            <button id="forces" aria-pressed="true" aria-label="Kuvvet okları" title="Kuvvet okları"><svg viewBox="0 0 24 24"><path d="M5 19 19 5m-9 0h9v9M4 13v7h7"/></svg></button>
+            <button id="trails" aria-pressed="true" aria-label="Kalça izleri" title="Kalça izleri"><svg viewBox="0 0 24 24"><path d="M3 19C9 19 7 5 14 5s3 14 7 14"/><path stroke-dasharray="2 3" d="M3 15C9 15 7 2 14 2s3 13 7 13"/></svg></button>
+            <select id="camera" aria-label="Kamera açısı" title="Kamera açısı"><option value="quarter">Çapraz</option><option value="side">Yandan</option><option value="front">Önden</option><option value="top">Üstten</option><option value="free" disabled>Serbest</option></select>
+            <button id="fit" aria-pressed="false" aria-label="Tüm simüle hareketi sığdır" title="Tüm simüle hareketi sığdır: plandan uzaklaşan ya da platformun altına inen denemeler kırpılmadan görünür"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><path d="M8 13l3 3 5-7"/></svg></button>
+            <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+          </div>
+        </div>
+        <div class="toolbar experiment">
+          <select id="examples" aria-label="Hazır program" title="Hazır program ve deney ayarları; seçilince hemen benzetilir"><option value="" disabled>Özel program</option></select>
+          <label class="row" for="kick"><span>Beklenmeyen kuvvet</span><input id="kick" type="range" min="-300" max="300" step="0.5" value="0"><output id="kickValue" for="kick"></output></label>
+          <button id="kickZero" title="Beklenmeyen kuvveti kaldır">0 N</button>
+          <span id="kickWindow"></span>
+          <span class="eyebrow" id="substepsLabel">Alt adım</span>
+          <div class="switch" id="substeps" role="group" aria-labelledby="substepsLabel">
+            <button id="substeps8" value="8" aria-pressed="false" title="60 Hz aralığı başına 8 fizik adımı · 480 Hz">8</button>
+            <button id="substeps16" value="16" aria-pressed="true" title="60 Hz aralığı başına 16 fizik adımı · 960 Hz · varsayılan">16</button>
+            <button id="substeps32" value="32" aria-pressed="false" title="60 Hz aralığı başına 32 fizik adımı · 1920 Hz">32</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="readings">
+          <div id="aReading"><div class="label"><b>A</b>Deney 05 <small>temas geri beslemeli</small></div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
+          <div id="bReading"><div class="label"><b>B</b>Korumalı <small>ivme sınırlı</small></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
+        </div>
+        <div id="viewport">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="İki denetleyicinin simüle edilen pozları ve plan, gerçek ölçekte. Kamerayı sürükleyin veya ok tuşlarını kullanın. Artı ve eksi ile yakınlaşın."></canvas>
+          <p id="stamp"></p>
+          <p id="notice" role="status">MuJoCo yükleniyor · program benzetiliyor…</p>
+        </div>
+        <div class="key">
+          <span><i class="swatch plan"></i>Plan · Deney 03</span><span><i class="swatch pd"></i>A · Deney 05</span><span><i class="swatch ff"></i>B · Korumalı</span>
+          <span title="Planlanan kalçanın çevresinde 30 mm, bileklerin çevresinde 10 mm; gerçek ölçek"><i class="ring"></i>Eşik çemberi</span>
+          <span id="forceKey"><i class="arrow"></i>Temas normali · kuvvet</span>
+          <span id="cameraTip">Sürükle · Tekerlekle yaklaş ya da uzaklaş</span>
+        </div>
+      </div>
+      <section class="timeline" aria-label="Zaman, ray ivmesi, izleme eğrileri ve sınır durumu">
+        <div class="transport">
+          <button id="prev" title="Önceki örnek" aria-label="Önceki örnek"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Sonraki örnek" aria-label="Sonraki örnek"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
+          <div class="perf"><span id="solveTime"></span><span id="fps"></span></div>
+          <select id="quantity" aria-label="Alt grafikte gösterilen izleme büyüklüğü" title="Alt grafikte gösterilen izleme büyüklüğü"></select>
+          <select id="speed" aria-label="Oynatma hızı"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+        <div class="plot-key" id="legend"><strong id="plotName"></strong><span class="pd">A</span><span class="ff">B</span><span class="limit">Sınır</span><span class="window" id="windowKey">Kuvvet penceresi</span><span class="fail">Sınır dışı</span><span class="weak" title="Bir ayağın normal kuvveti toplamın %2’sinin altında ya da iki ayak da yüksüz">Temas zayıf</span><button id="axis" aria-pressed="false" title="Ray ivmesi ekseni: kapalıyken ±20 m/s² ile sınırlanır ve daha yüksek tepeler kenarda kırpılır; açıkken ölçülen en büyük tepeye kadar uzar">Tam ölçek</button></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="120" step="1" aria-label="Örnek"></div>
+      </section>
+    </section>
+    <aside aria-label="Karşılaştırma sonucu ve ölçümler">
+      <section class="result">
+        <div class="section-head"><h2 id="verdict">İvme sınırı</h2><span class="eyebrow" id="tag"></span></div>
+        <div class="headline"><span id="radius" role="status"></span><span id="units"></span></div>
+        <table id="verdicts">
+          <thead><tr><th scope="col">2 s sonucu</th><th scope="col">A · 05</th><th scope="col">B · 06</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" title="Deney 05’in özgün ölçütü: izleme eşikleri ve temas kaybı, her fizik adımında">İzleme eşikleri</th><td id="feedbackTrack"></td><td id="guardedTrack"></td></tr>
+            <tr id="railVerdict"><th scope="row" title="Ray ivmesi ≤ 5 m/s², hızı ≤ 0,75 m/s ve yolu ≤ 18 cm, her fizik adımında; ani tepeler dâhil">Ray sınırları</th><td id="feedbackRail"></td><td id="guardedRail"></td></tr>
+            <tr class="strict"><th scope="row" title="Gerçek geçiş: izleme eşikleri ile ray sınırlarının ikisi de her fizik adımında sağlanmalı">Gerçek geçiş</th><td id="feedbackStrict"></td><td id="guardedStrict"></td></tr>
+          </tbody>
+        </table>
+        <p id="explain"></p>
+        <table id="gates"><thead><tr><th scope="col">2 s tepe</th><th scope="col">A · 05</th><th scope="col">B · 06</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <dl id="costs"></dl>
+        <div id="proof"></div>
+        <div id="hops">
+          <button id="failPrev" title="Önceki sınır dışı örnek" aria-label="Önceki sınır dışı örnek"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hata</button>
+          <span id="failAt" role="status"></span>
+          <button id="failNext" title="Sonraki sınır dışı örnek" aria-label="Sonraki sınır dışı örnek">Hata<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Bu örnekte</h2><span class="eyebrow" id="where"></span></div>
+        <table id="now"><thead><tr><th scope="col">Anlık</th><th scope="col">A · 05</th><th scope="col">B · 06</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <p id="contact"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Program</h2><span class="eyebrow">Deney 03 girdisi</span></div>
+        <p id="programNote"></p>
+        <p>Diğer alanlar için <b>Program</b> düğmesindeki JSON’u düzenleyin; biçim Deney 05 ile aynıdır. Her değişiklikte plan yeniden çözülür ve iki deneme baştan benzetilir.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Deney düzeni</h2></div>
+        <p>Aynı Deney 03 planı, aynı beden ve aynı beklenmeyen kuvvetle iki kez, resmî MuJoCo WASM ile 2 saniye ileri benzetilir: <b>A</b> Deney 05’in temas geri beslemeli denetleyicisi, <b>B</b> bu deneyin korumalı denetleyicisidir. Benzetim bir kez başlar, <b>sıfırlama yoktur</b>. Pozlar 60 Hz örneklerde, ray ivmesi her fizik adımında (varsayılan 960 Hz) ölçülür.</p>
+        <p>Üstteki grafik ray ivmesinin işaretli, ham kaydıdır: her piksel sütunu o aralıktaki en küçük ve en büyük değeri çizer, tek adımlık tepeler kaybolmaz. Deney 05’te 5 m/s² yalnız plan sınırıydı; burada ölçülen ivme, hız ve yol her adımda sınanır. Beklenmeyen kuvvet, varsayılan olarak 0,75–0,85 s arasında (45. örnekten 51. örneğe kadar; bitiş örneği hariç), kalçanın 36 cm üstünden uygulanır; artı ileri, eksi geri iter. Aralık <b>Program</b> penceresinden değiştirilebilir; grafikte yalnız kuvvet sıfır değilken taranır.</p>
+        <p><b>B · Korumalı</b> denetleyici kayar gövdede ray motorunun ivmesini her fizik adımında sınırlar. Buna ek olarak, iki gövde tipinde de, bir <b>duruş payı</b> kullanabilir: ölçülen temas ve momentum dengesizliğine bir adım gecikmeyle tepki veren küçük bir iç komut payı (en çok 4 mm kalça ve en çok 0,8° geri gövde eğimi, destek aralığı bacak boyunun yarısından azsa daha küçük; kayar gövdede ayrıca 4 mm ray). Duruş payı yalnızca kuvvetsiz bir ön denemede tüm sınırları geçerse etkinleşir, yoksa reddedilir. Plan yeniden yazılmaz: iki deneme de aynı özgün plana göre ölçülür ve hiçbiri için garanti yoktur.</p>
+        <p>Rijit gövdede ray yoktur: yalnız izleme eşikleri karşılaştırılır.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Sınırlar</h2><span class="eyebrow">Tümü gerekli</span></div>
+        <dl id="thresholds"></dl>
+        <p>Başlangıçtan sonraki herhangi bir fizik adımında bir sınır aşılırsa deneme kalır. Ayak kalkışı, temas payı ve motor kullanımı bilgi içindir.</p>
+      </section>
+      <p class="note">Çizilen her poz ve her ivme değeri benzetimin kendi çıktısıdır; hiçbiri büyütülmez, yumuşatılmaz ya da plana çekilmez. Plan olmadığında ya da Deney 03 planı reddettiğinde benzetim yapılmaz. Tek senaryo, tek temas modeli: genel denge garantisi değildir. <a href="./README.md">Yöntem (EN)</a> · <a href="../05-forward/">Deney 05 · ileri fizik</a></p>
+    </aside>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="section-head"><h2 id="editTitle">Hareket programı · JSON</h2><button id="closeEditor">Kapat</button></div>
+    <p>Deney 03 programı, Deney 05 ile aynı biçimde: metre, derece, kg ve N; ondalıklar noktayla. <code>"objective"</code> alanı <code>"carriage"</code> (kayar gövde) ya da <code>"motion"</code> (rijit gövde) olabilir; yazılmazsa kayar gövde seçilir. Boş nesne <code>{}</code> varsayılan programdır. Beklenmeyen kuvvet ve alt adım programın parçası değildir; ana ekrandan ayarlanır. Kuvvetin uygulandığı 60 Hz örnek aralığı aşağıdan ayarlanır: varsayılan 45–51, bitiş örneği hariç.</p>
+    <div class="editorFields">
+      <label>Kuvvet başlangıcı · örnek<input id="start" type="number" min="0" max="119" step="1" inputmode="numeric" required></label>
+      <label>Kuvvet bitişi · örnek, hariç<input id="stop" type="number" min="1" max="120" step="1" inputmode="numeric" required></label>
+    </div>
+    <textarea id="data" spellcheck="false" aria-label="Hareket programı JSON"></textarea>
+    <p id="invalid" role="alert"></p><p id="storage" role="status"></p>
+    <div class="actions">
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="import" title="Program, Deney 03 izi ya da dışa aktarılmış Deney 05 / 06 sonucu">Dosya aç</button>
+      <button id="apply">Uygula</button>
+    </div>
+    <div class="actions exports">
+      <button id="download">Programı indir</button><button id="exportResult">Sonucu indir</button>
+    </div>
+    <p id="exportNote">Sonuç dosyası çözülmüş programı, deney ayarlarını, planı ve iki denemenin (<code>feedback</code> · Deney 05, <code>guarded</code> · korumalı) 121’er örneğini, ölçütlerini ve her fizik adımındaki ray ivmesini (<code>accel</code>) içerir; yalnızca ekranda gösterilen güncel sonuç indirilir. Açılan sonuç dosyasından program ve deney ayarları okunur, benzetim yeniden yapılır.</p>
+  </dialog>
+  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+</body>
+</html>

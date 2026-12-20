@@ -1,0 +1,116 @@
+/* Study 12 · Repair your own GLB. The lab's workbench with other contents:
+   file, clips and options on the left, the paired picture, the result on the
+   right. Everything not set here comes from style.css. */
+.pickHead > .eyebrow b:empty { display: none }
+.drop { display: grid; justify-items: center; gap: 3px; padding: 16px 12px 14px; border-radius: 12px; text-align: center; cursor: pointer; background: rgb(20 23 26 / .04); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .12s, box-shadow .12s }
+.drop svg { width: 22px; height: 22px; margin-bottom: 3px; color: var(--soft) }
+.drop b { font-size: 14px; font-weight: 620 }
+.drop span { max-width: 30ch; font-size: 12px; line-height: 1.4; color: var(--mute); text-wrap: pretty }
+.drop:has(:focus-visible) { outline: 2px solid #0a5fd0; outline-offset: 2px }
+.drop.over { background: rgb(231 164 33 / .2); box-shadow: inset 0 0 0 1.5px var(--ochre) }
+@media (hover: hover) { .drop:hover { background: rgb(20 23 26 / .07) } }
+.starts button { height: auto; min-height: 26px; padding: 4px 9px; text-align: left; line-height: 1.3 }
+.starts .eyebrow ~ .eyebrow { padding-top: 4px }
+.pickHead .own { height: auto; min-height: 32px; padding-block: 5px; line-height: 1.3 }
+/* The clip list keeps three rows whatever stands above it; a short window scrolls the column instead. */
+.picker { overflow-y: auto; scrollbar-width: thin }
+.list { min-height: 104px }
+.fileNote { padding: 0 2px; font-size: 12.5px; line-height: 1.45; color: var(--soft); overflow-wrap: anywhere; text-wrap: pretty }
+.fileNote:empty { display: none }
+.fileNote.bad { color: var(--fail); font-weight: 600 }
+.fileNote b { font-weight: 650; color: var(--ink) }
+
+.opts { display: grid; gap: 10px; padding: 12px; border-top: 1px solid var(--line) }
+.opt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px }
+.opt > .eyebrow { flex: 0 0 52px }
+.speed { display: flex; align-items: center; gap: 6px; margin-left: 62px; font-size: 12.5px; color: var(--mute) }
+.speed input { width: 76px; height: 30px; padding: 0 8px; border: 0; border-radius: 8px; font: 700 14px var(--din); text-align: right; background: rgb(20 23 26 / .06); outline-offset: 0 }
+.speed input:disabled { opacity: .45 }
+.speed:has(input:disabled) { display: none }
+
+/* The picture carries names, not scores: there is nothing to score a stranger's file against.
+   A run is named by what the library reports it did; one that stepped aside is not dressed as a repair. */
+.who .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 19px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; white-space: nowrap }
+.who .name small { font: 700 12px var(--din); letter-spacing: .1em; text-transform: uppercase; color: var(--umber) }
+.half:is([data-kind=bypass], [data-kind=refused]) .name { color: var(--soft) }
+.half:is([data-kind=bypass], [data-kind=refused]) .name small { color: var(--fail) }
+/* A bundled game walk is measured on its skin: two means in mm under the name of each half.
+   Of the two halves, the lower figure of a measure is in ink. */
+.tally { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px }
+.tally[hidden] { display: none }
+.tally div { display: flex; flex-direction: column-reverse }
+.tally dt { margin-top: 3px; font: 700 10.5px/1.2 var(--din); letter-spacing: .1em; text-transform: uppercase; color: var(--soft) }
+.tally dt i { font-style: normal }
+.tally dd { font: 700 24px/1 var(--din); letter-spacing: -.01em; white-space: nowrap; color: var(--mute) }
+.tally dd small { font-size: 13px; letter-spacing: .02em }
+.tally .low dd { color: var(--ink) }
+.half:has(.tally:not([hidden])) { background: radial-gradient(92% 36% at 0 0, rgb(227 230 229 / .94) 0, rgb(227 230 229 / .74) 58%, rgb(227 230 229 / 0) 100%) }
+
+/* Methods: a second deck under the picture. The right half is the method chosen here,
+   the left half the raw clip or another method on the same clip. A switch may add a
+   line to this deck; the picture and the switch stay where they are and what is below moves. */
+body { overflow-anchor: none }
+@media (min-width: 861px) { .work { grid-template-rows: auto minmax(0, 1fr) auto auto auto } }
+.methods { gap: 6px 14px; padding: 7px 10px }
+.methods .group { flex-wrap: wrap }
+.methods .seg { flex-wrap: wrap }
+.methods .seg button small:empty { display: none }
+.methods .seg button[aria-pressed=false] small { color: var(--umber); opacity: 1 }
+.methods .speed { margin-left: 0 }
+.methods .speed input { width: 66px }
+.against { margin-left: auto; cursor: pointer }
+.against select { height: 30px; padding: 0 28px 0 10px; border: 0; border-radius: 8px; font: 700 13px var(--din); letter-spacing: .02em; color: var(--ink); cursor: pointer; appearance: none; -webkit-appearance: none;
+  background: rgb(20 23 26 / .075) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2314171a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5l3-3'/%3E%3C/svg%3E") no-repeat right 9px center / 11px }
+.methods .note { flex-basis: 100%; margin: 0; padding: 0 2px 1px; color: var(--umber) }
+.half { justify-content: flex-start; background: radial-gradient(72% 26% at 0 0, rgb(227 230 229 / .94) 0, rgb(227 230 229 / .7) 55%, rgb(227 230 229 / 0) 100%) }
+[data-state=empty] #status, [data-state=busy] #status { color: var(--soft) }
+[data-state=busy] #scene { opacity: .55 }
+.k-ring { width: 11px; height: 11px; border: 2px solid var(--pin); border-radius: 50% }
+
+#facts[hidden] { display: none }
+/* What the run did, in one paragraph: pinned, preserved with its slide, or left alone. */
+.gist { margin-top: 10px; padding: 8px 10px 9px 12px; border-radius: 3px 9px 9px 3px; font-size: 12.5px; line-height: 1.45; color: var(--soft); background: rgb(20 23 26 / .045); box-shadow: inset 3px 0 var(--pin); text-wrap: pretty }
+.gist[hidden] { display: none }
+.gist[data-kind=motion] { box-shadow: inset 3px 0 var(--ochre) }
+.gist[data-kind=bypass] { box-shadow: inset 3px 0 var(--fail) }
+:is(.gist, .note, .glossary) b { font-weight: 650; color: var(--ink) }
+#facts dd { overflow-wrap: anywhere }
+.about .eyebrow { padding-right: 0; overflow-wrap: anywhere }
+.about h2 { overflow-wrap: anywhere }
+
+/* One lane per limb: bars are detected plants over one pass, the line is the clock. */
+.lanes { display: grid; gap: 7px }
+.lane { display: grid; grid-template-columns: minmax(0, 92px) minmax(0, 1fr); align-items: center; gap: 10px }
+.lane span { overflow: hidden; font-size: 12px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis }
+.lane i { position: relative; display: block; height: 12px; border-radius: 3px; background: rgb(20 23 26 / .08); overflow: hidden }
+.lane b { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 2px; background: var(--pin) }
+.lane u { position: absolute; top: 0; bottom: 0; left: var(--at, 0%); width: 2px; margin-left: -1px; background: var(--ink) }
+.lanes p { font-size: 12.5px; color: var(--mute) }
+
+.glossary code, .columns code { padding: 1px 4px; border-radius: 4px; font-size: 12px; background: rgb(20 23 26 / .07); overflow-wrap: anywhere }
+.glossary { padding-bottom: 96px }
+
+@media (max-width: 860px) {
+  /* The picture leaves the methods under it on the first screen. */
+  .stage { height: clamp(400px, calc(100svh - 380px), 480px) }
+  /* The page scrolls here, so the column is as tall as its contents and only a long list of clips scrolls. */
+  .picker { max-height: none }
+  .list { flex: none; max-height: 264px }
+}
+@media (max-width: 560px) {
+  .who .name { font-size: 16px }
+  .who .name small { font-size: 11px }
+  /* A narrow half takes one measure to a line: the figure, then its name in short. */
+  .tally { display: grid; gap: 3px }
+  .tally div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 6px }
+  .tally dt { margin: 0; letter-spacing: .06em }
+  .tally dt i { display: none }
+  .tally dd { font-size: 19px }
+  .methods .group { flex-basis: 100% }
+  .methods .seg { display: grid; grid-template-columns: 1fr 1fr; flex: 1 0 100% }
+  .methods .seg button { justify-content: center }
+  .against { margin-left: 0 }
+}
+@media (pointer: coarse) {
+  .against select, .methods .speed input { height: 36px }
+}

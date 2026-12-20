@@ -1,0 +1,62 @@
+{
+  "stride": 0.48,
+  "rise": 0.08,
+  "mass": 75,
+  "push": 0,
+  "mu": 0.55,
+  "strength": 1.15,
+  "sole": 0.24,
+  "ankleRange": 60,
+  "mode": "adapted",
+  "rig": 1,
+  "budget": 0.06,
+  "step": 0.0025,
+  "payload": 2,
+  "offset": 0.16,
+  "events": [
+    {
+      "push": 0,
+      "payload": 7,
+      "from": 18,
+      "to": 100
+    },
+    {
+      "push": 55,
+      "payload": 0,
+      "from": 33,
+      "to": 77
+    },
+    {
+      "push": -35,
+      "payload": 0,
+      "from": 70,
+      "to": 91
+    }
+  ],
+  "bodies": [
+    {
+      "name": "Kısa",
+      "thigh": 0.36,
+      "shin": 0.44,
+      "kneeMin": 8,
+      "kneeMax": 125,
+      "rate": 0.36
+    },
+    {
+      "name": "Orta",
+      "thigh": 0.48,
+      "shin": 0.46,
+      "kneeMin": 8,
+      "kneeMax": 105,
+      "rate": 0.32
+    },
+    {
+      "name": "Uzun",
+      "thigh": 0.58,
+      "shin": 0.5,
+      "kneeMin": 8,
+      "kneeMax": 78,
+      "rate": 0.28
+    }
+  ]
+}

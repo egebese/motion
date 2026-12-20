@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "DisableEnginePluginsByDefault": true,
+  "Plugins": [
+    {"Name": "Cascade", "Enabled": true},
+    {"Name": "ACLPlugin", "Enabled": true},
+    {"Name": "PythonScriptPlugin", "Enabled": true},
+    {"Name": "SequencerScripting", "Enabled": true},
+    {"Name": "LevelSequenceEditor", "Enabled": true}
+  ]
+}

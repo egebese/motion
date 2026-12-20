@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adım sözleşmesi · Deney 10</title>
+  <link rel="stylesheet" href="../01-sharing/style.css">
+  <link rel="stylesheet" href="../03-repair/style.css">
+  <link rel="stylesheet" href="../05-forward/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"../../node_modules/three/build/three.module.js"}}
+  </script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body data-state="pending">
+  <header>
+    <a class="catalog" href="../../" title="Deney dizini" aria-label="Deney dizini"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
+    <div class="brand">
+      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini">Deney</a> <a href="../01-sharing/" title="Ortak hareket eğrisi">01</a><a href="../02-load/" title="Yük altında duruş">02</a><a href="../03-repair/" title="Yük altında onarım">03</a><a href="../04-recovery/" title="Dengeye dönüş">04</a><a href="../05-forward/" title="İleri fizik">05</a><a href="../06-guard/" title="İvme sınırı">06</a><a href="../07-step/" title="Tek adımla toparlanma">07</a><a href="../08-tracking/" title="Fiziksel izleme">08</a><a href="../09-landing/" title="Eklemli adım">09</a><a href="./" aria-current="page" title="Adım sözleşmesi">10</a><a href="../11-escort/" title="Eşlik testi">11</a></nav>
+      <h1>Adım sözleşmesi</h1>
+    </div>
+    <button id="roll" title="Ölçülmüş insan yürüyüşünde topuktan ön ayağa geçiş: ayrı, küçük bir gösterim"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 19c0-7 3-11 7-11 5 0 7 5 7 11"/><circle cx="12" cy="8" r="2"/></svg><span>Gerçek veri · Topuk geçişi</span></button>
+    <button id="reset" title="Varsayılanlara dön" aria-label="Varsayılanlara dön"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="json" title="Sözleşmeyi düzenle, bölgeyi ve kök örneklerini dışa aktar"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>JSON</button>
+  </header>
+  <main>
+    <section class="bench" aria-label="Aynı klip, sabit hızlı kök ve derlenen kök ile, eşzamanlı karşılaştırma">
+      <div class="bars">
+        <div class="toolbar">
+          <div class="switch" id="trial" role="group" aria-label="İncelenen kök">
+            <button id="slotA" aria-pressed="false" title="A · Kök, istenen oyun hızında sabit ilerler; klibe dokunulmaz">A · Sabit hız</button>
+            <button id="slotB" aria-pressed="true" title="B · Aynı hıza, derleyicinin bulduğu sınırlı ve döngüsel kök düzeltmesi eklenir">B · Derlenen kök</button>
+          </div>
+          <div class="switch" id="layout" role="group" aria-label="Karşılaştırma düzeni">
+            <button id="side" aria-pressed="true" title="İki kökü yan yana, ayrı zeminlerde göster">Yan yana</button>
+            <button id="overlap" aria-pressed="false" title="İncelenen kökü, saydam çizilen diğeriyle aynı zeminde göster">Üst üste</button>
+          </div>
+          <div class="tools">
+            <button id="joints" aria-pressed="true" aria-label="Eklem noktaları" title="Eklem noktaları"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
+            <button id="marks" aria-pressed="true" aria-label="Sabit noktalar, tolerans bantları ve kök işareti" title="Sabit noktalar, tolerans bantları ve kök işareti"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10M7 16h10"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+            <button id="trails" aria-pressed="true" aria-label="Kayma izleri" title="Kayma izleri: işaretin zeminde süpürdüğü aralık"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path stroke-dasharray="2 3" d="M3 12h18"/><path d="M6 7h12"/></svg></button>
+            <select id="camera" aria-label="Kamera açısı" title="Kamera açısı"><option value="quarter">Çapraz</option><option value="side">Yandan</option><option value="front">Önden</option><option value="top">Üstten</option><option value="free" disabled>Serbest</option></select>
+            <button id="feet" aria-pressed="false" aria-label="Ayaklara yaklaş" title="Ayaklara yaklaş: dizden aşağısını ve zemin işaretlerini büyük göster"><svg viewBox="0 0 24 24"><path d="M9 3v10l-5 4v3h12v-3l-2-2V3"/><path d="M19 13v7m-3-3 3 3 3-3"/></svg></button>
+            <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+          </div>
+        </div>
+        <div class="toolbar experiment">
+          <select id="examples" aria-label="Hazır deney" title="Hazır sözleşme ve sorgu; seçilince hemen derlenir"><option value="" disabled>Özel sözleşme ya da sorgu</option></select>
+          <label class="row" for="blend"><span>Anatomi</span><input id="blend" type="range" min="0" max="1" step="0.01" value="0"><output id="blendValue" for="blend"></output></label>
+          <label class="row" for="speed"><span>Hız</span><input id="speed" type="range" min="0" max="1" step="0.001" value="0"><output id="speedValue" for="speed"></output></label>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="readings">
+          <div id="aReading"><div class="label"><b>A</b>Sabit hız <small>klibe dokunulmaz</small></div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
+          <div id="bReading"><div class="label"><b>B</b>Derlenen kök <small>aynı pozlar</small></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
+        </div>
+        <div id="viewport">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="Aynı klibi oynatan iki kök, gerçek ölçekte; kamera oyun hızında ilerler. Kamerayı sürükleyin veya ok tuşlarını kullanın. Artı ve eksi ile yakınlaşın."></canvas>
+          <p id="stamp"></p>
+          <p id="notice" role="status">Sözleşme derleniyor…</p>
+        </div>
+        <div class="key">
+          <span><i class="swatch pd"></i>A · Sabit hız</span><span><i class="swatch ff"></i>B · Derlenen kök</span>
+          <span id="anchorKey" title="Bir temas boyunca işaretin dünya konumlarına en iyi uyan sabit nokta (aralığın ortası) ve çevresindeki ±tolerans bandı. Her kök için ayrı ölçülür"><i class="anchor"></i>Sabit nokta · ±tolerans</span>
+          <span id="sweepKey" title="İşaretin bu temasta şimdiye dek zeminde süpürdüğü aralık, gerçek ölçekte. Toleransı aşınca kırmızıdır"><i class="sweep"></i>Kayma izi</span>
+          <span id="rulerKey" title="Zemin çizgileri dünyaya sabittir: her çizgi 10 cm, sayılar metre. Kamera oyun hızında ilerlediği için geriye akarlar"><i class="rule"></i>Zemin · 10 cm</span>
+          <span id="cameraTip">Sürükle · Tekerlekle yaklaş ya da uzaklaş</span>
+        </div>
+      </div>
+      <section class="timeline" aria-label="Zaman, ölçülen kayma ve temas pencereleri">
+        <div class="transport">
+          <button id="prev" title="Önceki örnek" aria-label="Önceki örnek"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Sonraki örnek" aria-label="Sonraki örnek"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
+          <div class="perf"><span id="solveTime"></span><span id="fps"></span></div>
+          <select id="quantity" aria-label="Grafikte gösterilen büyüklük" title="Grafikte gösterilen büyüklük"></select>
+          <select id="tempo" aria-label="Oynatma hızı" title="Yalnız izleme hızı: klibin saati ve sözleşme değişmez"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5" selected>0,5×</option><option value="1">1×</option></select>
+        </div>
+        <div class="plot-key" id="legend"><strong id="plotName"></strong><span class="pd">A</span><span class="ff" id="legendB">B</span><span class="band" id="bandKey">± tolerans</span><span class="planted" title="İşaretin sözleşmede yerde sayıldığı örnekler">Yerde</span><span class="seam" title="Klibin döngü dikişi: kök düzeltmesi burada sıfırdır">Dikiş</span><span class="cycle" id="cycleKey" title="Seçili sınırlayan döngünün dayandığı örnekler">Döngü örneği</span></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="108" step="1" aria-label="Örnek"></div>
+        <p id="eventKey"></p>
+      </section>
+    </section>
+    <aside aria-label="Sorgunun sonucu, bölge ve ölçümler">
+      <section class="result">
+        <div class="section-head"><h2 id="verdict">Adım sözleşmesi</h2><span class="eyebrow" id="tag"></span></div>
+        <div class="headline"><span id="radius" role="status"></span><span id="units"></span></div>
+        <p id="explain"></p>
+        <dl id="costs"></dl>
+        <div id="proof"></div>
+        <p id="paceNote"></p>
+      </section>
+      <section id="regionBox">
+        <div class="section-head"><h2>Hız × anatomi bölgesi</h2><span class="eyebrow" id="regionTag"></span></div>
+        <p>Derleyicinin kabul ettiği bütün (anatomi, hız) çiftleri tek bir dışbükey çokgendir. Sorguyu taşımak için sürükleyin ya da tıklayın; ok tuşları da çalışır.</p>
+        <p class="eyebrow plotTitle">Arama kutusu · hız m/s</p>
+        <canvas id="box" class="plot" tabindex="0" role="img" aria-label="Arama kutusunun tamamı: yatay eksen anatomi, dikey eksen hız. Sorguyu taşımak için sürükleyin ya da ok tuşlarını kullanın."></canvas>
+        <p class="eyebrow plotTitle" title="Aynı çokgen; dikey eksenden çokgenin kendi orta çizgisi çıkarılmıştır. Yalnız görünüm değişir">Büyüteç · hız − orta çizgi, m/s</p>
+        <canvas id="band" class="plot" tabindex="0" role="img" aria-label="Aynı çokgenin büyütülmüş görünümü: dikey eksen, hızın çokgenin orta çizgisinden farkı. Sorguyu taşımak için sürükleyin ya da ok tuşlarını kullanın."></canvas>
+        <div class="plot-key" id="regionKey"><span class="area">Kabul</span><span class="span">Bu anatomide hızlar</span><span class="limit">Sınırlayan döngü</span><span class="near">En yakın kabul</span></div>
+        <p id="cutsNote"></p>
+        <div id="cuts" role="group" aria-label="Çokgeni kesen döngüler"></div>
+        <div id="cutSteps"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Temas tanığı</h2><span class="eyebrow">Yarı aralık · mm</span></div>
+        <table id="contacts"><thead><tr><th scope="col">Temas</th><th scope="col">A</th><th scope="col">B</th><th scope="col">En kötü örnek</th></tr></thead><tbody></tbody></table>
+        <p id="witnessNote"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Sözleşme girdileri</h2><span class="eyebrow" id="inputTag"></span></div>
+        <label class="row" for="tolerance" title="e: her temasın, kendi sabit noktasından ileri yönde uzaklaşabileceği en büyük mesafe"><span>Tolerans e</span><input id="tolerance" type="range" min="0" max="20" step="0.5"><output id="toleranceValue" for="tolerance"></output></label>
+        <label class="row" for="offset" title="B: kök düzeltmesinin, döngü dikişindeki sıfıra göre en büyük büyüklüğü"><span>Kök payı B</span><input id="offset" type="range" min="0" max="60" step="1"><output id="offsetValue" for="offset"></output></label>
+        <label class="row" for="rate" title="U: kök düzeltmesinin klip saatine göre en büyük değişim hızı, dikiş dahil"><span>Kök hızı U</span><input id="rate" type="range" min="0" max="0.6" step="0.01"><output id="rateValue" for="rate"></output></label>
+        <label class="row" for="cut" title="Aynı yürüyüşün döngü olarak kesildiği kare. Hareket değişmez; yalnız dikişin, yani düzeltmenin sıfıra bağlandığı anın yeri değişir"><span>Döngü kesimi</span><input id="cut" type="range" min="0" max="35" step="1"><output id="cutValue" for="cut"></output></label>
+        <p id="inputNote"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Deney düzeni</h2></div>
+        <p>Bir yerinde yürüme klibi, eklem açılarına dokunulmadan, bir oyun hızıyla ileri taşınır. Kök sabit hızla giderse yere basan ayak kayar; çünkü klibin çıkarıldığı yürüyüşte kök sabit hızla ilerlemiyordu. Derleyici, aynı pozlar için her temas örneğini kendi sabit noktasının ±e yakınında tutan, döngüsel ve sınırlı bir <b>ileri kök düzeltmesi</b> arar: büyüklüğü en çok B, değişim hızı en çok U, dikişte sıfır.</p>
+        <p>Yanıt tek sorgu için değildir: kısa iskeletten uzun iskelete bütün ara anatomiler ve bütün hızlar için, kabul edilen çiftlerin <b>tam bölgesi</b> bir kez derlenir. Sonrasında her sorgu yeniden çözmeden yanıtlanır. Reddedilen bir sorgu için derleyici, birlikte sağlanamayan temas örneklerinden oluşan bir döngü gösterir.</p>
+        <p id="rigNote"></p>
+        <p><b>A</b> ve <b>B</b> aynı klibi, aynı iskeletle, aynı karelerde oynatır; tek fark kökün ileri konumudur. Kayma, çizilen işaret konumlarından ölçülür: bir temas boyunca işaretin dünya konumlarının yarı aralığı, yani en iyi sabit noktaya göre en büyük sapma. Çözücünün kendi sabit noktaları ölçümde kullanılmaz.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Sınırlar</h2><span class="eyebrow">Kapsam</span></div>
+        <p>Yalnız <b>ileri eksen</b> ve yalnız sözleşmedeki <b>örnek kareleri</b> güvence altındadır; örnekler arasındaki değer ayrıca ölçülüp tabloda verilir. Dikey ya da yanal kayma, kuvvet, sürtünme ve denge bu deneyin dışındadır. Bir temas sürerken hızın ya da anatominin değişmesi kapsanmaz. Reddedilen sorguda B’de çizilen kök, o noktadaki en küçük sapmalı köktür; <b>sözleşmeyi karşılamaz</b> ve dışa aktarılmaz. Bu, kaymanın tümüyle giderildiği ya da yöntemin ilk olduğu iddiası değildir.</p>
+      </section>
+      <p class="note">Hiçbir poz, kayma ya da iz büyütülmez. Oynatma sırasında iki örnek arasındaki pozlar, bir oynatıcının yapacağı gibi eklem açılarının doğrusal karışımıdır. <a href="./README.md">Yöntem ve kaynaklar (EN)</a> · <a href="../../runtime/stride.mjs">Derleyici kaynağı</a> · <a href="../01-sharing/">Deney 01 · ortak hareket eğrisi</a></p>
+    </aside>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="section-head"><h2 id="editTitle">Sözleşme · JSON</h2><button id="closeEditor">Kapat</button></div>
+    <p>Derleyicinin girdisi. <code>frames</code> bir döngüdeki aralık sayısı, <code>duration</code> saniye, <code>speed</code> aranan hız kutusu (m/s); <code>tolerance</code>, <code>offset</code> metre, <code>rate</code> m/s. Her temasın <code>x</code> dizisi, <code>start</code> karesinden başlayarak işaretin yerinde klipteki ileri konumlarıdır (metre, kısa iskelet); <code>to</code> uzun iskelettekilerdir ve yoksa <code>x</code> sayılır. Dikişi aşan temas bölünmez: dizi <code>frames</code>’i geçerek sürer. Ondalıklar noktayla yazılır.</p>
+    <textarea id="data" spellcheck="false" aria-label="Sözleşme JSON"></textarea>
+    <p id="invalid" role="alert"></p><p id="storage" role="status"></p>
+    <div class="actions">
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="import" title="Bir sözleşme ya da bu deneyin dışa aktardığı bölge / kök dosyası">Dosya aç</button>
+      <button id="apply">Uygula</button>
+    </div>
+    <div class="actions exports">
+      <button id="download" title="Metin kutusundaki sözleşme">Sözleşmeyi indir</button><button id="exportRegion" title="Derlenen çokgen: köşeler, köşe kökleri ve kesen döngüler">Bölgeyi indir</button><button id="exportRoot" title="Ekrandaki kabul edilmiş sorgunun oynatılabilir kök örnekleri">Kök örneklerini indir</button>
+    </div>
+    <p id="exportNote">Bölge dosyası sözleşmeyi, çokgenin köşelerini (her köşede bir kök ve sabit noktalar) ve kesen döngüleri içerir; çalışma anında çözücü gerekmeden ara değer almak için yeterlidir. Kök dosyası yalnız <b>kabul edilmiş</b> güncel sorgu içindir: her örnek karesinde kökün ileri yolu ve bu ekranda ölçülen kayma. Yerleşik yürüyüşün örnekleriyle birebir uyuşmayan bir sözleşmede iskelet çizilmez; yalnız işaretler izlenir.</p>
+    <p id="packageNote">Derleyiciyi kendi projenizde kullanmak için: <a href="../../exports/motion-stride-0.1.0.tgz">motion-stride-0.1.0.tgz</a> (kurulabilir paket, kaynağıyla) · <a href="../../runtime/README.md">Kullanım notları (EN)</a></p>
+  </dialog>
+  <dialog id="rollDialog" aria-labelledby="rollTitle">
+    <div class="section-head"><h2 id="rollTitle">Gerçek veri · Topuk geçişi</h2><button id="closeRoll">Kapat</button></div>
+    <div id="rollBody"><p id="rollStatus" role="status">Veri yükleniyor…</p></div>
+  </dialog>
+  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+</body>
+</html>

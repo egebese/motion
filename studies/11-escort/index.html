@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eşlik testi · Deney 11</title>
+  <meta name="description" content="Bir görevli, hızı oyunun belirlediği motorlu yük arabasına eşlik ediyor. Aynı manken, aynı klip, aynı hız: ayak kayması önce ve sonra.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/",
+      "motion-stride/roll":"../../node_modules/motion-stride/runtime/roll.mjs"
+    }}
+  </script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="back" href="../../"><span aria-hidden="true">←</span> Deney dizini</a>
+    <p class="title"><b>11</b> Eşlik testi</p>
+    <nav aria-label="Bu sayfada">
+      <a href="#sonuclar">360 istek</a>
+      <a href="#manken">Manken ve el</a>
+      <a href="#oku">Nasıl okunur</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="lead">
+        <h1 id="headline">Hızı oyun belirler. <span>Ayak kaymadan yetişir mi?</span></h1>
+        <p>Bir görevli, motorlu yük arabasının yanında yürüyor. Arabanın hızı oyundan gelir; yürüme klibi ise tek bir tempoda kaydedildi. İki yarıda manken, klip, zemin, ışık, kamera ve saat aynı. Değişen tek şey, adımı hıza uyduran yöntem. <span lang="en">In English, and newer: <a href="../12-ground/?move=caution">Study 12 · Ground lab</a> replays this Caution take at 0.68 m/s with a foot-plant solver that may also turn the limbs.</span></p>
+      </div>
+
+      <div class="stage" id="stage" data-split="cols" data-state="loading" data-view="wide">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div id="pad" tabindex="0" role="application" aria-label="Aynı test hattının iki görüntüsü: solda karşılaştırılan yöntem, sağda Motion. Kamerayı iki yarıda birlikte çevirmek için sürükleyin ya da ok tuşlarını kullanın; artı ve eksi yakınlaştırır."></div>
+        <i class="seam" aria-hidden="true"></i>
+
+        <div class="halves">
+          <section class="half" id="left" aria-label="Karşılaştırılan yöntem">
+            <div class="who">
+              <p class="eyebrow" id="leftTag">Önce</p>
+              <div class="seg" id="versus" role="group" aria-label="Motion’ın karşısındaki yöntem">
+                <button data-versus="raw" aria-pressed="true" title="Klip kaydedildiği tempoda oynar">Sabit 1×</button>
+                <button data-versus="ratio" aria-pressed="false" title="Alışılmış çözüm: tempo, hızların oranına göre ayarlanır">Tempo oranı</button>
+                <button data-versus="plain" aria-pressed="false" title="Adil karşılaştırma: aynı görevi kütüphanesiz çözen bağımsız çözücü">A · Bağımsız çözücü</button>
+              </div>
+              <p class="how" id="leftHow"></p>
+            </div>
+            <div class="score" id="leftScore" hidden>
+              <p class="verdict"></p>
+              <p class="figure"><strong></strong><span>mm</span></p>
+              <i class="meter" aria-hidden="true"><b></b><u></u></i>
+              <p class="cap">en kötü basışta ileri kayma · sınır <span class="limit"></span> mm</p>
+              <p class="pace"></p>
+            </div>
+            <i class="tag" hidden></i><i class="tag" hidden></i>
+          </section>
+          <section class="half" id="right" aria-label="Motion">
+            <div class="who">
+              <p class="eyebrow" id="rightTag">Sonra</p>
+              <p class="name">B · Motion ile</p>
+              <p class="how">Aynı klip, aynı pozlar. Tek bir tempo ve en çok 30 mm’lik ileri‑geri gövde payı seçilir.</p>
+            </div>
+            <div class="score" id="rightScore" hidden>
+              <p class="verdict"></p>
+              <p class="figure"><strong></strong><span>mm</span></p>
+              <i class="meter" aria-hidden="true"><b></b><u></u></i>
+              <p class="cap">en kötü basışta ileri kayma · sınır <span class="limit"></span> mm</p>
+              <p class="pace"></p>
+            </div>
+            <i class="tag" hidden></i><i class="tag" hidden></i>
+          </section>
+        </div>
+
+        <p class="cue" id="cue" hidden title="Araç ve kamera yalnızca bu hızla ilerler; iki yarıda aynı oyun saati işler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13V8H7l-4 4zM16 11h3l2 2v2h-5"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="17.5" cy="16.5" r="1.8"/></svg><span>Araç</span><b id="cueSpeed"></b><span>m/s</span><em>iki yarıda aynı hız, aynı saat</em></p>
+
+        <div class="lens" role="group" aria-label="Kamera">
+          <div class="seg" id="views">
+            <button data-view="wide" aria-pressed="true">Genel</button>
+            <button data-view="feet" aria-pressed="false" title="Tabana yakın, yandan: sabit iğne ile hareketli iğne arasındaki açıklık kaymadır">Ayak</button>
+            <button data-view="hand" aria-pressed="false">El</button>
+          </div>
+          <button id="home" class="icon" hidden title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5V10h5.5M4.6 10a8 8 0 1 1 1.7 6.6"/></svg></button>
+        </div>
+
+        <p id="status" role="status">Manken yükleniyor…</p>
+      </div>
+
+      <div class="caption">
+        <p id="verdict" role="status"></p>
+        <button id="suggest" hidden></button>
+        <ul class="legend" aria-label="Zemindeki işaretler">
+          <li><i class="k-pin"></i>Sabit temas noktası</li>
+          <li><i class="k-live"></i>Tabanın şimdiki yeri</li>
+          <li><i class="k-zone"></i><span id="zone">Sabit noktanın payı</span></li>
+          <li><i class="k-slip"></i>Kayma izi</li>
+          <li><i class="k-grid"></i>Zemin ağı 10 cm</li>
+        </ul>
+      </div>
+
+      <div class="deck">
+        <div class="group transport">
+          <button id="play" class="icon primary" aria-label="Oynat" title="Oynat ya da duraklat (boşluk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+          <button id="back" class="icon" aria-label="Bir kare geri" title="Bir kare geri · 1/60 sn (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+          <button id="fwd" class="icon" aria-label="Bir kare ileri" title="Bir kare ileri · 1/60 sn (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+          <div class="seg small" id="rate" role="group" aria-label="İzleme hızı">
+            <button data-rate="1" aria-pressed="true" title="Gerçek hız">1×</button>
+            <button data-rate="0.25" aria-pressed="false" title="Ağır çekim: yalnız izleme yavaşlar, ölçüm değişmez">¼×</button>
+            <button data-rate="0.1" aria-pressed="false" title="Ağır çekim: yalnız izleme yavaşlar, ölçüm değişmez">⅒×</button>
+          </div>
+        </div>
+        <label class="group scrub"><span class="sr">Çekim zamanı</span><input id="scrub" type="range" min="0" max="12" step="0.001" value="0"><output id="clock" for="scrub"></output></label>
+        <div class="seg" id="clips" role="group" aria-label="Yürüme klibi"></div>
+        <div class="group speed">
+          <label class="eyebrow" for="speed">Hız</label>
+          <span class="slide"><input id="speed" type="range" min="0.65" max="2" step="0.01" value="1.28" disabled><i id="native" title="Klibin kaydedildiği ortalama yürüyüş hızı" hidden></i></span>
+          <output id="speedValue" for="speed"></output>
+          <span class="stops" id="stops" role="group" aria-label="Hazır hızlar"></span>
+        </div>
+        <div class="group">
+          <span class="eyebrow" id="tempoLabel" title="Klibin temposunun kaydedilen tempodan en çok ne kadar sapabileceği. Bir sanat yönetimi kararıdır">Tempo payı</span>
+          <div class="seg small" id="tempo" role="group" aria-labelledby="tempoLabel">
+            <button data-profile="locked" aria-pressed="false">±%2</button>
+            <button data-profile="standard" aria-pressed="true">±%20</button>
+            <button data-profile="wide" aria-pressed="false">±%35</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="sonuclar" aria-labelledby="resultsTitle">
+      <header>
+        <p class="eyebrow">Ölçüm</p>
+        <h2 id="resultsTitle">360 istek, dört yöntem</h2>
+        <p>Üç klip × 40 araç hızı × 3 tempo payı. Her kare tek bir isteğin sonucudur ve yöntemin kendi beyanından değil, döndürdüğü hareketin taban işaretlerinden ölçülür. Bir kareye tıklayın: yukarıdaki sahne o isteğe geçer.</p>
+      </header>
+      <div id="results"><p class="pending" role="status">Sonuçlar yükleniyor…</p></div>
+    </section>
+
+    <section class="sheet split" id="manken" aria-labelledby="rigTitle">
+      <header>
+        <p class="eyebrow">Kıyaslamadan ayrı</p>
+        <h2 id="rigTitle">Manken ve el</h2>
+        <p>GAUGE bu deney için yapılmış özgün bir test mankenidir. Burada puan yok: yalnızca yüzeyin altındaki gerçek iskelet ve parmak eklemlerinin bir kavrama hareketinde nasıl büküldüğü. Parmaklar bir nesneye kendiliğinden uymaz; bu bir eklem denetimidir.</p>
+        <dl id="rigFacts"></dl>
+        <div class="controls">
+          <div class="row"><span class="eyebrow">Bakış</span>
+            <div class="seg" id="rigView" role="group" aria-label="Bakış">
+              <button data-look="hand" aria-pressed="true">Sol el</button>
+              <button data-look="body" aria-pressed="false">Tüm beden</button>
+            </div>
+          </div>
+          <div class="row"><span class="eyebrow">Katman</span>
+            <div class="seg" id="rigLayer" role="group" aria-label="Katman">
+              <button data-layer="skin" aria-pressed="false">Yüzey</button>
+              <button data-layer="both" aria-pressed="true">Yüzey + iskelet</button>
+              <button data-layer="bones" aria-pressed="false">İskelet</button>
+            </div>
+          </div>
+          <div class="row"><button id="gripPlay" class="icon" aria-label="Kavramayı oynat" title="Oynat ya da duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+            <label class="scrub"><span class="sr">Kavrama evresi</span><input id="grip" type="range" min="0" max="1" step="0.001" value="0"><output id="gripValue" for="grip"></output></label>
+          </div>
+        </div>
+        <p class="files"><a href="../../characters/gauge/gauge.blend" download>Blender dosyası <small>gauge.blend</small></a><a href="./gauge.glb" download>Oyun modeli <small>gauge.glb</small></a></p>
+      </header>
+      <div class="bench">
+        <canvas id="rig" tabindex="0" aria-label="GAUGE mankeninin iskeleti ve kavrayan sol eli. Çevirmek için sürükleyin."></canvas>
+        <p id="rigStatus" role="status">Manken yükleniyor…</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="oku" aria-labelledby="readTitle">
+      <header>
+        <p class="eyebrow">Kapsam</p>
+        <h2 id="readTitle">Nasıl okunur</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>Aynı olan</h3>
+          <p>Tek bir sahne vardır: aynı zemin, aynı araç, aynı ışıklar. İki manken aynı noktada durur ve aynı kamera sahneyi iki kez çizer. Araç ve kamera yalnızca oyun hızıyla ilerler; hiçbir yöntem oyun saatine ya da araca dokunamaz. Yeni bir istek çekimi baştan başlatır.</p>
+        </article>
+        <article>
+          <h3>Ölçülen</h3>
+          <p>Her basışta önce topuk, sonra ön ayak kilitlenir. Dört temas bölümünün her birinde taban noktasının <b>ileri yöndeki</b> en uzak iki konumu arasındaki fark ölçülür ve en kötüsü gösterilir. 10 mm’yi aşan istek kalır. <b>Kayıtlı karelerde ölçülür; ara kareler dahil değil.</b> Zemindeki iz ve iğneler gerçek ölçektedir; hiçbir şey büyütülmez.</p>
+        </article>
+        <article>
+          <h3>İddia edilmeyen</h3>
+          <p>Ölçüm tek eksenlidir: yana ve yukarı kayma, kuvvet, denge, dönüş ve hız geçişi kapsam dışıdır. Yürüyüş bu deney için üretildi; her oyun klibi için genelleme değildir. A ve B aynı modelin iki bağımsız oturumudur: bir çift deneme, geliştirici verimi ölçümü değil. Reddedilen bir isteğin görüntüsü tanılamadır, çözüm değildir.</p>
+        </article>
+      </div>
+      <ul class="shelf" aria-label="Dosyalar">
+        <li><a href="./README.md"><b>README.md</b><span>Yöntem, protokol ve kendi oyununa alma</span></a></li>
+        <li><a href="../../exports/motion-stride-0.1.0.tgz" download><b>motion-stride-0.1.0.tgz</b><span>Kurulabilir paket, MIT</span></a></li>
+        <li><a href="./gauge.glb" download><b>gauge.glb</b><span>Oyun modeli ve dört klip</span></a></li>
+        <li><a href="../../characters/gauge/gauge.blend" download><b>gauge.blend</b><span>Düzenlenebilir Blender dosyası</span></a></li>
+        <li><a href="./results.json"><b>results.json</b><span>Bütün satırlar ve özetler</span></a></li>
+        <li><a href="../10-stride/"><b>Deney 10</b><span>Adım sözleşmesi: yöntemin dayandığı çalışma</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <noscript><p class="plain">Karşılaştırma için JavaScript gerekir.</p></noscript>
+</body>
+</html>

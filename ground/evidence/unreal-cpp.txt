@@ -1,0 +1,1 @@
+[2026.12.19-07.44.47:059][  0]LogTemp: Display: MotionGround C++ OK: 31 automatic poses; worst FK or plant error 0.000000000 cm

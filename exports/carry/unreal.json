@@ -1,0 +1,49 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "asset": "/Game/MotionTrace1",
+  "rig": "Orta",
+  "frames": 121,
+  "fps": 60.0,
+  "ticksPerFrame": 400,
+  "roles": [
+    "front.thigh",
+    "rear.foot",
+    "pelvis",
+    "rear.thigh",
+    "front.foot",
+    "front.shin",
+    "rear.shin"
+  ],
+  "ranges": [
+    [
+      "rear.contact",
+      0.0,
+      121.0
+    ],
+    [
+      "front.contact",
+      0.0,
+      121.0
+    ],
+    [
+      "load.0 (0 N, 7 kg)",
+      18.0,
+      101.0
+    ],
+    [
+      "load.1 (55 N, 0 kg)",
+      33.0,
+      78.0
+    ],
+    [
+      "load.2 (-35 N, 0 kg)",
+      70.0,
+      92.0
+    ]
+  ],
+  "maxMarkerMm": 1.2412670766236365e-13,
+  "maxTipMm": 5.9003584882198104e-05,
+  "maxRotationDeg": 7.3444386094852035e-06,
+  "traceSha256": "5d4b0085ee368336dbdec1d57366f6ee19d8f576acee7185c52a2e6678492c8b",
+  "mode": "reload"
+}

@@ -1,0 +1,121 @@
+{
+  "protocol": "pace-oracle-v1",
+  "seed": 224038961,
+  "trials": 91,
+  "inputSHA256": "a9bfc864b928622f71828ee94cda45d025ede1f298154e722d2f3c81c847eca5",
+  "probeSHA256": "5526997695460a5503028268a3af8e327f4fc7e0a460cffbadfda6d01609a916",
+  "platform": "Darwin-arm64",
+  "node": "v26.13.1",
+  "python": "3.13.13",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "method": "highs-ds",
+  "lpTolerance": 1e-09,
+  "absoluteThreshold": 2e-07,
+  "solves": 1463,
+  "shapes": {
+    "interval": 63,
+    "point": 3,
+    "empty": 25
+  },
+  "counts": {
+    "infeasibleSpeeds": 670,
+    "feasibleSpeeds": 309,
+    "nominal": 38,
+    "pacedQueries": 309,
+    "replayedTimes": 9829,
+    "slower": 136,
+    "contactSamples": 4195,
+    "uniquePlayback": 137,
+    "faster": 135
+  },
+  "worst": {
+    "speedEndpoint_m_s": {
+      "error": 1.2434497875801753e-13,
+      "case": "disjoint",
+      "at": 0.22801438226062842
+    },
+    "playbackEndpoint": {
+      "error": 9.85878045867139e-14,
+      "case": "disjoint",
+      "at": 1.7999999999998755
+    },
+    "chosenPlayback": {
+      "error": 1.0658141036401503e-14,
+      "case": "planted-46",
+      "at": -0.752839447229374
+    },
+    "duration_s": {
+      "error": 0.0,
+      "case": "no-plants",
+      "at": -3
+    },
+    "domain": {
+      "error": 0,
+      "case": "no-plants",
+      "at": [
+        "pacedQueries",
+        0.09814358698458214,
+        -3
+      ]
+    },
+    "requestedPair": {
+      "error": 0.0,
+      "case": "no-plants",
+      "at": [
+        "pacedQueries",
+        0.09814358698458214,
+        -3
+      ]
+    },
+    "offsetExcess_m": {
+      "error": 4.718447854656915e-16,
+      "case": "planted-45",
+      "at": [
+        "pacedQueries",
+        0.47045103239028974,
+        2.044402835318583
+      ]
+    },
+    "seam_m": {
+      "error": 0,
+      "case": "no-plants",
+      "at": [
+        "pacedQueries",
+        0.09814358698458214,
+        -3
+      ]
+    },
+    "rateExcess_m_s": {
+      "error": 1.5861531446545461e-15,
+      "case": "planted-00",
+      "at": [
+        "pacedQueries",
+        0.5381684162706992,
+        0.8724876097624515
+      ]
+    },
+    "position_m": {
+      "error": 3.552713678800501e-15,
+      "case": "planted-46",
+      "at": [
+        "pacedQueries",
+        0.5636321518093754,
+        -0.5884460906381647,
+        29.364968466619153
+      ]
+    },
+    "contactExcess_m": {
+      "error": 4.3576253716537394e-15,
+      "case": "planted-18",
+      "at": [
+        "pacedQueries",
+        0.7910671312859484,
+        0.8780162502303043,
+        3,
+        12
+      ]
+    }
+  },
+  "failures": []
+}

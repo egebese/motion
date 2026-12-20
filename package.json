@@ -1,0 +1,52 @@
+{
+  "name": "motion-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4181 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node benchmarks/sharing.mjs",
+    "bench:load": "node benchmarks/load.mjs",
+    "bench:repair": "node benchmarks/repair.mjs",
+    "bench:motion": "node benchmarks/motion.mjs",
+    "bench:forward": "node benchmarks/forward.mjs",
+    "bench:guard": "node benchmarks/guard.mjs",
+    "bench:tracking": "node benchmarks/tracking.mjs",
+    "bench:landing": "node benchmarks/landing.mjs",
+    "bench:stride": "node research/stride-roll/bench.mjs --replica",
+    "pack:stride": "node workflows/pack-stride.mjs",
+    "bench:escort": "node benchmarks/escort.mjs",
+    "bench:ground": "node benchmarks/ground.mjs --write",
+    "bench:ground:auto": "node benchmarks/ground.mjs --auto --write",
+    "bench:ground:auto:hosts": "node workflows/ground-hosts.mjs --auto",
+    "bench:ground:walk:hosts": "node workflows/ground-hosts.mjs --walk",
+    "bench:ground:sole": "node benchmarks/ground-sole.mjs --write",
+    "bench:ground:reach": "node benchmarks/ground-reach.mjs --write",
+    "bench:ground:external": "node benchmarks/ground-ual.mjs --write",
+    "bench:ground:field": "node benchmarks/ground-field.mjs --write",
+    "bench:ground:flow": "node benchmarks/ground-flow.mjs --write",
+    "bench:ground:blind": "node research/ground-blind/replay.mjs",
+    "bench:ground:followup": "node research/ground-blind/replay.mjs --current",
+    "bench:ground:followup:flow": "node benchmarks/ground-flow.mjs --external",
+    "bench:ground:force": "node research/ground-force/bench.mjs --write",
+    "bench:ground:paths": "node research/ground-force/paths.mjs --write",
+    "bench:ground:stress": "node research/ground-force/stress.mjs --write",
+    "bench:ground:game": "node research/ground-force/game.mjs --write",
+    "bench:ground:air": "node research/ground-air/bench.mjs --write",
+    "bench:ground:time": "node benchmarks/ground-time.mjs --write",
+    "bench:ground:hosts": "node workflows/ground-hosts.mjs",
+    "pack:ground": "node workflows/pack-ground.mjs",
+    "check:ground:release": "node workflows/check-ground-release.mjs",
+    "bench:step": "node benchmarks/step.mjs",
+    "bench:recovery": "node benchmarks/recovery.mjs",
+    "export": "node workflows/export.mjs",
+    "verify": "node workflows/verify.mjs"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "4.2.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "motion-stride": "file:exports/motion-stride-0.1.0.tgz"
+  }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yük altında onarım · Deney 03</title>
+  <link rel="stylesheet" href="../01-sharing/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"../../node_modules/three/build/three.module.js"}}
+  </script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="catalog" href="../../" title="Deney dizini" aria-label="Deney dizini"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
+    <div class="brand">
+      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini">Deney</a> <a href="../01-sharing/" title="Ortak hareket eğrisi">01</a><a href="../02-load/" title="Yük altında duruş">02</a><a href="./" aria-current="page" title="Yük altında onarım">03</a><a href="../04-recovery/" title="Dengeye dönüş">04</a></nav>
+      <h1>Yük altında onarım</h1>
+    </div>
+    <div class="switch" id="solver" role="group" aria-label="Çözücü">
+      <button id="solverStatic" value="static" aria-pressed="true" title="Özgün deney: 121 donmuş poz, kare kare statik tutuş">Sabit pozlar</button>
+      <button id="solverMotion" value="motion" aria-pressed="false" title="İsteğe bağlı: aynı statik tutuşları koruyup kareler arasındaki ivmeleri de gözeten çözücü">İvmeli hareket</button>
+      <button id="solverCarriage" value="carriage" aria-pressed="false" title="İsteğe bağlı, ayrı bir yapay anatomi: üst gövde ±18 cm’lik bir bel rayında kayar. Rijit gövdeli sonuçlarla karşılaştırılamaz">Kayar gövde</button>
+    </div>
+    <span id="activeName" class="eyebrow"></span>
+    <button id="reset" title="Varsayılanlara dön" aria-label="Varsayılanlara dön"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="json" title="Programı düzenle, kaydet veya dışa aktar"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>Program</button>
+  </header>
+  <main>
+    <section class="bench" aria-label="Önce ve sonra, eşzamanlı karşılaştırma">
+      <div class="toolbar">
+        <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="İskelet"></div>
+        <div class="switch" id="layout" role="group" aria-label="Karşılaştırma düzeni">
+          <button id="overlap" aria-pressed="true" title="Önceki pozu saydam göster">Üst üste</button>
+          <button id="side" aria-pressed="false" title="İki pozu yan yana göster">Yan yana</button>
+        </div>
+        <div class="tools">
+          <button id="joints" aria-pressed="true" aria-label="Eklem noktaları" title="Eklem noktaları"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
+          <button id="forces" aria-pressed="true" aria-label="Kuvvet okları" title="Kuvvet okları"><svg viewBox="0 0 24 24"><path d="M5 19 19 5m-9 0h9v9M4 13v7h7"/></svg></button>
+          <button id="trails" aria-pressed="true" aria-label="Kalça izleri" title="Kalça izleri"><svg viewBox="0 0 24 24"><path d="M3 19C9 19 7 5 14 5s3 14 7 14"/><path stroke-dasharray="2 3" d="M3 15C9 15 7 2 14 2s3 13 7 13"/></svg></button>
+          <select id="camera" aria-label="Kamera açısı" title="Kamera açısı"><option value="quarter">Çapraz</option><option value="side">Yandan</option><option value="front">Önden</option><option value="top">Üstten</option><option value="free" disabled>Serbest</option></select>
+          <button id="focus" aria-pressed="false" aria-label="Kalçaya yaklaş" title="Kalçaya yaklaş"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+          <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="readings">
+          <div><div class="label"><b>A</b><span id="aName">Önce</span></div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
+          <div><div class="label"><b>B</b><select id="compareTo" aria-label="Karşılaştırılan yol"><option value="repaired">Onarılmış</option><option value="independent">Bağımsız</option><option value="" hidden>Yol yok</option></select></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
+        </div>
+        <div id="viewport">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="İki pozun gerçek ölçekte karşılaştırması. Kamerayı sürükleyin veya ok tuşlarını kullanın. Artı ve eksi ile yakınlaşın."></canvas>
+          <p id="stamp"></p>
+          <p id="notice" role="status">Program hesaplanıyor…</p>
+        </div>
+        <div class="key">
+          <span><i class="target"></i>Ayak hedefi</span><span><i class="com"></i>Kütle merkezi</span>
+          <span id="forceKey"><i class="arrow"></i><span id="forceText"></span></span>
+          <span id="cameraTip">Sürükle · Tekerlekle yaklaş</span>
+        </div>
+      </div>
+      <section class="timeline" aria-label="Zaman, yükseklik ve kare kare tutuş">
+        <div class="transport">
+          <button id="prev" title="Önceki kare" aria-label="Önceki kare"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Sonraki kare" aria-label="Sonraki kare"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
+          <div class="perf"><span id="solveTime"></span><span id="drawTime"></span><span id="fps"></span></div>
+          <select id="speed" aria-label="Oynatma hızı"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+        <div class="plot-key"><strong>Kalça / L</strong><span class="band">İzinli pay</span><span class="nominal">Önce</span><span class="own" id="ownKey">Bağımsız</span><span class="adapted">Onarılmış</span></div>
+        <div class="plot-key" id="legend"><strong>Tutuş</strong></div>
+        <div class="plot-key" id="motionLegend" hidden><strong>İvmeli sınama</strong></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="120" step="1" aria-label="Kare"></div>
+      </section>
+    </section>
+    <aside aria-label="Onarım sonucu ve ayarlar">
+      <section class="result">
+        <div class="section-head"><h2 id="verdict">Onarım</h2><span class="eyebrow" id="tag"></span></div>
+        <div class="headline"><span id="radius" role="status"></span><span id="units"></span></div>
+        <div id="motion" hidden>
+          <div class="eyebrow" id="scored"></div>
+          <div class="score"><span id="beforeName"></span><i id="beforeBar"></i><b id="beforeScore"></b></div>
+          <div class="score"><span id="afterName"></span><i id="afterBar"></i><b id="afterScore"></b></div>
+          <p id="unscored"></p>
+          <p id="failures"></p>
+          <p id="excluded" class="bad"></p>
+          <div id="hops">
+            <button id="failPrev" title="Önceki hatalı kare" aria-label="Önceki hatalı kare"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hata</button>
+            <span id="failAt" role="status"></span>
+            <button id="failNext" title="Sonraki hatalı kare" aria-label="Sonraki hatalı kare">Hata<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <dl id="costs"></dl>
+        <p id="explain"></p>
+        <p id="dynamicNote"></p>
+        <p id="anatomy"></p>
+        <div id="proof"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Bu karede</h2><span class="eyebrow" id="where"></span></div>
+        <table id="paths"><thead><tr><th scope="col">Yol</th><th scope="col">Tutuş</th><th scope="col">Gereken</th></tr></thead><tbody></tbody></table>
+        <p id="motionFrame" hidden></p>
+        <p id="delta"></p>
+        <div class="section-head inspect"><h2>Eklem torku</h2><div class="switch" id="inspect" role="group" aria-label="Torku incelenen poz"><button id="inspectA" aria-pressed="false">A</button><button id="inspectB" aria-pressed="true">B</button></div></div>
+        <table id="loads"><thead><tr><th scope="col">N·m</th><th scope="col">Arka</th><th scope="col">Ön</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <p id="frameNote"></p>
+        <p id="activeLoad"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Onarım sınırları</h2></div>
+        <label class="row">Başlangıç<select id="mode"><option value="adapted">Ortak eğri</option><option value="independent">Bağımsız</option></select></label>
+        <div id="repair"></div>
+        <label class="row">Izgara adımı<select id="step"><option value="0.005">%0,5 L</option><option value="0.0025">%0,25 L</option><option value="0.00125">%0,125 L</option></select></label>
+        <p id="budgetNote"></p>
+        <p>Bağımsız yol da her karede başlangıçtan en fazla bu pay kadar uzaklaşabilir. Başlangıç yolu yoksa yalnızca referanstır.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Yük ve güç</h2></div>
+        <div id="load"></div>
+        <div class="section-head events"><span id="eventSummary"></span><button id="editEvents">Olayları düzenle</button></div>
+        <p>İtme kalçanın 36 cm üstünden uygulanır. Yük kalçanın 24 cm üstündedir; artı öteleme ileri, eksi geri taşır. Olaylar temel değerlere eklenir.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Temas ve zemin</h2></div>
+        <div id="terrain"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2 id="bodyName"></h2><span id="length"></span></div>
+        <div id="bodyControls"></div>
+        <p id="fixed"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Görünüş</h2><span class="eyebrow">Yalnızca çizim</span></div>
+        <label class="row">Kaplama<select id="skin"></select></label>
+        <label class="row">B rengi<select id="tint"></select></label>
+        <p>İskelet, kütle ve çözüm değişmez. Kaplama ve renk programın parçası değildir.</p>
+      </section>
+      <p class="note">L = uyluk + kaval. Kalça yüksekliği, hedefler arasındaki doğruya göre ölçülür. Onarım yalnızca seçilen iskeleti değiştirir. İki sabit ayak, 60 Hz ve 121 donmuş poz; hareketin yürütülebileceği ya da dengenin korunacağı sonucuna varılamaz. <a href="./README.md">Yöntem (EN)</a> · <a href="../04-recovery/">Dinamik deney</a></p>
+    </aside>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="section-head"><h2 id="editTitle">Hareket programı · JSON</h2><button id="closeEditor">Kapat</button></div>
+    <p>Metre, derece, kg ve N. Ondalıklar noktayla yazılır. <code>events</code> içinde <code>from</code> ve <code>to</code> kareleri dâhildir (0–120); çakışan olayların <code>push</code> ve <code>payload</code> değerleri toplanır. <code>"objective"</code> alanı <code>"motion"</code> ile ivmeli çözücüyü, <code>"carriage"</code> ile kayar gövdeyi ister; sabit pozlar için alanı silin.</p>
+    <div class="editorFields">
+      <label>Ad<input id="programName" maxlength="80" autocomplete="off"></label>
+      <label>Örnek<select id="examples"><option value="">Örnek seç…</option></select></label>
+      <label>Kayıtlı<select id="saved"><option value="">Yerel kayıt aç…</option></select></label>
+      <button id="remove" title="Seçilen yerel kaydı sil">Sil</button>
+    </div>
+    <textarea id="data" spellcheck="false" aria-label="Hareket programı JSON"></textarea>
+    <p id="invalid" role="alert"></p><p id="storage" role="status"></p>
+    <div class="actions">
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="import">Dosya aç</button><button id="fork" title="Yeni adla ayrı bir yerel kopya oluştur">Çatalla</button><button id="save">Yerel kaydet</button>
+      <button id="apply">Uygula</button>
+    </div>
+    <div class="actions exports">
+      <button id="download">Programı indir</button><button id="trace">İzi indir</button><button id="share">Bağlantıyı kopyala</button>
+    </div>
+    <p>İndirilen program tüm ayarları ve seçilen çözücüyü içerir. İz, onarılmış eklem konumlarını ya da ret nedenini içerir; isteğe bağlı çözücülerde her karenin ivmeli sınama sonucu da yazılır. Kayıtlar bu tarayıcıda kalır. İçe aktarılan iz dosyasından yalnızca program okunur.</p>
+  </dialog>
+  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+</body>
+</html>

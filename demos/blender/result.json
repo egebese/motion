@@ -1,0 +1,95 @@
+{
+  "file": "GroundCompare.blend",
+  "blender": "5.2.1 LTS",
+  "source": {
+    "id": "Caution",
+    "frames": 90,
+    "stance": 57,
+    "native": 0.78
+  },
+  "fps": 60,
+  "travelMps": 0.6,
+  "strideM": 0.9,
+  "previewFrame": 10,
+  "detection": "automatic",
+  "measurement": "authored heel/ball windows on reloaded FK",
+  "pivot": 29,
+  "results": {
+    "Raw": {
+      "spans": [
+        {
+          "marker": "Heel.L",
+          "start": 0,
+          "end": 29,
+          "samples": 31,
+          "slideMm": 76.74975693225896,
+          "heightMm": 0.00016205012798309326
+        },
+        {
+          "marker": "Ball.L",
+          "start": 29,
+          "end": 57,
+          "samples": 29,
+          "slideMm": 108.5561811923991,
+          "heightMm": 0.00023469328880310059
+        },
+        {
+          "marker": "Heel.R",
+          "start": 45,
+          "end": 74,
+          "samples": 30,
+          "slideMm": 70.4580545425478,
+          "heightMm": 0.000130385160446167
+        },
+        {
+          "marker": "Ball.R",
+          "start": 74,
+          "end": 102,
+          "samples": 30,
+          "slideMm": 120.04978060722557,
+          "heightMm": 0.00014901161193847656
+        }
+      ],
+      "slideMm": 120.04978060722557,
+      "heightMm": 0.00023469328880310059
+    },
+    "Motion Ground": {
+      "spans": [
+        {
+          "marker": "Heel.L",
+          "start": 0,
+          "end": 29,
+          "samples": 31,
+          "slideMm": 0.0004172325134277344,
+          "heightMm": 0.00018998980522155762
+        },
+        {
+          "marker": "Ball.L",
+          "start": 29,
+          "end": 57,
+          "samples": 29,
+          "slideMm": 0.0006854534149169922,
+          "heightMm": 0.0002086162567138672
+        },
+        {
+          "marker": "Heel.R",
+          "start": 45,
+          "end": 74,
+          "samples": 30,
+          "slideMm": 0.0007166513595826059,
+          "heightMm": 0.0002682209014892578
+        },
+        {
+          "marker": "Ball.R",
+          "start": 74,
+          "end": 102,
+          "samples": 30,
+          "slideMm": 0.0004507471951907981,
+          "heightMm": 0.0001825392246246338
+        }
+      ],
+      "slideMm": 0.0007166513595826059,
+      "heightMm": 0.0002682209014892578
+    }
+  }
+}

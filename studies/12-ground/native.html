@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Native character · Motion Ground</title>
+  <meta name="description" content="An original character built in this page from Three.js bones and one skinned mesh walks twice on one clock: left, its walk clip as keyed; right, the same clip after Motion Ground repaired it once at page load. Play, pause, scrub and step through it; toe-pad slide is read off the two skinned meshes.">
+  <link rel="stylesheet" href="./play.css">
+  <link rel="stylesheet" href="./native.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="./native.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="brand"><b>Motion Ground</b><span>Native character</span></p>
+    <nav aria-label="Motion Ground">
+      <a href="./play.html">Gate Run</a>
+      <a href="./try.html?example=knight">Repair your own GLB</a>
+      <a href="./field.html">Field study</a>
+      <a href="./">Ground lab</a>
+      <a class="own" href="#native">Blender, Unity, Unreal <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="lead">
+        <h1 id="headline">One walk, played twice. <span>Watch the planted foot.</span></h1>
+        <p>Both halves are one take: one character, one clip, one speed, one clock, one camera. Left, the walk as it was keyed; right, the same clip after Motion Ground repaired it. <span class="rest">The character is built in this tab from Three.js bones and one skinned mesh, and the repair ran once, when the page loaded. The millimetres are read off the two meshes’ toe pads as they play.</span></p>
+      </div>
+
+      <div class="console" id="console" data-state="loading" data-layout="split" data-marks="true">
+        <div class="strip">
+          <p class="clock"><output id="clock">0.00</output><small>s</small></p>
+          <p class="mode" id="mode" aria-live="polite">Loading</p>
+          <div class="reel" id="reel">
+            <span class="foot" aria-hidden="true">L</span><div class="lane" id="lane0" title="Left toe pad planted, by the untouched clip"></div>
+            <span class="foot" aria-hidden="true">R</span><div class="lane" id="lane1" title="Right toe pad planted, by the untouched clip"></div>
+            <input type="range" id="seek" min="0" max="1" step="0.25" value="0" aria-label="Position in the take, in keys of the clip" disabled>
+          </div>
+          <p class="call" id="where"></p>
+        </div>
+
+        <div class="stage" id="stage" tabindex="-1" role="application" aria-label="The same walk drawn twice. Keys: Space plays or pauses, left and right arrows step one key of the clip, Home returns to the start, V changes the camera, O overlays the two figures.">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="halves">
+            <section class="half" id="left" data-side="raw" aria-label="Untreated">
+              <div class="who">
+                <p class="tag">Untreated</p>
+                <p class="note">Clip as keyed</p>
+                <p class="figure"><strong id="mm0">—</strong><span>mm<small id="unit0">this plant</small></span></p>
+                <p class="sum" id="sum0">Not measured yet</p>
+              </div>
+            </section>
+            <section class="half" id="right" data-side="fixed" aria-label="Autorepair, plant only">
+              <div class="who">
+                <p class="tag" id="rightTag">Autorepair <small>(plant only)</small></p>
+                <p class="note" id="rightNote">Baked once, at page load</p>
+                <p class="figure"><strong id="mm1">—</strong><span>mm<small id="unit1">this plant</small></span></p>
+                <p class="sum" id="sum1">Not measured yet</p>
+              </div>
+            </section>
+          </div>
+          <i class="seam" aria-hidden="true"></i>
+          <p class="legend" id="legend"><span><i class="ring"></i>where the toe pad landed</span><span><i class="dot raw"></i><i class="dot fixed"></i>where it has been since</span><span><i class="tick"></i>floor line every 10 cm</span></p>
+          <p role="status" id="status">Building the character…</p>
+        </div>
+
+        <div class="deck">
+          <div class="paces" id="paces" role="group" aria-label="Speed the game moves the walk at"></div>
+          <div class="tools">
+            <button type="button" class="go" id="play" disabled>Play <kbd>Space</kbd></button>
+            <div class="seg" role="group" aria-label="Step through the clip’s keys">
+              <button type="button" id="back" title="One key back (←)" aria-label="One key back" disabled>◀</button>
+              <button type="button" id="next" title="One key on (→)" aria-label="One key on" disabled>▶</button>
+            </div>
+            <div class="seg" id="rate" role="group" aria-label="Playback speed">
+              <button type="button" data-rate="1" aria-pressed="true">1×</button>
+              <button type="button" data-rate="0.5" aria-pressed="false">½×</button>
+              <button type="button" data-rate="0.25" aria-pressed="false">¼×</button>
+            </div>
+            <div class="seg" id="views" role="group" aria-label="Camera, the same for both figures">
+              <button type="button" data-view="side" aria-pressed="true" title="Square to the path, moving at the game’s speed (V)">Side</button>
+              <button type="button" data-view="front" aria-pressed="false" title="From ahead, moving at the game’s speed (V)">Front</button>
+              <button type="button" data-view="feet" aria-pressed="false" title="Close on the planted foot, standing still in the world while it is planted (V)">Feet</button>
+            </div>
+            <div class="seg" id="layouts" role="group" aria-label="How the two figures are shown">
+              <button type="button" data-layout="split" aria-pressed="true" title="Each figure in its own half (O)">Split</button>
+              <button type="button" data-layout="overlay" aria-pressed="false" title="Both in one picture, the untreated one as a ghost (O)">Overlay</button>
+            </div>
+            <label class="flag" title="Rings, dots and the pad markers on the floor"><input type="checkbox" id="marks" checked> Floor marks</label>
+            <label class="flag" title="Draw the skeleton’s bones over each figure"><input type="checkbox" id="bones"> Bones</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="how" aria-labelledby="howTitle">
+      <header>
+        <p class="eyebrow">What you are looking at</p>
+        <h2 id="howTitle">One take, drawn twice</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>What is the same</h3>
+          <p>The character, the clip, the speed, the clock and the camera. One time value poses both figures. The walk is an in-place loop, so it has no speed of its own: the page moves it along the path at the speed you pick, as a game would. <b id="fitNote">Best fit is the speed at which the untreated pad slides least.</b> At any speed the untreated foot slides, because nothing in the clip holds it still.</p>
+        </article>
+        <article>
+          <h3>What differs</h3>
+          <p>Only the clip. The left figure plays the walk as keyed and is carried along the path. For the right, this tab called <code>autoRepair</code> once per speed with that speed’s travel, and the library answered with its point-pin method, <code>plant</code>: it re-keyed the legs and wrote the travel onto the root. <b id="bakeNote">The bake ran when the page loaded.</b> After that the page only plays clips back.</p>
+        </article>
+        <article>
+          <h3>What the millimetres are</h3>
+          <p>One vertex under each toe pad of the skinned mesh. <span id="windowNote">A pad counts as planted while the untouched clip holds it within a few millimetres of the floor.</span> The library’s own contact spans are not used for this. Through that window the vertex is read on both figures 240 times a second and at the window’s exact ends; the slide is the widest gap between any two readings, along the floor. Low slide does not rule out a foot that floats or sinks, so the pad’s height is in the table too.</p>
+        </article>
+      </div>
+
+      <div class="ledger">
+        <div class="tableWrap">
+          <table aria-describedby="tableNote">
+            <thead>
+              <tr><th scope="col">Speed</th><th scope="col">The game moves the loop at</th><th scope="col">Library reports</th><th scope="col" colspan="2">Toe-pad slide per plant <small>worse foot, mm</small></th><th scope="col" colspan="2">Pad height while planted <small>lowest to highest, mm</small></th><th scope="col">Hips apart <small>at most, mm</small></th></tr>
+              <tr class="sub"><th></th><th></th><th></th><th>Untreated</th><th>Autorepair</th><th>Untreated</th><th>Autorepair</th><th></th></tr>
+            </thead>
+            <tbody id="rows"><tr><td colspan="8">Measured when the character has been built.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="fine" id="tableNote">Every figure here was measured in this tab, on the two skinned meshes, after the bake. “Hips apart” is the largest distance between the two figures’ hip bones over one cycle: how far the repair moved the body to keep the feet still.</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="made" aria-labelledby="madeTitle">
+      <header>
+        <p class="eyebrow">The character</p>
+        <h2 id="madeTitle">Made here, with nothing imported</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>The body</h3>
+          <p>The Courier is original to this page. Its skeleton is a tree of Three.js <code>Bone</code>s; its body is one <code>SkinnedMesh</code> merged from capsules, spheres and rounded boxes, every vertex bound to a bone, with the coat blended across hips, spine and chest. <b id="bodyNote"></b> The left boot has the pale cuff, the right the ochre one.</p>
+        </article>
+        <article>
+          <h3>The walk</h3>
+          <p>An ordinary <code>AnimationClip</code>. <b id="clipNote"></b> The legs are keyed as three curves each: thigh, knee and the foot against the floor. Then two things are keyed by reading the posed figure, as an animator does by eye: the toe lies flat while its foot rolls off, and the hips sit at the height that rests the lower sole on the floor, to within a few millimetres.</p>
+        </article>
+        <article>
+          <h3>Why it slides</h3>
+          <p>No foot is pinned and no speed is assumed while the clip is written. How fast a sole travels under the body is whatever those curves give, and it is not even through a step. That is the usual state of a quickly blocked cycle, and it is a constructed example: the people who wrote the library wrote this clip. Clips nobody here wrote are in the <a href="./field.html">field study</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sheet" id="native" aria-labelledby="nativeTitle">
+      <header>
+        <p class="eyebrow">Native demos</p>
+        <h2 id="nativeTitle">The same comparison inside Blender, Unity and Unreal</h2>
+        <p class="about">Each archive is a demo made inside that tool, named GroundCompare: an original articulated character built there by script, walking twice on one timeline, untreated on the left and repaired by the same library on the right. These characters are not the tool’s stock mannequin or any shipped asset.</p>
+      </header>
+      <ul class="doors hosts">
+        <li><a href="../../demos/blender.zip" download><b>Blender <span aria-hidden="true">↓</span></b><span><code>demos/blender.zip</code> · a scene to open and scrub, with the script that built it.</span></a></li>
+        <li><a href="../../demos/unity.zip" download><b>Unity <span aria-hidden="true">↓</span></b><span><code>demos/unity.zip</code> · a project folder to open and play, with the script that built it.</span></a></li>
+        <li><a href="../../demos/unreal.zip" download><b>Unreal Engine <span aria-hidden="true">↓</span></b><span><code>demos/unreal.zip</code> · a project folder to open and play, with the script that built it.</span></a></li>
+      </ul>
+      <details class="inside">
+        <summary>What is in an archive, and how to open it</summary>
+        <ul>
+          <li>A folder the tool opens directly: nothing has to be generated first.</li>
+          <li>The generator that built the character, its walk and the repaired copy, so the result can be made again.</li>
+          <li>The saved result, and a picture of it where the tool can render one.</li>
+          <li>A short README with the exact steps, the controls and what was measured.</li>
+        </ul>
+        <p>Unpack the archive, then follow its README. The three demos are separate from this page: each was built and measured in its own tool, and their numbers are in their READMEs, not in the table above.</p>
+      </details>
+    </section>
+
+    <section class="sheet" id="get" aria-labelledby="getTitle">
+      <header>
+        <p class="eyebrow">Take it further</p>
+        <h2 id="getTitle">The call this page makes</h2>
+      </header>
+      <div class="snippet">
+        <p class="eyebrow">Once per speed, when the page loads</p>
+        <pre><code>import {autoRepair} from 'motion-ground/three';
+
+// `courier` holds the bones and the skinned mesh; `walk` is the in-place loop.
+const made = await autoRepair(courier, walk, {
+  looped: true,
+  travel: u => [0, 0, speed * walk.duration * u],
+});
+// made.clip plays on made.root; made.detection.method says what was done.</code></pre>
+      </div>
+      <ul class="doors hosts">
+        <li><a href="./play.html"><b>Gate Run <span aria-hidden="true">→</span></b><span>A small game drawn twice, on a character nobody here made.</span></a></li>
+        <li><a href="./try.html?example=knight"><b>Repair your own GLB <span aria-hidden="true">→</span></b><span>Drop in a self-contained .glb, pick a clip, compare and download the result.</span></a></li>
+        <li><a href="../../ground/README.md"><b>Documentation <span aria-hidden="true">→</span></b><span>What the library does, its options, the Rust and C interface, results and limitations.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sheet" id="limits" aria-labelledby="limitsTitle">
+      <header>
+        <p class="eyebrow">Scope</p>
+        <h2 id="limitsTitle">What this page does not show</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>A friendly case</h3>
+          <p>One rig with plainly named hip, knee, foot and toe joints, one loop, a flat floor, a straight path and constant speeds. The library is a clip editor for flat ground. It does not read slopes, stairs or moving ground, and it is not a runtime controller.</p>
+        </article>
+        <article>
+          <h3>Not zero everywhere</h3>
+          <p>The toe pad is rigid with the joint the solver pins, so here it comes out almost still. Skin further from that joint keeps some motion of its own, and a rig with softer weights keeps more. The <a href="./field.html">field study</a> lists what that looks like on imported characters, with the cases where the library steps aside.</p>
+        </article>
+        <article>
+          <h3>Plant only</h3>
+          <p>For a loop the library pins planted points to the floor. Slide that a walk had on purpose goes with the rest, and the body moves a little to make room: the table says by how much. Its other methods are on the <a href="./try.html?example=knight">repair page</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <p>The Courier and its walk are original to this page and are built from Three.js primitives each time it loads. Motion Ground is MIT licensed.</p>
+    <p>This page loads nothing from outside this site and sends nothing anywhere.</p>
+  </footer>
+  <noscript><p class="plain">This page needs JavaScript, WebGL and WebAssembly.</p></noscript>
+</body>
+</html>

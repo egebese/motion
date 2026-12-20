@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>External rigs · Motion Ground</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./field.css">
+  <script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+  <script type="module" src="./field.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="back" href="./">← Ground lab</a><p class="title"><b>12</b> External rigs</p>
+    <nav aria-label="Related"><a href="./play.html">Gate Run, the playable demo</a><a href="#method">Method &amp; limits</a><a href="./field.json">Data</a><a class="own" href="./try.html">Repair your own GLB →</a></nav>
+  </header>
+  <main>
+    <section class="bench" aria-labelledby="heading">
+      <div class="pickers">
+        <h1 id="heading">Foot slide <span>in the field</span></h1>
+        <label><span class="eyebrow">Character</span><select id="model" aria-label="Character"></select></label>
+        <label><span class="eyebrow">Movement</span><select id="motion" aria-label="Movement"></select></label>
+        <label><span class="eyebrow">Game travel</span><select id="condition" aria-label="Game travel"></select></label>
+      </div>
+      <div class="picture">
+        <div class="stage" id="stage" data-state="loading" data-split="cols">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="pad" tabindex="0" role="application" aria-label="Synchronized views. Drag to orbit, Shift and drag to pan, plus and minus to zoom; zero resets."></div>
+          <i class="seam" aria-hidden="true"></i>
+          <div class="halves">
+            <section class="half"><div><p class="eyebrow">Before · Original</p><p class="figure"><strong id="raw">—</strong> mm</p></div></section>
+            <section class="half"><div><p class="eyebrow">After · Ground</p><p class="figure"><strong id="fixed">—</strong> mm</p></div></section>
+          </div>
+          <p role="status" id="status">Reading the source models…</p>
+        </div>
+        <div class="readout"><b id="result" aria-live="polite"></b><span>Peak horizontal slide · same skinned point per foot</span></div>
+        <div class="controls">
+          <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <button id="back" type="button" aria-label="Step back"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
+          <button id="fwd" type="button" aria-label="Step forward"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+          <label class="track"><input id="scrub" type="range" min="0" max="1" step="0.0001" value="0" aria-label="Clip position"><output for="scrub" id="clock"></output></label>
+          <div class="seg" id="rate" role="group" aria-label="Playback rate"><button data-rate="0.1">0.1×</button><button data-rate="0.25" aria-pressed="true">0.25×</button><button data-rate="1">1×</button></div>
+          <div class="seg" id="views" role="group" aria-label="Camera"><button data-view="body" aria-pressed="true">Body</button><button data-view="side">Side</button><button data-view="feet">Feet</button></div>
+        </div>
+      </div>
+      <aside class="measurements" aria-label="Playback measurements">
+        <section class="scope">
+          <div class="rail"><h2>Surface motion</h2><div class="seg small" id="feet" role="group" aria-label="Inspect foot"><button data-foot="0">Left</button><button data-foot="1">Right</button></div></div>
+          <p id="window"></p>
+          <svg id="plot" viewBox="0 0 300 114" role="img" aria-label="Horizontal distance from the point at the start of the selected window, in millimetres. Original and repaired at the same scale.">
+            <path class="rule" d="M2 12H297M2 59H297M2 106H297"/><text id="extent" x="2" y="9"></text>
+            <path id="beforeLine"/><path id="afterLine"/><path id="cursor" d="M0 12V106"/>
+          </svg>
+          <p class="key"><span>Original</span><span>Ground</span></p>
+          <p>Distance from the first point, not total path length. The numbers above use the widest gap on either foot.</p>
+          <button id="focus" type="button">Replay this foot in slow motion</button>
+        </section>
+        <section class="breakdown">
+          <p id="split" class="eyebrow"></p><h2 id="title"></h2>
+          <table><thead><tr><th>Peak slide</th><th>Original</th><th>Ground</th></tr></thead><tbody id="measures"></tbody></table>
+          <p id="alternatives"></p>
+          <div class="flags"><label><input id="marks" type="checkbox" checked> Sole trails</label><label><input id="bones" type="checkbox"> Skeleton</label></div>
+          <p class="source"><a id="credit" target="_blank" rel="noopener"></a><a id="file" download>Bundled GLB</a></p>
+          <button class="action" id="download" type="button" disabled>Download repaired GLB</button>
+          <p id="save" role="status"></p>
+        </section>
+      </aside>
+    </section>
+    <section id="method">
+      <article><h2>One change at a time</h2><p>The same clip, speed, clock, camera and character play on both sides. Ground estimates contacts without labels, then adjusts the body and legs. Both sides hide the Knight’s overlapping alternate hand props. Playback writes nothing to the bundled files.</p><p><a href="../../ground/FIELD.md">Protocol, results and model licenses</a> · <a href="../../ground/THIRD_PARTY.md">Third-party notices</a>: where each bundled character comes from and what was changed in it</p></article>
+      <article><h2>What we measured</h2><p>We marked windows on the original motion, then tracked the same sole vertex before and after. Each colored trail shows that point’s full path projected through the shoe onto the floor during its window. The chart uses one foot. Low slide doesn’t rule out floating or sinking.</p><p><a href="../../research/ground-force/README.md">Separate force-plate study</a></p></article>
+      <article><h2>Where it fails</h2><p>Eleven moving clips, two speeds each, plus idle controls. Astronaut was held out during development. Its in-place fall produced three false contact ranges without a world path. An elevated descent produced none. Skip the filter for intentional slides and flights.</p><p><a href="./try.html">Test your own character →</a></p></article>
+    </section>
+  </main>
+  <noscript>Playback requires JavaScript, WebGL and WebAssembly.</noscript>
+</body>
+</html>

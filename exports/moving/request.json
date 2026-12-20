@@ -1,0 +1,9 @@
+{
+  "objective": "motion",
+  "rig": 0,
+  "strength": 1,
+  "stride": 0.56,
+  "rise": 0.12,
+  "push": 65,
+  "budget": 0.06
+}

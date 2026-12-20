@@ -1,0 +1,74 @@
+/* Shared instrument chrome comes from Study 01. */
+:root { --amber: #a64b13 }
+.catalog { display: flex }
+#example, .note a { color: var(--teal) }
+#example { white-space: nowrap }
+.toolbar { gap: 18px }
+.toolbar .row { flex: 1; min-height: 34px; font-weight: 600; gap: 12px }
+#push { min-width: 82px; color: var(--amber); font-weight: 600 }
+#impulse { accent-color: var(--amber) }
+#kick { background: var(--teal); color: white; border-color: var(--teal); white-space: nowrap }
+#kick:hover { background: #07544f }
+.readings { padding-inline: 8px }
+.readings .label { height: 26px }
+.readings button { min-height: 26px; font: 12px var(--mono); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; border: 0; background: transparent }
+.readings button:hover { color: var(--ink); background: #e6eeec }
+#viewport::before { content: ''; position: absolute; left: 50%; top: 5%; height: 90%; border-left: 1px solid #c9d6d3 }
+#overlay, #overlay:active { cursor: default; touch-action: pan-y }
+.key { justify-content: center; flex-wrap: wrap; gap: 5px 16px }
+.key i { width: 10px; height: 10px; display: inline-block }
+.key .mass { border-radius: 50%; border: 2px solid var(--ink) }
+.key .cop { background: var(--teal) }
+.key .xi { border: 2px solid var(--amber); transform: rotate(45deg); width: 9px; height: 9px }
+.key .support { width: 17px; height: 6px; background: #77aa9f }
+#quantity { margin-right: auto; min-height: 28px; font-size: 12px; padding: 0 4px }
+.chart { --left: 42px; --right: 12px; height: clamp(95px,13vh,154px) }
+#seconds { display: inline }
+#radius.over { color: var(--alert) }
+.meter { height: 10px; background: #dfe9e6; border-radius: 3px; position: relative; margin: 8px 0 4px }
+.meter::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: var(--muted); z-index: 1 }
+#allowed { position: absolute; top: 0; height: 100%; background: #9dc9bb; border-inline: 1px solid var(--teal) }
+#allowed[hidden] { display: none }
+#actual { position: absolute; z-index: 2; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--amber); box-shadow: 0 0 0 1px var(--paper) }
+.ends { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--muted); margin-bottom: 8px }
+#state { table-layout: fixed; border-collapse: collapse; width: 100%; font-size: 12px }
+#state th { font-weight: 500; text-align: left; color: var(--muted); padding: 2px 0 }
+#state th:first-child { width: 49% }
+#state td, #state thead th:not(:first-child) { text-align: right; font: 600 12px/1.5 var(--mono); padding: 2px 0 }
+#state thead th:nth-child(2) { color: var(--indigo) }
+#state thead th:nth-child(3) { color: var(--teal) }
+#state small { margin-left: 4px; font: 11px var(--mono) }
+#forces, #contact, #criterion, aside .row + p { margin-top: 6px }
+.row output { min-width: 72px }
+@media (min-width: 881px) { body { min-height: 720px } }
+@media (max-width: 880px) { .bench { height: clamp(675px,calc(100svh - 64px),900px) } }
+@media (max-width: 680px) {
+  .catalog { display: none }
+  header { gap: 4px; padding-inline: 9px }
+  header button { font-size: 12px; padding-inline: 7px }
+  .studies { gap: 0 }
+  .studies a { min-width: 24px }
+  .toolbar { gap: 8px }
+  .toolbar .row { gap: 5px; font-size: 12px }
+  #push { min-width: 72px; font-size: 11px }
+  #kick { font-size: 12px; padding-inline: 8px }
+  .readings .label { font-size: 12px; gap: 4px }
+  .readings button { font-size: 11px; min-height: 32px; padding-inline: 4px }
+  .bench { height: clamp(655px,90svh,790px) }
+  .key { gap: 6px 12px }
+  .chart { height: 100px }
+  .actions { gap: 4px; flex-wrap: wrap }
+  .actions button { padding-inline: 6px; font-size: 12px }
+  .row input { min-height: 38px }
+}
+@media (max-width: 390px) {
+  #kick svg, .plot-key .band::before { display: none }
+  .toolbar { padding-inline: 9px }
+  .readings .label { font-size: 11px }
+  .label b { width: 17px; line-height: 18px; font-size: 11px }
+  .counter { font-size: 11px }
+  .counter strong { font-size: 13px }
+  #speed { padding-inline: 2px; font-size: 11px }
+  #quantity { max-width: 42%; font-size: 11px }
+  header { flex-wrap: wrap }
+}

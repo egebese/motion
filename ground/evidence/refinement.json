@@ -1,0 +1,762 @@
+[
+  {
+    "name": "Caution",
+    "speed": 0.68,
+    "density": 1,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 82.71658720793545,
+      "heightMm": 0.0004001716250312537,
+      "denseMm": 82.71658720793545,
+      "denseHeightMm": 0.11279662653754935,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 38.80066197861599,
+      "heightMm": 0.00009504718126440714,
+      "denseMm": 38.828119253319656,
+      "denseHeightMm": 0.11303422223126608,
+      "contacts": 4,
+      "clamped": 78
+    },
+    "ik": {
+      "slipMm": 0.000009612784187696333,
+      "heightMm": 0.000020912592837984967,
+      "denseMm": 0.03470323257647205,
+      "denseHeightMm": 0.062436383068652235,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000006960981773302632,
+      "heightMm": 0.000020322580854270633,
+      "denseMm": 0.03724919271694038,
+      "denseHeightMm": 0.0772497017333465,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.68,
+    "density": 2,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 82.71658720793545,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 82.71658720793545,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 38.81815676964023,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 38.81917230896543,
+      "denseHeightMm": 0.053491893616856856,
+      "contacts": 4,
+      "clamped": 150
+    },
+    "ik": {
+      "slipMm": 0.000009612869473326633,
+      "heightMm": 0.00002091263459624848,
+      "denseMm": 0.008775883862169627,
+      "denseHeightMm": 0.01589347473043845,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000006794134739504335,
+      "heightMm": 0.000020320069196722024,
+      "denseMm": 0.009577644352441057,
+      "denseHeightMm": 0.02095519092322473,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.68,
+    "density": 4,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 82.71658720793545,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 82.71658720793545,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 38.81815676964007,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 38.81837576568279,
+      "denseHeightMm": 0.04508061945505959,
+      "contacts": 4,
+      "clamped": 294
+    },
+    "ik": {
+      "slipMm": 0.000009612869473326633,
+      "heightMm": 0.00002091263459624848,
+      "denseMm": 0.0022064117082867003,
+      "denseHeightMm": 0.004009581453509603,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000006739222596246612,
+      "heightMm": 0.000020319611299113305,
+      "denseMm": 0.0024271741955188115,
+      "denseHeightMm": 0.00541246453607952,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.68,
+    "density": 8,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 82.71658720793545,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 82.71658720793545,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 38.81815676964011,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 38.81821278321622,
+      "denseHeightMm": 0.043096435294751045,
+      "contacts": 4,
+      "clamped": 582
+    },
+    "ik": {
+      "slipMm": 0.000009612869473326633,
+      "heightMm": 0.00002091263459624848,
+      "denseMm": 0.0005526600155331126,
+      "denseHeightMm": 0.0010062337393451637,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000006721404102755879,
+      "heightMm": 0.000020320530827455663,
+      "denseMm": 0.0006093619725769404,
+      "denseHeightMm": 0.0013686134027607322,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.78,
+    "density": 1,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 39.01597480758344,
+      "heightMm": 0.0004001716250312537,
+      "denseMm": 39.019496053723586,
+      "denseHeightMm": 0.11279662653754935,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 3.3552802616859494,
+      "heightMm": 0.00009504718126440714,
+      "denseMm": 3.3874024414705968,
+      "denseHeightMm": 0.11303422223126608,
+      "contacts": 4,
+      "clamped": 78
+    },
+    "ik": {
+      "slipMm": 0.0000031656734916495295,
+      "heightMm": 0.00002074080700242842,
+      "denseMm": 0.044457969599516506,
+      "denseHeightMm": 0.09792081397860114,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 4.182087054283087e-7,
+      "heightMm": 0.000020322581111009708,
+      "denseMm": 0.04859328696424154,
+      "denseHeightMm": 0.11211998256251132,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.78,
+    "density": 2,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 39.01597480758344,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 39.01957798839708,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 3.196871924220741,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 3.1981423496873,
+      "denseHeightMm": 0.053491893616856856,
+      "contacts": 4,
+      "clamped": 150
+    },
+    "ik": {
+      "slipMm": 0.000003165764207503302,
+      "heightMm": 0.0000207408484553806,
+      "denseMm": 0.011434966126580338,
+      "denseHeightMm": 0.02520293349120989,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 4.195459195630511e-7,
+      "heightMm": 0.000020320069217538705,
+      "denseMm": 0.012612486059094452,
+      "denseHeightMm": 0.02871561957246832,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.78,
+    "density": 4,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 39.01850250851197,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 39.019529567099895,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 3.0971897947968783,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 3.0974732224595574,
+      "denseHeightMm": 0.04508061945505959,
+      "contacts": 4,
+      "clamped": 294
+    },
+    "ik": {
+      "slipMm": 0.0000031657641514295125,
+      "heightMm": 0.0000207408484553806,
+      "denseMm": 0.002902957847373553,
+      "denseHeightMm": 0.006397717058272134,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 4.201554455236674e-7,
+      "heightMm": 0.000020319611153396533,
+      "denseMm": 0.00320300654548595,
+      "denseHeightMm": 0.007241883607532473,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 0.78,
+    "density": 8,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 39.01931129382627,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 39.01950164031013,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 3.0524530701966595,
+      "heightMm": 0.04243172655830213,
+      "denseMm": 3.052524875087198,
+      "denseHeightMm": 0.043096435294751045,
+      "contacts": 4,
+      "clamped": 582
+    },
+    "ik": {
+      "slipMm": 0.0000031657641514295125,
+      "heightMm": 0.00002074084846925839,
+      "denseMm": 0.0007322966565586059,
+      "denseHeightMm": 0.0016122824366276989,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 4.2028093880481986e-7,
+      "heightMm": 0.000020320530709494466,
+      "denseMm": 0.0008034966063366671,
+      "denseHeightMm": 0.0018127896590711123,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Patrol",
+    "speed": 1.28,
+    "density": 1,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 77.00216551630514,
+      "heightMm": 0.00025482247627273136,
+      "denseMm": 77.00216551630514,
+      "denseHeightMm": 0.20137122754586984,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 55.00371611190613,
+      "heightMm": 0.00014755505343966302,
+      "denseMm": 55.043616556550994,
+      "denseHeightMm": 0.20142917494223034,
+      "contacts": 4,
+      "clamped": 58
+    },
+    "ik": {
+      "slipMm": 0.0000032953361535049716,
+      "heightMm": 0.00003464582923329296,
+      "denseMm": 0.3567652321890801,
+      "denseHeightMm": 0.6549236372304645,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000003107885017989869,
+      "heightMm": 0.000034645829441459775,
+      "denseMm": 0.33129068304997406,
+      "denseHeightMm": 0.6109460256499069,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Patrol",
+    "speed": 1.28,
+    "density": 2,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 77.00216551630514,
+      "heightMm": 0.20137123286796677,
+      "denseMm": 77.00216551630514,
+      "denseHeightMm": 0.20137123286796677,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 55.01211249110209,
+      "heightMm": 0.07223456318064536,
+      "denseMm": 55.0203874572975,
+      "denseHeightMm": 0.0930009540177773,
+      "contacts": 4,
+      "clamped": 110
+    },
+    "ik": {
+      "slipMm": 0.0000032953359945144755,
+      "heightMm": 0.00003464582911533176,
+      "denseMm": 0.11261180562934932,
+      "denseHeightMm": 0.19876759726773774,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.0000030581300146843347,
+      "heightMm": 0.00003464582923329296,
+      "denseMm": 0.09446652943220707,
+      "denseHeightMm": 0.16849950878770892,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Patrol",
+    "speed": 1.28,
+    "density": 4,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 77.00216551630514,
+      "heightMm": 0.20137123286796677,
+      "denseMm": 77.00216551630514,
+      "denseHeightMm": 0.20137123286796677,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 55.01211249110209,
+      "heightMm": 0.07223456318064536,
+      "denseMm": 55.01425687483953,
+      "denseHeightMm": 0.07733117795347133,
+      "contacts": 4,
+      "clamped": 214
+    },
+    "ik": {
+      "slipMm": 0.0000032953359945144755,
+      "heightMm": 0.00003464582911533176,
+      "denseMm": 0.03253593589331725,
+      "denseHeightMm": 0.05625823513030759,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.000003039032119279477,
+      "heightMm": 0.000034645828782264854,
+      "denseMm": 0.02538406312946037,
+      "denseHeightMm": 0.044490068038360864,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Patrol",
+    "speed": 1.28,
+    "density": 8,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 77.00216551630514,
+      "heightMm": 0.20137123286796677,
+      "denseMm": 77.00216551630514,
+      "denseHeightMm": 0.20137123286796677,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 55.01211249110209,
+      "heightMm": 0.07223456318064536,
+      "denseMm": 55.01265826239282,
+      "denseHeightMm": 0.07349210527619193,
+      "contacts": 4,
+      "clamped": 422
+    },
+    "ik": {
+      "slipMm": 0.0000032953359945144755,
+      "heightMm": 0.00003464582911533176,
+      "denseMm": 0.008838920836023485,
+      "denseHeightMm": 0.015121554880086208,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.0000030312253446484803,
+      "heightMm": 0.000034645829462276456,
+      "denseMm": 0.006561283771933215,
+      "denseHeightMm": 0.01138768686190228,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "March",
+    "speed": 1.85,
+    "density": 1,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 74.96532069334866,
+      "heightMm": 0.0003190121683968594,
+      "denseMm": 74.96532069334866,
+      "denseHeightMm": 0.33512153150107304,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 57.03547985319339,
+      "heightMm": 0.00013277930437094465,
+      "denseMm": 57.09891029096537,
+      "denseHeightMm": 0.3352486935456478,
+      "contacts": 4,
+      "clamped": 46
+    },
+    "ik": {
+      "slipMm": 0.0000014612942899843,
+      "heightMm": 0.000012594346524008593,
+      "denseMm": 0.34801716396640353,
+      "denseHeightMm": 0.9253767694894222,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.0000014489421502921834,
+      "heightMm": 0.000012599654208855782,
+      "denseMm": 0.3060704328378508,
+      "denseHeightMm": 0.8414579995824761,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "March",
+    "speed": 1.85,
+    "density": 2,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 74.96532069334866,
+      "heightMm": 0.33512152494098724,
+      "denseMm": 74.96532069334866,
+      "denseHeightMm": 0.33512152494098724,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 57.05233126172637,
+      "heightMm": 0.11632837683286934,
+      "denseMm": 57.06448392271418,
+      "denseHeightMm": 0.13569575056395639,
+      "contacts": 4,
+      "clamped": 86
+    },
+    "ik": {
+      "slipMm": 0.0000014613347269894144,
+      "heightMm": 0.00001259435046530033,
+      "denseMm": 0.1169922150585269,
+      "denseHeightMm": 0.28503379383124083,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.0000014356326157050735,
+      "heightMm": 0.000012600774236537493,
+      "denseMm": 0.09409002029533504,
+      "denseHeightMm": 0.23987969695596356,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "March",
+    "speed": 1.85,
+    "density": 4,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 74.96532069334866,
+      "heightMm": 0.33512152494098724,
+      "denseMm": 74.96532069334866,
+      "denseHeightMm": 0.33512152494098724,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 57.05233126172637,
+      "heightMm": 0.11560552860925138,
+      "denseMm": 57.05545426632641,
+      "denseHeightMm": 0.1207336590499028,
+      "contacts": 4,
+      "clamped": 166
+    },
+    "ik": {
+      "slipMm": 0.0000014619851897699177,
+      "heightMm": 0.00001259435046530033,
+      "denseMm": 0.03504625364726319,
+      "denseHeightMm": 0.08168778402102561,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.0000014308972997848768,
+      "heightMm": 0.000012601733087591604,
+      "denseMm": 0.026327918988334066,
+      "denseHeightMm": 0.06451911445630454,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "March",
+    "speed": 1.85,
+    "density": 8,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 74.96532069334866,
+      "heightMm": 0.33512152494098724,
+      "denseMm": 74.96532069334866,
+      "denseHeightMm": 0.33512152494098724,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 57.05233126172637,
+      "heightMm": 0.11521085223153288,
+      "denseMm": 57.053150452224806,
+      "denseHeightMm": 0.11673931250931469,
+      "contacts": 4,
+      "clamped": 326
+    },
+    "ik": {
+      "slipMm": 0.0000014621224414124558,
+      "heightMm": 0.00001259435046530033,
+      "denseMm": 0.009719461819517017,
+      "denseHeightMm": 0.022148517731579442,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "ground": {
+      "slipMm": 0.00000142880804278657,
+      "heightMm": 0.000012601123908217993,
+      "denseMm": 0.006896090168928502,
+      "denseHeightMm": 0.016566598668013577,
+      "contacts": 4,
+      "clamped": 0
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 1.8,
+    "density": 1,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 509.54185465032566,
+      "heightMm": 0.0004001716250312537,
+      "denseMm": 509.54185465032566,
+      "denseHeightMm": 0.11279662653754935,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 417.34697725807365,
+      "heightMm": 0.00020076835734877951,
+      "denseMm": 417.34965857860726,
+      "denseHeightMm": 0.11297080348022376,
+      "contacts": 4,
+      "clamped": 105
+    },
+    "ik": {
+      "slipMm": 323.8173219997376,
+      "heightMm": 54.01099303813582,
+      "denseMm": 323.87704549777453,
+      "denseHeightMm": 54.01099303813582,
+      "contacts": 4,
+      "clamped": 74
+    },
+    "ground": {
+      "slipMm": 380.60209228375265,
+      "heightMm": 50.675042686678886,
+      "denseMm": 380.64946301526703,
+      "denseHeightMm": 50.675042686678886,
+      "contacts": 4,
+      "clamped": 59
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 1.8,
+    "density": 2,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 509.54185465032566,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 509.54185465032566,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 417.3469772819141,
+      "heightMm": 0.061607873813852854,
+      "denseMm": 417.3478831967922,
+      "denseHeightMm": 0.06742201054102392,
+      "contacts": 4,
+      "clamped": 206
+    },
+    "ik": {
+      "slipMm": 323.8172500777237,
+      "heightMm": 54.01092994329519,
+      "denseMm": 323.8350554168429,
+      "denseHeightMm": 54.01092994329519,
+      "contacts": 4,
+      "clamped": 144
+    },
+    "ground": {
+      "slipMm": 380.6019916203385,
+      "heightMm": 50.67497811104662,
+      "denseMm": 380.6272536359666,
+      "denseHeightMm": 50.67497811104662,
+      "contacts": 4,
+      "clamped": 114
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 1.8,
+    "density": 4,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 509.54185465032566,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 509.54185465032566,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 417.3469772819146,
+      "heightMm": 0.061607873813852854,
+      "denseMm": 417.347213983962,
+      "denseHeightMm": 0.06352427810164124,
+      "contacts": 4,
+      "clamped": 408
+    },
+    "ik": {
+      "slipMm": 323.8172500777238,
+      "heightMm": 54.01092994329519,
+      "denseMm": 323.82212450412237,
+      "denseHeightMm": 54.01092994329519,
+      "contacts": 4,
+      "clamped": 283
+    },
+    "ground": {
+      "slipMm": 380.6019916258508,
+      "heightMm": 50.674978111046755,
+      "denseMm": 380.63811379002004,
+      "denseHeightMm": 50.674978111046755,
+      "contacts": 4,
+      "clamped": 227
+    }
+  },
+  {
+    "name": "Caution",
+    "speed": 1.8,
+    "density": 8,
+    "replayHz": 1920,
+    "raw": {
+      "slipMm": 509.54185465032566,
+      "heightMm": 0.11279662653774364,
+      "denseMm": 509.54185465032566,
+      "denseHeightMm": 0.11279662653774364,
+      "contacts": 4,
+      "clamped": 0
+    },
+    "root": {
+      "slipMm": 417.3469772819159,
+      "heightMm": 0.061607873813852854,
+      "denseMm": 417.34703682475663,
+      "denseHeightMm": 0.06227368437482228,
+      "contacts": 4,
+      "clamped": 813
+    },
+    "ik": {
+      "slipMm": 323.8172500777228,
+      "heightMm": 54.01092994329519,
+      "denseMm": 323.8185306330598,
+      "denseHeightMm": 54.01092994329519,
+      "contacts": 4,
+      "clamped": 563
+    },
+    "ground": {
+      "slipMm": 380.6019916274756,
+      "heightMm": 50.67497811104643,
+      "denseMm": 380.61855549188004,
+      "denseHeightMm": 50.67497811104643,
+      "contacts": 4,
+      "clamped": 451
+    }
+  }
+]

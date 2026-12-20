@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "unity": "6000.3.29f1",
+  "clip": "exports/ground/unity/Grounded.anim",
+  "prefab": "exports/ground/unity/GroundActor.prefab",
+  "error": "",
+  "frames": 73,
+  "chains": 2,
+  "fps": 60,
+  "shippedFrames": 73,
+  "automaticRawM": 0.029585544019937516,
+  "automaticFixedM": 1.4901161193847657E-7,
+  "maxNativeError": 4.440892098500626E-16,
+  "maxCaptureError": 1.8904238663353113E-7,
+  "maxSampledSolveError": 2.0209826545602994E-7,
+  "maxFkErrorM": 2.384185791015625E-7,
+  "maxCurveError": 0.0,
+  "maxReplayErrorM": 2.384185791015625E-7,
+  "maxMarkerErrorM": 2.3946401483954107E-7,
+  "maxLengthErrorM": 1.1920928955078126E-7,
+  "maxFootAngleDeg": 0.000017075475625460967
+}

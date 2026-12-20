@@ -1,0 +1,3320 @@
+{
+  "models": [
+    {
+      "id": "knight",
+      "title": "Knight",
+      "file": "./field/knight.glb",
+      "artist": "Kay Lousberg",
+      "license": "CC0 1.0",
+      "split": "development",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "id": "walker",
+      "title": "Cesium Man",
+      "file": "./field/walker.glb",
+      "artist": "Cesium",
+      "license": "CC BY 4.0",
+      "split": "development",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/CesiumMan",
+      "sha256": "1711cf3470aecb66f6e76f109a6f6fff6f907147de54c2e89ca498a16dca6358"
+    },
+    {
+      "id": "astronaut",
+      "title": "Astronaut",
+      "file": "./field/astronaut.glb",
+      "artist": "Vuena",
+      "license": "CC0 1.0",
+      "split": "holdout",
+      "source": "https://github.com/Vuena/free-low-poly-characters-cc0/tree/2c7dcbfcbbc7ebd977e2713c8effc4a635acd363",
+      "sha256": "256666a217a2d66c4ee0e02916bab78ecfe930d38f7fb0c318932a611c662ad2"
+    }
+  ],
+  "rows": [
+    {
+      "model": "knight",
+      "clipIndex": 72,
+      "title": "Walk A",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-walk",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        1
+      ],
+      "clip": "Walking_A",
+      "rawMm": 82.37414959223646,
+      "rawSkinMm": 82.30799565212894,
+      "fixedMm": 0.052090789149475396,
+      "fixedSkinMm": 4.355255327971136,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 82.37414959223646,
+          "rawSkinMm": 82.30799565212894,
+          "rawHeight": [
+            -12.605065982647858,
+            -4.472538264380482
+          ],
+          "fixedMm": 0.010876318158438302,
+          "fixedSkinMm": 1.8117323681237534,
+          "fixedHeight": [
+            -12.36008004117125,
+            -4.620422194039369
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 66.80271080994925,
+          "rawSkinMm": 67.45221353210697,
+          "rawHeight": [
+            -16.503378376019814,
+            15.55395901404697
+          ],
+          "fixedMm": 0.052090789149475396,
+          "fixedSkinMm": 4.355255327971136,
+          "fixedHeight": [
+            -16.44993393326076,
+            15.599478350738938
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.0820083715951105,
+        "fixedSkinMm": 5.295572736241391
+      },
+      "ikOnly": {
+        "fixedMm": 14.236658677878525,
+        "fixedSkinMm": 13.478982230928569
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 72,
+      "title": "Walk A",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-walk-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        1.12
+      ],
+      "clip": "Walking_A",
+      "rawMm": 118.37415146978181,
+      "rawSkinMm": 118.30799752967408,
+      "fixedMm": 0.04710592760160217,
+      "fixedSkinMm": 4.022367355125377,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 118.37415146978181,
+          "rawSkinMm": 118.30799752967408,
+          "rawHeight": [
+            -12.605065982647858,
+            -4.472538264380482
+          ],
+          "fixedMm": 0.02230385384005682,
+          "fixedSkinMm": 2.30599200784428,
+          "fixedHeight": [
+            -12.22079117813795,
+            -4.691450074122114
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 102.80271268749408,
+          "rawSkinMm": 99.94469473903949,
+          "rawHeight": [
+            -16.503378376019814,
+            15.55395901404697
+          ],
+          "fixedMm": 0.04710592760160217,
+          "fixedSkinMm": 4.022367355125377,
+          "fixedHeight": [
+            -16.347942735224386,
+            15.629080220695272
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 16.5719573790564,
+        "fixedSkinMm": 19.009317450159145
+      },
+      "ikOnly": {
+        "fixedMm": 23.197708124957995,
+        "fixedSkinMm": 22.09973005191915
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 73,
+      "title": "Walk B",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-walk-b",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        1
+      ],
+      "clip": "Walking_B",
+      "rawMm": 84.92802755694746,
+      "rawSkinMm": 84.11668253267077,
+      "fixedMm": 0.010929840142283253,
+      "fixedSkinMm": 3.167064760453281,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 84.92802755694746,
+          "rawSkinMm": 84.11668253267077,
+          "rawHeight": [
+            -7.776916450395949,
+            9.790920614783735
+          ],
+          "fixedMm": 0.010929840142283253,
+          "fixedSkinMm": 3.167064760453281,
+          "fixedHeight": [
+            -7.761797616594693,
+            9.941641249729537
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 67.31806336044232,
+          "rawSkinMm": 66.97487308481979,
+          "rawHeight": [
+            -7.667996661206384,
+            11.294859276252454
+          ],
+          "fixedMm": 0.005970855474380721,
+          "fixedSkinMm": 2.981152874763111,
+          "fixedHeight": [
+            -7.568562484934578,
+            11.543237036661772
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 3.7432315351022316,
+        "fixedSkinMm": 5.801905192337997
+      },
+      "ikOnly": {
+        "fixedMm": 10.488966284181275,
+        "fixedSkinMm": 8.739133905740328
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 73,
+      "title": "Walk B",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-walk-b-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        1.12
+      ],
+      "clip": "Walking_B",
+      "rawMm": 120.92802943449374,
+      "rawSkinMm": 120.11668441021695,
+      "fixedMm": 0.016881070842413207,
+      "fixedSkinMm": 3.49001630840279,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 120.92802943449374,
+          "rawSkinMm": 120.11668441021695,
+          "rawHeight": [
+            -7.776916450395949,
+            9.790920614783735
+          ],
+          "fixedMm": 0.016881070842413207,
+          "fixedSkinMm": 3.49001630840279,
+          "fixedHeight": [
+            -7.753085315785007,
+            10.024016139412396
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 101.41464529014722,
+          "rawSkinMm": 100.20258938488857,
+          "rawHeight": [
+            -7.667996661206384,
+            11.294859276252454
+          ],
+          "fixedMm": 0.014136931386521594,
+          "fixedSkinMm": 3.186883099163118,
+          "fixedHeight": [
+            -7.525011078857571,
+            11.61077345500974
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 26.238866281030123,
+        "fixedSkinMm": 28.301882994298403
+      },
+      "ikOnly": {
+        "fixedMm": 19.08618435849671,
+        "fixedSkinMm": 17.047544106268603
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 74,
+      "title": "Backpedal",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.5625,
+          "to": 0.875
+        },
+        {
+          "marker": "toesr",
+          "from": 0.0625,
+          "to": 0.375
+        }
+      ],
+      "id": "knight-reverse",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        -1
+      ],
+      "clip": "Walking_Backwards",
+      "rawMm": 82.27770776912426,
+      "rawSkinMm": 81.87190413968648,
+      "fixedMm": 0.032808482368086284,
+      "fixedSkinMm": 4.298934477526097,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 82.27770776912426,
+          "rawSkinMm": 81.87190413968648,
+          "rawHeight": [
+            -17.32829043614469,
+            -4.507028440236243
+          ],
+          "fixedMm": 0.007330168717900857,
+          "fixedSkinMm": 2.8242709367784786,
+          "fixedHeight": [
+            -17.106365633715733,
+            -4.640368401650545
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 66.6056340788384,
+          "rawSkinMm": 67.40229822188881,
+          "rawHeight": [
+            -22.191991210470064,
+            10.72507543935915
+          ],
+          "fixedMm": 0.032808482368086284,
+          "fixedSkinMm": 4.298934477526097,
+          "fixedHeight": [
+            -22.089932615662125,
+            10.89721301870164
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.05863531266636635,
+        "fixedSkinMm": 4.8157772716068505
+      },
+      "ikOnly": {
+        "fixedMm": 13.933342085534097,
+        "fixedSkinMm": 12.86940049568026
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 74,
+      "title": "Backpedal",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.5625,
+          "to": 0.875
+        },
+        {
+          "marker": "toesr",
+          "from": 0.0625,
+          "to": 0.375
+        }
+      ],
+      "id": "knight-reverse-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        -1.12
+      ],
+      "clip": "Walking_Backwards",
+      "rawMm": 118.27770964667086,
+      "rawSkinMm": 117.871906017233,
+      "fixedMm": 0.03344556445772865,
+      "fixedSkinMm": 4.27556632309802,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 118.27770964667086,
+          "rawSkinMm": 117.871906017233,
+          "rawHeight": [
+            -17.32829043614469,
+            -4.507028440236243
+          ],
+          "fixedMm": 0.012185200885646709,
+          "fixedSkinMm": 2.8689878955970256,
+          "fixedHeight": [
+            -17.034322664263055,
+            -4.711248632117788
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 101.00967468228913,
+          "rawSkinMm": 98.26148883532953,
+          "rawHeight": [
+            -22.191991210470064,
+            10.72507543935915
+          ],
+          "fixedMm": 0.03344556445772865,
+          "fixedSkinMm": 4.27556632309802,
+          "fixedHeight": [
+            -22.037576377246143,
+            10.921003282975846
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 7.1030743628178366,
+        "fixedSkinMm": 9.17061849337597
+      },
+      "ikOnly": {
+        "fixedMm": 21.467722926853174,
+        "fixedSkinMm": 20.06490306720316
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 75,
+      "title": "Slow walk",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-creep",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        0.65
+      ],
+      "clip": "Walking_C",
+      "rawMm": 58.02263131771291,
+      "rawSkinMm": 60.51033434733192,
+      "fixedMm": 0.03867781822064491,
+      "fixedSkinMm": 5.501088027732789,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 57.874088895114056,
+          "rawSkinMm": 60.51033434733192,
+          "rawHeight": [
+            -20.02275205779675,
+            20.599791827128094
+          ],
+          "fixedMm": 0.03867781822064491,
+          "fixedSkinMm": 5.289779581860407,
+          "fixedHeight": [
+            -20.005597279294474,
+            20.625424709738105
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 58.02263131771291,
+          "rawSkinMm": 60.27669586968309,
+          "rawHeight": [
+            -22.575901211967196,
+            21.047045942013714
+          ],
+          "fixedMm": 0.026104390001835398,
+          "fixedSkinMm": 5.501088027732789,
+          "fixedHeight": [
+            -22.53009561041552,
+            21.09103051444245
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.04964878826485643,
+        "fixedSkinMm": 5.956748065375339
+      },
+      "ikOnly": {
+        "fixedMm": 3.1640777215615765,
+        "fixedSkinMm": 8.855222817217063
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 75,
+      "title": "Slow walk",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.4375
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.9375
+        }
+      ],
+      "id": "knight-creep-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        0.7280000000000001
+      ],
+      "clip": "Walking_C",
+      "rawMm": 92.1107474281362,
+      "rawSkinMm": 89.36003271933174,
+      "fixedMm": 0.03909142485286621,
+      "fixedSkinMm": 5.168246674335547,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 91.96217284428666,
+          "rawSkinMm": 89.36003271933174,
+          "rawHeight": [
+            -20.02275205779675,
+            20.599791827128094
+          ],
+          "fixedMm": 0.03909142485286621,
+          "fixedSkinMm": 4.914922020578628,
+          "fixedHeight": [
+            -19.95225370552313,
+            20.632690323087296
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 92.1107474281362,
+          "rawSkinMm": 89.29651096737669,
+          "rawHeight": [
+            -22.575901211967196,
+            21.047045942013714
+          ],
+          "fixedMm": 0.02547140460218431,
+          "fixedSkinMm": 5.168246674335547,
+          "fixedHeight": [
+            -22.456777751867225,
+            21.108003552808263
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 10.341332420993739,
+        "fixedSkinMm": 13.617816303646439
+      },
+      "ikOnly": {
+        "fixedMm": 6.115353108096744,
+        "fixedSkinMm": 10.57359748888802
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 48,
+      "title": "Run A",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-run",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        4
+      ],
+      "clip": "Running_A",
+      "rawMm": 24.914858033861325,
+      "rawSkinMm": 29.462931421196462,
+      "fixedMm": 0.08857272056873894,
+      "fixedSkinMm": 4.560456749151761,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 24.914858033861325,
+          "rawSkinMm": 29.462931421196462,
+          "rawHeight": [
+            -20.535702526905805,
+            4.915837117738357
+          ],
+          "fixedMm": 0.08857272056873894,
+          "fixedSkinMm": 4.560456749151761,
+          "fixedHeight": [
+            -20.535486724217396,
+            4.915846466497148
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 24.914750284393847,
+          "rawSkinMm": 29.462813035324007,
+          "rawHeight": [
+            -20.535493987812664,
+            4.915868731708718
+          ],
+          "fixedMm": 0.08856723655315149,
+          "fixedSkinMm": 4.560422015557059,
+          "fixedHeight": [
+            -20.535240516295282,
+            4.915938813953035
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.08459410693273561,
+        "fixedSkinMm": 4.5604084617793275
+      },
+      "ikOnly": {
+        "fixedMm": 0.08857272056873933,
+        "fixedSkinMm": 4.560456749148764
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 48,
+      "title": "Run A",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-run-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        4.48
+      ],
+      "clip": "Running_A",
+      "rawMm": 5.838440214264998,
+      "rawSkinMm": 8.69639640256287,
+      "fixedMm": 0.08401015363324342,
+      "fixedSkinMm": 4.56064265668909,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 5.838440214264998,
+          "rawSkinMm": 8.69639640256287,
+          "rawHeight": [
+            -20.535702526905805,
+            4.915837117738357
+          ],
+          "fixedMm": 0.08388615113687548,
+          "fixedSkinMm": 4.560432747369422,
+          "fixedHeight": [
+            -20.53549626130846,
+            4.915853493871664
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 5.838271932722455,
+          "rawSkinMm": 8.696198654570178,
+          "rawHeight": [
+            -20.535493987812664,
+            4.915868731708718
+          ],
+          "fixedMm": 0.08401015363324342,
+          "fixedSkinMm": 4.56064265668909,
+          "fixedHeight": [
+            -20.535245116837945,
+            4.9159441304729885
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.08460365661644607,
+        "fixedSkinMm": 4.560601039864437
+      },
+      "ikOnly": {
+        "fixedMm": 0.08401015363368755,
+        "fixedSkinMm": 4.560642656687314
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 49,
+      "title": "Run B",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-run-b",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        2.5
+      ],
+      "clip": "Running_B",
+      "rawMm": 38.85060719150548,
+      "rawSkinMm": 37.248158104437515,
+      "fixedMm": 0.011383521484781242,
+      "fixedSkinMm": 4.418603964828873,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 38.85060719150548,
+          "rawSkinMm": 37.248158104437515,
+          "rawHeight": [
+            -22.5197225617794,
+            4.945386286016155
+          ],
+          "fixedMm": 0.01088079260225844,
+          "fixedSkinMm": 4.41839834919371,
+          "fixedHeight": [
+            -22.5240857434795,
+            4.945396813624653
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 38.848703223568265,
+          "rawSkinMm": 37.24576217128427,
+          "rawHeight": [
+            -22.52313462662225,
+            4.945492528889465
+          ],
+          "fixedMm": 0.011383521484781242,
+          "fixedSkinMm": 4.418603964828873,
+          "fixedHeight": [
+            -22.527506525539895,
+            4.945469037649659
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.01271839751804118,
+        "fixedSkinMm": 4.418612202575358
+      },
+      "ikOnly": {
+        "fixedMm": 0.011383521484781242,
+        "fixedSkinMm": 4.418603964828873
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 49,
+      "title": "Run B",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.125,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.625,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-run-b-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        2.8000000000000003
+      ],
+      "clip": "Running_B",
+      "rawMm": 72.52495405667541,
+      "rawSkinMm": 68.10644732385501,
+      "fixedMm": 0.009771888231480156,
+      "fixedSkinMm": 4.418626561926399,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 72.52476492753689,
+          "rawSkinMm": 68.10628529227128,
+          "rawHeight": [
+            -22.5197225617794,
+            4.945386286016155
+          ],
+          "fixedMm": 0.009170289790424046,
+          "fixedSkinMm": 4.418297049255828,
+          "fixedHeight": [
+            -22.53003081415387,
+            4.945388933483489
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 72.52495405667541,
+          "rawSkinMm": 68.10644732385501,
+          "rawHeight": [
+            -22.52313462662225,
+            4.945492528889465
+          ],
+          "fixedMm": 0.009771888231480156,
+          "fixedSkinMm": 4.418626561926399,
+          "fixedHeight": [
+            -22.533629739939652,
+            4.945477913401768
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.012837606807369917,
+        "fixedSkinMm": 4.41873141186624
+      },
+      "ikOnly": {
+        "fixedMm": 0.009897441811016594,
+        "fixedSkinMm": 4.418581270634349
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 50,
+      "title": "Strafe left",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-left",
+      "condition": "game",
+      "velocity": [
+        3.5,
+        0,
+        2
+      ],
+      "clip": "Running_Strafe_Left",
+      "rawMm": 23.340627869402258,
+      "rawSkinMm": 27.814640270143833,
+      "fixedMm": 0.108975908420706,
+      "fixedSkinMm": 4.541204104201367,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 23.340627869402258,
+          "rawSkinMm": 27.814640270143833,
+          "rawHeight": [
+            -24.32526703690238,
+            4.916666210032558
+          ],
+          "fixedMm": 0.08317090035458093,
+          "fixedSkinMm": 4.525105309542259,
+          "fixedHeight": [
+            -24.325163212157356,
+            4.916700485227191
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 22.81178282384433,
+          "rawSkinMm": 26.663679814912726,
+          "rawHeight": [
+            -24.30687759316861,
+            4.970538714272815
+          ],
+          "fixedMm": 0.108975908420706,
+          "fixedSkinMm": 4.541204104201367,
+          "fixedHeight": [
+            -24.295939887557427,
+            4.970488861180414
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.11215845823199498,
+        "fixedSkinMm": 4.5411302425341775
+      },
+      "ikOnly": {
+        "fixedMm": 0.11154389889751468,
+        "fixedSkinMm": 4.541200653798459
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 50,
+      "title": "Strafe left",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-left-stress",
+      "condition": "stress",
+      "velocity": [
+        3.9200000000000004,
+        0,
+        2.24
+      ],
+      "clip": "Running_Strafe_Left",
+      "rawMm": 6.135677465571938,
+      "rawSkinMm": 8.58287293120764,
+      "fixedMm": 0.10577613891294915,
+      "fixedSkinMm": 4.541303603588152,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 4.926822753245464,
+          "rawSkinMm": 7.787817045282385,
+          "rawHeight": [
+            -24.32526703690238,
+            4.916666210032558
+          ],
+          "fixedMm": 0.0766632893890131,
+          "fixedSkinMm": 4.525079572749413,
+          "fixedHeight": [
+            -24.325169672630953,
+            4.916708712633461
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 6.135677465571938,
+          "rawSkinMm": 8.58287293120764,
+          "rawHeight": [
+            -24.30687759316861,
+            4.970538714272815
+          ],
+          "fixedMm": 0.10577613891294915,
+          "fixedSkinMm": 4.541303603588152,
+          "fixedHeight": [
+            -24.299738530274688,
+            4.970493586358456
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.11242353598839813,
+        "fixedSkinMm": 4.541396325687064
+      },
+      "ikOnly": {
+        "fixedMm": 0.10729794589980132,
+        "fixedSkinMm": 4.541274522811667
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 51,
+      "title": "Strafe right",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-right",
+      "condition": "game",
+      "velocity": [
+        -3.5,
+        0,
+        2
+      ],
+      "clip": "Running_Strafe_Right",
+      "rawMm": 23.32149323029754,
+      "rawSkinMm": 27.604112198807645,
+      "fixedMm": 0.09424500730946583,
+      "fixedSkinMm": 4.287664436190579,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 22.430822530054797,
+          "rawSkinMm": 26.390178286950206,
+          "rawHeight": [
+            -22.8227239534209,
+            4.970275809818528
+          ],
+          "fixedMm": 0.09424500730946583,
+          "fixedSkinMm": 4.180366893563702,
+          "fixedHeight": [
+            -22.8227673479439,
+            4.9702076780266164
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 23.32149323029754,
+          "rawSkinMm": 27.604112198807645,
+          "rawHeight": [
+            -22.999012669197974,
+            4.916570191628281
+          ],
+          "fixedMm": 0.07742571857287758,
+          "fixedSkinMm": 4.287664436190579,
+          "fixedHeight": [
+            -22.99892904928583,
+            4.916735450689249
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.09531537735985973,
+        "fixedSkinMm": 4.287598010244723
+      },
+      "ikOnly": {
+        "fixedMm": 0.09643797468188389,
+        "fixedSkinMm": 4.287656468704293
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 51,
+      "title": "Strafe right",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0.1875,
+          "to": 0.25
+        },
+        {
+          "marker": "toesr",
+          "from": 0.6875,
+          "to": 0.75
+        }
+      ],
+      "id": "knight-right-stress",
+      "condition": "stress",
+      "velocity": [
+        -3.9200000000000004,
+        0,
+        2.24
+      ],
+      "clip": "Running_Strafe_Right",
+      "rawMm": 5.658406856187576,
+      "rawSkinMm": 8.010690904503928,
+      "fixedMm": 0.08936431673193647,
+      "fixedSkinMm": 4.287827326731189,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 5.658406856187576,
+          "rawSkinMm": 8.010690904503928,
+          "rawHeight": [
+            -22.8227239534209,
+            4.970275809818528
+          ],
+          "fixedMm": 0.08936431673193647,
+          "fixedSkinMm": 4.180329138374516,
+          "fixedHeight": [
+            -22.822775522256187,
+            4.970214042188885
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 4.847165269825531,
+          "rawSkinMm": 7.5483201285569255,
+          "rawHeight": [
+            -22.999012669197974,
+            4.916570191628281
+          ],
+          "fixedMm": 0.07107078931974461,
+          "fixedSkinMm": 4.287827326731189,
+          "fixedHeight": [
+            -22.99893494648684,
+            4.916737275754207
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.09528531069009852,
+        "fixedSkinMm": 4.287804725431684
+      },
+      "ikOnly": {
+        "fixedMm": 0.09113897458556894,
+        "fixedSkinMm": 4.287827326731189
+      },
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 36,
+      "title": "Idle",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "toesl",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "marker": "toesr",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "id": "knight-idle",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "clip": "Idle",
+      "rawMm": 0.08243230830985677,
+      "rawSkinMm": 1.155743181134332,
+      "fixedMm": 0.00013207924405562394,
+      "fixedSkinMm": 1.0738819080536857,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 0.08243230830985677,
+          "rawSkinMm": 1.155743181134332,
+          "rawHeight": [
+            0.14442812670620392,
+            0.2014710302582777
+          ],
+          "fixedMm": 0.00013207924405562394,
+          "fixedSkinMm": 1.0738819080536857,
+          "fixedHeight": [
+            0.1444135548740175,
+            0.20152793202737762
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 0.06607014618438577,
+          "rawSkinMm": 0.972416603096685,
+          "rawHeight": [
+            -0.2023837394580158,
+            -0.1592886449675118
+          ],
+          "fixedMm": 0.00009801583390189288,
+          "fixedSkinMm": 0.9060710328926077,
+          "fixedHeight": [
+            -0.20239179391193762,
+            -0.15929982171286916
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.013876606291041328,
+        "fixedSkinMm": 1.0823542439344462
+      },
+      "ikOnly": {
+        "fixedMm": 0.0001320048350473569,
+        "fixedSkinMm": 1.0738830258450003
+      },
+      "spans": 2
+    },
+    {
+      "model": "walker",
+      "clipIndex": 0,
+      "title": "Walking cycle",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "leg_joint_L_5",
+          "from": 0.46875,
+          "to": 0.625
+        },
+        {
+          "marker": "leg_joint_R_5",
+          "from": 0.96875,
+          "to": 1.125
+        }
+      ],
+      "id": "walker-walk",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        1
+      ],
+      "clip": "animation_0",
+      "rawMm": 77.16881840165216,
+      "rawSkinMm": 74.71898007644145,
+      "fixedMm": 0.01475609685559641,
+      "fixedSkinMm": 5.224667633620667,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 1112,
+          "rawMm": 43.398987259504025,
+          "rawSkinMm": 41.7047068579171,
+          "rawHeight": [
+            -14.168588994068518,
+            12.998639036856225
+          ],
+          "fixedMm": 0.004349528344661257,
+          "fixedSkinMm": 5.224667633620667,
+          "fixedHeight": [
+            -14.1655002235124,
+            12.998644540523983
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 1119,
+          "rawMm": 77.16881840165216,
+          "rawSkinMm": 74.71898007644145,
+          "rawHeight": [
+            -16.89656084978095,
+            15.215744240608062
+          ],
+          "fixedMm": 0.01475609685559641,
+          "fixedSkinMm": 3.134306205824283,
+          "fixedHeight": [
+            -16.896503858954524,
+            15.21564347715322
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.006198943503262149,
+        "fixedSkinMm": 5.224566922919946
+      },
+      "ikOnly": {
+        "fixedMm": 0.8433420488546984,
+        "fixedSkinMm": 5.224573644961994
+      },
+      "spans": 3
+    },
+    {
+      "model": "walker",
+      "clipIndex": 0,
+      "title": "Walking cycle",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "leg_joint_L_5",
+          "from": 0.46875,
+          "to": 0.625
+        },
+        {
+          "marker": "leg_joint_R_5",
+          "from": 0.96875,
+          "to": 1.125
+        }
+      ],
+      "id": "walker-walk-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        1.12
+      ],
+      "clip": "animation_0",
+      "rawMm": 97.73573702646853,
+      "rawSkinMm": 95.74710713628406,
+      "fixedMm": 0.016090709740975737,
+      "fixedSkinMm": 5.224488606516835,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 1112,
+          "rawMm": 79.80569391083871,
+          "rawSkinMm": 76.04029737295855,
+          "rawHeight": [
+            -14.168588994068518,
+            12.998639036856225
+          ],
+          "fixedMm": 0.0043402543767485455,
+          "fixedSkinMm": 5.224488606516835,
+          "fixedHeight": [
+            -14.165646378215976,
+            12.998636613160434
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 1119,
+          "rawMm": 97.73573702646853,
+          "rawSkinMm": 95.74710713628406,
+          "rawHeight": [
+            -16.89656084978095,
+            15.215744240608062
+          ],
+          "fixedMm": 0.016090709740975737,
+          "fixedSkinMm": 3.1344251361136997,
+          "fixedHeight": [
+            -16.89650718272948,
+            15.215685440236035
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.006191516341184915,
+        "fixedSkinMm": 5.224566921783481
+      },
+      "ikOnly": {
+        "fixedMm": 2.741563845025189,
+        "fixedSkinMm": 5.224528110787669
+      },
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 1,
+      "title": "Walk",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "mixamorigLeftToeBase",
+          "from": 0.40625,
+          "to": 0.59375
+        },
+        {
+          "marker": "mixamorigRightToeBase",
+          "from": 0.90625,
+          "to": 1.09375
+        }
+      ],
+      "id": "astronaut-walk",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        1.2
+      ],
+      "clip": "walk",
+      "rawMm": 34.135329387139905,
+      "rawSkinMm": 34.13532812287167,
+      "fixedMm": 0.005851814375539858,
+      "fixedSkinMm": 0.005706136941102522,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 34.135329387139905,
+          "rawSkinMm": 34.13532812287167,
+          "rawHeight": [
+            13.330336720166581,
+            50.458606778043716
+          ],
+          "fixedMm": 0.005844975606165007,
+          "fixedSkinMm": 0.005695998364022003,
+          "fixedHeight": [
+            13.333832840689062,
+            50.458186299070206
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 34.13532899290054,
+          "rawSkinMm": 34.13532772863166,
+          "rawHeight": [
+            13.33032531054704,
+            50.4586024123449
+          ],
+          "fixedMm": 0.005851814375539858,
+          "fixedSkinMm": 0.005706136941102522,
+          "fixedHeight": [
+            13.333828810221393,
+            50.458196746741706
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.004977942553589997,
+        "fixedSkinMm": 0.004977390327328135
+      },
+      "ikOnly": {
+        "fixedMm": 0.005802036834464128,
+        "fixedSkinMm": 0.005623990299268169
+      },
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 1,
+      "title": "Walk",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "mixamorigLeftToeBase",
+          "from": 0.40625,
+          "to": 0.59375
+        },
+        {
+          "marker": "mixamorigRightToeBase",
+          "from": 0.90625,
+          "to": 1.09375
+        }
+      ],
+      "id": "astronaut-walk-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        1.344
+      ],
+      "clip": "walk",
+      "rawMm": 16.852559547350666,
+      "rawSkinMm": 16.852559305279556,
+      "fixedMm": 0.0051112470159665885,
+      "fixedSkinMm": 0.005148478419024932,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 16.852559547350666,
+          "rawSkinMm": 16.852559305279556,
+          "rawHeight": [
+            13.330336720166581,
+            50.458606778043716
+          ],
+          "fixedMm": 0.0051112470159665885,
+          "fixedSkinMm": 0.005148478419024932,
+          "fixedHeight": [
+            13.33226552840826,
+            50.45559797634063
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 16.852558929982756,
+          "rawSkinMm": 16.852558687911397,
+          "rawHeight": [
+            13.33032531054704,
+            50.4586024123449
+          ],
+          "fixedMm": 0.00507726343912697,
+          "fixedSkinMm": 0.0051229073340684364,
+          "fixedHeight": [
+            13.3322018950556,
+            50.45552022316372
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.004905237827451066,
+        "fixedSkinMm": 0.004903909639891601
+      },
+      "ikOnly": {
+        "fixedMm": 0.6611492982031865,
+        "fixedSkinMm": 0.6613328263833318
+      },
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 2,
+      "title": "Run",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "mixamorigLeftToeBase",
+          "from": 0.4375,
+          "to": 0.53125
+        },
+        {
+          "marker": "mixamorigRightToeBase",
+          "from": 0.9375,
+          "to": 1.03125
+        }
+      ],
+      "id": "astronaut-run",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        3.75
+      ],
+      "clip": "run",
+      "rawMm": 28.85960213624899,
+      "rawSkinMm": 28.8596005420695,
+      "fixedMm": 0.05591369208075513,
+      "fixedSkinMm": 0.0544552625552669,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 28.85960213624899,
+          "rawSkinMm": 28.8596005420695,
+          "rawHeight": [
+            20.463177571129368,
+            48.013506720308555
+          ],
+          "fixedMm": 0.05591369208075513,
+          "fixedSkinMm": 0.0544552625552669,
+          "fixedHeight": [
+            20.463172678520205,
+            48.02155208175153
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 28.85949963322404,
+          "rawSkinMm": 28.859498039045004,
+          "rawHeight": [
+            20.46320270884017,
+            48.01351359455411
+          ],
+          "fixedMm": 0.05582651693373517,
+          "fixedSkinMm": 0.054367936966591694,
+          "fixedHeight": [
+            20.46317662443269,
+            48.021570443472164
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.04870211609371641,
+        "fixedSkinMm": 0.04870047670908961
+      },
+      "ikOnly": {
+        "fixedMm": 0.055901942326751476,
+        "fixedSkinMm": 0.054496248554203625
+      },
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 2,
+      "title": "Run",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "mixamorigLeftToeBase",
+          "from": 0.4375,
+          "to": 0.53125
+        },
+        {
+          "marker": "mixamorigRightToeBase",
+          "from": 0.9375,
+          "to": 1.03125
+        }
+      ],
+      "id": "astronaut-run-stress",
+      "condition": "stress",
+      "velocity": [
+        0,
+        0,
+        4.2
+      ],
+      "clip": "run",
+      "rawMm": 11.501033517101158,
+      "rawSkinMm": 11.501033338518656,
+      "fixedMm": 0.04991643936077906,
+      "fixedSkinMm": 0.04975171692454754,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 11.501033517101158,
+          "rawSkinMm": 11.501033338518656,
+          "rawHeight": [
+            20.463177571129368,
+            48.013506720308555
+          ],
+          "fixedMm": 0.04989525410997907,
+          "fixedSkinMm": 0.04972953082028756,
+          "fixedHeight": [
+            20.46317362597137,
+            48.00630700496481
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 11.501017473871597,
+          "rawSkinMm": 11.501017295305179,
+          "rawHeight": [
+            20.46320270884017,
+            48.01351359455411
+          ],
+          "fixedMm": 0.04991643936077906,
+          "fixedSkinMm": 0.04975171692454754,
+          "fixedHeight": [
+            20.463174284429254,
+            48.00631524101372
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0.04867231403780479,
+        "fixedSkinMm": 0.04867067465317799
+      },
+      "ikOnly": {
+        "fixedMm": 0.04990689125388378,
+        "fixedSkinMm": 0.04977128994195139
+      },
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 0,
+      "title": "Idle",
+      "looped": true,
+      "windows": [
+        {
+          "marker": "mixamorigLeftToeBase",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "marker": "mixamorigRightToeBase",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "id": "astronaut-idle",
+      "condition": "game",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "clip": "idle",
+      "rawMm": 0,
+      "rawSkinMm": 0,
+      "fixedMm": 0,
+      "fixedSkinMm": 0,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 0,
+          "rawSkinMm": 0,
+          "rawHeight": [
+            12.00863761785561,
+            28.00861043813759
+          ],
+          "fixedMm": 0,
+          "fixedSkinMm": 0,
+          "fixedHeight": [
+            12.00863761785561,
+            28.00861043813759
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 0,
+          "rawSkinMm": 0,
+          "rawHeight": [
+            12.00863389256512,
+            28.008606712847104
+          ],
+          "fixedMm": 0,
+          "fixedSkinMm": 0,
+          "fixedHeight": [
+            12.00863389256512,
+            28.008606712847104
+          ]
+        }
+      ],
+      "rootOnly": {
+        "fixedMm": 0,
+        "fixedSkinMm": 0
+      },
+      "ikOnly": {
+        "fixedMm": 0,
+        "fixedSkinMm": 0
+      },
+      "spans": 2
+    }
+  ],
+  "defaults": [
+    {
+      "id": "knight-walk",
+      "model": "knight",
+      "clip": "Walking_A",
+      "travel": "estimated",
+      "stride": [
+        8.989090360955743e-9,
+        0,
+        0.7943920648627216
+      ],
+      "rawMm": 30.047648796967497,
+      "rawSkinMm": 32.395833911630184,
+      "fixedMm": 0.042922358584718615,
+      "fixedSkinMm": 4.944913365761126,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 22.11462819141965,
+          "rawSkinMm": 21.997394394968254,
+          "rawHeight": [
+            -12.605065982647858,
+            -4.472538264380482
+          ],
+          "fixedMm": 0.0048226126740936,
+          "fixedSkinMm": 2.2718893737212937,
+          "fixedHeight": [
+            -12.584895545583803,
+            -4.493831695392484
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 30.047648796967497,
+          "rawSkinMm": 32.395833911630184,
+          "rawHeight": [
+            -16.503378376019814,
+            15.55395901404697
+          ],
+          "fixedMm": 0.042922358584718615,
+          "fixedSkinMm": 4.944913365761126,
+          "fixedHeight": [
+            -16.48441763274087,
+            15.724532465376361
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-walk-b",
+      "model": "knight",
+      "clip": "Walking_B",
+      "travel": "estimated",
+      "stride": [
+        1.1690278967080303e-8,
+        0,
+        0.8420412527931447
+      ],
+      "rawMm": 25.02323805897668,
+      "rawSkinMm": 24.382792933318406,
+      "fixedMm": 0.009177691310147822,
+      "fixedSkinMm": 3.790360803600122,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 25.02323805897668,
+          "rawSkinMm": 23.817989836779482,
+          "rawHeight": [
+            -7.776916450395949,
+            9.790920614783735
+          ],
+          "fixedMm": 0.00916445704082821,
+          "fixedSkinMm": 2.7493979396861157,
+          "fixedHeight": [
+            -7.776551689692344,
+            9.8053951821442
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 24.52187950133898,
+          "rawSkinMm": 24.382792933318406,
+          "rawHeight": [
+            -7.667996661206384,
+            11.294859276252454
+          ],
+          "fixedMm": 0.009177691310147822,
+          "fixedSkinMm": 3.790360803600122,
+          "fixedHeight": [
+            -7.667740340652071,
+            11.49853965446072
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-reverse",
+      "model": "knight",
+      "clip": "Walking_Backwards",
+      "travel": "estimated",
+      "stride": [
+        -1.0529990390750754e-7,
+        0,
+        -0.7919827092350733
+      ],
+      "rawMm": 31.005911378586838,
+      "rawSkinMm": 33.56684949774913,
+      "fixedMm": 0.028759114625076528,
+      "fixedSkinMm": 4.659883765511637,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 22.255486283617458,
+          "rawSkinMm": 21.964291025967658,
+          "rawHeight": [
+            -17.32829043614469,
+            -4.507028440236243
+          ],
+          "fixedMm": 0.008187869306677234,
+          "fixedSkinMm": 2.860145071710693,
+          "fixedHeight": [
+            -17.248379605084004,
+            -4.526357692972289
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 31.005911378586838,
+          "rawSkinMm": 33.56684949774913,
+          "rawHeight": [
+            -22.191991210470064,
+            10.72507543935915
+          ],
+          "fixedMm": 0.028759114625076528,
+          "fixedSkinMm": 4.659883765511637,
+          "fixedHeight": [
+            -22.12033359219835,
+            10.91883888078566
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-creep",
+      "model": "knight",
+      "clip": "Walking_C",
+      "travel": "estimated",
+      "stride": [
+        -2.3783902847185345e-8,
+        0,
+        0.8928046746094731
+      ],
+      "rawMm": 29.32352096067898,
+      "rawSkinMm": 32.22901173444767,
+      "fixedMm": 0.031825777810468456,
+      "fixedSkinMm": 5.689905689529297,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 29.32352096067898,
+          "rawSkinMm": 32.22901173444767,
+          "rawHeight": [
+            -20.02275205779675,
+            20.599791827128094
+          ],
+          "fixedMm": 0.031825777810468456,
+          "fixedSkinMm": 5.332895311031519,
+          "fixedHeight": [
+            -20.009108392423407,
+            20.66279832791921
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 29.303986734964138,
+          "rawSkinMm": 31.636042347575,
+          "rawHeight": [
+            -22.575901211967196,
+            21.047045942013714
+          ],
+          "fixedMm": 0.02287260042821444,
+          "fixedSkinMm": 5.689905689529297,
+          "fixedHeight": [
+            -22.549159322677003,
+            21.102744176562613
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-run",
+      "model": "knight",
+      "clip": "Running_A",
+      "travel": "estimated",
+      "stride": [
+        2.5398966929657263e-7,
+        0,
+        3.613206458548475
+      ],
+      "rawMm": 5.149397882785251,
+      "rawSkinMm": 7.855047573724182,
+      "fixedMm": 0.08350475891561142,
+      "fixedSkinMm": 4.560432615283302,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 5.149397882785251,
+          "rawSkinMm": 7.855047573724182,
+          "rawHeight": [
+            -20.535702526905805,
+            4.915837117738357
+          ],
+          "fixedMm": 0.08341974086347465,
+          "fixedSkinMm": 4.560432615283302,
+          "fixedHeight": [
+            -20.535489095832084,
+            4.915850029428164
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 5.149241675972083,
+          "rawSkinMm": 7.854859725261543,
+          "rawHeight": [
+            -20.535493987812664,
+            4.915868731708718
+          ],
+          "fixedMm": 0.08350475891561142,
+          "fixedSkinMm": 4.5604229799891485,
+          "fixedHeight": [
+            -20.535238520154085,
+            4.915939444273993
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-run-b",
+      "model": "knight",
+      "clip": "Running_B",
+      "travel": "estimated",
+      "stride": [
+        5.31445571994027e-8,
+        0,
+        2.4250494940016925
+      ],
+      "rawMm": 17.0746118987921,
+      "rawSkinMm": 16.966771578617216,
+      "fixedMm": 0.013973859578354729,
+      "fixedSkinMm": 4.4184857198606124,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 17.07368100198416,
+          "rawSkinMm": 16.965041487013508,
+          "rawHeight": [
+            -22.5197225617794,
+            4.945386286016155
+          ],
+          "fixedMm": 0.013451903801811518,
+          "fixedSkinMm": 4.418431340531372,
+          "fixedHeight": [
+            -22.52077503010804,
+            4.945388140956884
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 17.0746118987921,
+          "rawSkinMm": 16.966771578617216,
+          "rawHeight": [
+            -22.52313462662225,
+            4.945492528889465
+          ],
+          "fixedMm": 0.013973859578354729,
+          "fixedSkinMm": 4.4184857198606124,
+          "fixedHeight": [
+            -22.524217846875995,
+            4.945471394447541
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-left",
+      "model": "knight",
+      "clip": "Running_Strafe_Left",
+      "travel": "estimated",
+      "stride": [
+        3.092727859590718,
+        0,
+        1.7728754338141464
+      ],
+      "rawMm": 7.289977802246035,
+      "rawSkinMm": 9.93390854645839,
+      "fixedMm": 0.10703381105317379,
+      "fixedSkinMm": 4.541247165312665,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 6.075926696682555,
+          "rawSkinMm": 9.177540772595,
+          "rawHeight": [
+            -24.32526703690238,
+            4.916666210032558
+          ],
+          "fixedMm": 0.07772558050961235,
+          "fixedSkinMm": 4.525062545898738,
+          "fixedHeight": [
+            -24.32516753177777,
+            4.9167074944785885
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 7.289977802246035,
+          "rawSkinMm": 9.93390854645839,
+          "rawHeight": [
+            -24.30687759316861,
+            4.970538714272815
+          ],
+          "fixedMm": 0.10703381105317379,
+          "fixedSkinMm": 4.541247165312665,
+          "fixedHeight": [
+            -24.307117126488784,
+            4.970495941701294
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-right",
+      "model": "knight",
+      "clip": "Running_Strafe_Right",
+      "travel": "estimated",
+      "stride": [
+        -3.0642926857987995,
+        0,
+        1.762947648027017
+      ],
+      "rawMm": 7.634958258149139,
+      "rawSkinMm": 10.34963029671318,
+      "fixedMm": 0.09176050834332655,
+      "fixedSkinMm": 4.2876940234229695,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 110,
+          "rawMm": 7.634958258149139,
+          "rawSkinMm": 10.34963029671318,
+          "rawHeight": [
+            -22.8227239534209,
+            4.970275809818528
+          ],
+          "fixedMm": 0.09176050834332655,
+          "fixedSkinMm": 4.180307427153368,
+          "fixedHeight": [
+            -22.822774617384308,
+            4.970209210468753
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 110,
+          "rawMm": 6.837830465001642,
+          "rawSkinMm": 9.91540169040724,
+          "rawHeight": [
+            -22.999012669197974,
+            4.916570191628281
+          ],
+          "fixedMm": 0.07305207744585333,
+          "fixedSkinMm": 4.2876940234229695,
+          "fixedHeight": [
+            -22.998939384519634,
+            4.9167312061754505
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knight-idle",
+      "model": "knight",
+      "clip": "Idle",
+      "travel": "stationary",
+      "stride": [
+        0,
+        0,
+        0
+      ],
+      "rawMm": 0.08243230830985677,
+      "rawSkinMm": 1.155743181134332,
+      "fixedMm": 0.00013207924405562394,
+      "fixedSkinMm": 1.0738819080536857,
+      "peaks": [
+        {
+          "mesh": 4,
+          "vertex": 112,
+          "rawMm": 0.08243230830985677,
+          "rawSkinMm": 1.155743181134332,
+          "rawHeight": [
+            0.14442812670620392,
+            0.2014710302582777
+          ],
+          "fixedMm": 0.00013207924405562394,
+          "fixedSkinMm": 1.0738819080536857,
+          "fixedHeight": [
+            0.1444135548740175,
+            0.20152793202737762
+          ]
+        },
+        {
+          "mesh": 5,
+          "vertex": 112,
+          "rawMm": 0.06607014618438577,
+          "rawSkinMm": 0.972416603096685,
+          "rawHeight": [
+            -0.2023837394580158,
+            -0.1592886449675118
+          ],
+          "fixedMm": 0.00009801583390189288,
+          "fixedSkinMm": 0.9060710328926077,
+          "fixedHeight": [
+            -0.20239179391193762,
+            -0.15929982171286916
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walker-walk",
+      "model": "walker",
+      "clip": "animation_0",
+      "travel": "estimated",
+      "stride": [
+        -0.04678513700681397,
+        0,
+        1.854346587836666
+      ],
+      "rawMm": 66.2983393463355,
+      "rawSkinMm": 63.82974357220705,
+      "fixedMm": 0.010425005875130037,
+      "fixedSkinMm": 5.224591781007316,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 1112,
+          "rawMm": 27.148455349391725,
+          "rawSkinMm": 26.1578397042984,
+          "rawHeight": [
+            -14.168588994068518,
+            12.998639036856225
+          ],
+          "fixedMm": 0.004402762309469625,
+          "fixedSkinMm": 5.224591781007316,
+          "fixedHeight": [
+            -14.165877053321921,
+            12.998646434842529
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 1119,
+          "rawMm": 66.2983393463355,
+          "rawSkinMm": 63.82974357220705,
+          "rawHeight": [
+            -16.89656084978095,
+            15.215744240608062
+          ],
+          "fixedMm": 0.010425005875130037,
+          "fixedSkinMm": 3.134307961093891,
+          "fixedHeight": [
+            -16.89649753238051,
+            15.215646791987448
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronaut-walk",
+      "model": "astronaut",
+      "clip": "walk",
+      "travel": "estimated",
+      "stride": [
+        3.6420586546626055e-8,
+        0,
+        1.2380474085301518
+      ],
+      "rawMm": 28.118785928172706,
+      "rawSkinMm": 28.118784760574137,
+      "fixedMm": 0.005725339849869746,
+      "fixedSkinMm": 0.005623287931960009,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 28.118778307842668,
+          "rawSkinMm": 28.11877714024422,
+          "rawHeight": [
+            13.330336720166581,
+            50.458606778043716
+          ],
+          "fixedMm": 0.005685432715840404,
+          "fixedSkinMm": 0.005581266170154787,
+          "fixedHeight": [
+            13.333272433476328,
+            50.45787943265538
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 28.118785928172706,
+          "rawSkinMm": 28.118784760574137,
+          "rawHeight": [
+            13.33032531054704,
+            50.4586024123449
+          ],
+          "fixedMm": 0.005725339849869746,
+          "fixedSkinMm": 0.005623287931960009,
+          "fixedHeight": [
+            13.333260962157032,
+            50.457866834374215
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronaut-run",
+      "model": "astronaut",
+      "clip": "run",
+      "travel": "estimated",
+      "stride": [
+        5.504213484996967e-8,
+        0,
+        2.560263528727896
+      ],
+      "rawMm": 11.730009578370492,
+      "rawSkinMm": 11.730009962071692,
+      "fixedMm": 0.04977692577629303,
+      "fixedSkinMm": 0.049824217855540046,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 11.729979981287393,
+          "rawSkinMm": 11.729980364973514,
+          "rawHeight": [
+            20.463177571129368,
+            48.013506720308555
+          ],
+          "fixedMm": 0.04977692577629303,
+          "fixedSkinMm": 0.049824217855540046,
+          "fixedHeight": [
+            20.463171265085823,
+            48.000778018372245
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 11.730009578370492,
+          "rawSkinMm": 11.730009962071692,
+          "rawHeight": [
+            20.46320270884017,
+            48.01351359455411
+          ],
+          "fixedMm": 0.049594648465791376,
+          "fixedSkinMm": 0.04964182774065103,
+          "fixedHeight": [
+            20.463198024772026,
+            48.00122807158754
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronaut-idle",
+      "model": "astronaut",
+      "clip": "idle",
+      "travel": "stationary",
+      "stride": [
+        0,
+        0,
+        0
+      ],
+      "rawMm": 0,
+      "rawSkinMm": 0,
+      "fixedMm": 0,
+      "fixedSkinMm": 0,
+      "peaks": [
+        {
+          "mesh": 0,
+          "vertex": 754,
+          "rawMm": 0,
+          "rawSkinMm": 0,
+          "rawHeight": [
+            12.00863761785561,
+            28.00861043813759
+          ],
+          "fixedMm": 0,
+          "fixedSkinMm": 0,
+          "fixedHeight": [
+            12.00863761785561,
+            28.00861043813759
+          ]
+        },
+        {
+          "mesh": 0,
+          "vertex": 195,
+          "rawMm": 0,
+          "rawSkinMm": 0,
+          "rawHeight": [
+            12.00863389256512,
+            28.008606712847104
+          ],
+          "fixedMm": 0,
+          "fixedSkinMm": 0,
+          "fixedHeight": [
+            12.00863389256512,
+            28.008606712847104
+          ]
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "model": "knight",
+      "clip": "Jump_Idle",
+      "spans": 0,
+      "frames": 257,
+      "chains": [
+        [
+          "upperlegl",
+          "lowerlegl",
+          "footl"
+        ],
+        [
+          "upperlegr",
+          "lowerlegr",
+          "footr"
+        ],
+        [
+          "upperarml",
+          "lowerarml",
+          "wristl"
+        ],
+        [
+          "upperarmr",
+          "lowerarmr",
+          "wristr"
+        ]
+      ],
+      "intervals": [],
+      "inferredStride": [
+        0,
+        0,
+        0
+      ],
+      "airborneSpans": 0
+    },
+    {
+      "model": "astronaut",
+      "clip": "fall",
+      "spans": 0,
+      "frames": 193,
+      "chains": [
+        [
+          "mixamorigLeftUpLeg",
+          "mixamorigLeftLeg",
+          "mixamorigLeftFoot"
+        ],
+        [
+          "mixamorigRightUpLeg",
+          "mixamorigRightLeg",
+          "mixamorigRightFoot"
+        ],
+        [
+          "mixamorigLeftArm",
+          "mixamorigLeftForeArm",
+          "mixamorigLeftHand"
+        ],
+        [
+          "mixamorigRightArm",
+          "mixamorigRightForeArm",
+          "mixamorigRightHand"
+        ]
+      ],
+      "intervals": [],
+      "inferredStride": [
+        0,
+        0,
+        0
+      ],
+      "airborneSpans": 0
+    }
+  ],
+  "imports": [
+    {
+      "model": "knight",
+      "clipIndex": 0,
+      "clip": "1H_Melee_Attack_Chop",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 1,
+      "clip": "1H_Melee_Attack_Slice_Diagonal",
+      "duration": 1,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 2,
+      "clip": "1H_Melee_Attack_Slice_Horizontal",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 3,
+      "clip": "1H_Melee_Attack_Stab",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 4,
+      "clip": "1H_Ranged_Aiming",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 5,
+      "clip": "1H_Ranged_Reload",
+      "duration": 1.1666666269302368,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 6,
+      "clip": "1H_Ranged_Shoot",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 7,
+      "clip": "1H_Ranged_Shooting",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 8,
+      "clip": "2H_Melee_Attack_Chop",
+      "duration": 1.6333333253860474,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 9,
+      "clip": "2H_Melee_Attack_Slice",
+      "duration": 1.100000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 10,
+      "clip": "2H_Melee_Attack_Spin",
+      "duration": 2.4000000953674316,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 11,
+      "clip": "2H_Melee_Attack_Spinning",
+      "duration": 0.6666666865348816,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 0
+    },
+    {
+      "model": "knight",
+      "clipIndex": 12,
+      "clip": "2H_Melee_Attack_Stab",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 5
+    },
+    {
+      "model": "knight",
+      "clipIndex": 13,
+      "clip": "2H_Melee_Idle",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 14,
+      "clip": "2H_Ranged_Aiming",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 15,
+      "clip": "2H_Ranged_Reload",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 16,
+      "clip": "2H_Ranged_Shoot",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 17,
+      "clip": "2H_Ranged_Shooting",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 18,
+      "clip": "Block",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 19,
+      "clip": "Block_Attack",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 20,
+      "clip": "Block_Hit",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 21,
+      "clip": "Blocking",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 22,
+      "clip": "Cheer",
+      "duration": 1.6666666269302368,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 23,
+      "clip": "Death_A",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 24,
+      "clip": "Death_A_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 25,
+      "clip": "Death_B",
+      "duration": 2.633333444595337,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 0
+    },
+    {
+      "model": "knight",
+      "clipIndex": 26,
+      "clip": "Death_B_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 27,
+      "clip": "Dodge_Backward",
+      "duration": 0.4000000059604645,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 28,
+      "clip": "Dodge_Forward",
+      "duration": 0.4000000059604645,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 29,
+      "clip": "Dodge_Left",
+      "duration": 0.4000000059604645,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 30,
+      "clip": "Dodge_Right",
+      "duration": 0.4000000059604645,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 31,
+      "clip": "Dualwield_Melee_Attack_Chop",
+      "duration": 1.2666666507720947,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 32,
+      "clip": "Dualwield_Melee_Attack_Slice",
+      "duration": 1.1666666269302368,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 33,
+      "clip": "Dualwield_Melee_Attack_Stab",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 34,
+      "clip": "Hit_A",
+      "duration": 0.6666666865348816,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 35,
+      "clip": "Hit_B",
+      "duration": 0.8666666746139526,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 36,
+      "clip": "Idle",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 37,
+      "clip": "Interact",
+      "duration": 1.2999999523162842,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 38,
+      "clip": "Jump_Full_Long",
+      "duration": 2.3333332538604736,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 39,
+      "clip": "Jump_Full_Short",
+      "duration": 1.1666666269302368,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 40,
+      "clip": "Jump_Idle",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 0
+    },
+    {
+      "model": "knight",
+      "clipIndex": 41,
+      "clip": "Jump_Land",
+      "duration": 0.6666666865348816,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 42,
+      "clip": "Jump_Start",
+      "duration": 0.6000000238418579,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 43,
+      "clip": "Lie_Down",
+      "duration": 3,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 44,
+      "clip": "Lie_Idle",
+      "duration": 2.6666667461395264,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 0
+    },
+    {
+      "model": "knight",
+      "clipIndex": 45,
+      "clip": "Lie_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 46,
+      "clip": "Lie_StandUp",
+      "duration": 2.3333332538604736,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 47,
+      "clip": "PickUp",
+      "duration": 1.2999999523162842,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 48,
+      "clip": "Running_A",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 49,
+      "clip": "Running_B",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 50,
+      "clip": "Running_Strafe_Left",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 51,
+      "clip": "Running_Strafe_Right",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 52,
+      "clip": "Sit_Chair_Down",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 53,
+      "clip": "Sit_Chair_Idle",
+      "duration": 3.5999999046325684,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 0
+    },
+    {
+      "model": "knight",
+      "clipIndex": 54,
+      "clip": "Sit_Chair_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 55,
+      "clip": "Sit_Chair_StandUp",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 56,
+      "clip": "Sit_Floor_Down",
+      "duration": 1,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 57,
+      "clip": "Sit_Floor_Idle",
+      "duration": 4,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 1
+    },
+    {
+      "model": "knight",
+      "clipIndex": 58,
+      "clip": "Sit_Floor_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 59,
+      "clip": "Sit_Floor_StandUp",
+      "duration": 1.1333333253860474,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 60,
+      "clip": "Spellcast_Long",
+      "duration": 2.5333333015441895,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 61,
+      "clip": "Spellcast_Raise",
+      "duration": 2.0999999046325684,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 62,
+      "clip": "Spellcast_Shoot",
+      "duration": 0.9333333373069763,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 63,
+      "clip": "Spellcasting",
+      "duration": 0.6666666865348816,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 64,
+      "clip": "T-Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 65,
+      "clip": "Throw",
+      "duration": 1.3666666746139526,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 66,
+      "clip": "Unarmed_Idle",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 67,
+      "clip": "Unarmed_Melee_Attack_Kick",
+      "duration": 0.9333333373069763,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 3
+    },
+    {
+      "model": "knight",
+      "clipIndex": 68,
+      "clip": "Unarmed_Melee_Attack_Punch_A",
+      "duration": 1.4666666984558105,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 69,
+      "clip": "Unarmed_Melee_Attack_Punch_B",
+      "duration": 1.6666666269302368,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "knight",
+      "clipIndex": 70,
+      "clip": "Unarmed_Pose",
+      "duration": 0,
+      "status": "static pose"
+    },
+    {
+      "model": "knight",
+      "clipIndex": 71,
+      "clip": "Use_Item",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 72,
+      "clip": "Walking_A",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 73,
+      "clip": "Walking_B",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 74,
+      "clip": "Walking_Backwards",
+      "duration": 1.0666667222976685,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "knight",
+      "clipIndex": 75,
+      "clip": "Walking_C",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 2
+    },
+    {
+      "model": "walker",
+      "clipIndex": 0,
+      "clip": "animation_0",
+      "duration": 2,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 0,
+      "clip": "idle",
+      "duration": 2,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 1,
+      "clip": "walk",
+      "duration": 1,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 2,
+      "clip": "run",
+      "duration": 0.6000000238418579,
+      "status": "baked",
+      "travel": "estimated",
+      "spans": 3
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 3,
+      "clip": "jump",
+      "duration": 1,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 4,
+      "clip": "fall",
+      "duration": 0.800000011920929,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 0
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 5,
+      "clip": "wave",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 2
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 6,
+      "clip": "punch",
+      "duration": 0.8666666746139526,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 5
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 7,
+      "clip": "death",
+      "duration": 2,
+      "status": "baked",
+      "travel": "authored",
+      "spans": 2
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 8,
+      "clip": "cheer",
+      "duration": 1,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    },
+    {
+      "model": "astronaut",
+      "clipIndex": 9,
+      "clip": "dance",
+      "duration": 1.600000023841858,
+      "status": "baked",
+      "travel": "stationary",
+      "spans": 4
+    }
+  ],
+  "moving": {
+    "n": 22,
+    "joint": {
+      "meanRaw": 55.64233177949233,
+      "meanFixed": 0.04594411692536427,
+      "worstFixed": 0.108975908420706,
+      "improved": 22,
+      "tied": 0,
+      "worse": 0,
+      "under10": 22,
+      "beatsIK": 11,
+      "losesToIK": 0
+    },
+    "skin": {
+      "meanRaw": 55.99110888302062,
+      "meanFixed": 3.6572312042240864,
+      "worstFixed": 5.501088027732789,
+      "improved": 22,
+      "tied": 0,
+      "worse": 0,
+      "under10": 22,
+      "beatsIK": 9,
+      "losesToIK": 0
+    }
+  },
+  "heldOut": {
+    "n": 4,
+    "joint": {
+      "meanRaw": 22.837131146960182,
+      "meanFixed": 0.029198298208260157,
+      "worstFixed": 0.05591369208075513,
+      "improved": 4,
+      "tied": 0,
+      "worse": 0,
+      "under10": 4,
+      "beatsIK": 1,
+      "losesToIK": 0
+    },
+    "skin": {
+      "meanRaw": 22.837130327184845,
+      "meanFixed": 0.028765398709985474,
+      "worstFixed": 0.0544552625552669,
+      "improved": 4,
+      "tied": 0,
+      "worse": 0,
+      "under10": 4,
+      "beatsIK": 1,
+      "losesToIK": 0
+    }
+  }
+}

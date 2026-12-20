@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yük altında duruş · Deney 02</title>
+  <link rel="stylesheet" href="../01-sharing/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg>
+    <div class="brand">
+      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini" aria-label="Deney dizini">Deney</a> <a href="../01-sharing/" title="Deney 01 · Ortak hareket eğrisi" aria-label="Deney 01: Ortak hareket eğrisi">01</a><a href="./" aria-current="page" aria-label="Deney 02: Yük altında duruş">02</a></nav>
+      <h1>Yük altında duruş</h1>
+    </div>
+    <button id="example" title="Sınır örneğini açıp aynı kareyi Bağımsız yolla karşılaştırın">Sınır örneği</button>
+    <button id="reset" title="Tüm ayarları sıfırla" aria-label="Tüm ayarları sıfırla"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+  </header>
+  <main>
+    <section class="bench" aria-label="Seçili karenin serbest cisim diyagramı">
+      <div class="toolbar">
+        <span class="eyebrow">İskelet</span><div class="switch" id="rigs" role="group" aria-label="Gösterilen iskelet"></div>
+        <select id="path" aria-label="Kinematik yol"><option value="adapted">Ortak eğri</option><option value="independent">Bağımsız</option></select>
+        <button id="detail" aria-pressed="true" title="Açı, sınır ve sayı etiketleri" aria-label="Açı, sınır ve sayı etiketleri"><svg viewBox="0 0 24 24"><path d="M4 20h16M4 20 15 4M11 20a7 7 0 0 0-3-5.8"/></svg><span>Ayrıntı</span></button>
+      </div>
+      <div class="stage">
+        <div class="readings">
+          <div><div class="label"><b>K</b>Kinematik yol</div><div id="pathState" class="reading"></div><div id="pathNote" class="sub"></div></div>
+          <div><div class="label"><b>S</b>Statik tutuş</div><div id="holdState" class="reading"></div><div id="holdNote" class="sub"></div></div>
+        </div>
+        <div id="viewport">
+          <canvas id="overlay" tabindex="0" aria-label="Seçili karenin yandan görünüşü: iki taban, kütle merkezi, ağırlık, itme ve varsa temas tepkileri. Ok tuşları kareyi değiştirir. İtme okunun ucunu sürükleyerek kuvveti ayarlayın; sayısal değerler yandaki tabloda."></canvas>
+          <p id="stamp"></p>
+        </div>
+        <div class="key">
+          <div class="switch" id="source" role="group" aria-label="Çizilen temas tepkileri">
+            <button id="feasible"><i></i>Mevcut güçte</button>
+            <button id="minimum"><i class="dashed"></i>En az güçte</button>
+          </div>
+          <span id="sourceNote"></span>
+          <span id="scale" title="Tüm kuvvet okları aynı ölçekte"><i id="scaleBar"></i><span id="scaleText"></span></span>
+        </div>
+      </div>
+      <section class="timeline" aria-label="Zaman ve kare sonuçları">
+        <div class="transport">
+          <button id="prev" title="Önceki kare" aria-label="Önceki kare"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Sonraki kare" aria-label="Sonraki kare"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
+          <select id="speed" aria-label="Oynatma hızı"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+        <div class="plot-key" id="legend"><strong>Kare kare tutuş</strong></div>
+        <div class="strips" id="strips">
+          <div class="names" id="names" aria-hidden="true"></div>
+          <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" step="1" aria-label="Kare"></div>
+          <div class="jumps" id="jumps"></div>
+        </div>
+      </section>
+    </section>
+    <aside aria-label="Kare sonucu ve ayarlar">
+      <section class="result">
+        <div class="section-head"><h2>Bu karede</h2><span class="eyebrow" id="where"></span></div>
+        <div class="headline"><span id="radius"></span><span id="units"></span></div>
+        <div class="meter" id="meter" aria-hidden="true">
+          <div class="track"><i id="have"></i><b id="need"></b></div>
+          <div class="ends"><span>0</span><span>×1</span><span>×2</span><span>×3</span></div>
+        </div>
+        <p id="explain"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Temas ve eklemler</h2><span id="loadTag"></span></div>
+        <table id="loads">
+          <thead><tr><th scope="col"><span class="hide">Büyüklük</span></th><th scope="col" class="rear"><i></i>Arka</th><th scope="col" class="front"><i></i>Ön</th><th scope="col">Sınır</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="signs">Tepki okları basınç merkezinden çıkar. Koniler sürtünme sınırını, KM kütle merkezini gösterir. Basınç merkezi bileğe göre ölçülür; +x ileri. Dış yükün torku saat yönünün tersine artıdır.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Yük ve güç</h2></div>
+        <div id="load"></div>
+        <p id="caps"></p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Temas</h2></div>
+        <div id="contact"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Zemin</h2></div>
+        <div id="terrain"></div>
+        <p>Ortak eğri, Deney 01’de üç iskelet için birlikte bulunup her iskelete uyarlanır. Bağımsız yol yalnızca seçilen iskeletin sınırlarına bağlıdır.</p>
+      </section>
+      <p class="note">Yarı statik tutuş sınaması. Her kare ayrı, donmuş bir duruştur: hız, atalet, çarpma ve dinamik denge modellenmez. Tüm karelerin tutulabilmesi hareketin yürütülebildiğini, bir karenin tutulamaması da hareket hâlindeki bedenin düşeceğini göstermez. Kütle payları: her uyluk %10, her kaval %5, gövde %70. İtme kalçanın 0,36 m üstünden etkir; her ayak ağırlığın en az %2'sini taşır.</p>
+    </aside>
+  </main>
+  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+</body>
+</html>

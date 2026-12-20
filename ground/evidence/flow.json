@@ -1,0 +1,4398 @@
+{
+  "hz": 60,
+  "rc5": "81e1126c6f79baa3d1804af0d74020ac2d6b06f38b9ee432f9d9939a5b164251",
+  "rc6": "38de2bbf66f40b1ae2a16bdf408ab6fb303e402508d4cc119361e8d83b21eb1d",
+  "continuous": [
+    {
+      "model": "knight",
+      "clip": "Accelerate",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 28.9656,
+          "peakAcc": 25.1362,
+          "peakAt": 5.4667,
+          "rmsAcc": 7.5685
+        },
+        "knee": {
+          "peakFrameMm": 73.8753,
+          "peakAcc": 173.0021,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.4611
+        },
+        "ankle": {
+          "peakFrameMm": 58.8604,
+          "peakAcc": 86.8411,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.2373
+        },
+        "toe": {
+          "peakFrameMm": 67.3805,
+          "peakAcc": 90.0492,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0475
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 89.4812,
+          "peakAcc": 161.6574,
+          "peakAt": 5.3333,
+          "rmsAcc": 28.0485
+        },
+        "knee": {
+          "peakFrameMm": 95.3627,
+          "peakAcc": 231.6823,
+          "peakAt": 4.75,
+          "rmsAcc": 44.3478
+        },
+        "ankle": {
+          "peakFrameMm": 100.3398,
+          "peakAcc": 136.6981,
+          "peakAt": 4.8333,
+          "rmsAcc": 36.8067
+        },
+        "toe": {
+          "peakFrameMm": 93.9149,
+          "peakAcc": 153.1321,
+          "peakAt": 4.3,
+          "rmsAcc": 36.1256
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 63.661,
+          "peakAcc": 161.3167,
+          "peakAt": 5.3333,
+          "rmsAcc": 27.0163
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.5522,
+          "peakAcc": 25.1302,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4472
+        },
+        "knee": {
+          "peakFrameMm": 76.0238,
+          "peakAcc": 168.8144,
+          "peakAt": 0.4667,
+          "rmsAcc": 29.4124
+        },
+        "ankle": {
+          "peakFrameMm": 65.4065,
+          "peakAcc": 91.1656,
+          "peakAt": 5.2333,
+          "rmsAcc": 27.1828
+        },
+        "toe": {
+          "peakFrameMm": 70.9118,
+          "peakAcc": 90.1511,
+          "peakAt": 2.1333,
+          "rmsAcc": 27.6334
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 4.2319,
+          "peakAcc": 3.323,
+          "peakAt": 5.5,
+          "rmsAcc": 0.9033
+        }
+      }
+    },
+    {
+      "model": "knight",
+      "clip": "Accelerate",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 28.9656,
+          "peakAcc": 25.1362,
+          "peakAt": 5.4667,
+          "rmsAcc": 7.5685
+        },
+        "knee": {
+          "peakFrameMm": 73.8753,
+          "peakAcc": 173.0021,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.4611
+        },
+        "ankle": {
+          "peakFrameMm": 58.8604,
+          "peakAcc": 86.8411,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.2373
+        },
+        "toe": {
+          "peakFrameMm": 67.3805,
+          "peakAcc": 90.0492,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0475
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 54.6314,
+          "peakAcc": 98.3019,
+          "peakAt": 5.3,
+          "rmsAcc": 23.1775
+        },
+        "knee": {
+          "peakFrameMm": 90.4216,
+          "peakAcc": 225.8454,
+          "peakAt": 5.85,
+          "rmsAcc": 48.2243
+        },
+        "ankle": {
+          "peakFrameMm": 97.4595,
+          "peakAcc": 222.2999,
+          "peakAt": 5.4667,
+          "rmsAcc": 39.0355
+        },
+        "toe": {
+          "peakFrameMm": 91.5915,
+          "peakAcc": 210.7786,
+          "peakAt": 5.1833,
+          "rmsAcc": 37.7863
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 29.5261,
+          "peakAcc": 97.4206,
+          "peakAt": 5.3,
+          "rmsAcc": 22.0548
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.2342,
+          "peakAcc": 25.1362,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4704
+        },
+        "knee": {
+          "peakFrameMm": 75.5095,
+          "peakAcc": 163.6532,
+          "peakAt": 1.5333,
+          "rmsAcc": 29.7465
+        },
+        "ankle": {
+          "peakFrameMm": 62.1048,
+          "peakAcc": 90.3152,
+          "peakAt": 5.2333,
+          "rmsAcc": 27.6892
+        },
+        "toe": {
+          "peakFrameMm": 69.8218,
+          "peakAcc": 89.677,
+          "peakAt": 1.55,
+          "rmsAcc": 28.8419
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.4814,
+          "peakAcc": 2.9747,
+          "peakAt": 5.5,
+          "rmsAcc": 0.7203
+        }
+      }
+    },
+    {
+      "model": "knight",
+      "clip": "Brake",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 28.2638,
+          "peakAcc": 33.5993,
+          "peakAt": 2.3167,
+          "rmsAcc": 7.7803
+        },
+        "knee": {
+          "peakFrameMm": 73.2368,
+          "peakAcc": 172.8907,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.503
+        },
+        "ankle": {
+          "peakFrameMm": 58.0465,
+          "peakAcc": 86.7472,
+          "peakAt": 5.8167,
+          "rmsAcc": 27.2816
+        },
+        "toe": {
+          "peakFrameMm": 66.5657,
+          "peakAcc": 89.9632,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0875
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 93.3148,
+          "peakAcc": 158.7715,
+          "peakAt": 1.0667,
+          "rmsAcc": 27.5272
+        },
+        "knee": {
+          "peakFrameMm": 98.2678,
+          "peakAcc": 224.6017,
+          "peakAt": 1.0667,
+          "rmsAcc": 43.4928
+        },
+        "ankle": {
+          "peakFrameMm": 100.0313,
+          "peakAcc": 147.4628,
+          "peakAt": 1.05,
+          "rmsAcc": 34.7931
+        },
+        "toe": {
+          "peakFrameMm": 97.2208,
+          "peakAcc": 147.0608,
+          "peakAt": 1.0833,
+          "rmsAcc": 34.4289
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 66.6083,
+          "peakAcc": 158.5546,
+          "peakAt": 1.0667,
+          "rmsAcc": 26.4687
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.7402,
+          "peakAcc": 34.1995,
+          "peakAt": 2.3167,
+          "rmsAcc": 7.6878
+        },
+        "knee": {
+          "peakFrameMm": 73.9854,
+          "peakAcc": 161.7871,
+          "peakAt": 3.6667,
+          "rmsAcc": 29.3446
+        },
+        "ankle": {
+          "peakFrameMm": 66.6659,
+          "peakAcc": 92.0874,
+          "peakAt": 0.9667,
+          "rmsAcc": 27.2524
+        },
+        "toe": {
+          "peakFrameMm": 72.8752,
+          "peakAcc": 85.5984,
+          "peakAt": 3.2,
+          "rmsAcc": 27.1363
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 4.5076,
+          "peakAcc": 4.1635,
+          "peakAt": 1.75,
+          "rmsAcc": 1.2261
+        }
+      }
+    },
+    {
+      "model": "knight",
+      "clip": "Brake",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 28.2638,
+          "peakAcc": 33.5993,
+          "peakAt": 2.3167,
+          "rmsAcc": 7.7803
+        },
+        "knee": {
+          "peakFrameMm": 73.2368,
+          "peakAcc": 172.8907,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.503
+        },
+        "ankle": {
+          "peakFrameMm": 58.0465,
+          "peakAcc": 86.7472,
+          "peakAt": 5.8167,
+          "rmsAcc": 27.2816
+        },
+        "toe": {
+          "peakFrameMm": 66.5657,
+          "peakAcc": 89.9632,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0875
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 51.6682,
+          "peakAcc": 106.149,
+          "peakAt": 0.4667,
+          "rmsAcc": 20.35
+        },
+        "knee": {
+          "peakFrameMm": 88.7264,
+          "peakAcc": 195.8634,
+          "peakAt": 1.2,
+          "rmsAcc": 43.2236
+        },
+        "ankle": {
+          "peakFrameMm": 95.9266,
+          "peakAcc": 237.7508,
+          "peakAt": 0.9167,
+          "rmsAcc": 38.9118
+        },
+        "toe": {
+          "peakFrameMm": 100.0334,
+          "peakAcc": 238.3746,
+          "peakAt": 0.9167,
+          "rmsAcc": 38.1842
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 27.0057,
+          "peakAcc": 106.0635,
+          "peakAt": 0.4667,
+          "rmsAcc": 18.9989
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.3114,
+          "peakAcc": 34.0859,
+          "peakAt": 2.3167,
+          "rmsAcc": 7.6987
+        },
+        "knee": {
+          "peakFrameMm": 73.4557,
+          "peakAcc": 89.1016,
+          "peakAt": 5.5,
+          "rmsAcc": 28.8618
+        },
+        "ankle": {
+          "peakFrameMm": 63.446,
+          "peakAcc": 91.3067,
+          "peakAt": 0.9667,
+          "rmsAcc": 27.9183
+        },
+        "toe": {
+          "peakFrameMm": 71.8697,
+          "peakAcc": 86.7619,
+          "peakAt": 2.6167,
+          "rmsAcc": 28.4679
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.8168,
+          "peakAcc": 3.699,
+          "peakAt": 1.75,
+          "rmsAcc": 1.0777
+        }
+      }
+    },
+    {
+      "model": "knight",
+      "clip": "Corner",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.4791,
+          "peakAcc": 25.139,
+          "peakAt": 5.4667,
+          "rmsAcc": 7.5778
+        },
+        "knee": {
+          "peakFrameMm": 73.144,
+          "peakAcc": 172.9003,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.4679
+        },
+        "ankle": {
+          "peakFrameMm": 57.819,
+          "peakAcc": 86.7605,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.2452
+        },
+        "toe": {
+          "peakFrameMm": 66.4016,
+          "peakAcc": 89.9703,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0582
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 83.7279,
+          "peakAcc": 154.1865,
+          "peakAt": 3.2,
+          "rmsAcc": 42.2286
+        },
+        "knee": {
+          "peakFrameMm": 98.6766,
+          "peakAcc": 228.226,
+          "peakAt": 5.8167,
+          "rmsAcc": 56.4128
+        },
+        "ankle": {
+          "peakFrameMm": 100.4936,
+          "peakAcc": 144.3895,
+          "peakAt": 4.7833,
+          "rmsAcc": 45.3071
+        },
+        "toe": {
+          "peakFrameMm": 92.4662,
+          "peakAcc": 160.932,
+          "peakAt": 4.3,
+          "rmsAcc": 46.2082
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 57.8553,
+          "peakAcc": 153.9926,
+          "peakAt": 3.2,
+          "rmsAcc": 41.5242
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 28.2593,
+          "peakAcc": 24.5061,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.3224
+        },
+        "knee": {
+          "peakFrameMm": 74.4477,
+          "peakAcc": 107.8776,
+          "peakAt": 5.8,
+          "rmsAcc": 27.7275
+        },
+        "ankle": {
+          "peakFrameMm": 61.613,
+          "peakAcc": 90.1573,
+          "peakAt": 0.9667,
+          "rmsAcc": 27.2221
+        },
+        "toe": {
+          "peakFrameMm": 71.4617,
+          "peakAcc": 85.5209,
+          "peakAt": 5.8667,
+          "rmsAcc": 29.1953
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.432,
+          "peakAcc": 3.459,
+          "peakAt": 4.95,
+          "rmsAcc": 1.6771
+        }
+      }
+    },
+    {
+      "model": "knight",
+      "clip": "Corner",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.4791,
+          "peakAcc": 25.139,
+          "peakAt": 5.4667,
+          "rmsAcc": 7.5778
+        },
+        "knee": {
+          "peakFrameMm": 73.144,
+          "peakAcc": 172.9003,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.4679
+        },
+        "ankle": {
+          "peakFrameMm": 57.819,
+          "peakAcc": 86.7605,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.2452
+        },
+        "toe": {
+          "peakFrameMm": 66.4016,
+          "peakAcc": 89.9703,
+          "peakAt": 0.4833,
+          "rmsAcc": 27.0582
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 57.2047,
+          "peakAcc": 83.8937,
+          "peakAt": 3.7333,
+          "rmsAcc": 31.1606
+        },
+        "knee": {
+          "peakFrameMm": 88.9201,
+          "peakAcc": 269.9469,
+          "peakAt": 0.4833,
+          "rmsAcc": 67.0977
+        },
+        "ankle": {
+          "peakFrameMm": 95.2578,
+          "peakAcc": 228.9379,
+          "peakAt": 5.1833,
+          "rmsAcc": 52.2671
+        },
+        "toe": {
+          "peakFrameMm": 96.7368,
+          "peakAcc": 229.5806,
+          "peakAt": 5.1833,
+          "rmsAcc": 50.1067
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 31.2713,
+          "peakAcc": 84.6736,
+          "peakAt": 0.5333,
+          "rmsAcc": 30.4761
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 27.9998,
+          "peakAcc": 24.56,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.3197
+        },
+        "knee": {
+          "peakFrameMm": 73.3821,
+          "peakAcc": 87.6771,
+          "peakAt": 6.0333,
+          "rmsAcc": 29.1671
+        },
+        "ankle": {
+          "peakFrameMm": 59.4069,
+          "peakAcc": 89.864,
+          "peakAt": 0.9667,
+          "rmsAcc": 28.5359
+        },
+        "toe": {
+          "peakFrameMm": 70.2654,
+          "peakAcc": 84.3512,
+          "peakAt": 5.9,
+          "rmsAcc": 30.6313
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.2066,
+          "peakAcc": 3.1986,
+          "peakAt": 4.95,
+          "rmsAcc": 1.4974
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Accelerate",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.493,
+          "peakAcc": 14.3899,
+          "peakAt": 5.9833,
+          "rmsAcc": 2.4224
+        },
+        "knee": {
+          "peakFrameMm": 50.0007,
+          "peakAcc": 43.2975,
+          "peakAt": 1.9833,
+          "rmsAcc": 9.2303
+        },
+        "ankle": {
+          "peakFrameMm": 50.6557,
+          "peakAcc": 54.0649,
+          "peakAt": 8,
+          "rmsAcc": 9.7375
+        },
+        "toe": {
+          "peakFrameMm": 59.0049,
+          "peakAcc": 57.2944,
+          "peakAt": 8,
+          "rmsAcc": 10.6873
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 55.6077,
+          "peakAcc": 220.2307,
+          "peakAt": 10.8667,
+          "rmsAcc": 26.7889
+        },
+        "knee": {
+          "peakFrameMm": 65.8797,
+          "peakAcc": 219.5294,
+          "peakAt": 10.8667,
+          "rmsAcc": 28.1341
+        },
+        "ankle": {
+          "peakFrameMm": 70.2838,
+          "peakAcc": 219.7066,
+          "peakAt": 10.8667,
+          "rmsAcc": 26.2502
+        },
+        "toe": {
+          "peakFrameMm": 73.5685,
+          "peakAcc": 219.3018,
+          "peakAt": 10.8667,
+          "rmsAcc": 26.5797
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 52.7408,
+          "peakAcc": 219.5623,
+          "peakAt": 10.8667,
+          "rmsAcc": 26.668
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 30.5817,
+          "peakAcc": 14.8624,
+          "peakAt": 8,
+          "rmsAcc": 2.9471
+        },
+        "knee": {
+          "peakFrameMm": 48.8003,
+          "peakAcc": 88.8107,
+          "peakAt": 11.3,
+          "rmsAcc": 11.8307
+        },
+        "ankle": {
+          "peakFrameMm": 54.2417,
+          "peakAcc": 40.8062,
+          "peakAt": 11.3,
+          "rmsAcc": 9.5987
+        },
+        "toe": {
+          "peakFrameMm": 62.2531,
+          "peakAcc": 39.3386,
+          "peakAt": 9.8333,
+          "rmsAcc": 10.4682
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 5.705,
+          "peakAcc": 10.8675,
+          "peakAt": 10.1167,
+          "rmsAcc": 1.7594
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Accelerate",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.493,
+          "peakAcc": 14.3899,
+          "peakAt": 5.9833,
+          "rmsAcc": 2.4224
+        },
+        "knee": {
+          "peakFrameMm": 50.0007,
+          "peakAcc": 43.2975,
+          "peakAt": 1.9833,
+          "rmsAcc": 9.2303
+        },
+        "ankle": {
+          "peakFrameMm": 50.6557,
+          "peakAcc": 54.0649,
+          "peakAt": 8,
+          "rmsAcc": 9.7375
+        },
+        "toe": {
+          "peakFrameMm": 59.0049,
+          "peakAcc": 57.2944,
+          "peakAt": 8,
+          "rmsAcc": 10.6873
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 54.9697,
+          "peakAcc": 139.3709,
+          "peakAt": 10.6833,
+          "rmsAcc": 18.7679
+        },
+        "knee": {
+          "peakFrameMm": 66.7518,
+          "peakAcc": 139.3041,
+          "peakAt": 10.6833,
+          "rmsAcc": 20.963
+        },
+        "ankle": {
+          "peakFrameMm": 78.2281,
+          "peakAcc": 138.9108,
+          "peakAt": 10.6833,
+          "rmsAcc": 18.9307
+        },
+        "toe": {
+          "peakFrameMm": 82.6931,
+          "peakAcc": 138.1797,
+          "peakAt": 10.6833,
+          "rmsAcc": 19.438
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 37.8638,
+          "peakAcc": 139.4254,
+          "peakAt": 10.6833,
+          "rmsAcc": 18.5839
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.9504,
+          "peakAcc": 15.084,
+          "peakAt": 10,
+          "rmsAcc": 2.6866
+        },
+        "knee": {
+          "peakFrameMm": 49.3869,
+          "peakAcc": 94.558,
+          "peakAt": 10.2833,
+          "rmsAcc": 11.0124
+        },
+        "ankle": {
+          "peakFrameMm": 53.023,
+          "peakAcc": 53.995,
+          "peakAt": 4,
+          "rmsAcc": 10.3332
+        },
+        "toe": {
+          "peakFrameMm": 61.0444,
+          "peakAcc": 57.2248,
+          "peakAt": 10,
+          "rmsAcc": 11.1984
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 5.4804,
+          "peakAcc": 8.9219,
+          "peakAt": 11.3,
+          "rmsAcc": 1.3229
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Brake",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.1817,
+          "peakAcc": 42.0023,
+          "peakAt": 4.35,
+          "rmsAcc": 2.9024
+        },
+        "knee": {
+          "peakFrameMm": 49.5649,
+          "peakAcc": 44.5585,
+          "peakAt": 4.35,
+          "rmsAcc": 9.3753
+        },
+        "ankle": {
+          "peakFrameMm": 50.8239,
+          "peakAcc": 53.9967,
+          "peakAt": 8,
+          "rmsAcc": 9.864
+        },
+        "toe": {
+          "peakFrameMm": 59.2411,
+          "peakAcc": 57.2265,
+          "peakAt": 8,
+          "rmsAcc": 10.8021
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 55.4025,
+          "peakAcc": 232.9609,
+          "peakAt": 0.8667,
+          "rmsAcc": 29.5702
+        },
+        "knee": {
+          "peakFrameMm": 66.6766,
+          "peakAcc": 232.2889,
+          "peakAt": 0.8667,
+          "rmsAcc": 29.7093
+        },
+        "ankle": {
+          "peakFrameMm": 69.952,
+          "peakAcc": 232.4641,
+          "peakAt": 0.8667,
+          "rmsAcc": 27.5999
+        },
+        "toe": {
+          "peakFrameMm": 73.2382,
+          "peakAcc": 232.0643,
+          "peakAt": 0.8667,
+          "rmsAcc": 27.9174
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 52.3473,
+          "peakAcc": 232.3282,
+          "peakAt": 0.8667,
+          "rmsAcc": 29.3898
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 30.636,
+          "peakAcc": 41.6355,
+          "peakAt": 4.35,
+          "rmsAcc": 3.3474
+        },
+        "knee": {
+          "peakFrameMm": 48.3891,
+          "peakAcc": 85.4018,
+          "peakAt": 4.2833,
+          "rmsAcc": 12.529
+        },
+        "ankle": {
+          "peakFrameMm": 54.2549,
+          "peakAcc": 41.2774,
+          "peakAt": 4.35,
+          "rmsAcc": 9.632
+        },
+        "toe": {
+          "peakFrameMm": 62.2735,
+          "peakAcc": 40.9432,
+          "peakAt": 4.35,
+          "rmsAcc": 10.529
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 5.7429,
+          "peakAcc": 9.7442,
+          "peakAt": 2.2833,
+          "rmsAcc": 1.6512
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Brake",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.1817,
+          "peakAcc": 42.0023,
+          "peakAt": 4.35,
+          "rmsAcc": 2.9024
+        },
+        "knee": {
+          "peakFrameMm": 49.5649,
+          "peakAcc": 44.5585,
+          "peakAt": 4.35,
+          "rmsAcc": 9.3753
+        },
+        "ankle": {
+          "peakFrameMm": 50.8239,
+          "peakAcc": 53.9967,
+          "peakAt": 8,
+          "rmsAcc": 9.864
+        },
+        "toe": {
+          "peakFrameMm": 59.2411,
+          "peakAcc": 57.2265,
+          "peakAt": 8,
+          "rmsAcc": 10.8021
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 57.5494,
+          "peakAcc": 136.4946,
+          "peakAt": 3.7,
+          "rmsAcc": 21.3815
+        },
+        "knee": {
+          "peakFrameMm": 65.087,
+          "peakAcc": 136.9742,
+          "peakAt": 3.7,
+          "rmsAcc": 22.8189
+        },
+        "ankle": {
+          "peakFrameMm": 77.4227,
+          "peakAcc": 137.0033,
+          "peakAt": 3.7,
+          "rmsAcc": 20.6157
+        },
+        "toe": {
+          "peakFrameMm": 81.8872,
+          "peakAcc": 137.234,
+          "peakAt": 3.7,
+          "rmsAcc": 21.0956
+        },
+        "reversedFrames": 1,
+        "bodyEdit": {
+          "peakFrameMm": 36.5723,
+          "peakAcc": 135.1284,
+          "peakAt": 3.7,
+          "rmsAcc": 21.0795
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 30.4809,
+          "peakAcc": 41.7121,
+          "peakAt": 4.35,
+          "rmsAcc": 3.3281
+        },
+        "knee": {
+          "peakFrameMm": 48.9446,
+          "peakAcc": 69.5792,
+          "peakAt": 4.2833,
+          "rmsAcc": 11.1001
+        },
+        "ankle": {
+          "peakFrameMm": 53.0058,
+          "peakAcc": 53.9952,
+          "peakAt": 4,
+          "rmsAcc": 10.5476
+        },
+        "toe": {
+          "peakFrameMm": 61.0337,
+          "peakAcc": 57.2249,
+          "peakAt": 4,
+          "rmsAcc": 11.376
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 5.3612,
+          "peakAcc": 11.8762,
+          "peakAt": 2.15,
+          "rmsAcc": 1.6471
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Corner",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.4095,
+          "peakAcc": 14.3914,
+          "peakAt": 7.9833,
+          "rmsAcc": 2.4307
+        },
+        "knee": {
+          "peakFrameMm": 48.9954,
+          "peakAcc": 43.3828,
+          "peakAt": 9.9833,
+          "rmsAcc": 9.239
+        },
+        "ankle": {
+          "peakFrameMm": 49.9293,
+          "peakAcc": 53.9749,
+          "peakAt": 10,
+          "rmsAcc": 9.7459
+        },
+        "toe": {
+          "peakFrameMm": 58.3184,
+          "peakAcc": 57.2009,
+          "peakAt": 10,
+          "rmsAcc": 10.6961
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 53.1312,
+          "peakAcc": 201.2305,
+          "peakAt": 8.8667,
+          "rmsAcc": 43.8018
+        },
+        "knee": {
+          "peakFrameMm": 66.304,
+          "peakAcc": 200.1036,
+          "peakAt": 8.8667,
+          "rmsAcc": 42.8277
+        },
+        "ankle": {
+          "peakFrameMm": 69.4481,
+          "peakAcc": 200.3127,
+          "peakAt": 8.8667,
+          "rmsAcc": 40.5702
+        },
+        "toe": {
+          "peakFrameMm": 72.7477,
+          "peakAcc": 199.8363,
+          "peakAt": 8.8667,
+          "rmsAcc": 40.7947
+        },
+        "reversedFrames": 5,
+        "bodyEdit": {
+          "peakFrameMm": 48.9423,
+          "peakAcc": 200.5624,
+          "peakAt": 8.8667,
+          "rmsAcc": 43.725
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.8432,
+          "peakAcc": 14.7385,
+          "peakAt": 8,
+          "rmsAcc": 3.6355
+        },
+        "knee": {
+          "peakFrameMm": 48.0182,
+          "peakAcc": 76.1987,
+          "peakAt": 4.2833,
+          "rmsAcc": 13.1377
+        },
+        "ankle": {
+          "peakFrameMm": 52.7516,
+          "peakAcc": 39.0763,
+          "peakAt": 9.3,
+          "rmsAcc": 10.8103
+        },
+        "toe": {
+          "peakFrameMm": 60.7443,
+          "peakAcc": 40.012,
+          "peakAt": 5.8333,
+          "rmsAcc": 11.6172
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 5.6703,
+          "peakAcc": 9.5019,
+          "peakAt": 10.2833,
+          "rmsAcc": 2.6512
+        }
+      }
+    },
+    {
+      "model": "walker",
+      "clip": "Corner",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.4095,
+          "peakAcc": 14.3914,
+          "peakAt": 7.9833,
+          "rmsAcc": 2.4307
+        },
+        "knee": {
+          "peakFrameMm": 48.9954,
+          "peakAcc": 43.3828,
+          "peakAt": 9.9833,
+          "rmsAcc": 9.239
+        },
+        "ankle": {
+          "peakFrameMm": 49.9293,
+          "peakAcc": 53.9749,
+          "peakAt": 10,
+          "rmsAcc": 9.7459
+        },
+        "toe": {
+          "peakFrameMm": 58.3184,
+          "peakAcc": 57.2009,
+          "peakAt": 10,
+          "rmsAcc": 10.6961
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 55.8483,
+          "peakAcc": 132.7813,
+          "peakAt": 7.6833,
+          "rmsAcc": 32.9278
+        },
+        "knee": {
+          "peakFrameMm": 62.2087,
+          "peakAcc": 132.4564,
+          "peakAt": 7.6833,
+          "rmsAcc": 32.8775
+        },
+        "ankle": {
+          "peakFrameMm": 72.8257,
+          "peakAcc": 131.8531,
+          "peakAt": 7.6833,
+          "rmsAcc": 29.4373
+        },
+        "toe": {
+          "peakFrameMm": 77.2758,
+          "peakAcc": 131.4269,
+          "peakAt": 7.6833,
+          "rmsAcc": 29.7815
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 38.1429,
+          "peakAcc": 132.7926,
+          "peakAt": 9.6833,
+          "rmsAcc": 32.7687
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.5351,
+          "peakAcc": 15.0657,
+          "peakAt": 6,
+          "rmsAcc": 3.1456
+        },
+        "knee": {
+          "peakFrameMm": 47.6913,
+          "peakAcc": 92.9962,
+          "peakAt": 4.2833,
+          "rmsAcc": 12.8788
+        },
+        "ankle": {
+          "peakFrameMm": 51.658,
+          "peakAcc": 53.9784,
+          "peakAt": 4,
+          "rmsAcc": 11.1857
+        },
+        "toe": {
+          "peakFrameMm": 59.74,
+          "peakAcc": 57.2056,
+          "peakAt": 4,
+          "rmsAcc": 11.9778
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 4.9132,
+          "peakAcc": 7.8014,
+          "peakAt": 5.1833,
+          "rmsAcc": 2.1449
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Accelerate",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.4807,
+          "peakAcc": 4.717,
+          "peakAt": 2.2333,
+          "rmsAcc": 2.4086
+        },
+        "knee": {
+          "peakFrameMm": 38.7215,
+          "peakAcc": 11.9872,
+          "peakAt": 5.2333,
+          "rmsAcc": 5.9927
+        },
+        "ankle": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2507,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        },
+        "toe": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2509,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 39.8035,
+          "peakAcc": 42.0684,
+          "peakAt": 5.3333,
+          "rmsAcc": 9.2058
+        },
+        "knee": {
+          "peakFrameMm": 45.3351,
+          "peakAcc": 69.2281,
+          "peakAt": 5.6333,
+          "rmsAcc": 14.5933
+        },
+        "ankle": {
+          "peakFrameMm": 63.0192,
+          "peakAcc": 51.7378,
+          "peakAt": 0.2333,
+          "rmsAcc": 15.3281
+        },
+        "toe": {
+          "peakFrameMm": 63.0192,
+          "peakAcc": 51.7378,
+          "peakAt": 0.2333,
+          "rmsAcc": 15.3281
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 12.5594,
+          "peakAcc": 42.2692,
+          "peakAt": 5.3333,
+          "rmsAcc": 8.9026
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 28.7596,
+          "peakAcc": 5.4968,
+          "peakAt": 5.5,
+          "rmsAcc": 2.5172
+        },
+        "knee": {
+          "peakFrameMm": 40.4776,
+          "peakAcc": 53.4911,
+          "peakAt": 5.6333,
+          "rmsAcc": 8.6177
+        },
+        "ankle": {
+          "peakFrameMm": 56.3779,
+          "peakAcc": 45.5043,
+          "peakAt": 5.3333,
+          "rmsAcc": 13.0495
+        },
+        "toe": {
+          "peakFrameMm": 56.3779,
+          "peakAcc": 45.5043,
+          "peakAt": 5.3333,
+          "rmsAcc": 13.0495
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.6767,
+          "peakAcc": 2.1443,
+          "peakAt": 5.3333,
+          "rmsAcc": 0.638
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Accelerate",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.4807,
+          "peakAcc": 4.717,
+          "peakAt": 2.2333,
+          "rmsAcc": 2.4086
+        },
+        "knee": {
+          "peakFrameMm": 38.7215,
+          "peakAcc": 11.9872,
+          "peakAt": 5.2333,
+          "rmsAcc": 5.9927
+        },
+        "ankle": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2507,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        },
+        "toe": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2509,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 60.1408,
+          "peakAcc": 146.2118,
+          "peakAt": 4.8,
+          "rmsAcc": 20.5979
+        },
+        "knee": {
+          "peakFrameMm": 83.9952,
+          "peakAcc": 295.2504,
+          "peakAt": 0.3,
+          "rmsAcc": 35.4286
+        },
+        "ankle": {
+          "peakFrameMm": 99.5857,
+          "peakAcc": 220.1266,
+          "peakAt": 0.3,
+          "rmsAcc": 31.7947
+        },
+        "toe": {
+          "peakFrameMm": 99.5857,
+          "peakAcc": 220.1265,
+          "peakAt": 0.3,
+          "rmsAcc": 31.7947
+        },
+        "reversedFrames": 1,
+        "bodyEdit": {
+          "peakFrameMm": 38.1468,
+          "peakAcc": 144.2897,
+          "peakAt": 4.8,
+          "rmsAcc": 20.3759
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 28.8842,
+          "peakAcc": 5.6885,
+          "peakAt": 5.5,
+          "rmsAcc": 2.5681
+        },
+        "knee": {
+          "peakFrameMm": 41.0172,
+          "peakAcc": 47.0034,
+          "peakAt": 5.6333,
+          "rmsAcc": 7.7218
+        },
+        "ankle": {
+          "peakFrameMm": 56.9244,
+          "peakAcc": 43.9263,
+          "peakAt": 5.2667,
+          "rmsAcc": 12.8049
+        },
+        "toe": {
+          "peakFrameMm": 56.9244,
+          "peakAcc": 43.9264,
+          "peakAt": 5.2667,
+          "rmsAcc": 12.8049
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.9364,
+          "peakAcc": 2.3524,
+          "peakAt": 5.3333,
+          "rmsAcc": 0.7155
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Accelerate",
+      "method": "drift",
+      "raw": {
+        "body": {
+          "peakFrameMm": 27.4807,
+          "peakAcc": 4.717,
+          "peakAt": 2.2333,
+          "rmsAcc": 2.4086
+        },
+        "knee": {
+          "peakFrameMm": 38.7215,
+          "peakAcc": 11.9872,
+          "peakAt": 5.2333,
+          "rmsAcc": 5.9927
+        },
+        "ankle": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2507,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        },
+        "toe": {
+          "peakFrameMm": 53.6133,
+          "peakAcc": 43.2509,
+          "peakAt": 2.7667,
+          "rmsAcc": 12.3435
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 56.8244,
+          "peakAcc": 136.089,
+          "peakAt": 4.8,
+          "rmsAcc": 20.0902
+        },
+        "knee": {
+          "peakFrameMm": 85.6386,
+          "peakAcc": 322.8666,
+          "peakAt": 0.3,
+          "rmsAcc": 36.8076
+        },
+        "ankle": {
+          "peakFrameMm": 94.4008,
+          "peakAcc": 244.0749,
+          "peakAt": 0.3,
+          "rmsAcc": 31.7846
+        },
+        "toe": {
+          "peakFrameMm": 94.4008,
+          "peakAcc": 244.0748,
+          "peakAt": 0.3,
+          "rmsAcc": 31.7846
+        },
+        "reversedFrames": 3,
+        "bodyEdit": {
+          "peakFrameMm": 34.507,
+          "peakAcc": 134.2562,
+          "peakAt": 4.8,
+          "rmsAcc": 19.8769
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.0444,
+          "peakAcc": 5.5344,
+          "peakAt": 5.5,
+          "rmsAcc": 2.5807
+        },
+        "knee": {
+          "peakFrameMm": 40.9714,
+          "peakAcc": 44.1792,
+          "peakAt": 5.6333,
+          "rmsAcc": 7.5608
+        },
+        "ankle": {
+          "peakFrameMm": 56.7667,
+          "peakAcc": 43.9159,
+          "peakAt": 1.2667,
+          "rmsAcc": 12.7158
+        },
+        "toe": {
+          "peakFrameMm": 56.7667,
+          "peakAcc": 43.9161,
+          "peakAt": 1.2667,
+          "rmsAcc": 12.7158
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.8425,
+          "peakAcc": 2.741,
+          "peakAt": 5.0833,
+          "rmsAcc": 0.8163
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Brake",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.8717,
+          "peakAcc": 21.1541,
+          "peakAt": 2.1667,
+          "rmsAcc": 2.8889
+        },
+        "knee": {
+          "peakFrameMm": 38.4256,
+          "peakAcc": 28.6232,
+          "peakAt": 2.1667,
+          "rmsAcc": 6.2014
+        },
+        "ankle": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.37,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        },
+        "toe": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.3702,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 38.737,
+          "peakAcc": 41.7621,
+          "peakAt": 1.8333,
+          "rmsAcc": 11.7364
+        },
+        "knee": {
+          "peakFrameMm": 44.3458,
+          "peakAcc": 68.4592,
+          "peakAt": 1.1333,
+          "rmsAcc": 17.3029
+        },
+        "ankle": {
+          "peakFrameMm": 62.025,
+          "peakAcc": 59.1364,
+          "peakAt": 2.2333,
+          "rmsAcc": 17.5112
+        },
+        "toe": {
+          "peakFrameMm": 62.025,
+          "peakAcc": 59.1364,
+          "peakAt": 2.2333,
+          "rmsAcc": 17.5112
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 12.6254,
+          "peakAcc": 41.8229,
+          "peakAt": 1.8333,
+          "rmsAcc": 11.3759
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 28.8637,
+          "peakAcc": 20.6721,
+          "peakAt": 2.1833,
+          "rmsAcc": 3.0591
+        },
+        "knee": {
+          "peakFrameMm": 41.1598,
+          "peakAcc": 51.4828,
+          "peakAt": 2.1333,
+          "rmsAcc": 9.3679
+        },
+        "ankle": {
+          "peakFrameMm": 56.9456,
+          "peakAcc": 45.9728,
+          "peakAt": 0.8333,
+          "rmsAcc": 13.1293
+        },
+        "toe": {
+          "peakFrameMm": 56.9456,
+          "peakAcc": 45.9728,
+          "peakAt": 0.8333,
+          "rmsAcc": 13.1293
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.3908,
+          "peakAcc": 2.2532,
+          "peakAt": 0.8333,
+          "rmsAcc": 0.815
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Brake",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.8717,
+          "peakAcc": 21.1541,
+          "peakAt": 2.1667,
+          "rmsAcc": 2.8889
+        },
+        "knee": {
+          "peakFrameMm": 38.4256,
+          "peakAcc": 28.6232,
+          "peakAt": 2.1667,
+          "rmsAcc": 6.2014
+        },
+        "ankle": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.37,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        },
+        "toe": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.3702,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 57.4937,
+          "peakAcc": 116.5375,
+          "peakAt": 0.8,
+          "rmsAcc": 27.0902
+        },
+        "knee": {
+          "peakFrameMm": 84.8356,
+          "peakAcc": 304.1166,
+          "peakAt": 3.3,
+          "rmsAcc": 53.8721
+        },
+        "ankle": {
+          "peakFrameMm": 107.6143,
+          "peakAcc": 227.8508,
+          "peakAt": 3.3,
+          "rmsAcc": 46.6922
+        },
+        "toe": {
+          "peakFrameMm": 107.6143,
+          "peakAcc": 227.8507,
+          "peakAt": 3.3,
+          "rmsAcc": 46.6922
+        },
+        "reversedFrames": 7,
+        "bodyEdit": {
+          "peakFrameMm": 34.7496,
+          "peakAcc": 114.3731,
+          "peakAt": 0.8,
+          "rmsAcc": 26.9617
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.1288,
+          "peakAcc": 20.8711,
+          "peakAt": 2.1833,
+          "rmsAcc": 3.1022
+        },
+        "knee": {
+          "peakFrameMm": 41.793,
+          "peakAcc": 45.0944,
+          "peakAt": 2.1333,
+          "rmsAcc": 8.806
+        },
+        "ankle": {
+          "peakFrameMm": 57.5862,
+          "peakAcc": 43.8416,
+          "peakAt": 1.7667,
+          "rmsAcc": 13.0415
+        },
+        "toe": {
+          "peakFrameMm": 57.5862,
+          "peakAcc": 43.8418,
+          "peakAt": 1.7667,
+          "rmsAcc": 13.0415
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.7951,
+          "peakAcc": 2.5091,
+          "peakAt": 0.5833,
+          "rmsAcc": 0.9318
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Brake",
+      "method": "drift",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.8717,
+          "peakAcc": 21.1541,
+          "peakAt": 2.1667,
+          "rmsAcc": 2.8889
+        },
+        "knee": {
+          "peakFrameMm": 38.4256,
+          "peakAcc": 28.6232,
+          "peakAt": 2.1667,
+          "rmsAcc": 6.2014
+        },
+        "ankle": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.37,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        },
+        "toe": {
+          "peakFrameMm": 53.1473,
+          "peakAcc": 43.3702,
+          "peakAt": 2.2667,
+          "rmsAcc": 12.4389
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 60.2856,
+          "peakAcc": 131.9745,
+          "peakAt": 0.8,
+          "rmsAcc": 28.8397
+        },
+        "knee": {
+          "peakFrameMm": 86.3974,
+          "peakAcc": 324.3851,
+          "peakAt": 3.3,
+          "rmsAcc": 55.8031
+        },
+        "ankle": {
+          "peakFrameMm": 102.4283,
+          "peakAcc": 244.6545,
+          "peakAt": 3.3,
+          "rmsAcc": 48.2807
+        },
+        "toe": {
+          "peakFrameMm": 102.4283,
+          "peakAcc": 244.6545,
+          "peakAt": 3.3,
+          "rmsAcc": 48.2807
+        },
+        "reversedFrames": 13,
+        "bodyEdit": {
+          "peakFrameMm": 37.2751,
+          "peakAcc": 129.8391,
+          "peakAt": 1.8,
+          "rmsAcc": 28.7205
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.4288,
+          "peakAcc": 21.8346,
+          "peakAt": 2.1833,
+          "rmsAcc": 3.2724
+        },
+        "knee": {
+          "peakFrameMm": 42.0059,
+          "peakAcc": 42.4359,
+          "peakAt": 2.1333,
+          "rmsAcc": 8.7718
+        },
+        "ankle": {
+          "peakFrameMm": 57.6874,
+          "peakAcc": 44.2619,
+          "peakAt": 3.7667,
+          "rmsAcc": 13.0768
+        },
+        "toe": {
+          "peakFrameMm": 57.6875,
+          "peakAcc": 44.2621,
+          "peakAt": 3.2667,
+          "rmsAcc": 13.0768
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.1193,
+          "peakAcc": 3.6399,
+          "peakAt": 0.5833,
+          "rmsAcc": 1.3544
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Corner",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0928,
+          "peakAcc": 4.8385,
+          "peakAt": 4.7333,
+          "rmsAcc": 2.4391
+        },
+        "knee": {
+          "peakFrameMm": 38.3788,
+          "peakAcc": 11.9559,
+          "peakAt": 4.7333,
+          "rmsAcc": 6.0137
+        },
+        "ankle": {
+          "peakFrameMm": 53.1351,
+          "peakAcc": 43.4018,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        },
+        "toe": {
+          "peakFrameMm": 53.1186,
+          "peakAcc": 43.4167,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 37.844,
+          "peakAcc": 41.7254,
+          "peakAt": 4.8333,
+          "rmsAcc": 13.0352
+        },
+        "knee": {
+          "peakFrameMm": 42.7169,
+          "peakAcc": 68.3832,
+          "peakAt": 4.1333,
+          "rmsAcc": 18.0505
+        },
+        "ankle": {
+          "peakFrameMm": 60.3943,
+          "peakAcc": 46.1451,
+          "peakAt": 4.8333,
+          "rmsAcc": 17.7757
+        },
+        "toe": {
+          "peakFrameMm": 60.4595,
+          "peakAcc": 46.6228,
+          "peakAt": 4.8333,
+          "rmsAcc": 17.8192
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 12.6976,
+          "peakAcc": 41.8724,
+          "peakAt": 4.8333,
+          "rmsAcc": 12.8158
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 27.8112,
+          "peakAcc": 5.4936,
+          "peakAt": 5,
+          "rmsAcc": 2.784
+        },
+        "knee": {
+          "peakFrameMm": 40.8553,
+          "peakAcc": 47.5561,
+          "peakAt": 5.1333,
+          "rmsAcc": 10.7292
+        },
+        "ankle": {
+          "peakFrameMm": 56.7317,
+          "peakAcc": 45.6082,
+          "peakAt": 0.8333,
+          "rmsAcc": 14.6027
+        },
+        "toe": {
+          "peakFrameMm": 56.7444,
+          "peakAcc": 46.0609,
+          "peakAt": 0.8333,
+          "rmsAcc": 14.6683
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.1389,
+          "peakAcc": 1.9787,
+          "peakAt": 5.3333,
+          "rmsAcc": 1.165
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Corner",
+      "method": "carrier",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0928,
+          "peakAcc": 4.8385,
+          "peakAt": 4.7333,
+          "rmsAcc": 2.4391
+        },
+        "knee": {
+          "peakFrameMm": 38.3788,
+          "peakAcc": 11.9559,
+          "peakAt": 4.7333,
+          "rmsAcc": 6.0137
+        },
+        "ankle": {
+          "peakFrameMm": 53.1351,
+          "peakAcc": 43.4018,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        },
+        "toe": {
+          "peakFrameMm": 53.1186,
+          "peakAcc": 43.4167,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 60.342,
+          "peakAcc": 140.5666,
+          "peakAt": 0.8,
+          "rmsAcc": 35.0758
+        },
+        "knee": {
+          "peakFrameMm": 86.6989,
+          "peakAcc": 207.6407,
+          "peakAt": 0.3,
+          "rmsAcc": 44.4813
+        },
+        "ankle": {
+          "peakFrameMm": 100.7027,
+          "peakAcc": 207.7317,
+          "peakAt": 3.3,
+          "rmsAcc": 47.6577
+        },
+        "toe": {
+          "peakFrameMm": 100.6822,
+          "peakAcc": 207.7488,
+          "peakAt": 3.3,
+          "rmsAcc": 47.6577
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 37.9538,
+          "peakAcc": 138.4751,
+          "peakAt": 2.8,
+          "rmsAcc": 34.8544
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 28.8536,
+          "peakAcc": 5.4197,
+          "peakAt": 3.5,
+          "rmsAcc": 3.3345
+        },
+        "knee": {
+          "peakFrameMm": 42.0979,
+          "peakAcc": 41.5648,
+          "peakAt": 5.6333,
+          "rmsAcc": 9.5711
+        },
+        "ankle": {
+          "peakFrameMm": 57.7441,
+          "peakAcc": 42.0549,
+          "peakAt": 2.7667,
+          "rmsAcc": 13.9976
+        },
+        "toe": {
+          "peakFrameMm": 57.7408,
+          "peakAcc": 42.0689,
+          "peakAt": 2.7667,
+          "rmsAcc": 13.9975
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.3941,
+          "peakAcc": 4.138,
+          "peakAt": 0.5833,
+          "rmsAcc": 2.1277
+        }
+      }
+    },
+    {
+      "model": "astronaut",
+      "clip": "Corner",
+      "method": "drift",
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0928,
+          "peakAcc": 4.8385,
+          "peakAt": 4.7333,
+          "rmsAcc": 2.4391
+        },
+        "knee": {
+          "peakFrameMm": 38.3788,
+          "peakAcc": 11.9559,
+          "peakAt": 4.7333,
+          "rmsAcc": 6.0137
+        },
+        "ankle": {
+          "peakFrameMm": 53.1351,
+          "peakAcc": 43.4018,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        },
+        "toe": {
+          "peakFrameMm": 53.1186,
+          "peakAcc": 43.4167,
+          "peakAt": 4.7667,
+          "rmsAcc": 12.3693
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 58.872,
+          "peakAcc": 143.2382,
+          "peakAt": 3.8,
+          "rmsAcc": 34.098
+        },
+        "knee": {
+          "peakFrameMm": 84.8228,
+          "peakAcc": 209.5643,
+          "peakAt": 0.3,
+          "rmsAcc": 42.6703
+        },
+        "ankle": {
+          "peakFrameMm": 95.4894,
+          "peakAcc": 203.0066,
+          "peakAt": 3.3,
+          "rmsAcc": 44.76
+        },
+        "toe": {
+          "peakFrameMm": 95.4697,
+          "peakAcc": 203.0238,
+          "peakAt": 3.3,
+          "rmsAcc": 44.76
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 36.0992,
+          "peakAcc": 141.2971,
+          "peakAt": 3.8,
+          "rmsAcc": 33.8694
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 29.632,
+          "peakAcc": 6.1073,
+          "peakAt": 5.5667,
+          "rmsAcc": 3.8405
+        },
+        "knee": {
+          "peakFrameMm": 42.4034,
+          "peakAcc": 38.5992,
+          "peakAt": 5.6333,
+          "rmsAcc": 9.2902
+        },
+        "ankle": {
+          "peakFrameMm": 57.9764,
+          "peakAcc": 41.9016,
+          "peakAt": 5.7333,
+          "rmsAcc": 13.8287
+        },
+        "toe": {
+          "peakFrameMm": 57.9707,
+          "peakAcc": 41.9171,
+          "peakAt": 5.7333,
+          "rmsAcc": 13.8287
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 4.2434,
+          "peakAcc": 5.6578,
+          "peakAt": 0.5833,
+          "rmsAcc": 2.9259
+        }
+      }
+    }
+  ],
+  "loops": [
+    {
+      "id": "knight-walk",
+      "model": "knight",
+      "clip": "Walking_A",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 19.1182,
+          "peakAcc": 25.1358,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4562
+        },
+        "knee": {
+          "peakFrameMm": 64.3019,
+          "peakAcc": 172.8908,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.6097
+        },
+        "ankle": {
+          "peakFrameMm": 48.0599,
+          "peakAcc": 86.747,
+          "peakAt": 1.55,
+          "rmsAcc": 27.2345
+        },
+        "toe": {
+          "peakFrameMm": 56.5658,
+          "peakAcc": 89.9628,
+          "peakAt": 0.4833,
+          "rmsAcc": 26.6827
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 33.2446,
+          "peakAcc": 49.6721,
+          "peakAt": 1.05,
+          "rmsAcc": 15.0659
+        },
+        "knee": {
+          "peakFrameMm": 60.1489,
+          "peakAcc": 185.6009,
+          "peakAt": 0.4667,
+          "rmsAcc": 35.9947
+        },
+        "ankle": {
+          "peakFrameMm": 50.3826,
+          "peakAcc": 75.2913,
+          "peakAt": 0.4333,
+          "rmsAcc": 28.3898
+        },
+        "toe": {
+          "peakFrameMm": 50.3197,
+          "peakAcc": 84.849,
+          "peakAt": 0.5333,
+          "rmsAcc": 26.3228
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 16.033,
+          "peakAcc": 49.6721,
+          "peakAt": 1.05,
+          "rmsAcc": 13.1047
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 18.9898,
+          "peakAcc": 23.9503,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.2221
+        },
+        "knee": {
+          "peakFrameMm": 67.1501,
+          "peakAcc": 113.6982,
+          "peakAt": 0.4667,
+          "rmsAcc": 28.5432
+        },
+        "ankle": {
+          "peakFrameMm": 48.233,
+          "peakAcc": 76.7924,
+          "peakAt": 0.5333,
+          "rmsAcc": 27.45
+        },
+        "toe": {
+          "peakFrameMm": 57.6017,
+          "peakAcc": 86.2018,
+          "peakAt": 0.5333,
+          "rmsAcc": 25.8977
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.6094,
+          "peakAcc": 1.7481,
+          "peakAt": 0.4,
+          "rmsAcc": 0.9284
+        }
+      }
+    },
+    {
+      "id": "knight-walk-stress",
+      "model": "knight",
+      "clip": "Walking_A",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 20.8848,
+          "peakAcc": 25.1358,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4562
+        },
+        "knee": {
+          "peakFrameMm": 66.0644,
+          "peakAcc": 172.8909,
+          "peakAt": 0.4667,
+          "rmsAcc": 33.6097
+        },
+        "ankle": {
+          "peakFrameMm": 50.0567,
+          "peakAcc": 86.7468,
+          "peakAt": 1.55,
+          "rmsAcc": 27.2345
+        },
+        "toe": {
+          "peakFrameMm": 58.5657,
+          "peakAcc": 89.9627,
+          "peakAt": 0.4833,
+          "rmsAcc": 26.6827
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 40.1567,
+          "peakAcc": 40.1784,
+          "peakAt": 1.0667,
+          "rmsAcc": 15.7488
+        },
+        "knee": {
+          "peakFrameMm": 65.8037,
+          "peakAcc": 183.5769,
+          "peakAt": 0.4667,
+          "rmsAcc": 38.3685
+        },
+        "ankle": {
+          "peakFrameMm": 63.4994,
+          "peakAcc": 79.45,
+          "peakAt": 0.5667,
+          "rmsAcc": 31.7578
+        },
+        "toe": {
+          "peakFrameMm": 55.4906,
+          "peakAcc": 97.874,
+          "peakAt": 0.5667,
+          "rmsAcc": 29.5126
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 21.2028,
+          "peakAcc": 39.3135,
+          "peakAt": 1.0667,
+          "rmsAcc": 13.8844
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 20.9997,
+          "peakAcc": 23.3333,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.1452
+        },
+        "knee": {
+          "peakFrameMm": 69.8208,
+          "peakAcc": 113.6882,
+          "peakAt": 0.4667,
+          "rmsAcc": 28.369
+        },
+        "ankle": {
+          "peakFrameMm": 52.5272,
+          "peakAcc": 77.3301,
+          "peakAt": 0.4333,
+          "rmsAcc": 27.5696
+        },
+        "toe": {
+          "peakFrameMm": 60.0348,
+          "peakAcc": 87.2767,
+          "peakAt": 0.5333,
+          "rmsAcc": 26.3515
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.7547,
+          "peakAcc": 2.4872,
+          "peakAt": 0.4,
+          "rmsAcc": 1.4147
+        }
+      }
+    },
+    {
+      "id": "knight-walk-b",
+      "model": "knight",
+      "clip": "Walking_B",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 19.1182,
+          "peakAcc": 25.1358,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4562
+        },
+        "knee": {
+          "peakFrameMm": 64.5058,
+          "peakAcc": 197.7574,
+          "peakAt": 1,
+          "rmsAcc": 33.9711
+        },
+        "ankle": {
+          "peakFrameMm": 51.2512,
+          "peakAcc": 101.4199,
+          "peakAt": 1.0333,
+          "rmsAcc": 28.0088
+        },
+        "toe": {
+          "peakFrameMm": 56.0305,
+          "peakAcc": 100.6795,
+          "peakAt": 2.0833,
+          "rmsAcc": 26.9692
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 37.3231,
+          "peakAcc": 34.3853,
+          "peakAt": 2.1,
+          "rmsAcc": 13.1297
+        },
+        "knee": {
+          "peakFrameMm": 61.3723,
+          "peakAcc": 190.5503,
+          "peakAt": 1,
+          "rmsAcc": 35.0327
+        },
+        "ankle": {
+          "peakFrameMm": 51.2506,
+          "peakAcc": 87.5679,
+          "peakAt": 1.0333,
+          "rmsAcc": 27.3764
+        },
+        "toe": {
+          "peakFrameMm": 49.9802,
+          "peakAcc": 91.4893,
+          "peakAt": 1.0667,
+          "rmsAcc": 25.613
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 20.3406,
+          "peakAcc": 34.2956,
+          "peakAt": 2.1,
+          "rmsAcc": 10.8149
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 18.7402,
+          "peakAcc": 24.1356,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.2377
+        },
+        "knee": {
+          "peakFrameMm": 62.3105,
+          "peakAcc": 104.4831,
+          "peakAt": 1,
+          "rmsAcc": 26.598
+        },
+        "ankle": {
+          "peakFrameMm": 48.9744,
+          "peakAcc": 90.0949,
+          "peakAt": 1.0333,
+          "rmsAcc": 26.7898
+        },
+        "toe": {
+          "peakFrameMm": 58.4437,
+          "peakAcc": 77.3728,
+          "peakAt": 1.0667,
+          "rmsAcc": 25.6071
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.398,
+          "peakAcc": 1.584,
+          "peakAt": 0.6833,
+          "rmsAcc": 0.9674
+        }
+      }
+    },
+    {
+      "id": "knight-walk-b-stress",
+      "model": "knight",
+      "clip": "Walking_B",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 20.8848,
+          "peakAcc": 25.1358,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.4562
+        },
+        "knee": {
+          "peakFrameMm": 66.4467,
+          "peakAcc": 197.7572,
+          "peakAt": 1,
+          "rmsAcc": 33.971
+        },
+        "ankle": {
+          "peakFrameMm": 52.885,
+          "peakAcc": 101.4197,
+          "peakAt": 1.0333,
+          "rmsAcc": 28.0087
+        },
+        "toe": {
+          "peakFrameMm": 58.0304,
+          "peakAcc": 100.6796,
+          "peakAt": 2.0833,
+          "rmsAcc": 26.9692
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 43.1665,
+          "peakAcc": 41.6577,
+          "peakAt": 2.1,
+          "rmsAcc": 14.7929
+        },
+        "knee": {
+          "peakFrameMm": 62.2615,
+          "peakAcc": 188.0639,
+          "peakAt": 1,
+          "rmsAcc": 37.1998
+        },
+        "ankle": {
+          "peakFrameMm": 63.2294,
+          "peakAcc": 99.2141,
+          "peakAt": 1.0167,
+          "rmsAcc": 30.5864
+        },
+        "toe": {
+          "peakFrameMm": 57.6009,
+          "peakAcc": 109.1148,
+          "peakAt": 1.0667,
+          "rmsAcc": 28.7065
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 24.2271,
+          "peakAcc": 41.5832,
+          "peakAt": 2.1,
+          "rmsAcc": 12.7829
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 20.6765,
+          "peakAcc": 23.4851,
+          "peakAt": 0.1333,
+          "rmsAcc": 7.1624
+        },
+        "knee": {
+          "peakFrameMm": 65.4297,
+          "peakAcc": 105.0168,
+          "peakAt": 1,
+          "rmsAcc": 26.393
+        },
+        "ankle": {
+          "peakFrameMm": 52.2089,
+          "peakAcc": 84.9628,
+          "peakAt": 1.0333,
+          "rmsAcc": 26.8952
+        },
+        "toe": {
+          "peakFrameMm": 61.8651,
+          "peakAcc": 83.229,
+          "peakAt": 1.0667,
+          "rmsAcc": 26.2166
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.5074,
+          "peakAcc": 2.5866,
+          "peakAt": 0.6833,
+          "rmsAcc": 1.4863
+        }
+      }
+    },
+    {
+      "id": "knight-reverse",
+      "model": "knight",
+      "clip": "Walking_Backwards",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 19.1182,
+          "peakAcc": 25.1358,
+          "peakAt": 0.9333,
+          "rmsAcc": 7.4366
+        },
+        "knee": {
+          "peakFrameMm": 57.6878,
+          "peakAcc": 163.0198,
+          "peakAt": 0.6,
+          "rmsAcc": 30.605
+        },
+        "ankle": {
+          "peakFrameMm": 47.5199,
+          "peakAcc": 75.1771,
+          "peakAt": 0.5833,
+          "rmsAcc": 26.8174
+        },
+        "toe": {
+          "peakFrameMm": 56.0281,
+          "peakAcc": 82.6122,
+          "peakAt": 1.0667,
+          "rmsAcc": 26.1611
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 31.9611,
+          "peakAcc": 41.7,
+          "peakAt": 0.5667,
+          "rmsAcc": 14.8563
+        },
+        "knee": {
+          "peakFrameMm": 54.1979,
+          "peakAcc": 173.2628,
+          "peakAt": 0.6,
+          "rmsAcc": 33.4479
+        },
+        "ankle": {
+          "peakFrameMm": 46.3497,
+          "peakAcc": 74.7754,
+          "peakAt": 0.6333,
+          "rmsAcc": 27.457
+        },
+        "toe": {
+          "peakFrameMm": 49.9726,
+          "peakAcc": 80.7801,
+          "peakAt": 0.5333,
+          "rmsAcc": 25.8251
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 14.7273,
+          "peakAcc": 41.3858,
+          "peakAt": 0.5667,
+          "rmsAcc": 12.8769
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 20.3719,
+          "peakAcc": 24.7149,
+          "peakAt": 0.9333,
+          "rmsAcc": 7.4681
+        },
+        "knee": {
+          "peakFrameMm": 59.2962,
+          "peakAcc": 96.6553,
+          "peakAt": 0.6,
+          "rmsAcc": 25.259
+        },
+        "ankle": {
+          "peakFrameMm": 46.7606,
+          "peakAcc": 79.4337,
+          "peakAt": 0.5333,
+          "rmsAcc": 26.9671
+        },
+        "toe": {
+          "peakFrameMm": 56.1051,
+          "peakAcc": 89.3792,
+          "peakAt": 0.5333,
+          "rmsAcc": 25.5942
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.3919,
+          "peakAcc": 2.3569,
+          "peakAt": 0.8667,
+          "rmsAcc": 1.0431
+        }
+      }
+    },
+    {
+      "id": "knight-reverse-stress",
+      "model": "knight",
+      "clip": "Walking_Backwards",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 20.8848,
+          "peakAcc": 25.1358,
+          "peakAt": 0.9333,
+          "rmsAcc": 7.4366
+        },
+        "knee": {
+          "peakFrameMm": 59.4457,
+          "peakAcc": 163.02,
+          "peakAt": 0.6,
+          "rmsAcc": 30.605
+        },
+        "ankle": {
+          "peakFrameMm": 49.5172,
+          "peakAcc": 75.1771,
+          "peakAt": 0.5833,
+          "rmsAcc": 26.8174
+        },
+        "toe": {
+          "peakFrameMm": 58.0281,
+          "peakAcc": 82.6123,
+          "peakAt": 1.0667,
+          "rmsAcc": 26.1611
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 39.7766,
+          "peakAcc": 43.9587,
+          "peakAt": 0.55,
+          "rmsAcc": 16.1948
+        },
+        "knee": {
+          "peakFrameMm": 58.3063,
+          "peakAcc": 172.0318,
+          "peakAt": 0.6,
+          "rmsAcc": 35.3414
+        },
+        "ankle": {
+          "peakFrameMm": 61.6506,
+          "peakAcc": 81.7962,
+          "peakAt": 0.5,
+          "rmsAcc": 30.5663
+        },
+        "toe": {
+          "peakFrameMm": 51.1776,
+          "peakAcc": 100.0735,
+          "peakAt": 0.5,
+          "rmsAcc": 28.9613
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 20.8562,
+          "peakAcc": 43.9582,
+          "peakAt": 0.55,
+          "rmsAcc": 14.4006
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 22.9705,
+          "peakAcc": 24.6666,
+          "peakAt": 0.9333,
+          "rmsAcc": 7.5953
+        },
+        "knee": {
+          "peakFrameMm": 62.0923,
+          "peakAcc": 97.2537,
+          "peakAt": 0.6,
+          "rmsAcc": 25.2183
+        },
+        "ankle": {
+          "peakFrameMm": 49.6291,
+          "peakAcc": 76.5102,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.9841
+        },
+        "toe": {
+          "peakFrameMm": 58.3856,
+          "peakAcc": 88.7247,
+          "peakAt": 0.5333,
+          "rmsAcc": 25.9555
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.3049,
+          "peakAcc": 3.3521,
+          "peakAt": 1.9333,
+          "rmsAcc": 1.5004
+        }
+      }
+    },
+    {
+      "id": "knight-creep",
+      "model": "knight",
+      "clip": "Walking_C",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 12.6645,
+          "peakAcc": 11.9162,
+          "peakAt": 0.2,
+          "rmsAcc": 3.4986
+        },
+        "knee": {
+          "peakFrameMm": 35.7501,
+          "peakAcc": 79.8281,
+          "peakAt": 3.0333,
+          "rmsAcc": 12.8967
+        },
+        "ankle": {
+          "peakFrameMm": 27.0751,
+          "peakAcc": 39.098,
+          "peakAt": 0.6667,
+          "rmsAcc": 9.1026
+        },
+        "toe": {
+          "peakFrameMm": 26.1996,
+          "peakAcc": 37.3204,
+          "peakAt": 0.8333,
+          "rmsAcc": 8.6244
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 21.6751,
+          "peakAcc": 41.3095,
+          "peakAt": 0.7833,
+          "rmsAcc": 10.02
+        },
+        "knee": {
+          "peakFrameMm": 35.9083,
+          "peakAcc": 87.7905,
+          "peakAt": 1.4333,
+          "rmsAcc": 16.1284
+        },
+        "ankle": {
+          "peakFrameMm": 31.4262,
+          "peakAcc": 43.1637,
+          "peakAt": 0.0333,
+          "rmsAcc": 11.9728
+        },
+        "toe": {
+          "peakFrameMm": 31.7762,
+          "peakAcc": 52.7567,
+          "peakAt": 0.0333,
+          "rmsAcc": 11.904
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 10.4314,
+          "peakAcc": 41.3094,
+          "peakAt": 0.7833,
+          "rmsAcc": 9.3907
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 12.5999,
+          "peakAcc": 11.9162,
+          "peakAt": 0.2,
+          "rmsAcc": 3.5304
+        },
+        "knee": {
+          "peakFrameMm": 30.6268,
+          "peakAcc": 62.1361,
+          "peakAt": 0.6667,
+          "rmsAcc": 10.4469
+        },
+        "ankle": {
+          "peakFrameMm": 26.4706,
+          "peakAcc": 35.9456,
+          "peakAt": 0.6667,
+          "rmsAcc": 9.3245
+        },
+        "toe": {
+          "peakFrameMm": 27.2485,
+          "peakAcc": 40.2998,
+          "peakAt": 0.8333,
+          "rmsAcc": 8.9232
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.772,
+          "peakAcc": 0.5724,
+          "peakAt": 1.3667,
+          "rmsAcc": 0.2446
+        }
+      }
+    },
+    {
+      "id": "knight-creep-stress",
+      "model": "knight",
+      "clip": "Walking_C",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 13.793,
+          "peakAcc": 11.9162,
+          "peakAt": 0.2,
+          "rmsAcc": 3.4986
+        },
+        "knee": {
+          "peakFrameMm": 37.0176,
+          "peakAcc": 79.8281,
+          "peakAt": 3.0333,
+          "rmsAcc": 12.8967
+        },
+        "ankle": {
+          "peakFrameMm": 28.0103,
+          "peakAcc": 39.098,
+          "peakAt": 0.6667,
+          "rmsAcc": 9.1026
+        },
+        "toe": {
+          "peakFrameMm": 27.4893,
+          "peakAcc": 37.3206,
+          "peakAt": 0.8333,
+          "rmsAcc": 8.6244
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 31.3027,
+          "peakAcc": 36.4918,
+          "peakAt": 0.8,
+          "rmsAcc": 10.9139
+        },
+        "knee": {
+          "peakFrameMm": 41.1306,
+          "peakAcc": 87.7909,
+          "peakAt": 1.4333,
+          "rmsAcc": 17.6325
+        },
+        "ankle": {
+          "peakFrameMm": 41.3438,
+          "peakAcc": 50.2716,
+          "peakAt": 0.0333,
+          "rmsAcc": 14.1913
+        },
+        "toe": {
+          "peakFrameMm": 41.1481,
+          "peakAcc": 59.4654,
+          "peakAt": 0.0333,
+          "rmsAcc": 14.2948
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 18.9492,
+          "peakAcc": 36.3944,
+          "peakAt": 0.8,
+          "rmsAcc": 10.3391
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 13.6816,
+          "peakAcc": 11.9162,
+          "peakAt": 0.2,
+          "rmsAcc": 3.5771
+        },
+        "knee": {
+          "peakFrameMm": 30.5978,
+          "peakAcc": 71.6631,
+          "peakAt": 0.6667,
+          "rmsAcc": 10.4951
+        },
+        "ankle": {
+          "peakFrameMm": 29.3887,
+          "peakAcc": 35.9454,
+          "peakAt": 0.6667,
+          "rmsAcc": 9.379
+        },
+        "toe": {
+          "peakFrameMm": 30.0565,
+          "peakAcc": 42.4585,
+          "peakAt": 0.8333,
+          "rmsAcc": 9.1796
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 1.3807,
+          "peakAcc": 0.986,
+          "peakAt": 1.3667,
+          "rmsAcc": 0.4486
+        }
+      }
+    },
+    {
+      "id": "knight-run",
+      "model": "knight",
+      "clip": "Running_A",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 73.006,
+          "peakAcc": 140.9728,
+          "peakAt": 0.2,
+          "rmsAcc": 35.5745
+        },
+        "knee": {
+          "peakFrameMm": 127.9408,
+          "peakAcc": 164.7908,
+          "peakAt": 0.2,
+          "rmsAcc": 44.4539
+        },
+        "ankle": {
+          "peakFrameMm": 127.1304,
+          "peakAcc": 167.5941,
+          "peakAt": 0.2,
+          "rmsAcc": 58.9036
+        },
+        "toe": {
+          "peakFrameMm": 167.9498,
+          "peakAcc": 182.057,
+          "peakAt": 0.2333,
+          "rmsAcc": 68.0587
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 79.4184,
+          "peakAcc": 142.6943,
+          "peakAt": 0.2,
+          "rmsAcc": 36.8565
+        },
+        "knee": {
+          "peakFrameMm": 135.8573,
+          "peakAcc": 151.3657,
+          "peakAt": 0.2,
+          "rmsAcc": 47.0465
+        },
+        "ankle": {
+          "peakFrameMm": 135.0262,
+          "peakAcc": 153.5042,
+          "peakAt": 0.2333,
+          "rmsAcc": 58.0267
+        },
+        "toe": {
+          "peakFrameMm": 172.2381,
+          "peakAcc": 185.2287,
+          "peakAt": 0.2333,
+          "rmsAcc": 68.7438
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 11.7111,
+          "peakAcc": 26.4185,
+          "peakAt": 0.1833,
+          "rmsAcc": 9.6362
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 73.006,
+          "peakAcc": 140.9728,
+          "peakAt": 0.2,
+          "rmsAcc": 35.5745
+        },
+        "knee": {
+          "peakFrameMm": 127.9408,
+          "peakAcc": 157.7924,
+          "peakAt": 0.2,
+          "rmsAcc": 45.3455
+        },
+        "ankle": {
+          "peakFrameMm": 127.1304,
+          "peakAcc": 154.3198,
+          "peakAt": 0.2,
+          "rmsAcc": 58.3245
+        },
+        "toe": {
+          "peakFrameMm": 167.9496,
+          "peakAcc": 182.5622,
+          "peakAt": 0.2333,
+          "rmsAcc": 67.6464
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "knight-run-stress",
+      "model": "knight",
+      "clip": "Running_A",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 80.3776,
+          "peakAcc": 140.9728,
+          "peakAt": 0.2,
+          "rmsAcc": 35.5745
+        },
+        "knee": {
+          "peakFrameMm": 135.921,
+          "peakAcc": 164.7917,
+          "peakAt": 0.6,
+          "rmsAcc": 44.4539
+        },
+        "ankle": {
+          "peakFrameMm": 135.0898,
+          "peakAcc": 167.5955,
+          "peakAt": 0.6,
+          "rmsAcc": 58.9036
+        },
+        "toe": {
+          "peakFrameMm": 175.7987,
+          "peakAcc": 182.0572,
+          "peakAt": 0.2333,
+          "rmsAcc": 68.0587
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 81.1823,
+          "peakAcc": 140.9728,
+          "peakAt": 0.2,
+          "rmsAcc": 36.3675
+        },
+        "knee": {
+          "peakFrameMm": 135.8655,
+          "peakAcc": 162.7566,
+          "peakAt": 0.6,
+          "rmsAcc": 45.5158
+        },
+        "ankle": {
+          "peakFrameMm": 135.0343,
+          "peakAcc": 164.4021,
+          "peakAt": 0.6,
+          "rmsAcc": 58.3592
+        },
+        "toe": {
+          "peakFrameMm": 172.6211,
+          "peakAcc": 181.2415,
+          "peakAt": 0.2333,
+          "rmsAcc": 67.9584
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 3.711,
+          "peakAcc": 25.0119,
+          "peakAt": 0.1833,
+          "rmsAcc": 7.5531
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 80.3776,
+          "peakAcc": 140.9728,
+          "peakAt": 0.2,
+          "rmsAcc": 35.5745
+        },
+        "knee": {
+          "peakFrameMm": 135.9211,
+          "peakAcc": 158.4875,
+          "peakAt": 0.6,
+          "rmsAcc": 44.7566
+        },
+        "ankle": {
+          "peakFrameMm": 135.0898,
+          "peakAcc": 157.0137,
+          "peakAt": 0.6,
+          "rmsAcc": 58.255
+        },
+        "toe": {
+          "peakFrameMm": 175.7985,
+          "peakAcc": 181.9445,
+          "peakAt": 0.2333,
+          "rmsAcc": 67.8191
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "knight-run-b",
+      "model": "knight",
+      "clip": "Running_B",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 43.8361,
+          "peakAcc": 29.9391,
+          "peakAt": 0.8,
+          "rmsAcc": 10.1713
+        },
+        "knee": {
+          "peakFrameMm": 77.9733,
+          "peakAcc": 97.3419,
+          "peakAt": 0.5667,
+          "rmsAcc": 23.435
+        },
+        "ankle": {
+          "peakFrameMm": 78.9153,
+          "peakAcc": 96.1382,
+          "peakAt": 0.0333,
+          "rmsAcc": 27.4324
+        },
+        "toe": {
+          "peakFrameMm": 89.4273,
+          "peakAcc": 122.5712,
+          "peakAt": 0.0333,
+          "rmsAcc": 31.327
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 54.4406,
+          "peakAcc": 37.5243,
+          "peakAt": 0.8167,
+          "rmsAcc": 15.4397
+        },
+        "knee": {
+          "peakFrameMm": 90.0259,
+          "peakAcc": 98.6774,
+          "peakAt": 0.5667,
+          "rmsAcc": 27.2779
+        },
+        "ankle": {
+          "peakFrameMm": 91.1899,
+          "peakAcc": 96.1781,
+          "peakAt": 0.0333,
+          "rmsAcc": 31.3562
+        },
+        "toe": {
+          "peakFrameMm": 100.0181,
+          "peakAcc": 122.6044,
+          "peakAt": 0.0333,
+          "rmsAcc": 33.9235
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 12.5445,
+          "peakAcc": 37.5243,
+          "peakAt": 0.8167,
+          "rmsAcc": 11.6158
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 43.8361,
+          "peakAcc": 29.9391,
+          "peakAt": 0.8,
+          "rmsAcc": 10.1713
+        },
+        "knee": {
+          "peakFrameMm": 77.9733,
+          "peakAcc": 100.3608,
+          "peakAt": 0.5667,
+          "rmsAcc": 24.4052
+        },
+        "ankle": {
+          "peakFrameMm": 78.9154,
+          "peakAcc": 100.612,
+          "peakAt": 0.0333,
+          "rmsAcc": 28.899
+        },
+        "toe": {
+          "peakFrameMm": 89.4271,
+          "peakAcc": 126.0857,
+          "peakAt": 0.0333,
+          "rmsAcc": 31.8291
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "knight-run-b-stress",
+      "model": "knight",
+      "clip": "Running_B",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 48.6136,
+          "peakAcc": 29.9391,
+          "peakAt": 0.8,
+          "rmsAcc": 10.1713
+        },
+        "knee": {
+          "peakFrameMm": 82.968,
+          "peakAcc": 97.3414,
+          "peakAt": 0.5667,
+          "rmsAcc": 23.435
+        },
+        "ankle": {
+          "peakFrameMm": 83.9153,
+          "peakAcc": 96.1382,
+          "peakAt": 0.0333,
+          "rmsAcc": 27.4325
+        },
+        "toe": {
+          "peakFrameMm": 94.3477,
+          "peakAcc": 122.5712,
+          "peakAt": 0.0333,
+          "rmsAcc": 31.327
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 58.6863,
+          "peakAcc": 55.2037,
+          "peakAt": 0.8167,
+          "rmsAcc": 17.0189
+        },
+        "knee": {
+          "peakFrameMm": 90.0315,
+          "peakAcc": 87.2923,
+          "peakAt": 0.5667,
+          "rmsAcc": 27.7265
+        },
+        "ankle": {
+          "peakFrameMm": 91.1955,
+          "peakAcc": 95.8518,
+          "peakAt": 0.0333,
+          "rmsAcc": 32.3186
+        },
+        "toe": {
+          "peakFrameMm": 100.0236,
+          "peakAcc": 122.3333,
+          "peakAt": 0.0333,
+          "rmsAcc": 34.7167
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 15.0804,
+          "peakAcc": 55.2045,
+          "peakAt": 0.8167,
+          "rmsAcc": 13.645
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 48.6327,
+          "peakAcc": 29.9304,
+          "peakAt": 0.8,
+          "rmsAcc": 10.1989
+        },
+        "knee": {
+          "peakFrameMm": 82.9661,
+          "peakAcc": 98.361,
+          "peakAt": 0.5667,
+          "rmsAcc": 24.5466
+        },
+        "ankle": {
+          "peakFrameMm": 83.9124,
+          "peakAcc": 98.7201,
+          "peakAt": 0.5667,
+          "rmsAcc": 28.6526
+        },
+        "toe": {
+          "peakFrameMm": 94.2982,
+          "peakAcc": 125.9172,
+          "peakAt": 0.0333,
+          "rmsAcc": 31.8992
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.2688,
+          "peakAcc": 0.2598,
+          "peakAt": 0.3833,
+          "rmsAcc": 0.1175
+        }
+      }
+    },
+    {
+      "id": "knight-left",
+      "model": "knight",
+      "clip": "Running_Strafe_Left",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 71.7303,
+          "peakAcc": 127.6394,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0802
+        },
+        "knee": {
+          "peakFrameMm": 127.6253,
+          "peakAcc": 163.7664,
+          "peakAt": 0.2,
+          "rmsAcc": 44.5556
+        },
+        "ankle": {
+          "peakFrameMm": 127.3122,
+          "peakAcc": 163.598,
+          "peakAt": 0.2,
+          "rmsAcc": 58.588
+        },
+        "toe": {
+          "peakFrameMm": 170.1135,
+          "peakAcc": 181.258,
+          "peakAt": 1.4333,
+          "rmsAcc": 66.9094
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 79.7071,
+          "peakAcc": 129.3237,
+          "peakAt": 0.2,
+          "rmsAcc": 34.3594
+        },
+        "knee": {
+          "peakFrameMm": 134.9877,
+          "peakAcc": 148.7913,
+          "peakAt": 0.2,
+          "rmsAcc": 47.2816
+        },
+        "ankle": {
+          "peakFrameMm": 134.6615,
+          "peakAcc": 152.5345,
+          "peakAt": 0.5667,
+          "rmsAcc": 57.5434
+        },
+        "toe": {
+          "peakFrameMm": 173.3976,
+          "peakAcc": 183.7926,
+          "peakAt": 1.4333,
+          "rmsAcc": 67.2898
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 11.7647,
+          "peakAcc": 30.4888,
+          "peakAt": 0.5833,
+          "rmsAcc": 9.2893
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 71.8353,
+          "peakAcc": 127.7625,
+          "peakAt": 0.6,
+          "rmsAcc": 33.095
+        },
+        "knee": {
+          "peakFrameMm": 127.6253,
+          "peakAcc": 154.7995,
+          "peakAt": 0.2,
+          "rmsAcc": 45.3423
+        },
+        "ankle": {
+          "peakFrameMm": 127.3122,
+          "peakAcc": 161.2956,
+          "peakAt": 0.5667,
+          "rmsAcc": 57.99
+        },
+        "toe": {
+          "peakFrameMm": 170.0687,
+          "peakAcc": 181.8131,
+          "peakAt": 1.4333,
+          "rmsAcc": 66.452
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.315,
+          "peakAcc": 0.2385,
+          "peakAt": 1.3167,
+          "rmsAcc": 0.1219
+        }
+      }
+    },
+    {
+      "id": "knight-left-stress",
+      "model": "knight",
+      "clip": "Running_Strafe_Left",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 79.3321,
+          "peakAcc": 127.6394,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0802
+        },
+        "knee": {
+          "peakFrameMm": 135.6846,
+          "peakAcc": 163.7663,
+          "peakAt": 0.2,
+          "rmsAcc": 44.5556
+        },
+        "ankle": {
+          "peakFrameMm": 135.3574,
+          "peakAcc": 163.5978,
+          "peakAt": 0.2,
+          "rmsAcc": 58.5881
+        },
+        "toe": {
+          "peakFrameMm": 178.042,
+          "peakAcc": 181.2585,
+          "peakAt": 1.4333,
+          "rmsAcc": 66.9094
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 80.9488,
+          "peakAcc": 127.6984,
+          "peakAt": 0.6,
+          "rmsAcc": 34.2667
+        },
+        "knee": {
+          "peakFrameMm": 134.9876,
+          "peakAcc": 162.2191,
+          "peakAt": 0.2,
+          "rmsAcc": 45.9197
+        },
+        "ankle": {
+          "peakFrameMm": 134.6614,
+          "peakAcc": 161.3056,
+          "peakAt": 0.2,
+          "rmsAcc": 58.0334
+        },
+        "toe": {
+          "peakFrameMm": 173.7845,
+          "peakAcc": 179.6676,
+          "peakAt": 1.4333,
+          "rmsAcc": 66.6671
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 6.2832,
+          "peakAcc": 29.0807,
+          "peakAt": 0.5833,
+          "rmsAcc": 8.9299
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 79.3757,
+          "peakAcc": 127.7096,
+          "peakAt": 0.6,
+          "rmsAcc": 33.0885
+        },
+        "knee": {
+          "peakFrameMm": 135.6846,
+          "peakAcc": 156.4601,
+          "peakAt": 0.2,
+          "rmsAcc": 45.058
+        },
+        "ankle": {
+          "peakFrameMm": 135.3574,
+          "peakAcc": 161.3636,
+          "peakAt": 0.5667,
+          "rmsAcc": 58.1105
+        },
+        "toe": {
+          "peakFrameMm": 178.0069,
+          "peakAcc": 181.0714,
+          "peakAt": 1.4333,
+          "rmsAcc": 66.8014
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.1865,
+          "peakAcc": 0.1429,
+          "peakAt": 1.3167,
+          "rmsAcc": 0.0723
+        }
+      }
+    },
+    {
+      "id": "knight-right",
+      "model": "knight",
+      "clip": "Running_Strafe_Right",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 71.7303,
+          "peakAcc": 127.6394,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0802
+        },
+        "knee": {
+          "peakFrameMm": 125.2032,
+          "peakAcc": 164.1991,
+          "peakAt": 0.6,
+          "rmsAcc": 45.5785
+        },
+        "ankle": {
+          "peakFrameMm": 124.7907,
+          "peakAcc": 164.8045,
+          "peakAt": 0.6,
+          "rmsAcc": 57.8863
+        },
+        "toe": {
+          "peakFrameMm": 172.1476,
+          "peakAcc": 177.8204,
+          "peakAt": 0.2333,
+          "rmsAcc": 66.665
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 79.3003,
+          "peakAcc": 129.4593,
+          "peakAt": 0.6,
+          "rmsAcc": 34.2966
+        },
+        "knee": {
+          "peakFrameMm": 136.4262,
+          "peakAcc": 148.7187,
+          "peakAt": 0.6,
+          "rmsAcc": 48.0149
+        },
+        "ankle": {
+          "peakFrameMm": 130.797,
+          "peakAcc": 147.1159,
+          "peakAt": 0.2333,
+          "rmsAcc": 56.8304
+        },
+        "toe": {
+          "peakFrameMm": 176.1236,
+          "peakAcc": 180.5055,
+          "peakAt": 0.2333,
+          "rmsAcc": 67.1094
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 11.3536,
+          "peakAcc": 26.4702,
+          "peakAt": 0.1833,
+          "rmsAcc": 9.0497
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 71.8307,
+          "peakAcc": 127.7575,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0945
+        },
+        "knee": {
+          "peakFrameMm": 125.2261,
+          "peakAcc": 155.0748,
+          "peakAt": 0.6,
+          "rmsAcc": 45.7789
+        },
+        "ankle": {
+          "peakFrameMm": 124.721,
+          "peakAcc": 151.1549,
+          "peakAt": 0.6,
+          "rmsAcc": 57.2422
+        },
+        "toe": {
+          "peakFrameMm": 172.1007,
+          "peakAcc": 178.3971,
+          "peakAt": 0.2333,
+          "rmsAcc": 66.2061
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.3117,
+          "peakAcc": 0.2372,
+          "peakAt": 0.1167,
+          "rmsAcc": 0.122
+        }
+      }
+    },
+    {
+      "id": "knight-right-stress",
+      "model": "knight",
+      "clip": "Running_Strafe_Right",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 79.3321,
+          "peakAcc": 127.6394,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0802
+        },
+        "knee": {
+          "peakFrameMm": 133.1686,
+          "peakAcc": 164.1999,
+          "peakAt": 0.6,
+          "rmsAcc": 45.5785
+        },
+        "ankle": {
+          "peakFrameMm": 132.5462,
+          "peakAcc": 164.8056,
+          "peakAt": 0.6,
+          "rmsAcc": 57.8864
+        },
+        "toe": {
+          "peakFrameMm": 180.085,
+          "peakAcc": 177.8203,
+          "peakAt": 0.2333,
+          "rmsAcc": 66.665
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 81.2037,
+          "peakAcc": 127.6744,
+          "peakAt": 0.2,
+          "rmsAcc": 34.256
+        },
+        "knee": {
+          "peakFrameMm": 136.4262,
+          "peakAcc": 162.0121,
+          "peakAt": 0.6,
+          "rmsAcc": 46.7544
+        },
+        "ankle": {
+          "peakFrameMm": 131.9536,
+          "peakAcc": 161.714,
+          "peakAt": 0.6,
+          "rmsAcc": 57.1525
+        },
+        "toe": {
+          "peakFrameMm": 176.5132,
+          "peakAcc": 175.9204,
+          "peakAt": 0.2333,
+          "rmsAcc": 66.4726
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 6.9367,
+          "peakAcc": 25.0543,
+          "peakAt": 0.1833,
+          "rmsAcc": 8.8534
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 79.3817,
+          "peakAcc": 127.7225,
+          "peakAt": 0.2,
+          "rmsAcc": 33.0902
+        },
+        "knee": {
+          "peakFrameMm": 133.1741,
+          "peakAcc": 157.0341,
+          "peakAt": 0.6,
+          "rmsAcc": 45.4434
+        },
+        "ankle": {
+          "peakFrameMm": 132.4947,
+          "peakAcc": 154.2302,
+          "peakAt": 0.6,
+          "rmsAcc": 57.4192
+        },
+        "toe": {
+          "peakFrameMm": 180.0362,
+          "peakAcc": 177.6309,
+          "peakAt": 0.2333,
+          "rmsAcc": 66.591
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.2343,
+          "peakAcc": 0.1812,
+          "peakAt": 0.1167,
+          "rmsAcc": 0.0924
+        }
+      }
+    },
+    {
+      "id": "knight-idle",
+      "model": "knight",
+      "clip": "Idle",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 1.1212,
+          "peakAcc": 0.9721,
+          "peakAt": 0.5333,
+          "rmsAcc": 0.4051
+        },
+        "knee": {
+          "peakFrameMm": 1.9286,
+          "peakAcc": 2.4765,
+          "peakAt": 1.0667,
+          "rmsAcc": 0.6654
+        },
+        "ankle": {
+          "peakFrameMm": 0.0182,
+          "peakAcc": 0.131,
+          "peakAt": 0.1833,
+          "rmsAcc": 0.0718
+        },
+        "toe": {
+          "peakFrameMm": 0.0224,
+          "peakAcc": 0.1305,
+          "peakAt": 0.1833,
+          "rmsAcc": 0.0716
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 1.1212,
+          "peakAcc": 0.9721,
+          "peakAt": 1.0667,
+          "rmsAcc": 0.4052
+        },
+        "knee": {
+          "peakFrameMm": 1.9369,
+          "peakAcc": 2.4824,
+          "peakAt": 1.0667,
+          "rmsAcc": 0.6662
+        },
+        "ankle": {
+          "peakFrameMm": 0.0175,
+          "peakAcc": 0.1225,
+          "peakAt": 0.1833,
+          "rmsAcc": 0.0672
+        },
+        "toe": {
+          "peakFrameMm": 0.0202,
+          "peakAcc": 0.1228,
+          "peakAt": 0.8833,
+          "rmsAcc": 0.0673
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.0055,
+          "peakAcc": 0.0153,
+          "peakAt": 0.2167,
+          "rmsAcc": 0.0099
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 1.1212,
+          "peakAcc": 0.9721,
+          "peakAt": 0.5333,
+          "rmsAcc": 0.4051
+        },
+        "knee": {
+          "peakFrameMm": 1.9363,
+          "peakAcc": 2.4833,
+          "peakAt": 1.0667,
+          "rmsAcc": 0.6662
+        },
+        "ankle": {
+          "peakFrameMm": 0.0175,
+          "peakAcc": 0.1225,
+          "peakAt": 0.1833,
+          "rmsAcc": 0.0672
+        },
+        "toe": {
+          "peakFrameMm": 0.0202,
+          "peakAcc": 0.1228,
+          "peakAt": 0.8833,
+          "rmsAcc": 0.0673
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "walker-walk",
+      "model": "walker",
+      "clip": "animation_0",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 17.4888,
+          "peakAcc": 7.2108,
+          "peakAt": 0.0333,
+          "rmsAcc": 1.7424
+        },
+        "knee": {
+          "peakFrameMm": 39.5898,
+          "peakAcc": 49.5763,
+          "peakAt": 1.9833,
+          "rmsAcc": 9.3987
+        },
+        "ankle": {
+          "peakFrameMm": 42.1828,
+          "peakAcc": 58.1439,
+          "peakAt": 2,
+          "rmsAcc": 9.4493
+        },
+        "toe": {
+          "peakFrameMm": 50.2697,
+          "peakAcc": 61.4689,
+          "peakAt": 2,
+          "rmsAcc": 10.395
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 26.7388,
+          "peakAcc": 21.7134,
+          "peakAt": 0.05,
+          "rmsAcc": 6.7988
+        },
+        "knee": {
+          "peakFrameMm": 41.9946,
+          "peakAcc": 61.1392,
+          "peakAt": 2,
+          "rmsAcc": 14.0844
+        },
+        "ankle": {
+          "peakFrameMm": 43.8338,
+          "peakAcc": 41.5946,
+          "peakAt": 2,
+          "rmsAcc": 11.0357
+        },
+        "toe": {
+          "peakFrameMm": 50.2697,
+          "peakAcc": 41.8671,
+          "peakAt": 2,
+          "rmsAcc": 11.8133
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 16.5595,
+          "peakAcc": 20.4812,
+          "peakAt": 0.05,
+          "rmsAcc": 6.5801
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 18.4007,
+          "peakAcc": 7.0692,
+          "peakAt": 0.0333,
+          "rmsAcc": 1.8503
+        },
+        "knee": {
+          "peakFrameMm": 39.2522,
+          "peakAcc": 59.3646,
+          "peakAt": 0.25,
+          "rmsAcc": 10.7045
+        },
+        "ankle": {
+          "peakFrameMm": 42.1897,
+          "peakAcc": 32.7616,
+          "peakAt": 0.25,
+          "rmsAcc": 8.4663
+        },
+        "toe": {
+          "peakFrameMm": 50.2777,
+          "peakAcc": 34.436,
+          "peakAt": 0.25,
+          "rmsAcc": 9.4309
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 1.9815,
+          "peakAcc": 1.5671,
+          "peakAt": 1.5667,
+          "rmsAcc": 0.623
+        }
+      }
+    },
+    {
+      "id": "walker-walk-stress",
+      "model": "walker",
+      "clip": "animation_0",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 19.4042,
+          "peakAcc": 7.2108,
+          "peakAt": 0.0333,
+          "rmsAcc": 1.7424
+        },
+        "knee": {
+          "peakFrameMm": 41.5843,
+          "peakAcc": 49.5756,
+          "peakAt": 1.9833,
+          "rmsAcc": 9.3987
+        },
+        "ankle": {
+          "peakFrameMm": 43.8613,
+          "peakAcc": 58.1436,
+          "peakAt": 2,
+          "rmsAcc": 9.4493
+        },
+        "toe": {
+          "peakFrameMm": 52.0309,
+          "peakAcc": 61.4686,
+          "peakAt": 2,
+          "rmsAcc": 10.395
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 32.1809,
+          "peakAcc": 32.1915,
+          "peakAt": 3.3,
+          "rmsAcc": 9.2872
+        },
+        "knee": {
+          "peakFrameMm": 44.9914,
+          "peakAcc": 59.9396,
+          "peakAt": 2,
+          "rmsAcc": 15.6187
+        },
+        "ankle": {
+          "peakFrameMm": 48.7256,
+          "peakAcc": 40.3815,
+          "peakAt": 2,
+          "rmsAcc": 13.1566
+        },
+        "toe": {
+          "peakFrameMm": 52.0309,
+          "peakAcc": 40.6862,
+          "peakAt": 2,
+          "rmsAcc": 13.8175
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 18.5595,
+          "peakAcc": 32.1915,
+          "peakAt": 3.3,
+          "rmsAcc": 9.1283
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 20.7374,
+          "peakAcc": 6.8382,
+          "peakAt": 2.05,
+          "rmsAcc": 1.9266
+        },
+        "knee": {
+          "peakFrameMm": 41.0166,
+          "peakAcc": 44.3895,
+          "peakAt": 2,
+          "rmsAcc": 10.0421
+        },
+        "ankle": {
+          "peakFrameMm": 43.8733,
+          "peakAcc": 31.9232,
+          "peakAt": 0.25,
+          "rmsAcc": 8.7208
+        },
+        "toe": {
+          "peakFrameMm": 52.0458,
+          "peakAcc": 33.6007,
+          "peakAt": 0.25,
+          "rmsAcc": 9.6514
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 2.5449,
+          "peakAcc": 1.9784,
+          "peakAt": 1.5667,
+          "rmsAcc": 0.9846
+        }
+      }
+    },
+    {
+      "id": "astronaut-walk",
+      "model": "astronaut",
+      "clip": "walk",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 20.2727,
+          "peakAcc": 4.7149,
+          "peakAt": 0.2333,
+          "rmsAcc": 2.3796
+        },
+        "knee": {
+          "peakFrameMm": 31.7682,
+          "peakAcc": 11.8972,
+          "peakAt": 0.7667,
+          "rmsAcc": 5.9785
+        },
+        "ankle": {
+          "peakFrameMm": 46.4842,
+          "peakAcc": 43.3698,
+          "peakAt": 0.7667,
+          "rmsAcc": 12.3896
+        },
+        "toe": {
+          "peakFrameMm": 46.4842,
+          "peakAcc": 43.3699,
+          "peakAt": 0.7667,
+          "rmsAcc": 12.3896
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 24.3225,
+          "peakAcc": 12.9172,
+          "peakAt": 0.8333,
+          "rmsAcc": 5.8163
+        },
+        "knee": {
+          "peakFrameMm": 36.0419,
+          "peakAcc": 20.4392,
+          "peakAt": 1.1167,
+          "rmsAcc": 9.2007
+        },
+        "ankle": {
+          "peakFrameMm": 48.2355,
+          "peakAcc": 43.423,
+          "peakAt": 1.7667,
+          "rmsAcc": 13.3713
+        },
+        "toe": {
+          "peakFrameMm": 48.2355,
+          "peakAcc": 43.4231,
+          "peakAt": 0.7667,
+          "rmsAcc": 13.3713
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 6.0732,
+          "peakAcc": 13.1123,
+          "peakAt": 0.3333,
+          "rmsAcc": 5.3346
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 20.303,
+          "peakAcc": 4.6911,
+          "peakAt": 0.7333,
+          "rmsAcc": 2.3597
+        },
+        "knee": {
+          "peakFrameMm": 31.7055,
+          "peakAcc": 21.4495,
+          "peakAt": 0.3667,
+          "rmsAcc": 7.3214
+        },
+        "ankle": {
+          "peakFrameMm": 46.5059,
+          "peakAcc": 41.0073,
+          "peakAt": 1.7667,
+          "rmsAcc": 12.5496
+        },
+        "toe": {
+          "peakFrameMm": 46.5059,
+          "peakAcc": 41.0075,
+          "peakAt": 1.7667,
+          "rmsAcc": 12.5496
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.1821,
+          "peakAcc": 0.1922,
+          "peakAt": 0.6167,
+          "rmsAcc": 0.1044
+        }
+      }
+    },
+    {
+      "id": "astronaut-walk-stress",
+      "model": "astronaut",
+      "clip": "walk",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 22.6438,
+          "peakAcc": 4.7149,
+          "peakAt": 0.2333,
+          "rmsAcc": 2.3796
+        },
+        "knee": {
+          "peakFrameMm": 34.1645,
+          "peakAcc": 11.8971,
+          "peakAt": 0.2667,
+          "rmsAcc": 5.9785
+        },
+        "ankle": {
+          "peakFrameMm": 48.8828,
+          "peakAcc": 43.3696,
+          "peakAt": 1.7667,
+          "rmsAcc": 12.3896
+        },
+        "toe": {
+          "peakFrameMm": 48.8828,
+          "peakAcc": 43.3697,
+          "peakAt": 0.7667,
+          "rmsAcc": 12.3896
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 26.1933,
+          "peakAcc": 21.8827,
+          "peakAt": 1.8333,
+          "rmsAcc": 7.918
+        },
+        "knee": {
+          "peakFrameMm": 36.0419,
+          "peakAcc": 61.5006,
+          "peakAt": 0.8333,
+          "rmsAcc": 17.1625
+        },
+        "ankle": {
+          "peakFrameMm": 50.1485,
+          "peakAcc": 41.5724,
+          "peakAt": 1.7667,
+          "rmsAcc": 14.3584
+        },
+        "toe": {
+          "peakFrameMm": 50.1485,
+          "peakAcc": 41.5726,
+          "peakAt": 0.7667,
+          "rmsAcc": 14.3584
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 8.4258,
+          "peakAcc": 21.9982,
+          "peakAt": 1.8333,
+          "rmsAcc": 7.5713
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 23.1199,
+          "peakAcc": 4.9387,
+          "peakAt": 1,
+          "rmsAcc": 2.4296
+        },
+        "knee": {
+          "peakFrameMm": 34.3802,
+          "peakAcc": 28.6042,
+          "peakAt": 0.6333,
+          "rmsAcc": 8.7161
+        },
+        "ankle": {
+          "peakFrameMm": 49.6848,
+          "peakAcc": 41.428,
+          "peakAt": 0.2667,
+          "rmsAcc": 13.3174
+        },
+        "toe": {
+          "peakFrameMm": 49.6848,
+          "peakAcc": 41.4281,
+          "peakAt": 0.2667,
+          "rmsAcc": 13.3174
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0.6551,
+          "peakAcc": 0.6821,
+          "peakAt": 1.8333,
+          "rmsAcc": 0.4111
+        }
+      }
+    },
+    {
+      "id": "astronaut-run",
+      "model": "astronaut",
+      "clip": "run",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 64.3504,
+          "peakAcc": 37.9009,
+          "peakAt": 0.3,
+          "rmsAcc": 18.6741
+        },
+        "knee": {
+          "peakFrameMm": 97.7955,
+          "peakAcc": 75.8665,
+          "peakAt": 0.4667,
+          "rmsAcc": 39.5481
+        },
+        "ankle": {
+          "peakFrameMm": 137.225,
+          "peakAcc": 191.2175,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.6029
+        },
+        "toe": {
+          "peakFrameMm": 137.225,
+          "peakAcc": 191.2174,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.6029
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 71.8972,
+          "peakAcc": 40.6584,
+          "peakAt": 0.2667,
+          "rmsAcc": 21.1576
+        },
+        "knee": {
+          "peakFrameMm": 106.9098,
+          "peakAcc": 86.7115,
+          "peakAt": 0.1333,
+          "rmsAcc": 41.2118
+        },
+        "ankle": {
+          "peakFrameMm": 134.0608,
+          "peakAcc": 193.5655,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.0803
+        },
+        "toe": {
+          "peakFrameMm": 134.0608,
+          "peakAcc": 193.5654,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.0803
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 9.8192,
+          "peakAcc": 28.5087,
+          "peakAt": 0.5667,
+          "rmsAcc": 10.0207
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 64.3504,
+          "peakAcc": 37.9009,
+          "peakAt": 0.3,
+          "rmsAcc": 18.6741
+        },
+        "knee": {
+          "peakFrameMm": 97.7753,
+          "peakAcc": 78.6913,
+          "peakAt": 0.1333,
+          "rmsAcc": 40.7938
+        },
+        "ankle": {
+          "peakFrameMm": 134.6955,
+          "peakAcc": 192.5079,
+          "peakAt": 0.1667,
+          "rmsAcc": 65.5753
+        },
+        "toe": {
+          "peakFrameMm": 134.6956,
+          "peakAcc": 192.5078,
+          "peakAt": 0.1667,
+          "rmsAcc": 65.5753
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "astronaut-run-stress",
+      "model": "astronaut",
+      "clip": "run",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 71.6571,
+          "peakAcc": 37.9009,
+          "peakAt": 0.3,
+          "rmsAcc": 18.6741
+        },
+        "knee": {
+          "peakFrameMm": 105.2664,
+          "peakAcc": 75.8665,
+          "peakAt": 0.4667,
+          "rmsAcc": 39.5481
+        },
+        "ankle": {
+          "peakFrameMm": 144.6021,
+          "peakAcc": 191.2176,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.6029
+        },
+        "toe": {
+          "peakFrameMm": 144.6021,
+          "peakAcc": 191.2176,
+          "peakAt": 0.1667,
+          "rmsAcc": 66.6028
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 72.9424,
+          "peakAcc": 39.7462,
+          "peakAt": 0.2667,
+          "rmsAcc": 20.9772
+        },
+        "knee": {
+          "peakFrameMm": 106.9096,
+          "peakAcc": 76.8153,
+          "peakAt": 0.1333,
+          "rmsAcc": 40.6878
+        },
+        "ankle": {
+          "peakFrameMm": 145.7189,
+          "peakAcc": 190.2453,
+          "peakAt": 0.1667,
+          "rmsAcc": 67.5998
+        },
+        "toe": {
+          "peakFrameMm": 145.7189,
+          "peakAcc": 190.2452,
+          "peakAt": 0.1667,
+          "rmsAcc": 67.5998
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 7.7407,
+          "peakAcc": 27.1909,
+          "peakAt": 0.2667,
+          "rmsAcc": 9.6341
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 71.6571,
+          "peakAcc": 37.9009,
+          "peakAt": 0.3,
+          "rmsAcc": 18.6741
+        },
+        "knee": {
+          "peakFrameMm": 105.4063,
+          "peakAcc": 77.5621,
+          "peakAt": 0.1667,
+          "rmsAcc": 40.2771
+        },
+        "ankle": {
+          "peakFrameMm": 146.0916,
+          "peakAcc": 188.1049,
+          "peakAt": 0.1667,
+          "rmsAcc": 67.5739
+        },
+        "toe": {
+          "peakFrameMm": 146.0916,
+          "peakAcc": 188.1049,
+          "peakAt": 0.1667,
+          "rmsAcc": 67.5739
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "astronaut-idle",
+      "model": "astronaut",
+      "clip": "idle",
+      "method": "plant",
+      "raw": {
+        "body": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "knee": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "ankle": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "toe": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        }
+      },
+      "rc5": {
+        "body": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "knee": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "ankle": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "toe": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      },
+      "rc6": {
+        "body": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "knee": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "ankle": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "toe": {
+          "peakFrameMm": 0.4181,
+          "peakAcc": 0.1577,
+          "peakAt": 2,
+          "rmsAcc": 0.0784
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    }
+  ]
+}

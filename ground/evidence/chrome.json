@@ -1,0 +1,35 @@
+{
+  "runs": [
+    {
+      "browser": "Chrome/159.0.0.0",
+      "comparisons": 672,
+      "maxMm": 8.899599807099534E-13,
+      "pairs": 84,
+      "start": 0
+    },
+    {
+      "browser": "Chrome/159.0.0.0",
+      "comparisons": 672,
+      "maxMm": 8.881784197001252E-13,
+      "pairs": 84,
+      "start": 42
+    },
+    {
+      "browser": "Chrome/159.0.0.0",
+      "comparisons": 672,
+      "maxMm": 1.0449952060902386E-12,
+      "pairs": 84,
+      "start": 84
+    },
+    {
+      "browser": "Chrome/159.0.0.0",
+      "comparisons": 560,
+      "maxMm": 6.490225024080587E-13,
+      "pairs": 70,
+      "start": 126
+    }
+  ],
+  "cases": 322,
+  "comparisons": 2576,
+  "maxMm": 1.0449952060902386E-12
+}

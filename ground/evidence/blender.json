@@ -1,0 +1,540 @@
+{
+  "host": "Blender",
+  "version": "5.2.1 LTS",
+  "abi": 1,
+  "mode": 1,
+  "fixture": {
+    "frames": 73,
+    "chains": 2,
+    "compared": 2190,
+    "maxAbsError": 0.0,
+    "worstFrame": 72,
+    "worstChain": 1,
+    "worstColumn": 31,
+    "passed": true
+  },
+  "cases": [
+    {
+      "source": "Caution",
+      "action": "Caution \u00b7 Ground Auto 0.680 m/s",
+      "speed": 0.6800000071525574,
+      "fps": 60.0,
+      "frames": 91,
+      "stride": 1.020000010728836,
+      "stance": 0,
+      "pivot": 0,
+      "blend": 6,
+      "maxRoot": 0.05999999865889549,
+      "maxLimb": 0.20000000298023224,
+      "clampedRows": 0,
+      "automatic": true,
+      "raw": {
+        "spans": [
+          {
+            "marker": "Flat.L",
+            "start": 12,
+            "end": 34,
+            "samples": 23,
+            "slideMm": 5.304412543820765,
+            "heightMm": 0.00016763806343078613
+          },
+          {
+            "marker": "Ball.L",
+            "start": 34,
+            "end": 57,
+            "samples": 24,
+            "slideMm": 67.19766830404971,
+            "heightMm": 0.00023469328880310059
+          },
+          {
+            "marker": "Heel.L",
+            "start": 88,
+            "end": 102,
+            "samples": 16,
+            "slideMm": 40.765714148686484,
+            "heightMm": 1.2893248349428177
+          },
+          {
+            "marker": "Heel.R",
+            "start": 43,
+            "end": 57,
+            "samples": 15,
+            "slideMm": 35.075780252615594,
+            "heightMm": 1.289342064410448
+          },
+          {
+            "marker": "Flat.R",
+            "start": 57,
+            "end": 79,
+            "samples": 23,
+            "slideMm": 5.6332267821279,
+            "heightMm": 0.0001341104507446289
+          },
+          {
+            "marker": "Ball.R",
+            "start": 79,
+            "end": 102,
+            "samples": 25,
+            "slideMm": 77.26219197114878,
+            "heightMm": 0.00014901161193847656
+          }
+        ],
+        "slideMm": 77.26219197114878,
+        "heightMm": 1.289342064410448
+      },
+      "baked": {
+        "spans": [
+          {
+            "marker": "Flat.L",
+            "start": 12,
+            "end": 34,
+            "samples": 23,
+            "slideMm": 0.0005513555494689209,
+            "heightMm": 0.00012665987014770508
+          },
+          {
+            "marker": "Ball.L",
+            "start": 34,
+            "end": 57,
+            "samples": 24,
+            "slideMm": 0.0003875018246157719,
+            "heightMm": 0.0001341104507446289
+          },
+          {
+            "marker": "Heel.L",
+            "start": 88,
+            "end": 102,
+            "samples": 16,
+            "slideMm": 0.00043271135079060805,
+            "heightMm": 0.0001043081283569336
+          },
+          {
+            "marker": "Heel.R",
+            "start": 43,
+            "end": 57,
+            "samples": 15,
+            "slideMm": 0.00035832567979130294,
+            "heightMm": 0.00015040859580039978
+          },
+          {
+            "marker": "Flat.R",
+            "start": 57,
+            "end": 79,
+            "samples": 23,
+            "slideMm": 0.0005663544028274305,
+            "heightMm": 0.00020302832126617432
+          },
+          {
+            "marker": "Ball.R",
+            "start": 79,
+            "end": 102,
+            "samples": 25,
+            "slideMm": 0.0004919640427595132,
+            "heightMm": 0.00014528632164001465
+          }
+        ],
+        "slideMm": 0.0005663544028274305,
+        "heightMm": 0.00020302832126617432
+      },
+      "jointErrorMm": 0.0004072474724431525,
+      "lengthChangeMm": 9.872694206602972e-05,
+      "markerOffsetErrorMm": 0.00013883892561185527,
+      "reference": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 0.0005960930120637897,
+            "heightMm": 0.00011455267667770386
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 0.00041729903116644756,
+            "heightMm": 0.0001341104507446289
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 0.0004777675730550706,
+            "heightMm": 0.00016205012798309326
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 0.0004919640427595132,
+            "heightMm": 0.00016763806343078613
+          }
+        ],
+        "slideMm": 0.0005960930120637897,
+        "heightMm": 0.00016763806343078613
+      },
+      "passed": true
+    },
+    {
+      "source": "Caution",
+      "action": "Caution \u00b7 Ground Auto 0.780 m/s",
+      "speed": 0.7799999713897705,
+      "fps": 60.0,
+      "frames": 91,
+      "stride": 1.1699999570846558,
+      "stance": 0,
+      "pivot": 0,
+      "blend": 6,
+      "maxRoot": 0.05999999865889549,
+      "maxLimb": 0.20000000298023224,
+      "clampedRows": 0,
+      "automatic": true,
+      "raw": {
+        "spans": [
+          {
+            "marker": "Flat.L",
+            "start": 12,
+            "end": 34,
+            "samples": 23,
+            "slideMm": 34.06615220011282,
+            "heightMm": 0.00016763806343078613
+          },
+          {
+            "marker": "Ball.L",
+            "start": 34,
+            "end": 57,
+            "samples": 24,
+            "slideMm": 29.116762429479564,
+            "heightMm": 0.00023469328880310059
+          },
+          {
+            "marker": "Heel.L",
+            "start": 88,
+            "end": 102,
+            "samples": 16,
+            "slideMm": 19.50779706240972,
+            "heightMm": 1.2893248349428177
+          },
+          {
+            "marker": "Heel.R",
+            "start": 43,
+            "end": 57,
+            "samples": 15,
+            "slideMm": 14.558506011970472,
+            "heightMm": 1.289342064410448
+          },
+          {
+            "marker": "Flat.R",
+            "start": 57,
+            "end": 79,
+            "samples": 23,
+            "slideMm": 33.814027160405935,
+            "heightMm": 0.0001341104507446289
+          },
+          {
+            "marker": "Ball.R",
+            "start": 79,
+            "end": 102,
+            "samples": 25,
+            "slideMm": 38.92887234688933,
+            "heightMm": 0.00014901161193847656
+          }
+        ],
+        "slideMm": 38.92887234688933,
+        "heightMm": 1.289342064410448
+      },
+      "baked": {
+        "spans": [
+          {
+            "marker": "Flat.L",
+            "start": 12,
+            "end": 34,
+            "samples": 23,
+            "slideMm": 0.0005366487236430975,
+            "heightMm": 0.0001234002411365509
+          },
+          {
+            "marker": "Ball.L",
+            "start": 34,
+            "end": 57,
+            "samples": 24,
+            "slideMm": 0.00047706993203109867,
+            "heightMm": 0.00015273690223693848
+          },
+          {
+            "marker": "Heel.L",
+            "start": 88,
+            "end": 102,
+            "samples": 16,
+            "slideMm": 0.0003877166459339168,
+            "heightMm": 0.00011362135410308838
+          },
+          {
+            "marker": "Heel.R",
+            "start": 43,
+            "end": 57,
+            "samples": 15,
+            "slideMm": 0.0005967910407334801,
+            "heightMm": 0.0001541338860988617
+          },
+          {
+            "marker": "Flat.R",
+            "start": 57,
+            "end": 79,
+            "samples": 23,
+            "slideMm": 0.00047689536231175836,
+            "heightMm": 0.00021513551473617554
+          },
+          {
+            "marker": "Ball.R",
+            "start": 79,
+            "end": 102,
+            "samples": 25,
+            "slideMm": 0.0004777675730550706,
+            "heightMm": 0.00014528632164001465
+          }
+        ],
+        "slideMm": 0.0005967910407334801,
+        "heightMm": 0.00021513551473617554
+      },
+      "jointErrorMm": 0.0004058598056262695,
+      "lengthChangeMm": 0.00013529484105267997,
+      "markerOffsetErrorMm": 0.00013186685756167663,
+      "reference": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 0.00044759328055011003,
+            "heightMm": 0.00011455267667770386
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 0.0005075152625419617,
+            "heightMm": 0.00015273690223693848
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 0.0005967910407334801,
+            "heightMm": 0.00023283064365386963
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 0.0004777675730550706,
+            "heightMm": 0.00014528632164001465
+          }
+        ],
+        "slideMm": 0.0005967910407334801,
+        "heightMm": 0.00023283064365386963
+      },
+      "passed": true
+    },
+    {
+      "source": "Caution",
+      "action": "Caution \u00b7 Ground 0.680 m/s",
+      "speed": 0.6800000071525574,
+      "fps": 60.0,
+      "frames": 91,
+      "stride": 1.020000010728836,
+      "stance": 57,
+      "pivot": 29,
+      "blend": 6,
+      "maxRoot": 0.05999999865889549,
+      "maxLimb": 0.20000000298023224,
+      "clampedRows": 0,
+      "automatic": false,
+      "raw": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 43.387520809974056,
+            "heightMm": 0.00016205012798309326
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 71.22285316387966,
+            "heightMm": 0.00023469328880310059
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 36.916972945145886,
+            "heightMm": 0.000130385160446167
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 82.7164391676615,
+            "heightMm": 0.00014901161193847656
+          }
+        ],
+        "slideMm": 82.7164391676615,
+        "heightMm": 0.00023469328880310059
+      },
+      "baked": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 0.0005364935406266061,
+            "heightMm": 0.0001341104507446289
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 0.00038807441720680645,
+            "heightMm": 0.0001601874828338623
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 0.0005372690074837192,
+            "heightMm": 0.0002384185791015625
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 0.0006188020048393642,
+            "heightMm": 0.00016763806343078613
+          }
+        ],
+        "slideMm": 0.0006188020048393642,
+        "heightMm": 0.0002384185791015625
+      },
+      "jointErrorMm": 0.00031205477125371874,
+      "lengthChangeMm": 0.00012700470691795473,
+      "markerOffsetErrorMm": 0.00014901161193847656,
+      "passed": true
+    },
+    {
+      "source": "Caution",
+      "action": "Caution \u00b7 Ground 0.780 m/s",
+      "speed": 0.7799999713897705,
+      "fps": 60.0,
+      "frames": 91,
+      "stride": 1.1699999570846558,
+      "stance": 57,
+      "pivot": 29,
+      "blend": 6,
+      "maxRoot": 0.05999999865889549,
+      "maxLimb": 0.20000000298023224,
+      "clampedRows": 0,
+      "automatic": false,
+      "raw": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 29.758019745353618,
+            "heightMm": 0.00016205012798309326
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 29.116762429479564,
+            "heightMm": 0.00023469328880310059
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 31.10044598579755,
+            "heightMm": 0.000130385160446167
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 39.015862345696036,
+            "heightMm": 0.00014901161193847656
+          }
+        ],
+        "slideMm": 39.015862345696036,
+        "heightMm": 0.00023469328880310059
+      },
+      "baked": {
+        "spans": [
+          {
+            "marker": "Heel.L",
+            "start": 0,
+            "end": 29,
+            "samples": 31,
+            "slideMm": 0.0007152945413593643,
+            "heightMm": 0.0001424923539161682
+          },
+          {
+            "marker": "Ball.L",
+            "start": 29,
+            "end": 57,
+            "samples": 29,
+            "slideMm": 0.00041729903116644756,
+            "heightMm": 0.00011175870895385742
+          },
+          {
+            "marker": "Heel.R",
+            "start": 45,
+            "end": 74,
+            "samples": 30,
+            "slideMm": 0.0005960930120637897,
+            "heightMm": 0.00022910535335540771
+          },
+          {
+            "marker": "Ball.R",
+            "start": 74,
+            "end": 102,
+            "samples": 30,
+            "slideMm": 0.00047829013603043657,
+            "heightMm": 0.00017136335372924805
+          }
+        ],
+        "slideMm": 0.0007152945413593643,
+        "heightMm": 0.00022910535335540771
+      },
+      "jointErrorMm": 0.00037218848734764436,
+      "lengthChangeMm": 0.00011622070072991875,
+      "markerOffsetErrorMm": 0.0001468066908064338,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "blend": "gauge-ground-v1.blend"
+}

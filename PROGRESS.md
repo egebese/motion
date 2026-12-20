@@ -1,0 +1,49 @@
+# Motion · research checkpoint · 2026-12-20
+
+**[12 · RC8 regression](research/ground-blind/rc8.json).** Same 14 clips and 8 characters, 14 lower peaks below 10 mm. The largest was 3.21 mm. Not a new blind test. See [whole-step regressions](research/ground-blind/flow-rc8.json) and [native paired scenes](BETA.md#native-comparisons).
+
+**[12 · RC7 beta](BETA.md).** First use on [eight external characters](research/ground-blind/README.md): 1/14 clips passed on frozen RC6. After supporting additional leg chains, 5/14 passed on those **same** inputs. The four new passes belong to one Godot third-person player. The browser-exported run reopens with the measured sole correction. This is a compatibility improvement, not a new independent test or a universal controller.
+
+**[12 · Full-step replay](ground/RESULTS.md).** A pinned boot could still cause a sudden body jump. On Knight → Brake, peak body movement per 60 Hz frame was 28.26 mm raw, 93.31 mm in RC5 and 29.74 mm in RC6. All 99 edited-walk sole intervals stayed under 10 mm. Five fast loop comparisons still show a small increase in ankle RMS acceleration. [Raw vs Auto](studies/12-ground/try.html?example=knight) · [all measured trajectories](ground/evidence/flow.json).
+
+**[12 · Motion Ground](ground/README.md).** On three imported walks with edited gameplay travel, automatic repair brought 99/99 tested sole-probe intervals below 10 mm of slide. Recovering the artist's original path is a **different** task: that lock scored 0/99, while supplying nominal speed restored 99/99. In the slow-turn test 29/281 marker intervals still failed without calibration. [Interactive example](studies/12-ground/try.html?example=astronaut) · [paired results and indistinguishable inputs](research/ground-force/README.md).
+
+**[11 · Game escort](studies/11-escort/README.md).** One original skinned dummy and four actions. The no-package controller independently tied the package integration on 360 requests and on an external 120-request control. Prefer showing a real refusal and switching to a compatible asset at the *same* speed, not claiming exclusive visual quality. [Paired protocol](studies/11-escort/protocol.md) · [prior art](research/escort-prior.md).
+
+**[10c · Retiming](research/stride-roll/tempo-results.md).** The joint method met the sampled 5 mm contract in 100/105 geometric inputs, including 31/36 new ones. The five remaining conflicts are independent of global playback. The two-extrema shortcut tied the exact method even on retiming distance on this cohort; prioritize measuring the utility of actionable refusals.
+
+**Transferable motion contracts.** [10](studies/10-stride/README.md) ships a [local package](runtime/README.md) for sizing, retiming and selecting a heel-to-forefoot handoff without changing joint poses. [WBDS](research/stride-data/README.md) separates impossible point locks from achievable root corrections. [Independent replication](BENCHMARKS.md#stride-and-pivot-transfer): 29/33 at 5 mm vs 27/33 at midpoint. Two simple extreme choices tied on accuracy; the new bound certifies the optimum. No priority or user-adoption claim.
+
+**Fixed-foot tracking.** [08](studies/08-tracking/README.md) takes the same 828 requests from 515 to **670** strict passes. The original 521 executable programs all pass. Of the 307 former refusals, 239 could be simulated and 149 passed. An independent reference and impulse check runs on each executed comparison. [Denominators, ablation, failures and two transfer grids](BENCHMARKS.md#tracking-after-inverse-refusal).
+
+**Physical recovery.** [09](studies/09-landing/README.md) changes support on a stationary articulated character. Of 102 actual excursions, 51 recover with fixed feet and 102 recover when one step is allowed. There were 81 measured landings and 24 further quiet trials. This is not tracking an interrupted animation. [Paired results](BENCHMARKS.md#articulated-step-recovery).
+
+**Measured actuation.** [Study 06](studies/06-guard/README.md) passed 515/521 executed pairs under the new strict gates, 515/828 including refused plans. All 349 slider executions met the physical rail envelope. All six remaining tracking failures are forward 12 N·s overloads on two fixtures. [Study 07](studies/07-step/README.md) recovers 271 additional pushes on a **different**, single-mass plant. [Evidence, regressions and replication](BENCHMARKS.md#measured-rail-control).
+
+**Forward dynamics.** [Study 05](studies/05-forward/README.md) executes accepted plans with capped motors and compliant contact. On the development grid, feedback tracks 18/19 executable rigid and 100/100 carriage requests, but only 18/165 and 100/165 end to end. On a subsequent [locked challenge](benchmarks/forward-challenge.csv) the same controller tracks 31/33 and 52/54 executable requests. [The 960 Hz acceleration diagnostic](BENCHMARKS.md#forward-tracking) prevents treating these passes as a hard motor-envelope guarantee.
+
+**Decision: optimize and audit the motion, not only its frozen poses.** [Same-body repair](exports/moving/review.json) improves full moving passes from 5 to 19 across the 165 recorded requests. Twelve remain unresolved. The [separate sliding waist](exports/carriage/review.json) passes 114 and the remaining 51 have a source conflict or numerical exclusion. No morphology substitution in the rigid comparison. [Measurements and hashes](BENCHMARKS.md#moving-repair) · [Decision boundaries](NOVELTY.md) · [Limits](LIMITATIONS.md).
+
+## Reproducible instruments
+
+Use `npm ci --ignore-scripts` and `npm start` in the repository root, then open the [local index](http://127.0.0.1:4181/). There is no generation, account or network dependency during the experiment. Source, authored inputs and measured observations are distinct.
+
+| Question | Evidence | What it does not establish |
+|---|---|---|
+| [01](EXPERIMENTS.md) Can three bodies share one normalized height channel? | [180 cases](benchmarks/sharing.csv), difference-constraint oracle, FK, conflict witnesses | A universal rig, preferred performance or force balance |
+| [02](studies/02-load/README.md) Could each pose be held? | [240 method rows](benchmarks/load.csv), independent heel/toe force LP, load and ankle counterexamples | Stability of a moving body |
+| [03](studies/03-repair/README.md) Can height alone repair the holds? | [165 cases](benchmarks/repair.csv), exhaustive small-graph checks, [world-space residual audit](workflows/audit.mjs), unfiltered inverse dynamics | A continuous optimum, collision safety or physical tracking |
+| [04](studies/04-recovery/README.md) When is feedback too late? | [784 matched impulse cases](benchmarks/recovery.csv), analytical limits and exact constant-command propagation | Full-body recovery, stepping or recovery of the Study 03 character |
+| [05](studies/05-forward/README.md) Does a feasible plan track? | [Forward comparison](benchmarks/forward.csv), independent geometry/impulse checks and a held-back challenge | Universal control, physical rail acceleration compliance, gait or recovery after a fall |
+| [06](studies/06-guard/README.md) Can the actuator follow its actual limits? | [Paired runs](benchmarks/guard.csv), signed substep acceleration, independent integration and impulse checks | Invariance under arbitrary forces, capture after a step or online-only planning |
+| [07](studies/07-step/README.md) When does a change of support help? | [610 comparisons](benchmarks/step.csv), exact single-support arcs, finite reach, timing and contact tests | Articulated swing dynamics, impact absorption or return to an authored performance |
+| [08](studies/08-tracking/README.md) Can a rejected inverse plan track? | [828 requests](benchmarks/tracking.csv), shift ablation, payload impulse accounting, [replication](benchmarks/tracking-replica.csv) | A new inverse certificate, a universal controller or a bounded online planning cost |
+| [09](studies/09-landing/README.md) Can a capped articulated body actually change support and settle? | [126 pairs](benchmarks/landing.csv), physical clearance, impact, sustained double support, three integration rates | Lateral balance, general morphology, stair traversal or resumption of animation |
+
+## Handoff
+
+- [Operator procedure](skills/motion/SKILL.md) and [verification contract](workflows/README.md). Local review bundles contain request, selected program, trace, hashes, case outcomes, numbers and a browser replay URL: [limit](exports/limit/review.json), [overlapping loads](exports/carry/review.json), [friction refusal](exports/slip/review.json). No baked samples are emitted for refusal. These are replay records, not signed credentials or public releases.
+- [Host contract](integrations/README.md). [Long rig](exports/blender/motion.blend) and [medium rig](exports/carry/blender/motion.blend) are original editable armatures and actions. Their [first](exports/blender/motion.glb) and [second](exports/carry/blender/motion.glb) GLBs are sampled exports. The [local Unreal project](integrations/unreal/MotionTransfer.uproject) contains `/Game/MotionTrace` and `/Game/MotionTrace1` in that order. The generator recreates assets on a fresh checkout. Blender and Three measure evaluated joints; Unreal measures marker channels and event ranges, not a skinned character. No engine distribution is included.
+- [Evidence inventory](PRIOR_ART.md), [research synthesis](RESEARCH.md), [architectural alternatives](ARCHITECTURE.md), [decisions](DECISIONS.md) and [conditional agenda](ROADMAP.md). The survey and synthetic fixtures do not grant rights to any external code, dataset, model, engine or performance.
+
+**Research gate.** Distinguish the remaining search failures from verifiable conflicts. Test recovery during an authored transfer and measure subsequent task resumption separately. The results do not justify a general-purpose language or a production roadmap.

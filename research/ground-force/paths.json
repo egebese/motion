@@ -1,0 +1,1894 @@
+{
+  "ramp": {
+    "summary": {
+      "stances": 151,
+      "estimated": 6,
+      "raw": {
+        "meanMm": 39.62147032246086,
+        "maxMm": 105.06424566088118,
+        "under10": 19
+      },
+      "blind": {
+        "meanMm": 32.993590067356195,
+        "maxMm": 60.885981308411274,
+        "under10": 7
+      },
+      "averageVelocity": {
+        "meanMm": 39.621470322460894,
+        "maxMm": 105.06424566088124,
+        "under10": 19
+      },
+      "path": {
+        "meanMm": 9.836682048207213e-13,
+        "maxMm": 3.553147333202946e-12,
+        "under10": 151
+      }
+    },
+    "records": {
+      "WBDS17walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 31.78504672897199,
+          "maxMm": 60.885981308411274,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 31.78504672897199,
+          "maxMm": 60.885981308411274,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.299928481929995e-13,
+          "maxMm": 8.899114524108742e-13,
+          "under10": 6,
+          "peakHeightMm": 0.12318811859796108
+        }
+      },
+      "WBDS17walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 48.020354090727,
+          "maxMm": 54.809206571300585,
+          "under10": 0,
+          "peakHeightMm": 4.956420597762995
+        },
+        "averageVelocity": {
+          "meanMm": 45.60874499332437,
+          "maxMm": 81.18887049399204,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 8.88935452379607e-13,
+          "maxMm": 1.776573666601473e-12,
+          "under10": 8,
+          "peakHeightMm": 0.04936302177860341
+        }
+      },
+      "WBDS17walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 45.97958899130322,
+          "maxMm": 60.06086908519554,
+          "under10": 0,
+          "peakHeightMm": 4.718171154238858
+        },
+        "averageVelocity": {
+          "meanMm": 55.71704138851789,
+          "maxMm": 105.06424566088124,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3695700137929271e-12,
+          "maxMm": 3.553147333202946e-12,
+          "under10": 9,
+          "peakHeightMm": 0.06241665505972438
+        }
+      },
+      "WBDS18walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 23.65229982834262,
+          "maxMm": 40.747770360480715,
+          "under10": 2,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 23.65229982834262,
+          "maxMm": 40.747770360480715,
+          "under10": 2,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.234527937577943e-13,
+          "maxMm": 8.886119947416683e-13,
+          "under10": 7,
+          "peakHeightMm": 6.938893903907228e-14
+        }
+      },
+      "WBDS18walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.08502631037617,
+          "maxMm": 35.115688816387674,
+          "under10": 0,
+          "peakHeightMm": 4.321236063613093
+        },
+        "averageVelocity": {
+          "meanMm": 34.27528971962617,
+          "maxMm": 61.02639252336451,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 9.128861808878132e-13,
+          "maxMm": 1.776573666601473e-12,
+          "under10": 9,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS18walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 35.66501694320089,
+          "maxMm": 40.47741761080141,
+          "under10": 0,
+          "peakHeightMm": 2.9341182894199944
+        },
+        "averageVelocity": {
+          "meanMm": 37.26865299186795,
+          "maxMm": 69.4393377837117,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3323341492297468e-12,
+          "maxMm": 3.5527407837514163e-12,
+          "under10": 11,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS19walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 29.673459012015968,
+          "maxMm": 47.84004272363151,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 29.673459012015968,
+          "maxMm": 47.84004272363151,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.107459567678165e-13,
+          "maxMm": 8.882868333007365e-13,
+          "under10": 5,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS19walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.602385190993424,
+          "maxMm": 38.99589864474371,
+          "under10": 0,
+          "peakHeightMm": 5.15187966174413
+        },
+        "averageVelocity": {
+          "meanMm": 34.48096128170898,
+          "maxMm": 60.79660347129501,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 9.02099121841303e-13,
+          "maxMm": 1.776573666601473e-12,
+          "under10": 8,
+          "peakHeightMm": 1.1102230246251565e-13
+        }
+      },
+      "WBDS19walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.59913033263032,
+          "maxMm": 43.75781697520037,
+          "under10": 0,
+          "peakHeightMm": 7.310562647859273
+        },
+        "averageVelocity": {
+          "meanMm": 44.3805607476637,
+          "maxMm": 86.79626168224303,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 9.43792550707701e-13,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 10,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS20walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 25.982554517133934,
+          "maxMm": 45.957383177570144,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 25.982554517133934,
+          "maxMm": 45.957383177570144,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.931283101459091e-13,
+          "maxMm": 8.899114524108742e-13,
+          "under10": 6,
+          "peakHeightMm": 0.08832036234390772
+        }
+      },
+      "WBDS20walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 39.31159903046904,
+          "maxMm": 46.76904543724518,
+          "under10": 0,
+          "peakHeightMm": 3.6341715003187502
+        },
+        "averageVelocity": {
+          "meanMm": 39.03170212134704,
+          "maxMm": 75.36585313751665,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 8.14650554224893e-13,
+          "maxMm": 1.776573666601473e-12,
+          "under10": 9,
+          "peakHeightMm": 0.0176114215763995
+        }
+      },
+      "WBDS20walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 30.885007307830694,
+          "maxMm": 39.65876069672341,
+          "under10": 0,
+          "peakHeightMm": 3.1802524985692013
+        },
+        "averageVelocity": {
+          "meanMm": 45.883311081441896,
+          "maxMm": 88.55288651535386,
+          "under10": 2,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.5082792765641156e-12,
+          "maxMm": 3.553147333202946e-12,
+          "under10": 12,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS21walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 27.345473965287045,
+          "maxMm": 47.562296395193606,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 27.345473965287045,
+          "maxMm": 47.562296395193606,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.292347809947162e-13,
+          "maxMm": 8.886119947416683e-13,
+          "under10": 6,
+          "peakHeightMm": 1.3877787807814457e-13
+        }
+      },
+      "WBDS21walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 29.217802010826873,
+          "maxMm": 36.24603150691086,
+          "under10": 0,
+          "peakHeightMm": 6.548578462725316
+        },
+        "averageVelocity": {
+          "meanMm": 41.64086278000295,
+          "maxMm": 77.73030707610218,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 9.501000230506624e-13,
+          "maxMm": 1.7768446633946356e-12,
+          "under10": 9,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS21walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 30.627408404255494,
+          "maxMm": 43.7315179642377,
+          "under10": 0,
+          "peakHeightMm": 9.222499593170147
+        },
+        "averageVelocity": {
+          "meanMm": 46.089993445806535,
+          "maxMm": 85.53318024032053,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3121667621133825e-12,
+          "maxMm": 1.776695620273571e-12,
+          "under10": 11,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS22walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 32.357810413885176,
+          "maxMm": 58.98322029372493,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "averageVelocity": {
+          "meanMm": 32.357810413885176,
+          "maxMm": 58.98322029372493,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.277892070242013e-13,
+          "maxMm": 8.886119947416683e-13,
+          "under10": 6,
+          "peakHeightMm": 0.0018665878975809846
+        }
+      },
+      "WBDS22walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.715415279188704,
+          "maxMm": 38.399221346272334,
+          "under10": 0,
+          "peakHeightMm": 8.296212875971321
+        },
+        "averageVelocity": {
+          "meanMm": 44.614237650200465,
+          "maxMm": 79.72870493992002,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 8.391020084744058e-13,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 9,
+          "peakHeightMm": 0.004153731570422092
+        }
+      },
+      "WBDS22walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 27.867852386510208,
+          "maxMm": 33.20385386758737,
+          "under10": 0,
+          "peakHeightMm": 8.25551911167388
+        },
+        "averageVelocity": {
+          "meanMm": 47.450300667556725,
+          "maxMm": 93.51348464619491,
+          "under10": 1,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3103286241373954e-12,
+          "maxMm": 3.553147333202946e-12,
+          "under10": 10,
+          "peakHeightMm": 0.023696234656617188
+        }
+      }
+    }
+  },
+  "reversal": {
+    "summary": {
+      "stances": 151,
+      "estimated": 0,
+      "raw": {
+        "meanMm": 87.70156291390731,
+        "maxMm": 133.05599999999998,
+        "under10": 0
+      },
+      "blind": {
+        "meanMm": 31.92591292127128,
+        "maxMm": 65.31632609833801,
+        "under10": 3
+      },
+      "averageVelocity": {
+        "meanMm": 87.70156291390731,
+        "maxMm": 133.05599999999984,
+        "under10": 0
+      },
+      "path": {
+        "meanMm": 1.106293160307839e-12,
+        "maxMm": 3.5527407837514163e-12,
+        "under10": 151
+      }
+    },
+    "records": {
+      "WBDS17walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 25.100175053890307,
+          "maxMm": 33.03949454819146,
+          "under10": 0,
+          "peakHeightMm": 2.257105391408963
+        },
+        "averageVelocity": {
+          "meanMm": 68.40000000000003,
+          "maxMm": 76.79999999999998,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.489935953208623e-13,
+          "maxMm": 8.886119947416683e-13,
+          "under10": 6,
+          "peakHeightMm": 0.35734014207208786
+        }
+      },
+      "WBDS17walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 48.01474507715893,
+          "maxMm": 54.49827010506295,
+          "under10": 0,
+          "peakHeightMm": 6.727659386366672
+        },
+        "averageVelocity": {
+          "meanMm": 102.33900000000015,
+          "maxMm": 108.50399999999993,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.249208643704228e-12,
+          "maxMm": 1.7763568394002505e-12,
+          "under10": 8,
+          "peakHeightMm": 0.21409094758009783
+        }
+      },
+      "WBDS17walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 48.030335514059665,
+          "maxMm": 65.31632609833801,
+          "under10": 0,
+          "peakHeightMm": 8.735621616445206
+        },
+        "averageVelocity": {
+          "meanMm": 123.19999999999982,
+          "maxMm": 133.05599999999984,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.233966327266753e-12,
+          "maxMm": 2.6645352591003757e-12,
+          "under10": 9,
+          "peakHeightMm": 1.0758255476548961
+        }
+      },
+      "WBDS18walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 17.494084661642642,
+          "maxMm": 22.712025449087637,
+          "under10": 1,
+          "peakHeightMm": 1.6956994634408085
+        },
+        "averageVelocity": {
+          "meanMm": 55.278857142857206,
+          "maxMm": 60.719999999999885,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.193507438217263e-13,
+          "maxMm": 8.882868333007365e-13,
+          "under10": 7,
+          "peakHeightMm": 1.1102230246251565e-13
+        }
+      },
+      "WBDS18walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.141715949730205,
+          "maxMm": 37.11296371122548,
+          "under10": 0,
+          "peakHeightMm": 6.535426044971586
+        },
+        "averageVelocity": {
+          "meanMm": 75.82400000000014,
+          "maxMm": 81.64800000000017,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.209252615330933e-12,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 9,
+          "peakHeightMm": 1.249000902703301e-13
+        }
+      },
+      "WBDS18walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 36.4829521189722,
+          "maxMm": 41.49001666389819,
+          "under10": 0,
+          "peakHeightMm": 4.044131259684155
+        },
+        "averageVelocity": {
+          "meanMm": 84.64581818181827,
+          "maxMm": 92.23200000000008,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3326721441265011e-12,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 11,
+          "peakHeightMm": 1.249000902703301e-13
+        }
+      },
+      "WBDS19walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 23.431780422167524,
+          "maxMm": 29.900722399299667,
+          "under10": 0,
+          "peakHeightMm": 6.153080865636346
+        },
+        "averageVelocity": {
+          "meanMm": 67.47840000000001,
+          "maxMm": 76.0320000000001,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.222727059107289e-13,
+          "maxMm": 8.881784197001252e-13,
+          "under10": 5,
+          "peakHeightMm": 8.326672684688674e-14
+        }
+      },
+      "WBDS19walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.60238519099356,
+          "maxMm": 38.99589864474372,
+          "under10": 0,
+          "peakHeightMm": 8.426144525185448
+        },
+        "averageVelocity": {
+          "meanMm": 82.88499999999988,
+          "maxMm": 88.08799999999994,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.0003100271230952e-12,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 8,
+          "peakHeightMm": 1.1102230246251565e-13
+        }
+      },
+      "WBDS19walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 34.463258400899726,
+          "maxMm": 45.20951414933079,
+          "under10": 0,
+          "peakHeightMm": 9.147290774471406
+        },
+        "averageVelocity": {
+          "meanMm": 98.98000000000005,
+          "maxMm": 106.40000000000005,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.0548433053700548e-12,
+          "maxMm": 1.7764788079573408e-12,
+          "under10": 10,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS20walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 20.570309130580288,
+          "maxMm": 27.745875569372686,
+          "under10": 0,
+          "peakHeightMm": 2.8729993145706763
+        },
+        "averageVelocity": {
+          "meanMm": 64.12000000000002,
+          "maxMm": 68.31999999999994,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.929727269477084e-13,
+          "maxMm": 8.891536662303994e-13,
+          "under10": 6,
+          "peakHeightMm": 0.11124062754480635
+        }
+      },
+      "WBDS20walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 39.6914098049608,
+          "maxMm": 46.769045437245175,
+          "under10": 0,
+          "peakHeightMm": 5.297429342195334
+        },
+        "averageVelocity": {
+          "meanMm": 85.67466666666675,
+          "maxMm": 90.11200000000042,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 9.010201740545257e-13,
+          "maxMm": 1.7764110486817194e-12,
+          "under10": 9,
+          "peakHeightMm": 0.200189731530645
+        }
+      },
+      "WBDS20walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.16523546108071,
+          "maxMm": 42.24109660597732,
+          "under10": 0,
+          "peakHeightMm": 3.800159688727954
+        },
+        "averageVelocity": {
+          "meanMm": 95.97600000000013,
+          "maxMm": 102.6720000000001,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.6840738065054688e-12,
+          "maxMm": 3.5527407837514163e-12,
+          "under10": 12,
+          "peakHeightMm": 0.4073333696434228
+        }
+      },
+      "WBDS21walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 19.16512021004015,
+          "maxMm": 22.375781550596127,
+          "under10": 0,
+          "peakHeightMm": 5.172444764624043
+        },
+        "averageVelocity": {
+          "meanMm": 67.704,
+          "maxMm": 73.63200000000036,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 6.295768688870129e-13,
+          "maxMm": 8.882868333007365e-13,
+          "under10": 6,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS21walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 28.925804161227184,
+          "maxMm": 36.84604683006947,
+          "under10": 0,
+          "peakHeightMm": 7.505786758931377
+        },
+        "averageVelocity": {
+          "meanMm": 88.60800000000009,
+          "maxMm": 95.42399999999995,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.0242211416494434e-12,
+          "maxMm": 1.7763568394002505e-12,
+          "under10": 9,
+          "peakHeightMm": 5.551115123125783e-14
+        }
+      },
+      "WBDS21walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 33.611917404967,
+          "maxMm": 42.55686412289054,
+          "under10": 0,
+          "peakHeightMm": 10.496205945540016
+        },
+        "averageVelocity": {
+          "meanMm": 100.52800000000003,
+          "maxMm": 108.76799999999997,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.6856179305088606e-12,
+          "maxMm": 3.5527204550576166e-12,
+          "under10": 11,
+          "peakHeightMm": 1.6653345369377348e-13
+        }
+      },
+      "WBDS22walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 16.786693654022773,
+          "maxMm": 26.029544965502446,
+          "under10": 2,
+          "peakHeightMm": 7.148294360193056
+        },
+        "averageVelocity": {
+          "meanMm": 69.9826666666667,
+          "maxMm": 75.91999999999999,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 5.936430943601911e-13,
+          "maxMm": 8.886119947416683e-13,
+          "under10": 6,
+          "peakHeightMm": 0.22814895186856754
+        }
+      },
+      "WBDS22walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 32.73563591032671,
+          "maxMm": 38.39922134627232,
+          "under10": 0,
+          "peakHeightMm": 11.47375737981135
+        },
+        "averageVelocity": {
+          "meanMm": 89.64266666666664,
+          "maxMm": 97.15200000000013,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.073476283652549e-12,
+          "maxMm": 1.7763568394002505e-12,
+          "under10": 9,
+          "peakHeightMm": 0.036486290915169195
+        }
+      },
+      "WBDS22walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 31.114143956516727,
+          "maxMm": 39.26663533247024,
+          "under10": 0,
+          "peakHeightMm": 10.365566674611415
+        },
+        "averageVelocity": {
+          "meanMm": 107.05919999999996,
+          "maxMm": 115.20000000000152,
+          "under10": 0,
+          "peakHeightMm": 0
+        },
+        "path": {
+          "meanMm": 1.3880242960121863e-12,
+          "maxMm": 2.6645352591003757e-12,
+          "under10": 10,
+          "peakHeightMm": 0.3053356223947229
+        }
+      }
+    }
+  },
+  "turn": {
+    "summary": {
+      "stances": 151,
+      "estimated": 5,
+      "raw": {
+        "meanMm": 90.64498565550116,
+        "maxMm": 132.88401544844197,
+        "under10": 0
+      },
+      "blind": {
+        "meanMm": 61.27313640154184,
+        "maxMm": 132.0279794785671,
+        "under10": 3
+      },
+      "averageVelocity": {
+        "meanMm": 31.224218434120537,
+        "maxMm": 77.88232442604827,
+        "under10": 13
+      },
+      "path": {
+        "meanMm": 1.1005102202404824e-12,
+        "maxMm": 2.51214793389404e-12,
+        "under10": 151
+      }
+    },
+    "records": {
+      "WBDS17walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 44.51252208038068,
+          "maxMm": 80.94857315517302,
+          "under10": 0,
+          "peakHeightMm": 0.12334953993578535
+        },
+        "averageVelocity": {
+          "meanMm": 25.150410683702248,
+          "maxMm": 45.07273288019153,
+          "under10": 1,
+          "peakHeightMm": 0.08031126474744577
+        },
+        "path": {
+          "meanMm": 7.518514779478011e-13,
+          "maxMm": 9.930136612989092e-13,
+          "under10": 6,
+          "peakHeightMm": 0.1630976705937065
+        }
+      },
+      "WBDS17walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 67.0179249245975,
+          "maxMm": 90.4238303400439,
+          "under10": 0,
+          "peakHeightMm": 6.720609524159177
+        },
+        "averageVelocity": {
+          "meanMm": 35.84701964074033,
+          "maxMm": 60.45352315288028,
+          "under10": 0,
+          "peakHeightMm": 0.06893752071886194
+        },
+        "path": {
+          "meanMm": 1.263969679249282e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 8,
+          "peakHeightMm": 0.0855861008167147
+        }
+      },
+      "WBDS17walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 51.40024675614045,
+          "maxMm": 64.6376504262408,
+          "under10": 0,
+          "peakHeightMm": 9.398741892258041
+        },
+        "averageVelocity": {
+          "meanMm": 43.87456602402956,
+          "maxMm": 77.88232442604827,
+          "under10": 0,
+          "peakHeightMm": 0.3427705244054141
+        },
+        "path": {
+          "meanMm": 1.2947993482293413e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 9,
+          "peakHeightMm": 0.3392690440683771
+        }
+      },
+      "WBDS18walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 112.70430174529972,
+          "maxMm": 123.65394086619217,
+          "under10": 0,
+          "peakHeightMm": 4.33769178052798
+        },
+        "averageVelocity": {
+          "meanMm": 18.678539747261617,
+          "maxMm": 30.34719932279016,
+          "under10": 2,
+          "peakHeightMm": 1.3183898417423734e-13
+        },
+        "path": {
+          "meanMm": 6.592575370917774e-13,
+          "maxMm": 1.25607396694702e-12,
+          "under10": 7,
+          "peakHeightMm": 1.1796119636642288e-13
+        }
+      },
+      "WBDS18walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 78.06255917916911,
+          "maxMm": 92.347030665173,
+          "under10": 0,
+          "peakHeightMm": 5.322587593406973
+        },
+        "averageVelocity": {
+          "meanMm": 27.188697954876112,
+          "maxMm": 45.4518810809625,
+          "under10": 1,
+          "peakHeightMm": 1.3183898417423734e-13
+        },
+        "path": {
+          "meanMm": 1.1257033248993215e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 9,
+          "peakHeightMm": 1.6653345369377348e-13
+        }
+      },
+      "WBDS18walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 49.68076103428938,
+          "maxMm": 68.51012172040409,
+          "under10": 0,
+          "peakHeightMm": 5.188876177384956
+        },
+        "averageVelocity": {
+          "meanMm": 29.626007985401362,
+          "maxMm": 51.74103882318208,
+          "under10": 1,
+          "peakHeightMm": 1.5265566588595902e-13
+        },
+        "path": {
+          "meanMm": 1.3742912761728449e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 11,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS19walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 59.73984708211175,
+          "maxMm": 92.59892804571277,
+          "under10": 0,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "averageVelocity": {
+          "meanMm": 23.48374781700431,
+          "maxMm": 35.85958526984831,
+          "under10": 1,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "path": {
+          "meanMm": 5.630427526993026e-13,
+          "maxMm": 9.930136612989092e-13,
+          "under10": 5,
+          "peakHeightMm": 1.3877787807814457e-13
+        }
+      },
+      "WBDS19walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 57.50385889530161,
+          "maxMm": 74.95346372595907,
+          "under10": 0,
+          "peakHeightMm": 8.58717649424856
+        },
+        "averageVelocity": {
+          "meanMm": 27.39248432300228,
+          "maxMm": 45.40234184423318,
+          "under10": 1,
+          "peakHeightMm": 1.1102230246251565e-13
+        },
+        "path": {
+          "meanMm": 1.0401454436484985e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 8,
+          "peakHeightMm": 1.249000902703301e-13
+        }
+      },
+      "WBDS19walkT08": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 34.247811529010235,
+          "maxMm": 62.62641619703116,
+          "under10": 2,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "averageVelocity": {
+          "meanMm": 34.97300148001493,
+          "maxMm": 64.40904389093765,
+          "under10": 0,
+          "peakHeightMm": 1.3877787807814457e-13
+        },
+        "path": {
+          "meanMm": 1.3183344080516977e-12,
+          "maxMm": 2.51214793389404e-12,
+          "under10": 10,
+          "peakHeightMm": 1.5959455978986625e-13
+        }
+      },
+      "WBDS20walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 120.28200416871225,
+          "maxMm": 132.0279794785671,
+          "under10": 0,
+          "peakHeightMm": 4.800790036370947
+        },
+        "averageVelocity": {
+          "meanMm": 20.617421785591088,
+          "maxMm": 34.43287669493144,
+          "under10": 1,
+          "peakHeightMm": 0.24812434590340549
+        },
+        "path": {
+          "meanMm": 6.164074298191807e-13,
+          "maxMm": 8.950904182623619e-13,
+          "under10": 6,
+          "peakHeightMm": 0.22254851701111744
+        }
+      },
+      "WBDS20walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 91.00665206540333,
+          "maxMm": 109.68580893902667,
+          "under10": 0,
+          "peakHeightMm": 5.890445502357275
+        },
+        "averageVelocity": {
+          "meanMm": 30.66185709134141,
+          "maxMm": 55.75242859718324,
+          "under10": 1,
+          "peakHeightMm": 0.1781517473642691
+        },
+        "path": {
+          "meanMm": 1.1238245344183844e-12,
+          "maxMm": 2.220446049250313e-12,
+          "under10": 9,
+          "peakHeightMm": 0.2684550556743548
+        }
+      },
+      "WBDS20walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 81.15686076535788,
+          "maxMm": 100.20454408300287,
+          "under10": 0,
+          "peakHeightMm": 4.279810907019247
+        },
+        "averageVelocity": {
+          "meanMm": 35.86543689641766,
+          "maxMm": 65.49955152334933,
+          "under10": 0,
+          "peakHeightMm": 0.1505300884239169
+        },
+        "path": {
+          "meanMm": 1.4310833085317098e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 12,
+          "peakHeightMm": 0.20178664552697456
+        }
+      },
+      "WBDS21walkT02": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 62.9913306803424,
+          "maxMm": 95.33450822450503,
+          "under10": 0,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "averageVelocity": {
+          "meanMm": 21.735051301119288,
+          "maxMm": 35.604214957820496,
+          "under10": 1,
+          "peakHeightMm": 1.0408340855860843e-13
+        },
+        "path": {
+          "meanMm": 6.566595311525608e-13,
+          "maxMm": 1.1102230246251565e-12,
+          "under10": 6,
+          "peakHeightMm": 1.3877787807814457e-13
+        }
+      },
+      "WBDS21walkT05": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 34.15032684535929,
+          "maxMm": 45.02785646148211,
+          "under10": 0,
+          "peakHeightMm": 8.220485130522398
+        },
+        "averageVelocity": {
+          "meanMm": 32.72179173289047,
+          "maxMm": 57.59524034569794,
+          "under10": 1,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "path": {
+          "meanMm": 9.39244365986296e-13,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 9,
+          "peakHeightMm": 1.5265566588595902e-13
+        }
+      },
+      "WBDS21walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 34.033874937422645,
+          "maxMm": 49.43303769139821,
+          "under10": 0,
+          "peakHeightMm": 11.469164184418707
+        },
+        "averageVelocity": {
+          "meanMm": 36.416634132400276,
+          "maxMm": 63.389505841188615,
+          "under10": 0,
+          "peakHeightMm": 1.6653345369377348e-13
+        },
+        "path": {
+          "meanMm": 1.4510170021992217e-12,
+          "maxMm": 2.51214793389404e-12,
+          "under10": 11,
+          "peakHeightMm": 1.6653345369377348e-13
+        }
+      },
+      "WBDS22walkT02": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 89.70619285919918,
+          "maxMm": 99.77093020353956,
+          "under10": 0,
+          "peakHeightMm": 8.028866186466324
+        },
+        "averageVelocity": {
+          "meanMm": 25.28187261918623,
+          "maxMm": 43.79133899098695,
+          "under10": 1,
+          "peakHeightMm": 0.15732887862444922
+        },
+        "path": {
+          "meanMm": 6.726201518686303e-13,
+          "maxMm": 9.930136612989092e-13,
+          "under10": 6,
+          "peakHeightMm": 0.3177795305466663
+        }
+      },
+      "WBDS22walkT05": {
+        "method": "drift",
+        "blind": {
+          "meanMm": 40.33762289402104,
+          "maxMm": 88.31207364003689,
+          "under10": 1,
+          "peakHeightMm": 0.1286854965498463
+        },
+        "averageVelocity": {
+          "meanMm": 34.82594302804936,
+          "maxMm": 58.928076699955994,
+          "under10": 1,
+          "peakHeightMm": 0.17052001572306907
+        },
+        "path": {
+          "meanMm": 9.573742284282058e-13,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 9,
+          "peakHeightMm": 0.21427353130480664
+        }
+      },
+      "WBDS22walkT08": {
+        "method": "plant",
+        "blind": {
+          "meanMm": 37.164956989009376,
+          "maxMm": 49.76879516674277,
+          "under10": 0,
+          "peakHeightMm": 11.287935517223124
+        },
+        "averageVelocity": {
+          "meanMm": 37.402387285515,
+          "maxMm": 69.41566694600681,
+          "under10": 0,
+          "peakHeightMm": 0.3381922414064653
+        },
+        "path": {
+          "meanMm": 1.3725627142618278e-12,
+          "maxMm": 1.9860273225978185e-12,
+          "under10": 10,
+          "peakHeightMm": 0.38138791344630163
+        }
+      }
+    }
+  },
+  "slopes": {
+    "records": [
+      {
+        "id": "knight-walk",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 118.30799551417545,
+            "recovery": 40.00004114337929
+          },
+          "flat": {
+            "surface": 118.30799551417545,
+            "recovery": 40.00004114337929
+          },
+          "plane": {
+            "surface": 5.300401748476586,
+            "recovery": 82.3984461830797
+          },
+          "path": {
+            "surface": 82.19522239054668,
+            "recovery": 0.5294706261427597
+          }
+        }
+      },
+      {
+        "id": "knight-walk",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 118.30799551417542,
+            "recovery": 40.00004114337952
+          },
+          "flat": {
+            "surface": 118.30799551417542,
+            "recovery": 40.00004114337952
+          },
+          "plane": {
+            "surface": 5.30036589663609,
+            "recovery": 82.39842851591145
+          },
+          "path": {
+            "surface": 82.19515868081544,
+            "recovery": 0.5294190105263121
+          }
+        }
+      },
+      {
+        "id": "knight-walk-b",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 120.11668239471796,
+            "recovery": 40.000041143379406
+          },
+          "flat": {
+            "surface": 120.11668239471796,
+            "recovery": 40.000041143379406
+          },
+          "plane": {
+            "surface": 3.2965038083711673,
+            "recovery": 85.11211522948321
+          },
+          "path": {
+            "surface": 83.98936621237344,
+            "recovery": 0.3294216752878071
+          }
+        }
+      },
+      {
+        "id": "knight-walk-b",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 120.11668239471796,
+            "recovery": 40.00004114337929
+          },
+          "flat": {
+            "surface": 120.11668239471796,
+            "recovery": 40.00004114337929
+          },
+          "plane": {
+            "surface": 3.296424822356549,
+            "recovery": 85.11210954700755
+          },
+          "path": {
+            "surface": 83.98936370684709,
+            "recovery": 0.32935556293121826
+          }
+        }
+      },
+      {
+        "id": "knight-reverse",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 117.87192069107515,
+            "recovery": 40.00003268941044
+          },
+          "flat": {
+            "surface": 117.87192069107515,
+            "recovery": 40.00003268941044
+          },
+          "plane": {
+            "surface": 4.845538398862455,
+            "recovery": 82.31634835150838
+          },
+          "path": {
+            "surface": 81.7746303730189,
+            "recovery": 0.5109268250911513
+          }
+        }
+      },
+      {
+        "id": "knight-reverse",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 117.87192069107537,
+            "recovery": 40.00003268941088
+          },
+          "flat": {
+            "surface": 117.87192069107537,
+            "recovery": 40.00003268941088
+          },
+          "plane": {
+            "surface": 4.845538398867284,
+            "recovery": 82.31639826145543
+          },
+          "path": {
+            "surface": 81.77464243037022,
+            "recovery": 0.5109225300568786
+          }
+        }
+      },
+      {
+        "id": "knight-creep",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 89.36004325299088,
+            "recovery": 39.000003825333614
+          },
+          "flat": {
+            "surface": 89.36004325299088,
+            "recovery": 39.000003825333614
+          },
+          "plane": {
+            "surface": 5.967403553672624,
+            "recovery": 58.04627488126779
+          },
+          "path": {
+            "surface": 60.510305478908464,
+            "recovery": 0.00019596057898586382
+          }
+        }
+      },
+      {
+        "id": "knight-creep",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 89.36004325299088,
+            "recovery": 39.00000382533372
+          },
+          "flat": {
+            "surface": 89.36004325299088,
+            "recovery": 39.00000382533372
+          },
+          "plane": {
+            "surface": 5.96740355367229,
+            "recovery": 58.0462748812679
+          },
+          "path": {
+            "surface": 60.510305478907654,
+            "recovery": 0.00019596058042914638
+          }
+        }
+      },
+      {
+        "id": "knight-run",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.696322377862613,
+            "recovery": 24.00002024967851
+          },
+          "flat": {
+            "surface": 8.696322377862613,
+            "recovery": 24.00002024967851
+          },
+          "plane": {
+            "surface": 4.560530418823866,
+            "recovery": 24.914855764402702
+          },
+          "path": {
+            "surface": 29.463005245045036,
+            "recovery": 0.00045127900749619736
+          }
+        }
+      },
+      {
+        "id": "knight-run",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.696322377862613,
+            "recovery": 24.0000202496784
+          },
+          "flat": {
+            "surface": 8.696322377862613,
+            "recovery": 24.0000202496784
+          },
+          "plane": {
+            "surface": 4.56053041882431,
+            "recovery": 24.914855764409474
+          },
+          "path": {
+            "surface": 29.463005245043703,
+            "recovery": 0.00045127900927255816
+          }
+        }
+      },
+      {
+        "id": "knight-run-b",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 68.10632992190685,
+            "recovery": 40.00001295045341
+          },
+          "flat": {
+            "surface": 68.10632992190685,
+            "recovery": 40.00001295045341
+          },
+          "plane": {
+            "surface": 4.418670897587763,
+            "recovery": 38.85056284018442
+          },
+          "path": {
+            "surface": 37.24816043180304,
+            "recovery": 0.00046803309605714154
+          }
+        }
+      },
+      {
+        "id": "knight-run-b",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 68.10632992190727,
+            "recovery": 40.00001295045364
+          },
+          "flat": {
+            "surface": 68.10632992190727,
+            "recovery": 40.00001295045364
+          },
+          "plane": {
+            "surface": 4.418670897594424,
+            "recovery": 38.85056284018287
+          },
+          "path": {
+            "surface": 37.24816043180626,
+            "recovery": 0.0004680331000539449
+          }
+        }
+      },
+      {
+        "id": "knight-left",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.582987824476634,
+            "recovery": 24.186825581851203
+          },
+          "flat": {
+            "surface": 8.582987824476634,
+            "recovery": 24.186825581851203
+          },
+          "plane": {
+            "surface": 4.541329750753348,
+            "recovery": 23.340717501409873
+          },
+          "path": {
+            "surface": 27.814561689962943,
+            "recovery": 0.0002773856060945157
+          }
+        }
+      },
+      {
+        "id": "knight-left",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.582987824476099,
+            "recovery": 24.18682558185119
+          },
+          "flat": {
+            "surface": 8.582987824476099,
+            "recovery": 24.18682558185119
+          },
+          "plane": {
+            "surface": 4.541333103245676,
+            "recovery": 23.340708493273716
+          },
+          "path": {
+            "surface": 27.8145567050661,
+            "recovery": 0.0002781980816708827
+          }
+        }
+      },
+      {
+        "id": "knight-right",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.01066200308256,
+            "recovery": 24.186825581851295
+          },
+          "flat": {
+            "surface": 8.01066200308256,
+            "recovery": 24.186825581851295
+          },
+          "plane": {
+            "surface": 4.287898799971759,
+            "recovery": 23.32137927215799
+          },
+          "path": {
+            "surface": 27.60412822950886,
+            "recovery": 0.0002276504901534351
+          }
+        }
+      },
+      {
+        "id": "knight-right",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 8.01066200308256,
+            "recovery": 24.186825581851295
+          },
+          "flat": {
+            "surface": 8.01066200308256,
+            "recovery": 24.186825581851295
+          },
+          "plane": {
+            "surface": 4.2879056105128805,
+            "recovery": 23.321373134934664
+          },
+          "path": {
+            "surface": 27.604134256224103,
+            "recovery": 0.00021540668932991687
+          }
+        }
+      },
+      {
+        "id": "walker-walk",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 95.7470625208297,
+            "recovery": 37.50009758432115
+          },
+          "flat": {
+            "surface": 95.7470625208297,
+            "recovery": 37.50009758432115
+          },
+          "plane": {
+            "surface": 5.224459944216868,
+            "recovery": 77.16879686118506
+          },
+          "path": {
+            "surface": 74.71914017404578,
+            "recovery": 0.00044212261330403335
+          }
+        }
+      },
+      {
+        "id": "walker-walk",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "plant",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 95.74717648913644,
+            "recovery": 37.50007363809749
+          },
+          "flat": {
+            "surface": 90.2297845051064,
+            "recovery": 46.256156181389436
+          },
+          "plane": {
+            "surface": 5.2244370327613465,
+            "recovery": 77.16891237401344
+          },
+          "path": {
+            "surface": 74.71902386679233,
+            "recovery": 0.00043248934413705055
+          }
+        }
+      },
+      {
+        "id": "astronaut-walk",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 16.85256011588614,
+            "recovery": 26.999999190675084
+          },
+          "flat": {
+            "surface": 16.85256011588614,
+            "recovery": 26.999999190675084
+          },
+          "plane": {
+            "surface": 0.005010283634599521,
+            "recovery": 34.13096416414882
+          },
+          "path": {
+            "surface": 34.13535447512599,
+            "recovery": 0.0002246870363098452
+          }
+        }
+      },
+      {
+        "id": "astronaut-walk",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 16.852560115886178,
+            "recovery": 26.999999190674863
+          },
+          "flat": {
+            "surface": 16.852560115886178,
+            "recovery": 26.999999190674863
+          },
+          "plane": {
+            "surface": 0.005010283634155432,
+            "recovery": 34.130964164148914
+          },
+          "path": {
+            "surface": 34.135354475126185,
+            "recovery": 0.0002246870360878006
+          }
+        }
+      },
+      {
+        "id": "astronaut-run",
+        "degrees": -12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 11.501034463641055,
+            "recovery": 25.312490065826143
+          },
+          "flat": {
+            "surface": 11.501034463641055,
+            "recovery": 25.312490065826143
+          },
+          "plane": {
+            "surface": 0.048967057416870775,
+            "recovery": 28.82936692488106
+          },
+          "path": {
+            "surface": 28.85972977048856,
+            "recovery": 0.0003363318676896654
+          }
+        }
+      },
+      {
+        "id": "astronaut-run",
+        "degrees": 12,
+        "methods": {
+          "raw": "bypass",
+          "flat": "bypass",
+          "plane": "plant",
+          "path": "path"
+        },
+        "errors": {
+          "raw": {
+            "surface": 11.501034463641076,
+            "recovery": 25.31249006582592
+          },
+          "flat": {
+            "surface": 11.501034463641076,
+            "recovery": 25.31249006582592
+          },
+          "plane": {
+            "surface": 0.048967057416870775,
+            "recovery": 28.829366924881267
+          },
+          "path": {
+            "surface": 28.85972977048856,
+            "recovery": 0.0003363318681337546
+          }
+        }
+      }
+    ],
+    "summary": {
+      "raw": {
+        "bypass": 22,
+        "surface": {
+          "meanMm": 60.286696187708955,
+          "maxMm": 120.11668239471796,
+          "under10": 6
+        },
+        "recovery": {
+          "meanMm": 32.835125275731635,
+          "maxMm": 40.00004114337952,
+          "under10": 0
+        }
+      },
+      "flat": {
+        "bypass": 21,
+        "surface": {
+          "meanMm": 60.03590564298032,
+          "maxMm": 120.11668239471796,
+          "under10": 6
+        },
+        "recovery": {
+          "meanMm": 33.23312902769945,
+          "maxMm": 46.256156181389436,
+          "under10": 0
+        }
+      },
+      "plane": {
+        "bypass": 0,
+        "surface": {
+          "meanMm": 3.8633318971504447,
+          "maxMm": 5.967403553672624,
+          "under10": 22
+        },
+        "recovery": {
+          "meanMm": 50.76635376705435,
+          "maxMm": 85.11211522948321,
+          "under10": 0
+        }
+      },
+      "path": {
+        "bypass": 0,
+        "surface": {
+          "meanMm": 51.66486543265069,
+          "maxMm": 83.98936621237344,
+          "under10": 0
+        },
+        "recovery": {
+          "meanMm": 0.12476100300187878,
+          "maxMm": 0.5294706261427597,
+          "under10": 22
+        }
+      }
+    }
+  }
+}

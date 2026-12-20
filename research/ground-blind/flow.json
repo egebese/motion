@@ -1,0 +1,527 @@
+{
+  "version": "motion-ground@0.3.0-rc.7",
+  "hz": 60,
+  "followup": "807fb9ff74981fbd3408d4ac19a6c82c0b5741dcba4bf82fcdb7848f05977cb2",
+  "paired": [
+    {
+      "id": "tps-player",
+      "clip": "running_gun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 75.3329,
+          "peakAcc": 40.921,
+          "peakAt": 0.55,
+          "rmsAcc": 19.5074
+        },
+        "knee": {
+          "peakFrameMm": 117.4598,
+          "peakAcc": 176.0743,
+          "peakAt": 0.8333,
+          "rmsAcc": 47.862
+        },
+        "ankle": {
+          "peakFrameMm": 130.3532,
+          "peakAcc": 247.4318,
+          "peakAt": 0.5,
+          "rmsAcc": 72.8393
+        },
+        "toe": {
+          "peakFrameMm": 166.5947,
+          "peakAcc": 362.944,
+          "peakAt": 0.5,
+          "rmsAcc": 97.619
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 75.3329,
+          "peakAcc": 40.921,
+          "peakAt": 0.55,
+          "rmsAcc": 19.5074
+        },
+        "knee": {
+          "peakFrameMm": 117.4598,
+          "peakAcc": 177.3874,
+          "peakAt": 0.8333,
+          "rmsAcc": 48.5212
+        },
+        "ankle": {
+          "peakFrameMm": 130.3532,
+          "peakAcc": 249.4921,
+          "peakAt": 0.5,
+          "rmsAcc": 73.8334
+        },
+        "toe": {
+          "peakFrameMm": 166.8052,
+          "peakAcc": 366.7008,
+          "peakAt": 0.5,
+          "rmsAcc": 98.1355
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_nogun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 66.1384,
+          "peakAcc": 69.3257,
+          "peakAt": 1.1667,
+          "rmsAcc": 22.7657
+        },
+        "knee": {
+          "peakFrameMm": 100.436,
+          "peakAcc": 224.9949,
+          "peakAt": 0.55,
+          "rmsAcc": 60.9787
+        },
+        "ankle": {
+          "peakFrameMm": 122.309,
+          "peakAcc": 272.8571,
+          "peakAt": 0.95,
+          "rmsAcc": 76.8065
+        },
+        "toe": {
+          "peakFrameMm": 145.4938,
+          "peakAcc": 382.7929,
+          "peakAt": 0.95,
+          "rmsAcc": 98.3797
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 66.1384,
+          "peakAcc": 69.3257,
+          "peakAt": 1.1667,
+          "rmsAcc": 22.7657
+        },
+        "knee": {
+          "peakFrameMm": 100.4361,
+          "peakAcc": 224.995,
+          "peakAt": 0.55,
+          "rmsAcc": 60.1436
+        },
+        "ankle": {
+          "peakFrameMm": 122.3089,
+          "peakAcc": 272.8572,
+          "peakAt": 0.95,
+          "rmsAcc": 75.9158
+        },
+        "toe": {
+          "peakFrameMm": 145.4937,
+          "peakAcc": 382.793,
+          "peakAt": 0.95,
+          "rmsAcc": 97.8673
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_gun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 59.7276,
+          "peakAcc": 56.2747,
+          "peakAt": 1.25,
+          "rmsAcc": 11.9355
+        },
+        "ankle": {
+          "peakFrameMm": 64.5102,
+          "peakAcc": 59.8506,
+          "peakAt": 1.25,
+          "rmsAcc": 15.4212
+        },
+        "toe": {
+          "peakFrameMm": 83.4282,
+          "peakAcc": 68.5142,
+          "peakAt": 1.25,
+          "rmsAcc": 19.8484
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 69.8491,
+          "peakAcc": 153.9749,
+          "peakAt": 0.15,
+          "rmsAcc": 20.3759
+        },
+        "ankle": {
+          "peakFrameMm": 67.6046,
+          "peakAcc": 95.3337,
+          "peakAt": 0.6667,
+          "rmsAcc": 17.812
+        },
+        "toe": {
+          "peakFrameMm": 83.4283,
+          "peakAcc": 96.9622,
+          "peakAt": 1.9167,
+          "rmsAcc": 21.3456
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_nogun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 41.2073,
+          "peakAcc": 75.6757,
+          "peakAt": 1.25,
+          "rmsAcc": 11.3903
+        },
+        "ankle": {
+          "peakFrameMm": 64.5067,
+          "peakAcc": 78.5878,
+          "peakAt": 1.25,
+          "rmsAcc": 14.8563
+        },
+        "toe": {
+          "peakFrameMm": 83.6235,
+          "peakAcc": 87.1722,
+          "peakAt": 1.25,
+          "rmsAcc": 19.6046
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 42.607,
+          "peakAcc": 105.3446,
+          "peakAt": 1.9167,
+          "rmsAcc": 12.6778
+        },
+        "ankle": {
+          "peakFrameMm": 64.5068,
+          "peakAcc": 96.3484,
+          "peakAt": 0.6667,
+          "rmsAcc": 15.7441
+        },
+        "toe": {
+          "peakFrameMm": 83.6236,
+          "peakAcc": 97.977,
+          "peakAt": 0.6667,
+          "rmsAcc": 20.098
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-red",
+      "clip": "Walk-cycle",
+      "method": "bypass",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 34.7124,
+          "peakAcc": 48.7255,
+          "peakAt": 4.8333,
+          "rmsAcc": 9.248
+        },
+        "knee": {
+          "peakFrameMm": 38.4444,
+          "peakAcc": 72.8501,
+          "peakAt": 2.5,
+          "rmsAcc": 10.8714
+        },
+        "ankle": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        },
+        "toe": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 34.7124,
+          "peakAcc": 48.7255,
+          "peakAt": 4.8333,
+          "rmsAcc": 9.248
+        },
+        "knee": {
+          "peakFrameMm": 38.4444,
+          "peakAcc": 72.8501,
+          "peakAt": 2.5,
+          "rmsAcc": 10.8714
+        },
+        "ankle": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        },
+        "toe": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "caetano",
+      "clip": "andar",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 31.2616,
+          "peakAcc": 29.1264,
+          "peakAt": 1,
+          "rmsAcc": 9.8807
+        },
+        "knee": {
+          "peakFrameMm": 47.7073,
+          "peakAcc": 39.2613,
+          "peakAt": 1,
+          "rmsAcc": 13.531
+        },
+        "ankle": {
+          "peakFrameMm": 90.34,
+          "peakAcc": 125.5274,
+          "peakAt": 1,
+          "rmsAcc": 28.8832
+        },
+        "toe": {
+          "peakFrameMm": 90.34,
+          "peakAcc": 125.5274,
+          "peakAt": 1,
+          "rmsAcc": 28.8832
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 31.2616,
+          "peakAcc": 29.1264,
+          "peakAt": 1,
+          "rmsAcc": 9.8807
+        },
+        "knee": {
+          "peakFrameMm": 48.9688,
+          "peakAcc": 46.7521,
+          "peakAt": 1.6,
+          "rmsAcc": 14.6424
+        },
+        "ankle": {
+          "peakFrameMm": 88.3463,
+          "peakAcc": 123.2098,
+          "peakAt": 1,
+          "rmsAcc": 28.5831
+        },
+        "toe": {
+          "peakFrameMm": 88.3463,
+          "peakAcc": 123.2098,
+          "peakAt": 1,
+          "rmsAcc": 28.5831
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "caetano",
+      "clip": "correr",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 65.5131,
+          "peakAcc": 62.2633,
+          "peakAt": 0.3333,
+          "rmsAcc": 14.1076
+        },
+        "knee": {
+          "peakFrameMm": 115.0137,
+          "peakAcc": 150.9445,
+          "peakAt": 0.3333,
+          "rmsAcc": 36.1309
+        },
+        "ankle": {
+          "peakFrameMm": 175.5375,
+          "peakAcc": 370.3439,
+          "peakAt": 0.3333,
+          "rmsAcc": 93.156
+        },
+        "toe": {
+          "peakFrameMm": 175.5375,
+          "peakAcc": 370.3439,
+          "peakAt": 0.3333,
+          "rmsAcc": 93.156
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 65.5131,
+          "peakAcc": 62.2633,
+          "peakAt": 0.3333,
+          "rmsAcc": 14.1076
+        },
+        "knee": {
+          "peakFrameMm": 109.8523,
+          "peakAcc": 167.2272,
+          "peakAt": 0.3333,
+          "rmsAcc": 40.0806
+        },
+        "ankle": {
+          "peakFrameMm": 161.5975,
+          "peakAcc": 362.0091,
+          "peakAt": 0.3333,
+          "rmsAcc": 85.5741
+        },
+        "toe": {
+          "peakFrameMm": 161.5975,
+          "peakAcc": 362.0091,
+          "peakAt": 0.3333,
+          "rmsAcc": 85.5741
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "hiker",
+      "clip": "walk",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 22.0094,
+          "peakAcc": 13.4159,
+          "peakAt": 1.0333,
+          "rmsAcc": 3.5467
+        },
+        "knee": {
+          "peakFrameMm": 50.4471,
+          "peakAcc": 105.4094,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.1641
+        },
+        "ankle": {
+          "peakFrameMm": 64.8264,
+          "peakAcc": 95.0772,
+          "peakAt": 0.6333,
+          "rmsAcc": 21.583
+        },
+        "toe": {
+          "peakFrameMm": 64.9398,
+          "peakAcc": 117.8926,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.6343
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 22.9375,
+          "peakAcc": 13.5229,
+          "peakAt": 1.0333,
+          "rmsAcc": 3.8444
+        },
+        "knee": {
+          "peakFrameMm": 53.1178,
+          "peakAcc": 116.5996,
+          "peakAt": 0.1333,
+          "rmsAcc": 24.38
+        },
+        "ankle": {
+          "peakFrameMm": 68.1323,
+          "peakAcc": 95.3111,
+          "peakAt": 0.6333,
+          "rmsAcc": 21.2698
+        },
+        "toe": {
+          "peakFrameMm": 68.1312,
+          "peakAcc": 118.3304,
+          "peakAt": 0.6333,
+          "rmsAcc": 25.6934
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 1.5171,
+          "peakAcc": 1.2504,
+          "peakAt": 0.85,
+          "rmsAcc": 0.5793
+        }
+      }
+    }
+  ]
+}

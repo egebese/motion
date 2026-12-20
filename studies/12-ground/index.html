@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ground lab · Study 12</title>
+  <meta name="description" content="Two copies of one mannequin play the same game movement on one clock. Left: the raw clip or a simple control. Right: Motion Ground, a Rust foot-plant solver that finds the contacts itself or takes the author’s labels. Measured slide for every movement in the library.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="back" href="../../"><span aria-hidden="true">←</span> Experiment index</a>
+    <p class="title"><b>12</b> Ground lab</p>
+    <nav aria-label="On this page">
+      <a class="own" href="./field.html">External rigs</a>
+      <a href="#results">Whole library</a>
+      <a href="#worst">Worst cases</a>
+      <a href="#holdout">Held out</a>
+      <a href="#read">How to read</a>
+      <a href="#files">Downloads</a>
+      <a class="own" href="./try.html">Repair your own GLB <span aria-hidden="true">→</span></a>
+      <a class="own" href="./play.html">Gate Run <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lab" aria-labelledby="headline">
+      <aside class="picker" aria-label="Movement library">
+        <div class="pickHead">
+          <p class="eyebrow">Movement library <b id="count"></b></p>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+            <span class="sr">Search movements</span>
+            <input id="search" type="search" placeholder="Search movements" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="chips" id="genres" role="group" aria-label="Genre"></div>
+          <div class="pickRow">
+            <div class="seg small" id="order" role="group" aria-label="Order of the list">
+              <button type="button" data-order="genre" aria-pressed="true">By genre</button>
+              <button type="button" data-order="slide" aria-pressed="false" title="Largest raw slide first, at the world travel that is selected">Most raw slide</button>
+            </div>
+          </div>
+          <div class="starts" id="starts">
+            <span class="eyebrow">Start here</span>
+            <button type="button" data-move="caution" data-travel="authored" data-vs="raw" data-auto="1" title="The Study 11 walk at 0.68 m/s: the untouched clip against Motion Ground, which finds the plants itself">Caution, automatic</button>
+            <button type="button" data-move="caution" data-travel="authored" data-vs="raw" data-auto="0" title="The same take with the author’s contact labels given to Motion Ground">Caution, labelled</button>
+            <button type="button" data-move="patrol" data-travel="stress" data-vs="ik" data-auto="0" title="One of the few takes where limb rotation alone and Motion Ground come apart, both given the labels">Patrol +12%, IK only</button>
+            <button type="button" id="weakest" data-travel="authored" data-vs="raw" data-auto="1" hidden></button>
+          </div>
+          <a class="own" href="./field.html">Compare three imported rigs <span aria-hidden="true">→</span></a>
+          <a class="own" href="./try.html" title="Load a GLB from this computer, repair one of its clips without labels and download the result. Nothing is uploaded.">Repair your own GLB <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="list" id="moves" role="listbox" aria-label="Movements"><p class="quiet">Loading the library…</p></div>
+        <p class="quiet" id="none" hidden>Nothing matches. <button type="button" id="clear">Clear search and genre</button></p>
+        <p class="foot" id="families"></p>
+      </aside>
+
+      <div class="work">
+        <div class="lead">
+          <h1 id="headline">Does the planted foot <span>stay put?</span></h1>
+          <p>Two copies of one mannequin play the same source movement on one clock, over the same world travel. You choose what stands on the left. The right is always Motion Ground, a Rust solver that tries to keep every planted point on its pin without stretching a bone. It can find the plants itself or take the author’s labels; either way the slide is measured on the author’s plants.</p>
+        </div>
+
+        <div class="stage" id="stage" data-split="cols" data-state="loading" data-view="body">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="pad" tabindex="0" role="application" aria-label="Two views of the same capture floor: the comparison on the left, Motion Ground on the right. Drag or use the arrow keys to orbit both together; hold Shift to pan; plus and minus zoom; zero resets."></div>
+          <i class="seam" aria-hidden="true"></i>
+
+          <div class="halves">
+            <section class="half" id="left" aria-label="Comparison">
+              <div class="who">
+                <p class="eyebrow">Before</p>
+                <div class="seg" id="versus" role="group" aria-label="Method on the left">
+                  <button type="button" data-versus="raw" aria-pressed="true" title="Source poses as authored. Nothing is corrected.">Raw</button>
+                  <button type="button" data-versus="root" aria-pressed="false" title="One bounded shift of the whole body per frame. Joint angles untouched.">Root only</button>
+                  <button type="button" data-versus="ik" aria-pressed="false" title="Planted limbs are turned towards their pins. The body is not shifted.">IK only</button>
+                </div>
+              </div>
+              <div class="score" hidden>
+                <p class="figure"><strong></strong><span>mm</span></p>
+                <i class="meter" aria-hidden="true"><b></b><u></u></i>
+                <p class="cap">worst plant slide, sub-frames included</p>
+                <p class="fine"></p>
+              </div>
+              <i class="tag" hidden></i><i class="tag" hidden></i><i class="tag" hidden></i><i class="tag" hidden></i>
+            </section>
+            <section class="half" id="right" aria-label="Motion Ground, Rust">
+              <div class="who">
+                <p class="eyebrow">After · Motion Ground <small>contacts</small></p>
+                <div class="seg" id="contacts" role="group" aria-label="Where Motion Ground gets its contacts">
+                  <button type="button" data-contacts="auto" aria-pressed="false" title="Motion Ground finds the plants itself from joint positions. It is not given the author’s labels; they are used only to measure the result.">Automatic</button>
+                  <button type="button" data-contacts="labelled" aria-pressed="false" title="Motion Ground is given the author’s contact labels, as the three controls on the left always are.">Labelled</button>
+                </div>
+              </div>
+              <div class="score" hidden>
+                <p class="figure"><strong></strong><span>mm</span></p>
+                <i class="meter" aria-hidden="true"><b></b><u></u></i>
+                <p class="cap">worst plant slide, sub-frames included</p>
+                <p class="fine"></p>
+              </div>
+              <i class="tag" hidden></i><i class="tag" hidden></i><i class="tag" hidden></i><i class="tag" hidden></i>
+            </section>
+          </div>
+
+          <p id="status" role="status">Loading the mannequin and the solver…</p>
+        </div>
+
+        <div class="caption">
+          <p id="verdict" role="status"></p>
+          <ul class="legend" aria-label="Marks on the floor">
+            <li><i class="k-pin"></i><span id="pinKey">Pin: where the plant is anchored</span></li>
+            <li><i class="k-live"></i>Where the point is now</li>
+            <li><i class="k-trail"></i>Where it has been, red beyond 1 mm</li>
+            <li><i class="k-zone"></i>10 mm disc: Study 11’s whole limit</li>
+            <li><i class="k-grid"></i>Grid 10 cm, ticks 1 cm</li>
+          </ul>
+        </div>
+
+        <div class="deck">
+          <div class="group transport">
+            <button type="button" id="play" class="icon primary" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+            <button type="button" id="back" class="icon" aria-label="One frame back" title="One frame back · 1/60 s (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+            <button type="button" id="fwd" class="icon" aria-label="One frame forward" title="One frame forward · 1/60 s (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+            <div class="seg small" id="rate" role="group" aria-label="Playback speed">
+              <button type="button" data-rate="1" aria-pressed="true" title="Real time">1×</button>
+              <button type="button" data-rate="0.25" aria-pressed="false" title="Quarter speed: only the viewing slows down, the measurement does not change">0.25×</button>
+              <button type="button" data-rate="0.1" aria-pressed="false" title="Tenth speed: only the viewing slows down, the measurement does not change">0.1×</button>
+            </div>
+          </div>
+          <label class="group scrub"><span class="sr">Time in the take</span><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><output id="clock" for="scrub"></output></label>
+          <div class="group">
+            <span class="eyebrow" id="travelLabel" title="How far the game moves the character over the same source poses. Both halves always get the same travel.">World travel</span>
+            <div class="seg small" id="travel" role="group" aria-labelledby="travelLabel">
+              <button type="button" data-travel="authored" aria-pressed="true" title="The pivot travels exactly as the movement was authored">Authored</button>
+              <button type="button" data-travel="stress" aria-pressed="false" title="The game moves the character 12% farther over the same poses, as a speed buff or a longer-legged rig would. Both halves get it.">+12%</button>
+            </div>
+          </div>
+          <div class="group lens">
+            <div class="seg small" id="views" role="group" aria-label="Camera, cropped to this movement">
+              <button type="button" data-view="body" aria-pressed="true" title="Whole figure, three-quarter view, cropped to this movement">Body</button>
+              <button type="button" data-view="side" aria-pressed="false" title="Whole figure from the side">Side</button>
+              <button type="button" data-view="feet" aria-pressed="false" title="Close on the marked contact points">Feet</button>
+              <button type="button" data-view="plan" aria-pressed="false" title="Straight down on the contact points: slide in both directions">Plan</button>
+            </div>
+            <button type="button" id="zoomOut" class="icon" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <button type="button" id="zoomIn" class="icon" aria-label="Zoom in" title="Zoom in (+). Pinch or Ctrl/⌘ + scroll also zooms; drag orbits; Shift + drag pans."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+            <button type="button" id="home" class="icon" disabled aria-label="Reset camera" title="Reset camera (double-click the picture)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5V10h5.5M4.6 10a8 8 0 1 1 1.7 6.6"/></svg></button>
+            <button type="button" id="layout" class="icon" aria-label="Switch between side by side and stacked" title="Side by side or stacked. By default the lab picks whichever draws this movement larger."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path class="cut" d="M12 5v14"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-label="Inspector">
+        <div class="card about">
+          <div class="step">
+            <button type="button" id="prev" class="icon" aria-label="Previous movement" title="Previous movement in the list ( [ )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+            <span id="place"></span>
+            <button type="button" id="next" class="icon" aria-label="Next movement" title="Next movement in the list ( ] )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="eyebrow" id="moveKind">&nbsp;</p>
+          <h2 id="moveTitle" aria-live="polite">&nbsp;</h2>
+          <p id="moveText"></p>
+          <dl id="facts"></dl>
+        </div>
+
+        <div class="card">
+          <h3 class="eyebrow">Measured on this take <small>mm</small></h3>
+          <table class="mini">
+            <thead><tr>
+              <th scope="col">Method</th>
+              <th scope="col" title="Worst plant slide with the poses between stored samples included. The headline figure.">Slide</th>
+              <th scope="col" title="The same at the stored samples only">Stored</th>
+              <th scope="col" title="Largest vertical distance of a planted point from the ground">Height</th>
+              <th scope="col" title="Chain-frames where a correction limit was reached">Clamped</th>
+            </tr></thead>
+            <tbody id="metrics"><tr class="none"><td colspan="5">Waiting for the take…</td></tr></tbody>
+          </table>
+          <p class="note" id="leftHow"></p>
+          <p class="note" id="fair"></p>
+        </div>
+
+        <div class="card" id="detection" hidden>
+          <h3 class="eyebrow">Contact detection <small>this take, limb-samples</small></h3>
+          <dl class="pairs" id="detected"></dl>
+          <p class="note">Counted against the author’s labels, which the detector never reads. A limb-sample is one limb at one stored sample. The pins, trails and millimetres on the stage belong to the author’s plants; the detector’s own spans are not drawn.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="eyebrow">Live contacts <small>mm from pin</small></h3>
+          <table class="mini live">
+            <thead><tr><th scope="col">Contact</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+            <tbody id="live"><tr class="none"><td colspan="3">Waiting for the take…</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="card history" id="history" hidden></div>
+
+        <div class="card">
+          <h3 class="eyebrow">Show</h3>
+          <form id="show" class="toggles">
+            <label><input type="checkbox" name="pins" checked><span>Pins</span></label>
+            <label><input type="checkbox" name="trails" checked><span>Trails</span></label>
+            <label><input type="checkbox" name="tags" checked><span title="Millimetre readouts beside the pins. They appear once the picture is close enough to read them.">Readouts</span></label>
+            <label><input type="checkbox" name="bones"><span>Skeleton</span></label>
+            <label><input type="checkbox" name="props" checked><span>Prop</span></label>
+          </form>
+        </div>
+
+        <div class="card">
+          <button type="button" id="export" class="action" disabled>Export this pair <small>GLB</small></button>
+          <p class="note" id="exportNote">Raw and Motion Ground as shown on the right, on the GAUGE rig, world travel included, in one file. No props or floor.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sheet" id="results" aria-labelledby="resultsTitle">
+      <header>
+        <p class="eyebrow">Measured</p>
+        <h2 id="resultsTitle">The whole library, method by method</h2>
+        <p>Every movement in the library is one row, solved once per method and measured on the posed skeleton. Choose whether Motion Ground found the contacts itself or was given the author’s labels; the three controls always get the labels. Many movements are planted well before any correction; those are reported as ties, not wins. Click a cell or a title to put that movement on the stage.</p>
+      </header>
+      <div id="corpus"><p class="pending" role="status">Reading the results…</p></div>
+    </section>
+
+    <section class="sheet" id="read" aria-labelledby="readTitle">
+      <header>
+        <p class="eyebrow">Scope</p>
+        <h2 id="readTitle">How to read it</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>What is the same</h3>
+          <p>There is one scene: one floor, one grid, one set of lights, drawn twice by one camera. Both figures start on the same plate and get the same source poses, the same clock and the same world travel. <b>+12% world travel</b> moves the gameplay pivot 12% farther over those poses, as a speed buff or a longer-legged rig would, and both halves get it. Nothing is added to make a clip look worse.</p>
+        </article>
+        <article>
+          <h3>What is measured</h3>
+          <p>The author of each movement marked when a heel, forefoot, sole, palm or other point is planted. <b>Slide</b> is the largest horizontal distance between two positions of that point during one plant, for the worst plant of the take. It is read from the skeleton as posed, between stored samples too, never from the solver’s own targets. <b>Height</b> is the point’s largest distance from the ground. <b>Clamped</b> counts limb-frames where a correction limit was reached. Scores within 0.1 mm of each other are a <b>tie</b>. With <b>automatic contacts</b> the yardstick does not change: every authored plant is measured, including the ones the detector missed, and its own spans are never scored. <b>Recall</b> is the share of the author’s planted limb-samples the detector also marked; <b>precision</b> is the share of its marks the author made too.</p>
+        </article>
+        <article>
+          <h3>What is not claimed</h3>
+          <p>Study 11 could not change a joint angle and accepted 10 mm along one axis. Motion Ground may turn thighs, shins, upper arms and forearms, so a smaller figure here is <b>more freedom put to use</b>, not the old problem solved under the old rules. Unmarked sliding, such as a deliberate pivot or a dragged knee, is neither scored nor corrected. Forces, balance and whether a corrected pose still reads well are not judged; that is what the two figures side by side are for. All movements were authored for this lab on one rig, so the detector’s recall and precision here say <b>nothing about another character or another animator</b>. With automatic contacts, Root only and IK only still receive the labels: those comparisons are between unequal information, not a contest the automatic run won or lost. The held-out mark is the original split of the labelled solver. Two of its rows were inspected while the detector was improved, so for automatic contacts it is <b>not blind evidence</b>.</p>
+        </article>
+      </div>
+      <dl class="glossary">
+        <div><dt>Raw</dt><dd>Source poses exactly as authored, carried along the game’s world travel. Nothing is corrected.</dd></div>
+        <div><dt>Root only</dt><dd>One bounded shift of the whole body per frame. Every joint angle stays as authored.</dd></div>
+        <div><dt>IK only</dt><dd>Each planted limb is turned towards its pin with two-link rotations. The body itself is not shifted.</dd></div>
+        <div><dt>Motion Ground · Rust</dt><dd>A bounded shift of the whole body first, then reach-limited two-link rotations for what is left. Bone lengths never change.</dd></div>
+        <div><dt>Automatic contacts</dt><dd>Motion Ground decides from joint positions alone which limb is planted and when, then solves. It reads no labels, names of movements or other notes of the author.</dd></div>
+        <div><dt>Labelled contacts</dt><dd>Motion Ground is told the author’s plants, as Root only and IK only always are. This is how version 0.1 worked.</dd></div>
+      </dl>
+      <p class="fine">On the floor, pins and trails are drawn 17 cm beside the limb so the shoe does not hide them; a hairline ties each mark to its real point, and a mark behind a leg shows through faintly. Every position and every trail is at true scale; only the pin glyphs grow when the camera is far away, and the 10 mm disc never does. A pin sits at the centre of the stored positions of its plant. Props are plain stage shapes placed on the right hand by this page; they are not part of the solve.</p>
+    </section>
+
+    <section class="sheet" id="files" aria-labelledby="filesTitle">
+      <header>
+        <p class="eyebrow">Take it with you</p>
+        <h2 id="filesTitle">Downloads</h2>
+      </header>
+      <ul class="shelf" aria-label="Files">
+        <li><a href="../../exports/motion-ground.zip" download><b>motion-ground.zip</b><span>The library: Rust source, native and Wasm builds, bindings</span></a></li>
+        <li><a href="../../ground/README.md"><b>README.md</b><span>Documentation in English: what the library is and how to call it</span></a></li>
+        <li><a href="../../ground/RESULTS.md"><b>RESULTS.md</b><span>Results and limitations, written up</span></a></li>
+        <li><a href="../../ground/ABI.md"><b>ABI.md</b><span>The C and Wasm interface, field by field</span></a></li>
+        <li><a href="../../characters/gauge/gauge.blend" download><b>gauge.blend</b><span>The mannequin as an editable Blender file</span></a></li>
+        <li><a href="../../exports/ground/gauge-ground-v1.blend" download><b>gauge-ground-v1.blend</b><span>Raw and solved takes as editable Blender actions</span></a></li>
+        <li><a href="../11-escort/gauge.glb" download><b>gauge.glb</b><span>The game model used on this page</span></a></li>
+        <li><a href="../../exports/ground/caution.glb" download><b>caution.glb</b><span>Caution, raw and solved, on the skinned model. Any other pair: Export in the inspector</span></a></li>
+        <li><a href="./results.json"><b>results.json</b><span>Every row behind the tables with labelled contacts, authored and +12%</span></a></li>
+        <li><a href="./auto-results.json"><b>auto-results.json</b><span>The same rows with automatic contacts, and the detector’s counts per movement</span></a></li>
+        <li><a href="./try.html"><b>Repair your own GLB</b><span>Load a local file, repair a clip without labels, download it. Nothing is uploaded</span></a></li>
+        <li><a href="./play.html"><b>Gate Run</b><span>A small game shown twice, untreated and repaired, with sole slide measured as it runs</span></a></li>
+        <li><a href="../11-escort/"><b>Study 11</b><span>The escort test this lab continues. Archived, in Turkish</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <noscript><p class="plain">The lab needs JavaScript.</p></noscript>
+</body>
+</html>

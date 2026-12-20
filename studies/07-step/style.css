@@ -1,0 +1,36 @@
+/* Instrument chrome comes from Study 01, the two-trial bench from Study 04. */
+#example { max-width: 215px; text-overflow: ellipsis }
+.key .goal { width: 17px; height: 5px; background: repeating-linear-gradient(90deg,#8fa3a0 0 4px,transparent 4px 7px) }
+.key .reach { width: 9px; height: 12px; background: linear-gradient(var(--alert),var(--alert)) top/100% 2px no-repeat, linear-gradient(var(--alert),var(--alert)) center/2px 100% no-repeat }
+.plot-key { flex-wrap: wrap; row-gap: 3px }
+.plot-key .band::before { background: #d9e8e1 }
+.plot-key .com::before { border-top-color: var(--ink) }
+.plot-key .cp::before { border-top-color: var(--amber) }
+.plot-key .air::before { border-top: 2px dotted var(--muted) }
+#rival::before { border-top-style: dashed }
+#rival.hold::before { border-top-color: var(--indigo) }
+#radius.plain { font: 650 22px/1.85 system-ui, sans-serif; letter-spacing: -.025em }
+#actual[hidden] { display: none }
+#summary { table-layout: fixed; border-collapse: collapse; width: 100%; font-size: 12px }
+#summary th { font-weight: 500; text-align: left; color: var(--muted); padding: 2px 0 }
+#summary th:first-child { width: 49% }
+#summary td, #summary thead th:not(:first-child) { text-align: right; font: 600 12px/1.5 var(--mono); padding: 2px 0 }
+#summary thead th:nth-child(2) { color: var(--indigo) }
+#summary thead th:nth-child(3) { color: var(--teal) }
+#summary small { margin-left: 4px; font: 11px var(--mono) }
+#facts { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 12px; color: var(--muted); margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--line) }
+#facts dd { margin: 0; font: 600 12px/1.5 var(--mono); color: var(--ink); text-align: right }
+#facts button { min-height: 0; padding: 0 2px; font: inherit; color: var(--teal); border: 0; background: transparent; text-decoration: underline; text-underline-offset: 3px }
+#facts button:hover { background: #e6eeec }
+#limits { margin-top: 8px }
+@media (max-width: 880px) {
+  #facts button { min-height: 26px }
+}
+@media (max-width: 680px) {
+  header { flex-wrap: wrap; row-gap: 6px }
+  #example { max-width: 132px; font-size: 12px; padding-inline: 4px }
+  .key { gap: 4px 10px }
+}
+@media (max-width: 390px) {
+  #example { max-width: 104px }
+}

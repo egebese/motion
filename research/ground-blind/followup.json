@@ -1,0 +1,448 @@
+{
+  "version": "motion-ground@0.3.0-rc.7",
+  "node": "v26.13.1",
+  "three": "0.187.0",
+  "sha256": {
+    "protocol": "a5285e5d560f288b3508c81421469dc7a88daf99e0121a15cf882ff8d74931b8",
+    "inputs": "94b45e6a1b9edd29591010bd86abfdf873dda2098cb5d2dec47ceeee1a3b9961",
+    "runner": "cb0e386b8a8656a032afee3edc255737cefde31815077acc6e12c81fa3013eb4"
+  },
+  "total": {
+    "characters": 8,
+    "charactersPassed": 2,
+    "clips": 14,
+    "paired": 8,
+    "passed": 5,
+    "statuses": {
+      "unsupported": 4,
+      "bake-error": 2,
+      "pass": 5,
+      "abstained": 1,
+      "residual": 2
+    },
+    "changes": {
+      "improved": 7,
+      "tie": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "expressive",
+      "clip": "Running",
+      "durationSec": 0.9583333134651184,
+      "probes": [
+        "FootL",
+        "FootR"
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        488.14539291155654,
+        526.0173996962315
+      ]
+    },
+    {
+      "id": "expressive",
+      "clip": "Walking",
+      "durationSec": 0.9583333134651184,
+      "probes": [
+        "FootL",
+        "FootR"
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        1253.3388021035942,
+        929.831471255118
+      ]
+    },
+    {
+      "id": "mannequin",
+      "clip": "run",
+      "durationSec": 0.6333333253860474,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 944
+        },
+        {
+          "mesh": 0,
+          "vertex": 4242
+        }
+      ],
+      "status": "bake-error",
+      "reason": "Expected automatic transforms and positive uniform scale at footl",
+      "sourceOnlyMm": [
+        869.3777725195706,
+        1048.8582444423823
+      ]
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_gun-cycle",
+      "durationSec": 0.8333333134651184,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "travel": "authored",
+      "strideM": [
+        0,
+        0,
+        2.9999998591340544
+      ],
+      "method": "plant",
+      "footSpans": 2,
+      "byFootMm": {
+        "raw": [
+          47.340495085937214,
+          46.51645071192132
+        ],
+        "fixed": [
+          1.5328129278838547,
+          0.9869353591270746
+        ]
+      },
+      "rawMm": 47.340495085937214,
+      "fixedMm": 1.5328129278838547,
+      "change": "improved",
+      "status": "pass"
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_nogun-cycle",
+      "durationSec": 0.8333333134651184,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "travel": "authored",
+      "strideM": [
+        0,
+        -1.9168651022027916e-7,
+        2.6666665377918126
+      ],
+      "method": "plant",
+      "footSpans": 2,
+      "byFootMm": {
+        "raw": [
+          19.885344688104436,
+          16.473630400918953
+        ],
+        "fixed": [
+          1.521429733713752,
+          0.9960927480753866
+        ]
+      },
+      "rawMm": 19.885344688104436,
+      "fixedMm": 1.521429733713752,
+      "change": "improved",
+      "status": "pass"
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_gun-cycle",
+      "durationSec": 1.25,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "travel": "authored",
+      "strideM": [
+        0,
+        0,
+        1.7499997577150521
+      ],
+      "method": "plant",
+      "footSpans": 3,
+      "byFootMm": {
+        "raw": [
+          12.170655491155983,
+          10.754053803774832
+        ],
+        "fixed": [
+          2.3360481820026235,
+          2.2637709032932363
+        ]
+      },
+      "rawMm": 12.170655491155983,
+      "fixedMm": 2.3360481820026235,
+      "change": "improved",
+      "status": "pass"
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_nogun-cycle",
+      "durationSec": 1.25,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "travel": "authored",
+      "strideM": [
+        0,
+        0,
+        1.7499997577150521
+      ],
+      "method": "plant",
+      "footSpans": 3,
+      "byFootMm": {
+        "raw": [
+          19.067053391188974,
+          17.79866508360667
+        ],
+        "fixed": [
+          2.336074373064998,
+          2.263596168956653
+        ]
+      },
+      "rawMm": 19.067053391188974,
+      "fixedMm": 2.336074373064998,
+      "change": "improved",
+      "status": "pass"
+    },
+    {
+      "id": "tps-red",
+      "clip": "Walk-cycle",
+      "durationSec": 2.5,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 4853
+        },
+        {
+          "mesh": 0,
+          "vertex": 15307
+        }
+      ],
+      "travel": "authored",
+      "strideM": [
+        -9.418386112680643e-9,
+        0,
+        1.9999999257680472
+      ],
+      "method": "bypass",
+      "footSpans": 0,
+      "byFootMm": {
+        "raw": [
+          12.811979253725998,
+          356.3677168931755
+        ],
+        "fixed": [
+          12.811979253725998,
+          356.3677168931755
+        ]
+      },
+      "rawMm": 356.3677168931755,
+      "fixedMm": 356.3677168931755,
+      "change": "tie",
+      "status": "abstained",
+      "reason": "no-support"
+    },
+    {
+      "id": "mini",
+      "clip": "walk",
+      "durationSec": 0.6666666865348816,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 565
+        },
+        {
+          "mesh": 0,
+          "vertex": 597
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        120.59181965458669,
+        133.3206137739432
+      ]
+    },
+    {
+      "id": "mini",
+      "clip": "sprint",
+      "durationSec": 0.5,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 565
+        },
+        {
+          "mesh": 0,
+          "vertex": 597
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        129.33752970698538,
+        71.25349355562736
+      ]
+    },
+    {
+      "id": "rosalie",
+      "clip": "Walk_Cycle",
+      "durationSec": 1.3333333730697632,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 3463
+        },
+        {
+          "mesh": 0,
+          "vertex": 7988
+        }
+      ],
+      "status": "bake-error",
+      "reason": "Ambiguous toe under FootL",
+      "sourceOnlyMm": [
+        499.5373972842041,
+        437.5226372314569
+      ]
+    },
+    {
+      "id": "caetano",
+      "clip": "andar",
+      "durationSec": 1,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 906
+        },
+        {
+          "mesh": 0,
+          "vertex": 1007
+        }
+      ],
+      "travel": "estimated",
+      "strideM": [
+        -0.0011049551245428946,
+        0,
+        1.8485346337570134
+      ],
+      "method": "plant",
+      "footSpans": 2,
+      "byFootMm": {
+        "raw": [
+          51.64359496139055,
+          53.251291699612906
+        ],
+        "fixed": [
+          17.880575282487698,
+          19.80630327023967
+        ]
+      },
+      "rawMm": 53.251291699612906,
+      "fixedMm": 19.80630327023967,
+      "change": "improved",
+      "status": "residual"
+    },
+    {
+      "id": "caetano",
+      "clip": "correr",
+      "durationSec": 0.6666666865348816,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 884
+        },
+        {
+          "mesh": 0,
+          "vertex": 985
+        }
+      ],
+      "travel": "estimated",
+      "strideM": [
+        -0.030509885924799862,
+        0,
+        2.5974091183723735
+      ],
+      "method": "plant",
+      "footSpans": 2,
+      "byFootMm": {
+        "raw": [
+          118.43365430968021,
+          118.70693473603112
+        ],
+        "fixed": [
+          10.148289964313294,
+          10.539121131102268
+        ]
+      },
+      "rawMm": 118.70693473603112,
+      "fixedMm": 10.539121131102268,
+      "change": "improved",
+      "status": "residual"
+    },
+    {
+      "id": "hiker",
+      "clip": "walk",
+      "durationSec": 1.0333333015441895,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 4926
+        },
+        {
+          "mesh": 0,
+          "vertex": 5830
+        }
+      ],
+      "travel": "estimated",
+      "strideM": [
+        0.001504381984586467,
+        0,
+        1.334476912863888
+      ],
+      "method": "plant",
+      "footSpans": 3,
+      "byFootMm": {
+        "raw": [
+          2.8198574198137436,
+          2.7317386724457546
+        ],
+        "fixed": [
+          1.6448901197477508,
+          0.7067838959564857
+        ]
+      },
+      "rawMm": 2.8198574198137436,
+      "fixedMm": 1.6448901197477508,
+      "change": "improved",
+      "status": "pass"
+    }
+  ],
+  "executables": {
+    "ground/clip.mjs": "1d51885e46e1cd2edf35d000253230589970a3f6535e1fa58dfde15a27c3f7f8",
+    "ground/anatomy.mjs": "fdabe22a63580e7f7f74461c93d37d0108062df3c6c3de65cf696275147486a7",
+    "ground/rig.mjs": "7eeb4fb9c746f32896545d465142548e2ff9974afc9f7e5e21a1d60504658077",
+    "ground/wasm.mjs": "ef98f9991fdfc97d9aa5487c2ec7e69bf111e9ddc7220ed87efbefe1782dec68",
+    "ground/motion_ground.wasm": "38de2bbf66f40b1ae2a16bdf408ab6fb303e402508d4cc119361e8d83b21eb1d"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+ground/target/
+datasets/ground-originals/
+.pack-ground-*/
+*.blend1
+__pycache__/

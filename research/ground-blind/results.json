@@ -1,0 +1,325 @@
+{
+  "version": "motion-ground@0.3.0-rc.6",
+  "node": "v26.13.1",
+  "three": "0.187.0",
+  "sha256": {
+    "protocol": "a5285e5d560f288b3508c81421469dc7a88daf99e0121a15cf882ff8d74931b8",
+    "inputs": "cd53f8f36f16b9b3bb3c81c2f17c639d36dc2e840d59c760130f9ad8f6974e96",
+    "runner": "cb0e386b8a8656a032afee3edc255737cefde31815077acc6e12c81fa3013eb4"
+  },
+  "total": {
+    "characters": 8,
+    "charactersPassed": 1,
+    "clips": 14,
+    "paired": 1,
+    "passed": 1,
+    "statuses": {
+      "unsupported": 11,
+      "bake-error": 2,
+      "pass": 1
+    },
+    "changes": {
+      "improved": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "expressive",
+      "clip": "Running",
+      "durationSec": 0.9583333134651184,
+      "probes": [
+        "FootL",
+        "FootR"
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        488.14539291155654,
+        526.0173996962315
+      ]
+    },
+    {
+      "id": "expressive",
+      "clip": "Walking",
+      "durationSec": 0.9583333134651184,
+      "probes": [
+        "FootL",
+        "FootR"
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        1253.3388021035942,
+        929.831471255118
+      ]
+    },
+    {
+      "id": "mannequin",
+      "clip": "run",
+      "durationSec": 0.6333333253860474,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 944
+        },
+        {
+          "mesh": 0,
+          "vertex": 4242
+        }
+      ],
+      "status": "bake-error",
+      "reason": "Expected automatic transforms and positive uniform scale at footl",
+      "sourceOnlyMm": [
+        869.3777725195706,
+        1048.8582444423823
+      ]
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_gun-cycle",
+      "durationSec": 0.8333333134651184,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        47.340495085937214,
+        46.51645071192132
+      ]
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_nogun-cycle",
+      "durationSec": 0.8333333134651184,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        19.885344688104436,
+        16.473630400918953
+      ]
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_gun-cycle",
+      "durationSec": 1.25,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        12.170655491155983,
+        10.754053803774832
+      ]
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_nogun-cycle",
+      "durationSec": 1.25,
+      "probes": [
+        {
+          "mesh": 5,
+          "vertex": 16293
+        },
+        {
+          "mesh": 5,
+          "vertex": 8680
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        19.067053391188974,
+        17.79866508360667
+      ]
+    },
+    {
+      "id": "tps-red",
+      "clip": "Walk-cycle",
+      "durationSec": 2.5,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 4853
+        },
+        {
+          "mesh": 0,
+          "vertex": 15307
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        12.811979253725998,
+        356.3677168931755
+      ]
+    },
+    {
+      "id": "mini",
+      "clip": "walk",
+      "durationSec": 0.6666666865348816,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 565
+        },
+        {
+          "mesh": 0,
+          "vertex": 597
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        120.59181965458669,
+        133.3206137739432
+      ]
+    },
+    {
+      "id": "mini",
+      "clip": "sprint",
+      "durationSec": 0.5,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 565
+        },
+        {
+          "mesh": 0,
+          "vertex": 597
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        129.33752970698538,
+        71.25349355562736
+      ]
+    },
+    {
+      "id": "rosalie",
+      "clip": "Walk_Cycle",
+      "durationSec": 1.3333333730697632,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 3463
+        },
+        {
+          "mesh": 0,
+          "vertex": 7988
+        }
+      ],
+      "status": "bake-error",
+      "reason": "Ambiguous toe under FootL",
+      "sourceOnlyMm": [
+        499.5373972842041,
+        437.5226372314569
+      ]
+    },
+    {
+      "id": "caetano",
+      "clip": "andar",
+      "durationSec": 1,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 906
+        },
+        {
+          "mesh": 0,
+          "vertex": 1007
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        359.7289977525957,
+        361.3391821113112
+      ]
+    },
+    {
+      "id": "caetano",
+      "clip": "correr",
+      "durationSec": 0.6666666865348816,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 884
+        },
+        {
+          "mesh": 0,
+          "vertex": 985
+        }
+      ],
+      "status": "unsupported",
+      "reason": "Unsupported rig: expected left and right hip–knee–foot chains",
+      "sourceOnlyMm": [
+        551.2783399008972,
+        551.5108163720852
+      ]
+    },
+    {
+      "id": "hiker",
+      "clip": "walk",
+      "durationSec": 1.0333333015441895,
+      "probes": [
+        {
+          "mesh": 0,
+          "vertex": 4926
+        },
+        {
+          "mesh": 0,
+          "vertex": 5830
+        }
+      ],
+      "travel": "estimated",
+      "strideM": [
+        0.001504381984586467,
+        0,
+        1.334476912863888
+      ],
+      "method": "plant",
+      "footSpans": 3,
+      "byFootMm": {
+        "raw": [
+          2.8198574198137436,
+          2.7317386724457546
+        ],
+        "fixed": [
+          1.6448901197477508,
+          0.7067838959564857
+        ]
+      },
+      "rawMm": 2.8198574198137436,
+      "fixedMm": 1.6448901197477508,
+      "change": "improved",
+      "status": "pass"
+    }
+  ]
+}

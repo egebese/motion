@@ -1,0 +1,211 @@
+{
+  "format": "motion.review/1",
+  "status": "ok",
+  "scope": "selected rig (carriage), all holds and scorable centered stencils only",
+  "reviewFrame": 115,
+  "reviewUrl": "http://127.0.0.1:4181/studies/03-repair/#program=%7B%22stride%22%3A0.56%2C%22rise%22%3A0.12%2C%22mass%22%3A75%2C%22push%22%3A65%2C%22mu%22%3A0.55%2C%22strength%22%3A0.8%2C%22sole%22%3A0.24%2C%22ankleRange%22%3A60%2C%22mode%22%3A%22adapted%22%2C%22rig%22%3A2%2C%22budget%22%3A0.06%2C%22step%22%3A0.0025%2C%22payload%22%3A0%2C%22offset%22%3A0.24%2C%22events%22%3A%5B%5D%2C%22bodies%22%3A%5B%7B%22name%22%3A%22K%C4%B1sa%22%2C%22thigh%22%3A0.36%2C%22shin%22%3A0.44%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A125%2C%22rate%22%3A0.36%7D%2C%7B%22name%22%3A%22Orta%22%2C%22thigh%22%3A0.48%2C%22shin%22%3A0.46%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A105%2C%22rate%22%3A0.32%7D%2C%7B%22name%22%3A%22Uzun%22%2C%22thigh%22%3A0.58%2C%22shin%22%3A0.5%2C%22kneeMin%22%3A8%2C%22kneeMax%22%3A78%2C%22rate%22%3A0.28%7D%5D%2C%22objective%22%3A%22carriage%22%7D&frame=115",
+  "selectedStep": 0.0025,
+  "attempts": [
+    {
+      "step": 0.0025,
+      "stats": {
+        "before": 11,
+        "independent": 0,
+        "after": 0,
+        "peakEdit": 0.036852356943288034,
+        "rmsEdit": 0.021006713835876527,
+        "peakSpeed": 0.08486292949610341,
+        "peakFootMm": 4.775249788392736e-13,
+        "extraFromSource": 0.06839970134452134,
+        "visited": 4235
+      },
+      "diagnosis": null,
+      "qa": {
+        "loadError": 0,
+        "carriageM": 0.09708330789984171,
+        "rootXmm": 0,
+        "rootHeightError": 1.1102230246251565e-16,
+        "edit": 0.036852356943288034,
+        "hipOffsetMm": 0,
+        "planeMm": 0,
+        "boneMm": 1.1102230246251565e-13,
+        "contactMm": 4.775249788392736e-13,
+        "angleExcessDeg": 0,
+        "normalDeficitN": 0,
+        "frictionExcessN": 0,
+        "soleExcessMm": 0,
+        "torqueResidualNm": 1.4210854715202004e-13,
+        "maxUtilization": 0.9373017742206704,
+        "forceResidualN": 5.859285502108464e-14,
+        "momentResidualNm": 2.2737367544323206e-13,
+        "carriageRateMps": 0.24500682466742585,
+        "speedExcess": 0,
+        "carriageAccelMps2": 1.134094954100967,
+        "slideMm": 3.2585045772748344e-11,
+        "rmsEditMm": 22.687250942746648,
+        "rmsAccel": 0.22410658928822372,
+        "rmsJerk": 0.6540874843962712,
+        "rmsEffort": 0.47413143679879644
+      },
+      "dynamics": {
+        "ok": 119,
+        "unknown": 2,
+        "ankle": 0,
+        "liftoff": 0,
+        "friction": 0,
+        "support": 0,
+        "torque": 0
+      },
+      "replay": {
+        "ok": 119,
+        "unknown": 2,
+        "failed": 0,
+        "forceN": 1.7310390233036164e-11,
+        "momentNm": 1.921307557495311e-11,
+        "torqueNm": 3.0340174816956278e-12,
+        "utilization": 0.9999522726572346
+      },
+      "exclusion": null
+    },
+    {
+      "step": 0.00125,
+      "stats": {
+        "before": 11,
+        "independent": 0,
+        "after": 0,
+        "peakEdit": 0.036852356943288034,
+        "rmsEdit": 0.021006713835876527,
+        "peakSpeed": 0.08486292949610341,
+        "peakFootMm": 4.775249788392736e-13,
+        "extraFromSource": 0.06839970134452134,
+        "visited": 8278
+      },
+      "diagnosis": null,
+      "qa": {
+        "loadError": 0,
+        "carriageM": 0.09708330789984171,
+        "rootXmm": 0,
+        "rootHeightError": 1.1102230246251565e-16,
+        "edit": 0.036852356943288034,
+        "hipOffsetMm": 0,
+        "planeMm": 0,
+        "boneMm": 1.1102230246251565e-13,
+        "contactMm": 4.775249788392736e-13,
+        "angleExcessDeg": 0,
+        "normalDeficitN": 0,
+        "frictionExcessN": 0,
+        "soleExcessMm": 0,
+        "torqueResidualNm": 1.4210854715202004e-13,
+        "maxUtilization": 0.9373017742206704,
+        "forceResidualN": 5.859285502108464e-14,
+        "momentResidualNm": 2.2737367544323206e-13,
+        "carriageRateMps": 0.24500682466742585,
+        "speedExcess": 0,
+        "carriageAccelMps2": 1.134094954100967,
+        "slideMm": 3.2585045772748344e-11,
+        "rmsEditMm": 22.687250942746648,
+        "rmsAccel": 0.22410658928822372,
+        "rmsJerk": 0.6540874843962712,
+        "rmsEffort": 0.47413143679879644
+      },
+      "dynamics": {
+        "ok": 119,
+        "unknown": 2,
+        "ankle": 0,
+        "liftoff": 0,
+        "friction": 0,
+        "support": 0,
+        "torque": 0
+      },
+      "replay": {
+        "ok": 119,
+        "unknown": 2,
+        "failed": 0,
+        "forceN": 1.7310390233036164e-11,
+        "momentNm": 1.921307557495311e-11,
+        "torqueNm": 3.0340174816956278e-12,
+        "utilization": 0.9999522726572346
+      },
+      "exclusion": null
+    }
+  ],
+  "cases": [
+    {
+      "rig": "Kısa",
+      "diagnosis": null,
+      "stats": {
+        "before": 0,
+        "independent": 0,
+        "after": 0,
+        "peakEdit": 0.05999999999922889,
+        "rmsEdit": 0.039822760516020184,
+        "peakSpeed": 0.24735151471686034,
+        "peakFootMm": 3.554447978966673e-13,
+        "extraFromSource": 0.06377208545144286,
+        "visited": 0
+      },
+      "replay": {
+        "ok": 119,
+        "unknown": 2,
+        "failed": 0,
+        "forceN": 1.929371481908555e-11,
+        "momentNm": 1.688249540165998e-11,
+        "torqueNm": 1.5774048733874224e-12,
+        "utilization": 0.9999580082163371
+      }
+    },
+    {
+      "rig": "Orta",
+      "diagnosis": null,
+      "stats": {
+        "before": 0,
+        "independent": 0,
+        "after": 0,
+        "peakEdit": 0.041460594564071473,
+        "rmsEdit": 0.026216797747124026,
+        "peakSpeed": 0.14341944902650283,
+        "peakFootMm": 4.742874840267547e-13,
+        "extraFromSource": 0.041460594564071473,
+        "visited": 0
+      },
+      "replay": {
+        "ok": 119,
+        "unknown": 2,
+        "failed": 0,
+        "forceN": 1.4279250392385633e-11,
+        "momentNm": 1.6825651982799172e-11,
+        "torqueNm": 2.4584778657299466e-12,
+        "utilization": 0.9999558813389118
+      }
+    },
+    {
+      "rig": "Uzun",
+      "diagnosis": null,
+      "stats": {
+        "before": 11,
+        "independent": 0,
+        "after": 0,
+        "peakEdit": 0.036852356943288034,
+        "rmsEdit": 0.021006713835876527,
+        "peakSpeed": 0.08486292949610341,
+        "peakFootMm": 4.775249788392736e-13,
+        "extraFromSource": 0.06839970134452134,
+        "visited": 4235
+      },
+      "replay": {
+        "ok": 119,
+        "unknown": 2,
+        "failed": 0,
+        "forceN": 1.7310390233036164e-11,
+        "momentNm": 1.921307557495311e-11,
+        "torqueNm": 3.0340174816956278e-12,
+        "utilization": 0.9999522726572346
+      }
+    }
+  ],
+  "sha256": {
+    "request.json": "0e33f466ed46c3a04b801519695b9cea52fe8f203b520ba6a292cc24e7d42c83",
+    "program.json": "5da0d7b82e223aaf6a013465b98379c22db9ddae074d0d0bffff271407627fca",
+    "trace.json": "4486e52c262352207dd78982b8744b4398ccd53f610d67b7f6af10a3803be894"
+  }
+}

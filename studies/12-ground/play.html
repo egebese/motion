@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gate Run · Motion Ground</title>
+  <meta name="description" content="A small playable game shown twice, side by side: one Knight, one input, one path and one clock. The left half plays the walk clips as they ship, the right the same clips after Motion Ground repaired them once when the page loaded. Sole slide is measured on the Knight’s own skin while you play.">
+  <link rel="stylesheet" href="./play.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="./play.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="brand"><b>Motion Ground</b><span>0.3.0-rc.8 · public beta</span></p>
+    <nav aria-label="Motion Ground">
+      <a href="./try.html?example=knight">Repair your own GLB</a>
+      <a href="./native.html">Native character</a>
+      <a href="./field.html">Field study</a>
+      <a href="./">Ground lab</a>
+      <a href="../../ground/GETTING_STARTED.md">Quick install</a>
+      <a class="own" href="#get">Download <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="lead">
+        <h1 id="headline">Same knight, same run. <span>Watch the feet.</span></h1>
+        <p>Both halves are one game: one Knight, one input, one path, one clock. Left, the walk clips as they ship; right, the same clips after Motion Ground repaired them. <span class="rest">The repair ran once, when this page loaded: nothing is solved while you play, and the millimetres are read off the Knight’s own soles as it runs.</span></p>
+      </div>
+
+      <div class="console" id="console" data-mode="demo" data-state="loading">
+        <div class="strip" aria-label="Course">
+          <p class="clock"><output id="clock">0.0</output><small>s</small></p>
+          <p class="mode" id="mode" aria-live="polite">Loading</p>
+          <div class="track" id="track" role="img" aria-label="The course from start to keep, with the knight’s place and every gate">
+            <i class="runner" id="runner"></i>
+          </div>
+          <p class="call" id="call" aria-live="polite"></p>
+          <p class="gates" title="Gates, blades and quiet stretches cleared"><output id="gates">0 / 0</output><small id="medals"></small></p>
+        </div>
+
+        <div class="stage" id="stage" tabindex="-1" role="application" aria-label="Gate Run, drawn twice. Keys: up and down arrows or 1 to 4 set the pace, Space halts, Enter starts or retries, P pauses.">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="halves">
+            <section class="half" id="left" data-side="raw" aria-label="Untreated">
+              <div class="who">
+                <p class="tag">Untreated</p>
+                <p class="note">Clips as shipped</p>
+                <p class="figure"><strong id="mm0">—</strong><span>mm<small>last plant</small></span></p>
+                <p class="sum" id="sum0">No plant scored yet</p>
+              </div>
+              <figure class="cam" id="cam0">
+                <div class="lens" id="lens0"></div>
+                <i class="rule" aria-hidden="true"></i><i class="gap" aria-hidden="true"></i><i class="pin" aria-hidden="true"></i><i class="now" aria-hidden="true"></i>
+                <figcaption><span id="foot0"><b>Plant camera</b><span></span></span><output id="drift0"></output></figcaption>
+              </figure>
+            </section>
+            <section class="half" id="right" data-side="fixed" aria-label="Autorepair, plant only">
+              <div class="who">
+                <p class="tag" id="rightTag">Autorepair <small>(plant only)</small></p>
+                <p class="note" id="rightNote">Baked once, at page load</p>
+                <p class="figure"><strong id="mm1">—</strong><span>mm<small>last plant</small></span></p>
+                <p class="sum" id="sum1">No plant scored yet</p>
+              </div>
+              <figure class="cam" id="cam1">
+                <div class="lens" id="lens1"></div>
+                <i class="rule" aria-hidden="true"></i><i class="gap" aria-hidden="true"></i><i class="pin" aria-hidden="true"></i><i class="now" aria-hidden="true"></i>
+                <figcaption><span id="foot1"><b>Plant camera</b><span></span></span><output id="drift1"></output></figcaption>
+              </figure>
+            </section>
+          </div>
+          <i class="seam" aria-hidden="true"></i>
+
+          <p class="count" id="count" aria-live="assertive"></p>
+          <p class="tip" id="tip"></p>
+
+          <div class="card" id="card" role="dialog" aria-labelledby="cardTitle" hidden>
+            <p class="eyebrow" id="cardKind"></p>
+            <h2 id="cardTitle"></h2>
+            <p id="cardText"></p>
+            <dl class="pairs" id="cardNumbers"></dl>
+            <p class="fine" id="cardFine"></p>
+            <div class="row">
+              <button type="button" class="go" id="again">Retry <kbd>Enter</kbd></button>
+              <button type="button" id="slow">Slow-motion replay <kbd>V</kbd></button>
+              <button type="button" id="watch">Auto-demo</button>
+            </div>
+          </div>
+          <p role="status" id="status">Loading the Knight…</p>
+        </div>
+
+        <div class="deck">
+          <div class="paces" id="paces" role="group" aria-label="Pace"></div>
+          <div class="tools">
+            <button type="button" class="go" id="play">Play it yourself <kbd>Enter</kbd></button>
+            <button type="button" id="pause" aria-pressed="false" title="Pause (P)">Pause</button>
+            <div class="seg" id="rate" role="group" aria-label="Speed of the auto-demo and of replays. A run you play is always at full speed.">
+              <button type="button" data-rate="1" aria-pressed="true">1×</button>
+              <button type="button" data-rate="0.5" aria-pressed="false">½×</button>
+              <button type="button" data-rate="0.25" aria-pressed="false">¼×</button>
+            </div>
+            <div class="seg" id="views" role="group" aria-label="Camera">
+              <button type="button" data-view="run" aria-pressed="true" title="Camera behind the knight (C)">Chase</button>
+              <button type="button" data-view="side" aria-pressed="false" title="Camera square to the path (C)">Side</button>
+            </div>
+            <label class="flag" title="Close-ups that stay still in the world while a sole is planted (F)"><input type="checkbox" id="cams" checked> Plant cameras</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="how" aria-labelledby="howTitle">
+      <header>
+        <p class="eyebrow">What you are looking at</p>
+        <h2 id="howTitle">One game, drawn twice</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>What is the same</h3>
+          <p>The model file, the game state, your input, the path, the gates, the clock and the camera. There is one simulation, stepped 120 times a second, and both knights are posed from it. The game moves the Knight at the speeds the <a href="./field.html">field study</a> uses for these clips: 0.65, 1.0 and 2.5 m/s. An in-place walk has no speed of its own, so a game has to pick one, and whatever it picks, the feet slide unless the clip is fitted to it.</p>
+        </article>
+        <article>
+          <h3>What differs</h3>
+          <p>Only the clips. The left Knight plays the four clips from the artist’s file. For the right, this tab called <code>autoRepair</code> once per clip with that pace’s travel, and the library answered with its point-pin method, <code>plant</code>. <b id="bakeNote">The bake ran when the page loaded.</b> After that the game only plays clips back: this is an offline repair, not a live solver. Both halves hide the same spare props of the Knight.</p>
+        </article>
+        <article>
+          <h3>What the millimetres are</h3>
+          <p>One vertex on each sole, picked on the untouched model by the field protocol. While a foot is inside the part of the cycle that protocol marked as planted, that vertex is read on both Knights at every tick and at the window’s exact edges. A plant’s slide is the widest gap between any two readings, along the floor. The dot on each boot is that vertex and the blue ring is where it stood when the window opened. Low slide does not rule out a foot that floats or sinks.</p>
+        </article>
+      </div>
+
+      <div class="ledger">
+        <div class="tableWrap">
+          <table aria-describedby="tableNote">
+            <thead>
+              <tr><th scope="col">Pace</th><th scope="col">Clip and game speed</th><th scope="col">Library reports</th><th scope="col" colspan="2">Protocol scorer, at load <small>worse foot, mm</small></th><th scope="col" colspan="3">This run <small>mean per plant, mm</small></th></tr>
+              <tr class="sub"><th></th><th></th><th></th><th>Untreated</th><th>Autorepair</th><th>Plants</th><th>Untreated</th><th>Autorepair</th></tr>
+            </thead>
+            <tbody id="rows"><tr><td colspan="8">Measured when the Knight has loaded.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="fine" id="tableNote">“At load” is the field study’s own scorer run in this tab on each baked clip, sampled densely. “This run” is what the meter read while the game on this page ran: the auto-demo until you play. A change of pace is a quarter-second cross-fade that the game does on both halves; the library never saw that blend, both Knights slide in it, and a plant it cuts into is scored for neither. <span id="cutNote"></span></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="get" aria-labelledby="getTitle">
+      <header>
+        <p class="eyebrow">Take it further</p>
+        <h2 id="getTitle">Try it on your own character</h2>
+      </header>
+      <ul class="doors">
+        <li class="first"><a href="./try.html?example=knight"><b>Repair your own GLB <span aria-hidden="true">→</span></b><span>Opens with this Knight on a game path. Drop in a self-contained .glb, pick a clip, compare and download the result. The file is read in the tab; nothing is uploaded.</span></a></li>
+        <li><a href="./field.html"><b>Field study <span aria-hidden="true">→</span></b><span>Three imported rigs, eleven moving clips, two speeds each, with the cases where it fails.</span></a></li>
+        <li><a href="../../ground/GETTING_STARTED.md"><b>Quick install <span aria-hidden="true">→</span></b><span>From an archive to a repaired clip in Three.js or Rust.</span></a></li>
+        <li><a href="../../exports/motion-ground-0.3.0-rc.8.tgz" download><b>npm package <span aria-hidden="true">↓</span></b><span><code>motion-ground-0.3.0-rc.8.tgz</code> · WebAssembly and the Three.js adapter. Install it from the file: <code>npm install ./motion-ground-0.3.0-rc.8.tgz</code></span></a></li>
+        <li><a href="../../exports/motion-ground-0.3.0-rc.8.crate" download><b>Rust crate <span aria-hidden="true">↓</span></b><span><code>motion-ground-0.3.0-rc.8.crate</code> · the solver with no dependencies, and its C header.</span></a></li>
+        <li><a href="./native.html"><b>Native character <span aria-hidden="true">→</span></b><span>An original character built from Three.js bones, walking twice on one scrubbable clock, with the same comparison to download for Blender, Unity and Unreal.</span></a></li>
+        <li><a href="./"><b>Ground lab <span aria-hidden="true">→</span></b><span>The full workbench: a library of authored movements, each measured against simple controls.</span></a></li>
+        <li><a href="../../ground/README.md"><b>Documentation <span aria-hidden="true">→</span></b><span>What the library does, its options, the Rust and C interface, results and limitations.</span></a></li>
+        <li><a href="../../ground/THIRD_PARTY.md"><b>Third-party notices <span aria-hidden="true">→</span></b><span>Where the characters on these pages come from, their licences, and what was changed.</span></a></li>
+      </ul>
+      <div class="snippet">
+        <p class="eyebrow">The call this page makes, once per pace</p>
+        <pre><code>import {autoRepair} from 'motion-ground/three';
+
+// An in-place loop, and the speed the game will move it at.
+const made = await autoRepair(gltf.scene, clip, {
+  looped: true,
+  travel: u => [0, 0, speed * clip.duration * u],
+});
+// made.clip plays on made.root; made.detection.method says what was done.</code></pre>
+      </div>
+    </section>
+
+    <section class="sheet" id="limits" aria-labelledby="limitsTitle">
+      <header>
+        <p class="eyebrow">Scope</p>
+        <h2 id="limitsTitle">What this page does not show</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>A small, friendly case</h3>
+          <p>One rig, four looping clips, a flat floor and a straight path at constant speeds. The library is a clip editor for flat ground. It does not read slopes, stairs or moving ground, and it is not a runtime controller: a game that changes speed freely, turns on the spot or blends many clips still needs its own answer for the moments in between.</p>
+        </article>
+        <article>
+          <h3>Not zero, and not always</h3>
+          <p>The repaired soles still move by a few millimetres: the solver pins a joint-level point and the skin around it keeps a little of its own motion. Elsewhere the library can step aside, refuse a skeleton it cannot read, or hold a foot that was meant to slide. The <a href="./field.html">field study</a> lists such cases and <a href="./try.html?example=knight">your own file</a> is the real test.</p>
+        </article>
+        <article>
+          <h3>Plant only</h3>
+          <p>This page uses the library’s plain answer for a loop: planted points are pinned to the floor. Roll or slide that a walk had on purpose goes with the rest. Its other methods, which keep a walk’s own foot movement along an edited path, are on the <a href="./try.html?example=knight">repair page</a>, with what each one costs.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <p>Knight from the KayKit Adventurers pack by <a href="https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0" rel="noopener">Kay Lousberg</a>, CC0 1.0. All notices: <a href="../../ground/THIRD_PARTY.md">third-party notices</a>. Motion Ground is MIT licensed.</p>
+    <p>This page loads nothing from outside this site and sends nothing anywhere.</p>
+  </footer>
+  <noscript><p class="plain">This page needs JavaScript, WebGL and WebAssembly.</p></noscript>
+</body>
+</html>

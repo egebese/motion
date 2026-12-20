@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eklemli adım · Deney 09</title>
+  <link rel="stylesheet" href="../01-sharing/style.css">
+  <link rel="stylesheet" href="../03-repair/style.css">
+  <link rel="stylesheet" href="../05-forward/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"../../node_modules/three/build/three.module.js"}}
+  </script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body data-state="pending">
+  <header>
+    <a class="catalog" href="../../" title="Deney dizini" aria-label="Deney dizini"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 14 8l8 20L33 7M3 19h30"/><circle cx="14" cy="8" r="3"/><circle cx="22" cy="28" r="3"/></svg></a>
+    <div class="brand">
+      <nav class="eyebrow studies" aria-label="Deneyler"><a href="../../" title="Deney dizini">Deney</a> <a href="../01-sharing/" title="Ortak hareket eğrisi">01</a><a href="../02-load/" title="Yük altında duruş">02</a><a href="../03-repair/" title="Yük altında onarım">03</a><a href="../04-recovery/" title="Dengeye dönüş">04</a><a href="../05-forward/" title="İleri fizik">05</a><a href="../06-guard/" title="İvme sınırı">06</a><a href="../07-step/" title="Tek adımla toparlanma">07</a><a href="../08-tracking/" title="Fiziksel izleme">08</a><a href="./" aria-current="page" title="Eklemli adım">09</a></nav>
+      <h1>Eklemli adım</h1>
+    </div>
+    <button id="reset" title="Varsayılanlara dön" aria-label="Varsayılanlara dön"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Sıfırla</span></button>
+    <button id="json" title="Deney ayarlarını düzenle, sonucu dışa aktar"><svg viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2"/></svg>JSON</button>
+  </header>
+  <main>
+    <section class="bench" aria-label="Aynı itmeye adımsız ve adımlı tepki, eşzamanlı karşılaştırma">
+      <div class="bars">
+        <div class="toolbar">
+          <div class="switch" id="trial" role="group" aria-label="İncelenen deneme">
+            <button id="trialHold" aria-pressed="false" title="A · Ayaklar yerinde kalır; adım atılmasına izin yok">A · Adımsız</button>
+            <button id="trialStep" aria-pressed="true" title="B · Denetleyici ön ayakla bir adım atabilir">B · Adımlı</button>
+          </div>
+          <div class="switch" id="layout" role="group" aria-label="Karşılaştırma düzeni">
+            <button id="side" aria-pressed="true" title="İki denemenin gerçek pozlarını yan yana göster">Yan yana</button>
+            <button id="overlap" aria-pressed="false" title="İncelenen denemeyi, saydam çizilen diğer denemeyle aynı zeminde göster">Üst üste</button>
+          </div>
+          <div class="tools">
+            <button id="joints" aria-pressed="true" aria-label="Eklem noktaları" title="Eklem noktaları"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="19" cy="17" r="3"/><path d="m6.5 14.5 4-6m3 0 4 6"/></svg></button>
+            <button id="forces" aria-pressed="true" aria-label="Kuvvet okları ve temas etiketleri" title="Kuvvet okları ve temas etiketleri"><svg viewBox="0 0 24 24"><path d="M5 19 19 5m-9 0h9v9M4 13v7h7"/></svg></button>
+            <button id="balance" aria-pressed="true" aria-label="Kütle merkezi, destek aralığı ve yakalama noktası" title="Kütle merkezi, destek aralığı ve yakalama noktası"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path stroke-dasharray="2 3" d="M12 11v9"/><path d="M4 20h16"/></svg></button>
+            <button id="trails" aria-pressed="true" aria-label="Kalça ve ön bilek izleri" title="Kalça ve ön bilek izleri"><svg viewBox="0 0 24 24"><path d="M3 19C9 19 7 5 14 5s3 14 7 14"/><path stroke-dasharray="2 3" d="M3 15C9 15 7 2 14 2s3 13 7 13"/></svg></button>
+            <select id="camera" aria-label="Kamera açısı" title="Kamera açısı"><option value="quarter">Çapraz</option><option value="side">Yandan</option><option value="front">Önden</option><option value="top">Üstten</option><option value="free" disabled>Serbest</option></select>
+            <button id="feet" aria-pressed="false" aria-label="Ayaklara yaklaş" title="Ayaklara yaklaş: dizden aşağısını, temas ve adım işaretleriyle büyük göster"><svg viewBox="0 0 24 24"><path d="M9 3v10l-5 4v3h12v-3l-2-2V3"/><path d="M19 13v7m-3-3 3 3 3-3"/></svg></button>
+            <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+          </div>
+        </div>
+        <div class="toolbar experiment">
+          <select id="examples" aria-label="Hazır deney" title="Hazır itme kuvvetleri; seçilince hemen benzetilir"><option value="" disabled>Özel kuvvet</option></select>
+          <label class="row" for="kick"><span>İtme kuvveti</span><input id="kick" type="range" min="-300" max="300" step="5" value="0"><output id="kickValue" for="kick"></output></label>
+          <button id="kickZero" title="İtmeyi kaldır">0 N</button>
+          <span id="kickWindow"></span>
+          <span class="eyebrow" id="substepsLabel">Alt adım</span>
+          <div class="switch" id="substeps" role="group" aria-labelledby="substepsLabel">
+            <button id="substeps8" value="8" aria-pressed="false" title="60 Hz aralığı başına 8 fizik adımı · 480 Hz">8</button>
+            <button id="substeps16" value="16" aria-pressed="true" title="60 Hz aralığı başına 16 fizik adımı · 960 Hz · varsayılan">16</button>
+            <button id="substeps32" value="32" aria-pressed="false" title="60 Hz aralığı başına 32 fizik adımı · 1920 Hz">32</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="readings">
+          <div id="aReading"><div class="label"><b>A</b>Adımsız <small>ayaklar yerinde</small></div><div id="aState" class="reading"></div><div id="aNote" class="sub"></div></div>
+          <div id="bReading"><div class="label"><b>B</b>Adımlı <small>adım serbest</small></div><div id="bState" class="reading"></div><div id="bNote" class="sub"></div></div>
+        </div>
+        <div id="viewport">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="İki denemenin simüle edilen eklemli bedeni, gerçek ölçekte. Kamerayı sürükleyin veya ok tuşlarını kullanın. Artı ve eksi ile yakınlaşın."></canvas>
+          <p id="stamp"></p>
+          <p id="notice" role="status">MuJoCo yükleniyor · iki deneme benzetiliyor…</p>
+        </div>
+        <div class="key">
+          <span><i class="swatch pd"></i>A · Adımsız</span><span><i class="swatch ff"></i>B · Adımlı</span>
+          <span title="Yük taşıyan ayağın altındaki zemin izi; koyuluğu ayağın taşıdığı beden ağırlığı payıyla artar"><i class="swatch patch"></i>Temas izi</span>
+          <span id="forceKey"><i class="arrow"></i>Temas normali · itme</span>
+          <span id="balanceKey" title="Ölçülen kütle merkezi ve zemindeki izdüşümü; kalın çizgi yere değen ayakların topuk–burun aralığıdır"><i class="com"></i>Kütle merkezi · destek</span>
+          <span id="captureKey" title="ξ = x + v·√(h/g): ölçülen kütle merkezi konumu ve hızından türetilen yakalama noktası. Destek aralığının dışındayken kırmızıdır. Denetleyicinin kendi eşiği değildir"><i class="xi"></i>Yakalama noktası ξ</span>
+          <span id="rulerKey" title="Zemin şeridinin ön kenarındaki cetvel: her çizgi 10 cm, sayılar santimetre; sıfır ayakların başlangıç bileğidir"><i class="rule"></i>Cetvel · 10 cm</span>
+          <span id="cameraTip">Sürükle · Tekerlekle yaklaş ya da uzaklaş</span>
+        </div>
+      </div>
+      <section class="timeline" aria-label="Zaman, ölçülen büyüklük ve ayak temasları">
+        <div class="transport">
+          <button id="prev" title="Önceki örnek" aria-label="Önceki örnek"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+          <button id="play" title="Oynat" aria-label="Oynat"><svg viewBox="0 0 24 24"><path class="start" d="M6 4v16l13-8Z"/><path class="stop" d="M6 5h3v14H6zm9 0h3v14h-3z"/></svg></button>
+          <button id="next" title="Sonraki örnek" aria-label="Sonraki örnek"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+          <div class="counter"><strong id="frame"></strong> / <span id="last"></span><span id="seconds"></span></div>
+          <div class="perf"><span id="solveTime"></span><span id="fps"></span></div>
+          <select id="quantity" aria-label="Grafikte gösterilen büyüklük" title="Grafikte gösterilen büyüklük"></select>
+          <select id="speed" aria-label="Oynatma hızı"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5" selected>0,5×</option><option value="1">1×</option><option value="2">2×</option></select>
+        </div>
+        <div class="plot-key" id="legend"><strong id="plotName"></strong><span class="pd">A</span><span class="ff">B</span><span class="loaded" title="Ayak toplam normal kuvvetin en az %2’sini taşıyor">Yüklü</span><span class="light" title="Ayak yere değiyor ama toplam normal kuvvetin %2’sinden azını taşıyor">Yüksüz</span><span class="air" title="Normal kuvvet sıfır ve topuk ile burun yastığının ikisi de zeminden ayrık">Havada</span><span class="window" id="windowKey">İtme penceresi</span><span class="fail" title="Deneme bu anda bir sınırı aştı ve durduruldu">Durdu</span></div>
+        <div class="chart"><canvas id="graph" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="180" step="1" aria-label="Örnek"></div>
+        <p id="eventKey"></p>
+      </section>
+    </section>
+    <aside aria-label="Karşılaştırma sonucu ve ölçümler">
+      <section class="result">
+        <div class="section-head"><h2 id="verdict">Eklemli adım</h2><span class="eyebrow" id="tag"></span></div>
+        <div class="headline"><span id="radius" role="status"></span><span id="units"></span></div>
+        <table id="verdicts">
+          <thead><tr><th scope="col">Sonuç</th><th scope="col">A · Adımsız</th><th scope="col">B · Adımlı</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="explain"></p>
+        <table id="gates"><thead><tr><th scope="col">Tüm deneme</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <dl id="costs"></dl>
+        <div id="proof"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Bu örnekte</h2><span class="eyebrow" id="where"></span></div>
+        <table id="now"><thead><tr><th scope="col">Anlık</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Sınır</th></tr></thead><tbody></tbody></table>
+        <p id="contact"></p>
+      </section>
+      <section id="sweepBox">
+        <div class="section-head"><h2>Kuvvet taraması</h2><span class="eyebrow" id="sweepTag"></span></div>
+        <p>Aynı iki denemeyi −300 N ile +300 N arasındaki 25 itme kuvvetinde, seçili alt adımla baştan benzetir. Üst sıra A, alt sıra B’dir. Bir sütuna basınca o kuvvet seçilir.</p>
+        <div id="sweep" role="group" aria-label="İtme kuvvetine göre A ve B sonuçları"></div>
+        <div class="ends"><span id="sweepLow"></span><span>0</span><span id="sweepHigh"></span></div>
+        <div class="plot-key" id="sweepKey"><span class="still">Yerinde</span><span class="settled">Toparlandı</span><span class="stepped">Adımla toparlandı</span><span class="fell">Kaldı</span><span class="untested">Sınanmadı</span></div>
+        <p id="sweepNote" role="status"></p>
+        <button id="sweepRun">Taramayı çalıştır</button>
+      </section>
+      <section>
+        <div class="section-head"><h2>Deney düzeni</h2></div>
+        <p>Deney 05’in eklemli bedeni düz zeminde, ayakları yan yana, hareketsiz başlar. Kök gövdede motor yoktur: beden yalnız altı bacak eklemindeki tork sınırlı motorlarla ve ayak yastıklarının zemin temasıyla durur. Resmî MuJoCo WASM ile ileri benzetilir; benzetim bir kez başlar, <b>durum hiçbir an sıfırlanmaz ya da üstüne yazılmaz</b>.</p>
+        <p id="protocol"></p>
+        <p><b>A · Adımsız</b> ve <b>B · Adımlı</b> aynı başlangıçtan, aynı itmeyle çalışır. Tek fark, B’nin denetleyicisinin ön ayağı kaldırıp yeni bir yere basmasına izin verilmesidir. Denetleyici itmenin zamanını ve büyüklüğünü önceden bilmez; kuvveti yalnız ölçülen momentum değişiminden kestirir. Adım kararını kendisi verir; küçük bir itmede B de adım atmayabilir.</p>
+        <p>Bir adım ancak ölçülürse sayılır: ön ayağın normal kuvveti sıfıra iner, iki yastığı da zeminden ayrılır, ayak havada yol alır ve yeni bir yerde yeniden kuvvet taşır. Komut verilen hedef, ölçülen temas yerine geçmez.</p>
+        <p>Bir sınır aşıldığında deneme o fizik adımında <b>durdurulur</b>; son örnek soluk çizilir ve sonrası gösterilmez, çünkü hesaplanmamıştır.</p>
+      </section>
+      <section>
+        <div class="section-head"><h2>Sınırlar</h2><span class="eyebrow">Tümü gerekli</span></div>
+        <dl id="thresholds"></dl>
+        <p>Geçmek için deneme hiçbir fizik adımında bir sınırı aşmamalı ve süresinin sonunda kesintisiz dengede olmalıdır. Bir adım atıldıysa adımın kendisi de ölçütlerini sağlamalıdır.</p>
+      </section>
+      <p class="note">Çizilen her poz, kuvvet ve temas benzetimin kendi çıktısıdır; hiçbiri büyütülmez, yumuşatılmaz ya da canlandırılmaz. Yakalama noktası ξ ölçülen kütle merkezinden türetilen bir göstergedir. Düzlemsel beden, düz zemin, tek itme, en çok bir adım: genel denge garantisi değildir ve Deney 06’daki platform görevinin aynısı değildir. <a href="./README.md">Yöntem ve kaynaklar (EN)</a> · <a href="../08-tracking/">Deney 08 · fiziksel izleme</a> · <a href="../07-step/">Deney 07 · noktasal kütleyle tek adım</a></p>
+    </aside>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="section-head"><h2 id="editTitle">Deney ayarları · JSON</h2><button id="closeEditor">Kapat</button></div>
+    <p><code>"kick"</code> itme kuvvetidir: −300 ile 300 N arasında, artı ileri, eksi geri; ondalıklar noktayla. <code>"substeps"</code> 60 Hz aralığı başına fizik adımıdır: 8, 16 ya da 32. Boş nesne <code>{}</code> varsayılan deneydir. İtmenin zamanı ve bedenin ölçüleri deneyin sabit parçasıdır.</p>
+    <textarea id="data" spellcheck="false" aria-label="Deney ayarları JSON"></textarea>
+    <p id="invalid" role="alert"></p><p id="storage" role="status"></p>
+    <div class="actions">
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="import" title="Deney ayarları ya da dışa aktarılmış Deney 09 sonucu">Dosya aç</button>
+      <button id="apply">Uygula</button>
+    </div>
+    <div class="actions exports">
+      <button id="download">Ayarları indir</button><button id="exportResult">Sonucu indir</button>
+    </div>
+    <p id="exportNote">Sonuç dosyası deney koşullarını, iki denemenin (<code>hold</code> · adımsız, <code>step</code> · adımlı) 60 Hz örneklerini, ölçütlerini ve impuls dengesini içerir; yalnızca ekranda gösterilen güncel sonuç indirilir. Açılan sonuç dosyasından yalnız deney ayarları okunur, benzetim yeniden yapılır.</p>
+  </dialog>
+  <noscript>Görüntüleyici için JavaScript gerekir.</noscript>
+</body>
+</html>

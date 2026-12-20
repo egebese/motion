@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Repair your own GLB · Ground lab</title>
+  <meta name="description" content="Load a self-contained GLB from this computer, pick one of its animation clips and let Motion Ground find the planted feet and hands and repair it in the browser. Raw and repaired play side by side; the repaired clip downloads as a GLB. Nothing is uploaded.">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./try.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"../../node_modules/three/build/three.module.js",
+      "three/addons/":"../../node_modules/three/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="./try.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="back" href="./"><span aria-hidden="true">←</span> Ground lab</a>
+    <p class="title"><b>12</b> Repair your own GLB</p>
+    <nav aria-label="Related">
+      <a href="./play.html">Gate Run, the playable demo</a>
+      <a href="./field.html">Compare three imported rigs</a>
+      <a href="#limits">What it can and cannot do</a>
+      <a href="../../ground/README.md">Documentation</a>
+      <a href="../../ground/THIRD_PARTY.md">Third-party notices</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lab" aria-labelledby="headline">
+      <aside class="picker" aria-label="File, clip and options">
+        <div class="pickHead">
+          <p class="eyebrow">Your file <b id="count"></b></p>
+          <label class="drop" id="drop">
+            <input id="file" class="sr" type="file" accept=".glb,model/gltf-binary,.png,.jpg,.jpeg,.webp" multiple>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14"/></svg>
+            <b>Choose a .glb or drop it here</b>
+            <span>Read in this tab. Nothing is uploaded, and nothing the file points to is fetched. If its textures are separate PNG, JPEG or WebP files, choose them together with it.</span>
+          </label>
+          <div class="starts" id="examples">
+            <span class="eyebrow">No file at hand? <small>Run one that is built in</small></span>
+            <button type="button" data-example="caution" title="Loads the lab’s own mannequin, picks its Caution walk, carries it at 0.68 m/s along +Z as a loop, and repairs it">GAUGE · Caution at 0.68 m/s</button>
+            <span class="eyebrow">Game walks <small>Accelerate, Brake, Corner</small></span>
+            <button type="button" data-example="astronaut" title="Loads travel.glb from this site: one CC0 walk made for 1.2 m/s, baked onto three game paths. Repairs Accelerate with Auto; switch the method under the picture">Astronaut</button>
+            <button type="button" data-example="knight" title="Loads travel-knight.glb from this site: one walk made for 1.0 m/s, baked onto three game paths. Repairs Accelerate with Auto; switch the method under the picture">Knight</button>
+            <button type="button" data-example="cesium-man" title="Loads travel-walker.glb from this site: one walk made for 1.0 m/s, baked onto three game paths. Repairs Accelerate with Auto; switch the method under the picture">Cesium Man</button>
+            <a class="own" href="./field.html">See Knight, Cesium Man and Astronaut →</a>
+          </div>
+          <p class="fileNote" id="fileNote" role="status"></p>
+        </div>
+        <div class="list" id="clips" role="listbox" aria-label="Animation clips in the file"><p class="quiet">The clips of your file are listed here.</p></div>
+        <form class="opts" id="opts">
+          <div class="opt">
+            <span class="eyebrow" id="loopName">Loop</span>
+            <div class="seg small" id="loop" role="group" aria-labelledby="loopName">
+              <button type="button" data-loop="auto" aria-pressed="true" title="A loop if the last pose repeats the first, apart from travel">Auto</button>
+              <button type="button" data-loop="yes" aria-pressed="false" title="The clip repeats: plants may cross its seam">Loop</button>
+              <button type="button" data-loop="no" aria-pressed="false" title="The clip plays once">One-shot</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span class="eyebrow" id="travelName">Travel</span>
+            <div class="seg small" id="travel" role="group" aria-labelledby="travelName">
+              <button type="button" data-travel="auto" aria-pressed="true" title="Keep the travel the clip has. For an in-place loop, estimate it from the planted feet">Auto</button>
+              <button type="button" data-travel="speed" aria-pressed="false" title="Carry the clip along +Z at the speed you set, as a game would">Set speed</button>
+            </div>
+            <label class="speed"><span class="sr">Speed along +Z in metres per second</span><input id="speed" type="number" step="0.01" value="1.00" inputmode="decimal" disabled><span>m/s along +Z</span></label>
+          </div>
+          <button type="submit" id="run" class="action" disabled>Repair this clip</button>
+        </form>
+      </aside>
+
+      <div class="work">
+        <div class="lead">
+          <h1 id="headline">Repair a clip of <span>your own GLB.</span></h1>
+          <p>Load a self-contained GLB from this computer and pick one of its clips. Motion Ground finds the planted feet and hands from the joint positions and repairs the clip in this tab, with no labels from you. The clip as it is and the result then play side by side, on one clock and one path. Switch the method under the picture to compare on the same clip.</p>
+        </div>
+
+        <div class="stage" id="stage" data-split="cols" data-state="empty">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="pad" tabindex="0" role="application" aria-label="Two views of the same floor: the raw clip or another method on the left, the chosen method on the right. Drag or use the arrow keys to orbit both together; hold Shift to pan; plus and minus zoom; zero resets."></div>
+          <i class="seam" aria-hidden="true"></i>
+          <div class="halves">
+            <section class="half" id="left" aria-label="Left half">
+              <div class="who">
+                <p class="eyebrow">Before</p>
+                <p class="name">Raw clip</p>
+                <dl class="tally" hidden></dl>
+              </div>
+            </section>
+            <section class="half" id="right" aria-label="Right half">
+              <div class="who">
+                <p class="eyebrow">After · Motion Ground</p>
+                <p class="name">Repaired <small>no labels</small></p>
+                <dl class="tally" hidden></dl>
+              </div>
+            </section>
+          </div>
+          <p id="status" role="status">Choose a GLB on the left, or run an example.</p>
+        </div>
+
+        <div class="deck methods">
+          <div class="group">
+            <span class="eyebrow" id="methodName" title="What the right half of the picture shows">Method</span>
+            <div class="seg small" id="method" role="group" aria-labelledby="methodName">
+              <button type="button" data-method="auto" aria-pressed="true" title="The library’s default. It keeps the walk’s own movement when the clip gives enough evidence for that and pins the planted points otherwise; the result says which">Auto<small></small></button>
+              <button type="button" data-method="lock" aria-pressed="false" title="Pins every planted point to one spot on the floor. Roll or slide the original walk had on purpose is removed too">Lock feet<small></small></button>
+              <button type="button" data-method="preserve" aria-pressed="false" title="No hints. Reads the path change from the poses and keeps the walk’s own foot movement, slide included. Steps aside and changes nothing when the evidence is thin">Preserve motion<small></small></button>
+              <button type="button" data-method="source" aria-pressed="false" title="You give the speed the walk was made for; the clip’s moving parent node gives the path. Keeps the walk’s own foot movement, slide included">Original speed<small></small></button>
+            </div>
+            <label class="speed"><span class="sr">Speed the walk was made for, in metres per second</span><input id="source" type="number" min="0.01" step="0.01" placeholder="1.20" inputmode="decimal" disabled><span>m/s as made</span></label>
+          </div>
+          <label class="group against"><span class="eyebrow">Left half</span>
+            <select id="against" title="What the right half stands beside: the clip as it is, or the same clip under another method">
+              <option value="raw">Raw clip</option>
+              <option value="auto">Auto</option>
+              <option value="lock">Lock feet</option>
+              <option value="preserve">Preserve motion</option>
+              <option value="source">Original speed</option>
+            </select>
+          </label>
+          <p class="note" id="methodNote" role="status"></p>
+        </div>
+
+        <div class="caption">
+          <p id="verdict" role="status"></p>
+          <ul class="legend" aria-label="Marks on the floor">
+            <li id="ringKey"><i class="k-ring"></i>Ring: a limb the detector holds as planted</li>
+            <li><i class="k-grid"></i>Grid 10 cm, ticks 1 cm</li>
+          </ul>
+        </div>
+
+        <div class="deck">
+          <div class="group transport">
+            <button type="button" id="play" class="icon primary" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="halt" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+            <button type="button" id="back" class="icon" aria-label="One frame back" title="One frame back · 1/60 s (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+            <button type="button" id="fwd" class="icon" aria-label="One frame forward" title="One frame forward · 1/60 s (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+            <div class="seg small" id="rate" role="group" aria-label="Playback speed">
+              <button type="button" data-rate="1" aria-pressed="true" title="Real time">1×</button>
+              <button type="button" data-rate="0.25" aria-pressed="false" title="Quarter speed">0.25×</button>
+              <button type="button" data-rate="0.1" aria-pressed="false" title="Tenth speed">0.1×</button>
+            </div>
+          </div>
+          <label class="group scrub"><span class="sr">Time in the clip</span><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><output id="clock" for="scrub"></output></label>
+          <div class="group lens">
+            <div class="seg small" id="views" role="group" aria-label="Camera, cropped to this clip">
+              <button type="button" data-view="body" aria-pressed="true" title="Whole figure, three-quarter view">Body</button>
+              <button type="button" data-view="side" aria-pressed="false" title="Whole figure from the side">Side</button>
+              <button type="button" data-view="feet" aria-pressed="false" title="Close on the feet">Feet</button>
+            </div>
+            <button type="button" id="zoomOut" class="icon" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <button type="button" id="zoomIn" class="icon" aria-label="Zoom in" title="Zoom in (+). Pinch or Ctrl/⌘ + scroll also zooms; drag orbits; Shift + drag pans."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+            <button type="button" id="home" class="icon" disabled aria-label="Reset camera" title="Reset camera (double-click the picture)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5V10h5.5M4.6 10a8 8 0 1 1 1.7 6.6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-label="Result">
+        <div class="card about">
+          <p class="eyebrow" id="resultKind">Result</p>
+          <h2 id="resultTitle" aria-live="polite">Nothing repaired yet</h2>
+          <p id="moveText">The facts of the repair appear here: what was found, how the clip travels, and what the solver reports.</p>
+          <p class="gist" id="gist" hidden></p>
+          <dl id="facts" hidden></dl>
+          <p class="note bad" id="caution"></p>
+        </div>
+
+        <div class="card" id="found" hidden>
+          <h3 class="eyebrow">Detected plants <small>over one pass of the clip</small></h3>
+          <div class="lanes" id="lanes"></div>
+          <p class="note">A bar is a span the detector holds as planted; the line is the clock. There are no labels for your file to compare with, so this is what was decided, not how right it is.</p>
+        </div>
+
+        <div class="card" id="solver" hidden>
+          <h3 class="eyebrow">Reported by the solver</h3>
+          <dl class="pairs" id="report"></dl>
+          <p class="note" id="solverNote"></p>
+        </div>
+
+        <div class="card">
+          <button type="button" id="download" class="action" disabled>Download the repaired clip <small>GLB</small></button>
+          <p class="note" id="downloadNote">Your model with one animation, the repaired clip. World travel and the body shift are keyed on a new top node named MotionGround, so do not move the character a second time within a pass. Node names and bind matrices are those of your file.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="eyebrow">Show</h3>
+          <form id="show" class="toggles">
+            <label><input type="checkbox" name="marks" checked><span>Plant rings</span></label>
+            <label><input type="checkbox" name="bones"><span>Skeleton</span></label>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sheet" id="limits" aria-labelledby="limitsTitle">
+      <header>
+        <p class="eyebrow">Scope</p>
+        <h2 id="limitsTitle">What it can and cannot do</h2>
+      </header>
+      <div class="columns">
+        <article>
+          <h3>What the file must be</h3>
+          <p>One binary glTF. Meshopt and Basis KTX2 compression are read; Draco is not. Its images are inside it, or are local PNG, JPEG or WebP files chosen together with it: nothing is fetched. <b>Y up, metres, floor at height 0.</b> The skeleton needs a left and a right leg of three joints in a row, hip to knee to ankle, whose names say what they are: thigh or up-leg, shin, calf or leg, foot. Arms are used when they are found the same way. Some looping walks on other legs are read too: legs of one rigid bone, feet moved by separate controls, legs that stretch by animated scale. Those are held by a geometry-aware projection in JavaScript, not by the general rigid solver. A rig that fits neither is refused with the reason; it is not guessed at.</p>
+        </article>
+        <article>
+          <h3>What happens</h3>
+          <p>The clip is sampled, the detector decides from joint positions when each foot or hand is planted, and the solver shifts the body within a small bound and turns thighs, shins, upper arms and forearms so those points hold still. Bone lengths do not change and no other track is touched. <b>Auto travel</b> keeps the motion the clip has; for an in-place loop it estimates a speed from the planted feet, and stays in place when the two feet disagree. <b>Set speed</b> carries the clip along +Z at your figure.</p>
+        </article>
+        <article>
+          <h3>What is not claimed</h3>
+          <p>The detector was developed on one mannequin and one library of movements; on the lab page its marks are compared with an author’s labels, <b>here there is nothing to compare with</b>. It can miss a plant or hold a foot that should slide, as in a deliberate pivot. Slopes, stairs, moving ground and turns on the spot are outside what it reads. This page gives no score for your file: watch the feet at a tenth of the speed before you keep the result.</p>
+        </article>
+      </div>
+      <dl class="glossary">
+        <div><dt>In code</dt><dd>The same repair is one call: <code>const {root, clip} = await autoRepair(gltf.scene, gltf.animations[0])</code>, from <code>motion-ground/three</code>. See the <a href="../../ground/README.md">documentation</a>.</dd></div>
+        <div><dt>Methods</dt><dd><b>Auto</b> is that call as it stands. <b>Lock feet</b> pins every planted point to one spot: <code>preserveRoll: false</code>. <b>Preserve motion</b> reads the path change from the poses, with no hint, and keeps the walk’s own foot movement, or steps aside: <code>preserveRoll: true</code>. <b>Original speed</b> keeps it from the speed the walk was made for and the clip’s moving parent node: <code>sourceSpeed</code>. A set travel speed goes with the first two only.</dd></div>
+        <div><dt>Target residual</dt><dd>The distance from a planted point to the target the solver set for it. <b>It is not foot slide.</b> A locked foot has a fixed target. A preserved walk has a target that moves as the original foot did, so a residual of zero can go with a foot that slides, exactly as it slid in the original walk.</dd></div>
+        <div><dt>Stepped aside</dt><dd>A run the library reports as <code>bypass</code>. The clip is left as it is, the right half plays it unchanged and there is nothing to download. It is an abstention, not a repair.</dd></div>
+        <div><dt>The download</dt><dd>Written by the Three.js exporter from the model as loaded. A mesh with several materials becomes several meshes. A loop’s stride per lap is stored in the animation’s <code>extras.motionGround</code>.</dd></div>
+        <div><dt>In the lab</dt><dd>The <a href="./?auto=1">Ground lab</a> runs the same detector on its library of authored movements and measures every result on the author’s plants, beside the labelled run.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <noscript><p class="plain">This page needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "protocol": "stride-oracle-v1",
+  "seed": 224038961,
+  "trials": 86,
+  "inputSHA256": "0ef536a94e01db656fa60d96e8ddaede4e8f28c48b07746d8e99466e80d96dcd",
+  "probeSHA256": "1beae9509b8a9131a5c84384b0d68537bdac36aba06522d31186805ee9598774",
+  "platform": "Darwin-arm64",
+  "node": "v26.13.1",
+  "python": "3.13.13",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "method": "highs-ds",
+  "lpTolerance": 1e-09,
+  "absoluteThreshold": 2e-07,
+  "solves": 3518,
+  "shapes": {
+    "polygon": 50,
+    "segment": 5,
+    "point": 6,
+    "empty": 25
+  },
+  "counts": {
+    "vertices": 338,
+    "vertexQueries": 338,
+    "replayedTimes": 46892,
+    "fixedSupports": 610,
+    "boundarySupports": 342,
+    "nonemptySlices": 285,
+    "inside": 796,
+    "acceptedQueries": 796,
+    "domain": 344,
+    "inverse": 230,
+    "contactSamples": 26149,
+    "outside": 745,
+    "emptySlices": 229
+  },
+  "worst": {
+    "domain": {
+      "error": 0,
+      "case": "no-plants",
+      "at": [
+        "vertices",
+        0,
+        -3
+      ]
+    },
+    "requestedPair": {
+      "error": 0,
+      "case": "no-plants",
+      "at": [
+        "vertices",
+        0,
+        -3
+      ]
+    },
+    "seam_m": {
+      "error": 0,
+      "case": "no-plants",
+      "at": [
+        "vertices",
+        0,
+        -3
+      ]
+    },
+    "offsetExcess_m": {
+      "error": 5.551115123125783e-16,
+      "case": "planted-45",
+      "at": [
+        "vertices",
+        0.48390730441458685,
+        1.8847915520179854
+      ]
+    },
+    "rateExcess_m_s": {
+      "error": 9.076073226310655e-15,
+      "case": "planted-09",
+      "at": [
+        "inverse",
+        0.8451578345576263,
+        1.561912728084286
+      ]
+    },
+    "position_m": {
+      "error": 7.105427357601002e-15,
+      "case": "planted-05",
+      "at": [
+        "vertexQueries",
+        1,
+        1.7187828508611849,
+        28.052467686211504
+      ]
+    },
+    "support": {
+      "error": 2.886579864025407e-15,
+      "case": "planted-42",
+      "at": [
+        0.8118325349840911,
+        -0.5838903451345162
+      ]
+    },
+    "sliceEndpoint_m_s": {
+      "error": 3.3306690738754696e-15,
+      "case": "planted-27",
+      "at": 0.4896763711391462
+    },
+    "minimumTolerance_m": {
+      "error": 4.440892098500626e-16,
+      "case": "planted-30",
+      "at": [
+        0.8920502285968072,
+        -0.10025273717268957
+      ]
+    },
+    "contactExcess_m": {
+      "error": 6.211177405734958e-15,
+      "case": "planted-27",
+      "at": [
+        "acceptedQueries",
+        0.5270697889954385,
+        -1.4461057425058765,
+        3,
+        11
+      ]
+    },
+    "inverseContactExcess_m": {
+      "error": 3.885780586188048e-15,
+      "case": "planted-42",
+      "at": [
+        "inverse",
+        0.5894437340548514,
+        -0.5344520171091536,
+        3,
+        11
+      ]
+    },
+    "inverseCertificate_m": {
+      "error": 4.440892098500626e-16,
+      "case": "planted-30",
+      "at": [
+        0.8920502285968072,
+        -0.10025273717268957
+      ]
+    },
+    "deficit_m": {
+      "error": 0.0,
+      "case": "horizontal",
+      "at": [
+        0.0,
+        -1.00001
+      ]
+    },
+    "cutViolation_m": {
+      "error": 1.6653345369377348e-15,
+      "case": "planted-42",
+      "at": [
+        0.22709942290885254,
+        -0.3608300513776852
+      ]
+    },
+    "lowerBoundExcess_m": {
+      "error": 4.440892098500626e-16,
+      "case": "planted-24",
+      "at": [
+        0.0,
+        2.0045301389082186
+      ]
+    }
+  },
+  "failures": []
+}

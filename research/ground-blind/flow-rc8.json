@@ -1,0 +1,1045 @@
+{
+  "version": "motion-ground@0.3.0-rc.8",
+  "hz": 60,
+  "followup": "455825cfb2c3117bbf78fe0c8c5073be1376e9d71f77af992b63856c1fc371fc",
+  "paired": [
+    {
+      "id": "expressive",
+      "clip": "Running",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 106.2122,
+          "peakAcc": 0.0031,
+          "peakAt": 1.75,
+          "rmsAcc": 0.0012
+        },
+        "knee": {
+          "peakFrameMm": 251.583,
+          "peakAcc": 496.5128,
+          "peakAt": 0.75,
+          "rmsAcc": 127.516
+        },
+        "ankle": {
+          "peakFrameMm": 297.8903,
+          "peakAcc": 707.5167,
+          "peakAt": 0.75,
+          "rmsAcc": 164.0727
+        },
+        "toe": {
+          "peakFrameMm": 297.8903,
+          "peakAcc": 707.5167,
+          "peakAt": 0.75,
+          "rmsAcc": 164.0727
+        },
+        "sole": {
+          "peakFrameMm": 297.8903,
+          "peakAcc": 707.5167,
+          "peakAt": 0.75,
+          "rmsAcc": 164.0727
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 106.2122,
+          "peakAcc": 0.0031,
+          "peakAt": 1.75,
+          "rmsAcc": 0.0012
+        },
+        "knee": {
+          "peakFrameMm": 251.5829,
+          "peakAcc": 496.513,
+          "peakAt": 0.75,
+          "rmsAcc": 129.6998
+        },
+        "ankle": {
+          "peakFrameMm": 297.8904,
+          "peakAcc": 707.5158,
+          "peakAt": 0.75,
+          "rmsAcc": 164.7199
+        },
+        "toe": {
+          "peakFrameMm": 297.8904,
+          "peakAcc": 707.5158,
+          "peakAt": 0.75,
+          "rmsAcc": 164.7199
+        },
+        "sole": {
+          "peakFrameMm": 297.8904,
+          "peakAcc": 707.5158,
+          "peakAt": 0.75,
+          "rmsAcc": 164.7199
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "expressive",
+      "clip": "Walking",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 61.6308,
+          "peakAcc": 0.0009,
+          "peakAt": 0.8167,
+          "rmsAcc": 0.0005
+        },
+        "knee": {
+          "peakFrameMm": 149.2268,
+          "peakAcc": 365.2829,
+          "peakAt": 1.3333,
+          "rmsAcc": 75.2701
+        },
+        "ankle": {
+          "peakFrameMm": 249.0408,
+          "peakAcc": 365.3828,
+          "peakAt": 0.4167,
+          "rmsAcc": 67.053
+        },
+        "toe": {
+          "peakFrameMm": 249.0408,
+          "peakAcc": 365.3828,
+          "peakAt": 0.4167,
+          "rmsAcc": 67.053
+        },
+        "sole": {
+          "peakFrameMm": 249.0408,
+          "peakAcc": 365.3828,
+          "peakAt": 0.4167,
+          "rmsAcc": 67.053
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 61.6308,
+          "peakAcc": 0.0009,
+          "peakAt": 0.8167,
+          "rmsAcc": 0.0005
+        },
+        "knee": {
+          "peakFrameMm": 149.2268,
+          "peakAcc": 362.8546,
+          "peakAt": 1.3333,
+          "rmsAcc": 69.6453
+        },
+        "ankle": {
+          "peakFrameMm": 248.9345,
+          "peakAcc": 357.7293,
+          "peakAt": 0.4167,
+          "rmsAcc": 86.4611
+        },
+        "toe": {
+          "peakFrameMm": 248.9345,
+          "peakAcc": 357.7293,
+          "peakAt": 0.4167,
+          "rmsAcc": 86.4611
+        },
+        "sole": {
+          "peakFrameMm": 248.9345,
+          "peakAcc": 357.7293,
+          "peakAt": 0.4167,
+          "rmsAcc": 86.4611
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "mannequin",
+      "clip": "run",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 130.3643,
+          "peakAcc": 76.9717,
+          "peakAt": 0.1,
+          "rmsAcc": 25.0371
+        },
+        "knee": {
+          "peakFrameMm": 235.2363,
+          "peakAcc": 493.6885,
+          "peakAt": 0.5667,
+          "rmsAcc": 147.2583
+        },
+        "ankle": {
+          "peakFrameMm": 242.6983,
+          "peakAcc": 421.7167,
+          "peakAt": 0.1,
+          "rmsAcc": 140.2772
+        },
+        "toe": {
+          "peakFrameMm": 289.052,
+          "peakAcc": 452.5927,
+          "peakAt": 0.7333,
+          "rmsAcc": 156.7136
+        },
+        "sole": {
+          "peakFrameMm": 292.5101,
+          "peakAcc": 463.0967,
+          "peakAt": 0.7333,
+          "rmsAcc": 159.28
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 130.3643,
+          "peakAcc": 76.9717,
+          "peakAt": 0.1,
+          "rmsAcc": 25.0371
+        },
+        "knee": {
+          "peakFrameMm": 235.2359,
+          "peakAcc": 299.3088,
+          "peakAt": 0.3,
+          "rmsAcc": 125.7346
+        },
+        "ankle": {
+          "peakFrameMm": 242.6983,
+          "peakAcc": 615.0386,
+          "peakAt": 0.0833,
+          "rmsAcc": 173.5798
+        },
+        "toe": {
+          "peakFrameMm": 289.052,
+          "peakAcc": 615.7971,
+          "peakAt": 0.0833,
+          "rmsAcc": 186.9013
+        },
+        "sole": {
+          "peakFrameMm": 292.5101,
+          "peakAcc": 615.7704,
+          "peakAt": 0.0833,
+          "rmsAcc": 188.4294
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_gun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 75.3329,
+          "peakAcc": 40.921,
+          "peakAt": 0.55,
+          "rmsAcc": 19.5074
+        },
+        "knee": {
+          "peakFrameMm": 117.4598,
+          "peakAcc": 176.0743,
+          "peakAt": 0.8333,
+          "rmsAcc": 47.862
+        },
+        "ankle": {
+          "peakFrameMm": 130.3532,
+          "peakAcc": 247.4318,
+          "peakAt": 0.5,
+          "rmsAcc": 72.8393
+        },
+        "toe": {
+          "peakFrameMm": 166.5947,
+          "peakAcc": 362.944,
+          "peakAt": 0.5,
+          "rmsAcc": 97.619
+        },
+        "sole": {
+          "peakFrameMm": 171.9893,
+          "peakAcc": 370.223,
+          "peakAt": 0.5,
+          "rmsAcc": 99.1907
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 75.3329,
+          "peakAcc": 40.921,
+          "peakAt": 0.55,
+          "rmsAcc": 19.5074
+        },
+        "knee": {
+          "peakFrameMm": 117.4598,
+          "peakAcc": 177.3874,
+          "peakAt": 0.8333,
+          "rmsAcc": 48.5212
+        },
+        "ankle": {
+          "peakFrameMm": 130.3532,
+          "peakAcc": 249.4921,
+          "peakAt": 0.5,
+          "rmsAcc": 73.8334
+        },
+        "toe": {
+          "peakFrameMm": 166.8052,
+          "peakAcc": 366.7008,
+          "peakAt": 0.5,
+          "rmsAcc": 98.1355
+        },
+        "sole": {
+          "peakFrameMm": 172.112,
+          "peakAcc": 373.7946,
+          "peakAt": 0.5,
+          "rmsAcc": 99.5453
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "running_nogun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 66.1384,
+          "peakAcc": 69.3257,
+          "peakAt": 1.1667,
+          "rmsAcc": 22.7657
+        },
+        "knee": {
+          "peakFrameMm": 100.436,
+          "peakAcc": 224.9949,
+          "peakAt": 0.55,
+          "rmsAcc": 60.9787
+        },
+        "ankle": {
+          "peakFrameMm": 122.309,
+          "peakAcc": 272.8571,
+          "peakAt": 0.95,
+          "rmsAcc": 76.8065
+        },
+        "toe": {
+          "peakFrameMm": 145.4938,
+          "peakAcc": 382.7929,
+          "peakAt": 0.95,
+          "rmsAcc": 98.3797
+        },
+        "sole": {
+          "peakFrameMm": 148.2991,
+          "peakAcc": 383.7387,
+          "peakAt": 0.95,
+          "rmsAcc": 98.7855
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 66.1384,
+          "peakAcc": 69.3257,
+          "peakAt": 1.1667,
+          "rmsAcc": 22.7657
+        },
+        "knee": {
+          "peakFrameMm": 100.4361,
+          "peakAcc": 224.995,
+          "peakAt": 0.55,
+          "rmsAcc": 60.1436
+        },
+        "ankle": {
+          "peakFrameMm": 122.3089,
+          "peakAcc": 272.8572,
+          "peakAt": 0.95,
+          "rmsAcc": 75.9158
+        },
+        "toe": {
+          "peakFrameMm": 145.4937,
+          "peakAcc": 382.793,
+          "peakAt": 0.95,
+          "rmsAcc": 97.8673
+        },
+        "sole": {
+          "peakFrameMm": 148.2991,
+          "peakAcc": 383.7388,
+          "peakAt": 0.95,
+          "rmsAcc": 98.2977
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_gun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 59.7276,
+          "peakAcc": 56.2747,
+          "peakAt": 1.25,
+          "rmsAcc": 11.9355
+        },
+        "ankle": {
+          "peakFrameMm": 64.5102,
+          "peakAcc": 59.8506,
+          "peakAt": 1.25,
+          "rmsAcc": 15.4212
+        },
+        "toe": {
+          "peakFrameMm": 83.4282,
+          "peakAcc": 68.5142,
+          "peakAt": 1.25,
+          "rmsAcc": 19.8484
+        },
+        "sole": {
+          "peakFrameMm": 84.6944,
+          "peakAcc": 68.5455,
+          "peakAt": 1,
+          "rmsAcc": 20.2154
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 69.8491,
+          "peakAcc": 153.9749,
+          "peakAt": 0.15,
+          "rmsAcc": 20.3759
+        },
+        "ankle": {
+          "peakFrameMm": 67.6046,
+          "peakAcc": 95.3337,
+          "peakAt": 0.6667,
+          "rmsAcc": 17.812
+        },
+        "toe": {
+          "peakFrameMm": 83.4283,
+          "peakAcc": 96.9622,
+          "peakAt": 1.9167,
+          "rmsAcc": 21.3456
+        },
+        "sole": {
+          "peakFrameMm": 84.6945,
+          "peakAcc": 96.6029,
+          "peakAt": 0.6667,
+          "rmsAcc": 21.6461
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-player",
+      "clip": "walking_nogun-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 41.2073,
+          "peakAcc": 75.6757,
+          "peakAt": 1.25,
+          "rmsAcc": 11.3903
+        },
+        "ankle": {
+          "peakFrameMm": 64.5067,
+          "peakAcc": 78.5878,
+          "peakAt": 1.25,
+          "rmsAcc": 14.8563
+        },
+        "toe": {
+          "peakFrameMm": 83.6235,
+          "peakAcc": 87.1722,
+          "peakAt": 1.25,
+          "rmsAcc": 19.6046
+        },
+        "sole": {
+          "peakFrameMm": 84.6467,
+          "peakAcc": 86.9155,
+          "peakAt": 1.25,
+          "rmsAcc": 19.9619
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 26.0546,
+          "peakAcc": 7.6124,
+          "peakAt": 1.25,
+          "rmsAcc": 2.9796
+        },
+        "knee": {
+          "peakFrameMm": 42.607,
+          "peakAcc": 105.3446,
+          "peakAt": 1.9167,
+          "rmsAcc": 12.6778
+        },
+        "ankle": {
+          "peakFrameMm": 64.5068,
+          "peakAcc": 96.3484,
+          "peakAt": 0.6667,
+          "rmsAcc": 15.7441
+        },
+        "toe": {
+          "peakFrameMm": 83.6236,
+          "peakAcc": 97.977,
+          "peakAt": 0.6667,
+          "rmsAcc": 20.098
+        },
+        "sole": {
+          "peakFrameMm": 84.6467,
+          "peakAcc": 97.616,
+          "peakAt": 1.9167,
+          "rmsAcc": 20.4251
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "tps-red",
+      "clip": "Walk-cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 34.7124,
+          "peakAcc": 48.7255,
+          "peakAt": 4.8333,
+          "rmsAcc": 9.248
+        },
+        "knee": {
+          "peakFrameMm": 38.4444,
+          "peakAcc": 72.8501,
+          "peakAt": 2.5,
+          "rmsAcc": 10.8714
+        },
+        "ankle": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        },
+        "toe": {
+          "peakFrameMm": 43.1578,
+          "peakAcc": 63.767,
+          "peakAt": 0.1667,
+          "rmsAcc": 12.5813
+        },
+        "sole": {
+          "peakFrameMm": 89.4561,
+          "peakAcc": 311.0268,
+          "peakAt": 2.5,
+          "rmsAcc": 20.4402
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 34.7124,
+          "peakAcc": 48.7255,
+          "peakAt": 4.8333,
+          "rmsAcc": 9.248
+        },
+        "knee": {
+          "peakFrameMm": 71.3795,
+          "peakAcc": 102.5897,
+          "peakAt": 3.8167,
+          "rmsAcc": 16.963
+        },
+        "ankle": {
+          "peakFrameMm": 98.2723,
+          "peakAcc": 149.5586,
+          "peakAt": 3.8167,
+          "rmsAcc": 23.2037
+        },
+        "toe": {
+          "peakFrameMm": 98.2723,
+          "peakAcc": 149.5586,
+          "peakAt": 3.8167,
+          "rmsAcc": 23.2037
+        },
+        "sole": {
+          "peakFrameMm": 96.9442,
+          "peakAcc": 82.5756,
+          "peakAt": 3.5833,
+          "rmsAcc": 13.3886
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "mini",
+      "clip": "walk",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 21.2228,
+          "peakAcc": 25.2,
+          "peakAt": 0.6667,
+          "rmsAcc": 8.4071
+        },
+        "knee": null,
+        "ankle": null,
+        "toe": {
+          "peakFrameMm": 21.2228,
+          "peakAcc": 25.2,
+          "peakAt": 0.6667,
+          "rmsAcc": 8.4071
+        },
+        "sole": {
+          "peakFrameMm": 55.5532,
+          "peakAcc": 91.2393,
+          "peakAt": 0.1333,
+          "rmsAcc": 35.0869
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 21.2228,
+          "peakAcc": 25.2,
+          "peakAt": 0.6667,
+          "rmsAcc": 8.4071
+        },
+        "knee": null,
+        "ankle": null,
+        "toe": {
+          "peakFrameMm": 21.2228,
+          "peakAcc": 25.2,
+          "peakAt": 0.6667,
+          "rmsAcc": 8.4071
+        },
+        "sole": {
+          "peakFrameMm": 55.5532,
+          "peakAcc": 100.1028,
+          "peakAt": 0.1333,
+          "rmsAcc": 32.1869
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "mini",
+      "clip": "sprint",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 61.2469,
+          "peakAcc": 146.25,
+          "peakAt": 0.5,
+          "rmsAcc": 58.3421
+        },
+        "knee": null,
+        "ankle": null,
+        "toe": {
+          "peakFrameMm": 61.2469,
+          "peakAcc": 146.25,
+          "peakAt": 0.5,
+          "rmsAcc": 58.3421
+        },
+        "sole": {
+          "peakFrameMm": 112.9752,
+          "peakAcc": 285.0855,
+          "peakAt": 0.8667,
+          "rmsAcc": 118.1513
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 61.2469,
+          "peakAcc": 146.25,
+          "peakAt": 0.5,
+          "rmsAcc": 58.3421
+        },
+        "knee": null,
+        "ankle": null,
+        "toe": {
+          "peakFrameMm": 61.2469,
+          "peakAcc": 146.25,
+          "peakAt": 0.5,
+          "rmsAcc": 58.3421
+        },
+        "sole": {
+          "peakFrameMm": 112.9753,
+          "peakAcc": 299.7533,
+          "peakAt": 0.8667,
+          "rmsAcc": 116.0773
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "rosalie",
+      "clip": "Walk_Cycle",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 18.0816,
+          "peakAcc": 5.8439,
+          "peakAt": 2.5,
+          "rmsAcc": 1.7167
+        },
+        "knee": {
+          "peakFrameMm": 51.4603,
+          "peakAcc": 114.7397,
+          "peakAt": 0.1667,
+          "rmsAcc": 17.8568
+        },
+        "ankle": {
+          "peakFrameMm": 54.2423,
+          "peakAcc": 66.7721,
+          "peakAt": 0.1667,
+          "rmsAcc": 16.4419
+        },
+        "toe": {
+          "peakFrameMm": 70.0375,
+          "peakAcc": 69.2527,
+          "peakAt": 2.3,
+          "rmsAcc": 16.4904
+        },
+        "sole": {
+          "peakFrameMm": 71.6574,
+          "peakAcc": 71.9806,
+          "peakAt": 2.3,
+          "rmsAcc": 16.9127
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 18.0816,
+          "peakAcc": 5.8439,
+          "peakAt": 2.5,
+          "rmsAcc": 1.7167
+        },
+        "knee": {
+          "peakFrameMm": 54.8423,
+          "peakAcc": 65.3573,
+          "peakAt": 0.8667,
+          "rmsAcc": 15.8271
+        },
+        "ankle": {
+          "peakFrameMm": 59.0589,
+          "peakAcc": 94.1677,
+          "peakAt": 0.2,
+          "rmsAcc": 18.9362
+        },
+        "toe": {
+          "peakFrameMm": 70.0375,
+          "peakAcc": 63.3299,
+          "peakAt": 2.3,
+          "rmsAcc": 18.1537
+        },
+        "sole": {
+          "peakFrameMm": 71.6574,
+          "peakAcc": 66.0519,
+          "peakAt": 2.3,
+          "rmsAcc": 18.4598
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "caetano",
+      "clip": "andar",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 31.0843,
+          "peakAcc": 29.1264,
+          "peakAt": 1,
+          "rmsAcc": 9.8807
+        },
+        "knee": {
+          "peakFrameMm": 47.5296,
+          "peakAcc": 39.261,
+          "peakAt": 1,
+          "rmsAcc": 13.531
+        },
+        "ankle": {
+          "peakFrameMm": 90.1601,
+          "peakAcc": 125.5276,
+          "peakAt": 1,
+          "rmsAcc": 28.8832
+        },
+        "toe": {
+          "peakFrameMm": 90.1601,
+          "peakAcc": 125.5276,
+          "peakAt": 1,
+          "rmsAcc": 28.8832
+        },
+        "sole": {
+          "peakFrameMm": 99.8627,
+          "peakAcc": 142.007,
+          "peakAt": 1,
+          "rmsAcc": 33.1549
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 31.0843,
+          "peakAcc": 29.1264,
+          "peakAt": 1,
+          "rmsAcc": 9.8807
+        },
+        "knee": {
+          "peakFrameMm": 47.5296,
+          "peakAcc": 51.5856,
+          "peakAt": 1.4,
+          "rmsAcc": 17.8198
+        },
+        "ankle": {
+          "peakFrameMm": 90.1601,
+          "peakAcc": 122.3721,
+          "peakAt": 0.4667,
+          "rmsAcc": 28.4069
+        },
+        "toe": {
+          "peakFrameMm": 90.1601,
+          "peakAcc": 122.3721,
+          "peakAt": 0.4667,
+          "rmsAcc": 28.4069
+        },
+        "sole": {
+          "peakFrameMm": 99.8626,
+          "peakAcc": 144.2541,
+          "peakAt": 1,
+          "rmsAcc": 32.0992
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "caetano",
+      "clip": "correr",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 65.1959,
+          "peakAcc": 62.2633,
+          "peakAt": 0.3333,
+          "rmsAcc": 14.1076
+        },
+        "knee": {
+          "peakFrameMm": 114.6952,
+          "peakAcc": 150.9441,
+          "peakAt": 0.3333,
+          "rmsAcc": 36.1309
+        },
+        "ankle": {
+          "peakFrameMm": 175.2251,
+          "peakAcc": 370.3443,
+          "peakAt": 0.3333,
+          "rmsAcc": 93.1561
+        },
+        "toe": {
+          "peakFrameMm": 175.2251,
+          "peakAcc": 370.3443,
+          "peakAt": 0.3333,
+          "rmsAcc": 93.1561
+        },
+        "sole": {
+          "peakFrameMm": 192.2386,
+          "peakAcc": 415.1942,
+          "peakAt": 0.3333,
+          "rmsAcc": 102.97
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 65.1959,
+          "peakAcc": 62.2633,
+          "peakAt": 0.3333,
+          "rmsAcc": 14.1076
+        },
+        "knee": {
+          "peakFrameMm": 114.6952,
+          "peakAcc": 139.0674,
+          "peakAt": 0.3333,
+          "rmsAcc": 45.1866
+        },
+        "ankle": {
+          "peakFrameMm": 175.225,
+          "peakAcc": 367.8405,
+          "peakAt": 0.3333,
+          "rmsAcc": 94.089
+        },
+        "toe": {
+          "peakFrameMm": 175.225,
+          "peakAcc": 367.8405,
+          "peakAt": 0.3333,
+          "rmsAcc": 94.089
+        },
+        "sole": {
+          "peakFrameMm": 192.2385,
+          "peakAcc": 397.3313,
+          "peakAt": 0.3333,
+          "rmsAcc": 99.3911
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 0,
+          "peakAcc": 0,
+          "peakAt": 0,
+          "rmsAcc": 0
+        }
+      }
+    },
+    {
+      "id": "hiker",
+      "clip": "walk",
+      "method": "plant",
+      "looped": true,
+      "raw": {
+        "body": {
+          "peakFrameMm": 22.0094,
+          "peakAcc": 13.4159,
+          "peakAt": 1.0333,
+          "rmsAcc": 3.5467
+        },
+        "knee": {
+          "peakFrameMm": 50.4471,
+          "peakAcc": 105.4094,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.1641
+        },
+        "ankle": {
+          "peakFrameMm": 64.8264,
+          "peakAcc": 95.0772,
+          "peakAt": 0.6333,
+          "rmsAcc": 21.583
+        },
+        "toe": {
+          "peakFrameMm": 64.9398,
+          "peakAcc": 117.8926,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.6343
+        },
+        "sole": {
+          "peakFrameMm": 65.2984,
+          "peakAcc": 118.0683,
+          "peakAt": 0.6333,
+          "rmsAcc": 27.1534
+        }
+      },
+      "fixed": {
+        "body": {
+          "peakFrameMm": 22.9375,
+          "peakAcc": 13.5229,
+          "peakAt": 1.0333,
+          "rmsAcc": 3.8444
+        },
+        "knee": {
+          "peakFrameMm": 53.1178,
+          "peakAcc": 116.5996,
+          "peakAt": 0.1333,
+          "rmsAcc": 24.38
+        },
+        "ankle": {
+          "peakFrameMm": 68.1323,
+          "peakAcc": 95.3111,
+          "peakAt": 0.6333,
+          "rmsAcc": 21.2698
+        },
+        "toe": {
+          "peakFrameMm": 68.1312,
+          "peakAcc": 118.3304,
+          "peakAt": 0.6333,
+          "rmsAcc": 25.6934
+        },
+        "sole": {
+          "peakFrameMm": 68.132,
+          "peakAcc": 118.4793,
+          "peakAt": 0.6333,
+          "rmsAcc": 26.2308
+        },
+        "reversedFrames": 0,
+        "bodyEdit": {
+          "peakFrameMm": 1.5171,
+          "peakAcc": 1.2504,
+          "peakAt": 0.85,
+          "rmsAcc": 0.5793
+        }
+      }
+    }
+  ]
+}

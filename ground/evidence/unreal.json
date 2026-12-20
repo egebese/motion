@@ -1,0 +1,27 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "stage": "reload",
+  "abi": 1,
+  "mode": 1,
+  "fixtureSha256": "65bc0d536f684627d8adc0293b08aaa50df743bb77a02316bac4ea27fc740015",
+  "frames": 73,
+  "fps": 60,
+  "chains": 2,
+  "maxNativeError": 0,
+  "maxSampledSolveMm": 0.00003348006388792513,
+  "source": {
+    "asset": "/Game/MotionGroundSource",
+    "maxJointMm": 0.000041058967788298535,
+    "maxMarkerMm": 0.00004478584282590054,
+    "maxFootDeg": 0.000003814697267880504,
+    "plantedPathMm": 167.0151465137491
+  },
+  "corrected": {
+    "asset": "/Game/MotionGroundSolved",
+    "maxJointMm": 0.00007623618245417698,
+    "maxMarkerMm": 0.00007841943323184136,
+    "maxFootDeg": 0.000003098757809319486,
+    "plantedPathMm": 0.001266999765595266
+  },
+  "asset": "/Game/MotionGroundSolved"
+}

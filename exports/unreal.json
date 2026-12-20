@@ -1,0 +1,34 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "asset": "/Game/MotionTrace",
+  "rig": "Uzun",
+  "frames": 121,
+  "fps": 60.0,
+  "ticksPerFrame": 400,
+  "roles": [
+    "pelvis",
+    "front.thigh",
+    "front.shin",
+    "front.foot",
+    "rear.shin",
+    "rear.thigh",
+    "rear.foot"
+  ],
+  "ranges": [
+    [
+      "rear.contact",
+      0.0,
+      121.0
+    ],
+    [
+      "front.contact",
+      0.0,
+      121.0
+    ]
+  ],
+  "maxMarkerMm": 1.1443916996305594e-13,
+  "maxTipMm": 6.474111366491993e-05,
+  "maxRotationDeg": 7.540324677666867e-06,
+  "traceSha256": "979d4fae625c28273bf30c71302eedef087c852b5033dea992566bc74bd3db4f",
+  "mode": "reload"
+}

@@ -1,0 +1,20 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "map": "/Game/Comparison",
+  "sequence": "/Game/GroundCompare",
+  "bindings": 27,
+  "attachedMeshes": 102,
+  "frames": 73,
+  "fps": 60,
+  "maxCameraExtentFraction": 0.8986446187963117,
+  "RAW": {
+    "plantedPathMm": 167.01511804941342,
+    "maxJointErrorMm": 1.5028489721667475e-05,
+    "maxMarkerErrorMm": 1.5028489666734873e-05
+  },
+  "GROUND": {
+    "plantedPathMm": 0.0008977122209400857,
+    "maxJointErrorMm": 1.4153753338594195e-05,
+    "maxMarkerErrorMm": 1.4153753343531798e-05
+  }
+}

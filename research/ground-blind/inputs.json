@@ -1,0 +1,110 @@
+{
+  "rc6": {
+    "version": "motion-ground@0.3.0-rc.6",
+    "tarballSha256": "df5a623e8e67e093e724e9d910b707a1700c6ef9a9d927577773b820f00b0e3f",
+    "sha256": {
+      "ground/clip.mjs": "4a25a522d8037a99c3a853b96568d4e7b94c01ccb62e6b741393cf9c9beb0eb5",
+      "ground/anatomy.mjs": "0371647e3f4a14d48fd066b06a9a298c7792c419131cf4d996ee9b88a827f252",
+      "ground/rig.mjs": "e5ac012ab99cde223d05ffcafdd3b69a33c8bf38acb155330fe8cfb60ea042fd",
+      "ground/wasm.mjs": "ef98f9991fdfc97d9aa5487c2ec7e69bf111e9ddc7220ed87efbefe1782dec68",
+      "ground/motion_ground.wasm": "38de2bbf66f40b1ae2a16bdf408ab6fb303e402508d4cc119361e8d83b21eb1d"
+    }
+  },
+  "three": "0.187.0",
+  "fieldScoreSha256": "3cf1eb5c90034e27c65cca71fe07502b886036337ed71b362974e3883ae54c82",
+  "assets": [
+    {
+      "id": "expressive",
+      "title": "RobotExpressive",
+      "credit": "Tomás Laulhé (Quaternius); FBX2glTF conversion, facial morph targets and materials by Don McCurdy",
+      "license": "CC0-1.0",
+      "notice": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/examples/models/gltf/RobotExpressive/README.md",
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
+      "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "markers": ["FootL", "FootR"], "rigid": true,
+      "clips": {"Running": [[6, 8], [18, 20]], "Walking": [[3, 10], [13, 18]]}
+    },
+    {
+      "id": "mannequin",
+      "title": "Mannequiny 0.3.0",
+      "credit": "Luciano Muñoz; GDQuest and contributors (https://www.gdquest.com/)",
+      "license": "CC-BY-4.0",
+      "notice": "https://github.com/GDQuest/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/LICENSE",
+      "url": "https://raw.githubusercontent.com/GDQuest/godot-3d-mannequin/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/assets/3d/mannequiny/mannequiny-0.3.0.glb",
+      "sha256": "8005cc2ab9221ad605be2d1cbb89eea894583e72bd5f50a5fbe40243a64f0493",
+      "carrier": "pelvis", "markers": ["balll", "ballr"],
+      "clips": {"run": [[5, 10], [17, 22]]}
+    },
+    {
+      "id": "tps-player",
+      "title": "Godot TPS player",
+      "credit": "© 2018 Juan Linietsky, Fernando Miguel Calabró. Original Substance Painter material contributions by GameTextures.com (project notice).",
+      "license": "CC-BY-3.0",
+      "notice": "https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/godotengine/tps-demo/a82f15448e9b015440d3bbdf5e10801b260c4e9f/player/model/player.glb",
+      "sha256": "16b783ec2e19245d034326d401796b9bd2635de75f4e38917854316abeee4f9c",
+      "carrier": "hips", "markers": ["toeL", "toeR"],
+      "clips": {
+        "running_gun-cycle": [[7, 11], [19, 22]],
+        "running_nogun-cycle": [[6, 11], [18, 22]],
+        "walking_gun-cycle": [[4, 12], [16, 24]],
+        "walking_nogun-cycle": [[4, 12], [16, 24]]
+      }
+    },
+    {
+      "id": "tps-red",
+      "title": "Godot TPS red enemy",
+      "credit": "© 2018 Juan Linietsky, Fernando Miguel Calabró. Original Substance Painter material contributions by GameTextures.com (project notice).",
+      "license": "CC-BY-3.0",
+      "notice": "https://github.com/godotengine/tps-demo/blob/a82f15448e9b015440d3bbdf5e10801b260c4e9f/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/godotengine/tps-demo/a82f15448e9b015440d3bbdf5e10801b260c4e9f/enemies/red_robot/model/red_robot.glb",
+      "sha256": "f8e52f99e51f11eef0873b09c82c45db663bb9a36c4747a124230b6fbf8e2f0d",
+      "carrier": "Bone001", "markers": ["L-RearFoot", "R-RearFoot"], "distalOnly": true,
+      "clips": {"Walk-cycle": [[0, 3], [11, 14]]}
+    },
+    {
+      "id": "mini",
+      "title": "Mini Characters 1.0 / character-female-a",
+      "credit": "Kenney (https://kenney.nl/assets/mini-characters), v1.0 mirrored by mengfoong-dev",
+      "license": "CC0-1.0",
+      "notice": "https://github.com/mengfoong-dev/codex-candidate-assesment-system/blob/5668a82ab65fdfa78a6b5cc4fde946e8bb79334f/apps/incident-room/assets/third_party/kenney-mini-characters/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/mengfoong-dev/codex-candidate-assesment-system/5668a82ab65fdfa78a6b5cc4fde946e8bb79334f/apps/incident-room/assets/third_party/kenney-mini-characters/character-female-a.glb",
+      "sha256": "8cfcff43460da8b421f2a7fdfb43ec177321cad2746db9497cbf128d5806e2a8",
+      "carrier": "root", "markers": ["leg-left", "leg-right"], "distalOnly": true,
+      "clips": {"walk": [[8, 11], [0, 3]], "sprint": [[10, 12], [0, 2]]}
+    },
+    {
+      "id": "rosalie",
+      "title": "Rosalie Blackwood",
+      "credit": "© 2026 BonBon",
+      "license": "MIT",
+      "notice": "https://github.com/Bonbon-izo/rosalie-blackwood-character/blob/83fefee26b015d7622ea19607213b50685731a9d/LICENSE",
+      "url": "https://raw.githubusercontent.com/Bonbon-izo/rosalie-blackwood-character/83fefee26b015d7622ea19607213b50685731a9d/assets/Rosalie_Blackwood/Rosalie%20Blackwood.glb",
+      "sha256": "a186d6f691009ceea2e856ad70252076951974026a061ea1d9397c7a584ea0e1",
+      "carrier": "Pelvis", "markers": ["ToeL", "ToeR"],
+      "clips": {"Walk_Cycle": [[4, 13], [16, 24]]}
+    },
+    {
+      "id": "caetano",
+      "title": "Rally co-driver Caetano",
+      "credit": "Kayque Rotondo, Low Poly Characters: Rigged & Animated 3D People",
+      "license": "CC0-1.0",
+      "notice": "https://github.com/kayquer/scitizia-pessoas-64/blob/06fb177e7936275010dcd2523a1db0b0ff236b26/README.md",
+      "url": "https://raw.githubusercontent.com/kayquer/scitizia-pessoas-64/06fb177e7936275010dcd2523a1db0b0ff236b26/models/co_driver_caetano.glb",
+      "sha256": "7df724fe8ae02eff6f82a853864acb3fa2ff9623d2b05fd086e6a5ddb90c5b59",
+      "carrier": "Quadril", "markers": ["Pe_E", "Pe_D"], "distalOnly": true,
+      "clips": {"andar": [[4, 8], [16, 20]], "correr": [[3, 7], [15, 19]]}
+    },
+    {
+      "id": "hiker",
+      "title": "Hiker v1 LOD0",
+      "credit": "tevy.dev",
+      "license": "CC0-1.0",
+      "notice": "https://tevy.dev/models/hiker",
+      "url": "https://tevy.dev/models/hiker/v1/lod0.glb",
+      "sha256": "b9501891adfc528f7c5d33271a71b4cdb183371b30353892eb239ceb0e3d33fd",
+      "carrier": "hips", "markers": ["toe_L", "toe_R"],
+      "clips": {"walk": [[3, 11], [15, 23]]}
+    }
+  ]
+}

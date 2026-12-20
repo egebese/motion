@@ -1,0 +1,20 @@
+[
+  {
+    "id": "Patrol",
+    "frames": 72,
+    "stance": 43,
+    "native": 1.1
+  },
+  {
+    "id": "Caution",
+    "frames": 90,
+    "stance": 57,
+    "native": 0.78
+  },
+  {
+    "id": "March",
+    "frames": 54,
+    "stance": 31,
+    "native": 1.6
+  }
+]

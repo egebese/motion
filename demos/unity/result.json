@@ -1,0 +1,18 @@
+{
+    "unity": "6000.3.29f1",
+    "frames": 73,
+    "fps": 60,
+    "supportedIntervals": 82,
+    "stillFrame": 41,
+    "durationS": 1.2000000476837159,
+    "rawTravelM": 1.2000000476837159,
+    "correctedTravelM": 1.2000000476837159,
+    "cameraTravelM": 1.2000000476837159,
+    "rawMeanPlantSpeedMps": 0.2533247470855713,
+    "correctedMeanPlantSpeedMps": 0.000005975002295599552,
+    "rawRightPlantPathM": 0.17310528457164765,
+    "correctedRightPlantPathM": 0.0000040531158447265629,
+    "rawPeakGroundErrorM": 1.1131167809708131e-7,
+    "correctedPeakGroundErrorM": 1.867115457798718e-7,
+    "maxAnimatorDifferenceM": 0.0000017202937669935637
+}

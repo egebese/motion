@@ -1,0 +1,14 @@
+{
+  "rig": 1,
+  "stride": 0.48,
+  "rise": 0.08,
+  "push": 0,
+  "payload": 2,
+  "offset": 0.16,
+  "strength": 1.15,
+  "events": [
+    {"from": 18, "to": 100, "payload": 7},
+    {"from": 33, "to": 77, "push": 55},
+    {"from": 70, "to": 91, "push": -35}
+  ]
+}

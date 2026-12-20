@@ -1,0 +1,5087 @@
+{
+  "knight": {
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+    "artist": "Kay Lousberg",
+    "license": "CC0 1.0",
+    "speed": 1,
+    "period": 1.0666666666666667,
+    "duration": 6.133333333333333,
+    "windows": [
+      {
+        "marker": "toesl",
+        "from": 0.021739130434782608,
+        "to": 0.07608695652173914
+      },
+      {
+        "marker": "toesr",
+        "from": 0.10869565217391304,
+        "to": 0.16304347826086957
+      },
+      {
+        "marker": "toesl",
+        "from": 0.1956521739130435,
+        "to": 0.25
+      },
+      {
+        "marker": "toesr",
+        "from": 0.2826086956521739,
+        "to": 0.33695652173913043
+      },
+      {
+        "marker": "toesl",
+        "from": 0.3695652173913043,
+        "to": 0.42391304347826086
+      },
+      {
+        "marker": "toesr",
+        "from": 0.45652173913043476,
+        "to": 0.5108695652173914
+      },
+      {
+        "marker": "toesl",
+        "from": 0.5434782608695652,
+        "to": 0.5978260869565217
+      },
+      {
+        "marker": "toesr",
+        "from": 0.6304347826086957,
+        "to": 0.6847826086956522
+      },
+      {
+        "marker": "toesl",
+        "from": 0.717391304347826,
+        "to": 0.7717391304347826
+      },
+      {
+        "marker": "toesr",
+        "from": 0.8043478260869565,
+        "to": 0.8586956521739131
+      },
+      {
+        "marker": "toesl",
+        "from": 0.8913043478260869,
+        "to": 0.9456521739130435
+      }
+    ],
+    "results": {
+      "Accelerate": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 148.37119044097244,
+            "worstMm": 268.2269441688228,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 88.20821705959594,
+            "worstMm": 194.92758304890145,
+            "under10": 1
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 49.87250932770703,
+              "recoveryMm": 36.956518654832124
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 57.17220024461986,
+              "recoveryMm": 13.768078442753184
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 91.4383441634917,
+              "recoveryMm": 9.420275999233452
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 93.89506591978136,
+              "recoveryMm": 32.608634253374014
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 133.14746201778829,
+              "recoveryMm": 55.79711171652857
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 135.6630159783149,
+              "recoveryMm": 78.98564676965947
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 175.4732456660704,
+              "recoveryMm": 102.17374999316542
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 179.4837678315947,
+              "recoveryMm": 125.36266328068547
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 221.8500279866943,
+              "recoveryMm": 148.55064567435238
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 225.86051154581125,
+              "recoveryMm": 171.7394798220697
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 268.2269441688228,
+              "recoveryMm": 194.92758304890145
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 5.341458660556028,
+            "worstMm": 18.427957877412922,
+            "under10": 10
+          },
+          "recovery": {
+            "meanMm": 74.28098889234778,
+            "worstMm": 82.74564086627561,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1162268784250613,
+              "recoveryMm": 82.31932172686386
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283295633863132,
+              "recoveryMm": 66.74279329540089
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1363611369209616,
+              "recoveryMm": 82.37901483097879
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283268680440305,
+              "recoveryMm": 66.82907805769455
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.121612049496717,
+              "recoveryMm": 82.40185028683459
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283435945228104,
+              "recoveryMm": 67.03811921846278
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.313407064998602,
+              "recoveryMm": 82.74564086627561
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.064524328387284,
+              "recoveryMm": 66.88226120162987
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 6.405117040713116,
+              "recoveryMm": 78.66127217121533
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.3208386302300985,
+              "recoveryMm": 66.76375954420945
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 18.427957877412922,
+              "recoveryMm": 74.32776661625994
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 3.5034293993683785,
+            "worstMm": 5.283435945228104,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 75.38574326247341,
+            "worstMm": 82.9186296223234,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1162268784250613,
+              "recoveryMm": 82.31932172686386
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283295633863132,
+              "recoveryMm": 66.74279329540089
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1363611369209616,
+              "recoveryMm": 82.37901483097879
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283268680440305,
+              "recoveryMm": 66.82907805769455
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.121612049496717,
+              "recoveryMm": 82.40185028683459
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283435945228104,
+              "recoveryMm": 67.03811921846278
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.313407064998602,
+              "recoveryMm": 82.74564086627561
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.064524328387284,
+              "recoveryMm": 66.88226120162987
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2925229755589975,
+              "recoveryMm": 82.22270723653398
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.3208386302300985,
+              "recoveryMm": 66.76375954420945
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3222300695029032,
+              "recoveryMm": 82.9186296223234
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 148.37119044097244,
+            "worstMm": 268.2269441688228,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 88.20821705959594,
+            "worstMm": 194.92758304890145,
+            "under10": 1
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 49.87250932770703,
+              "recoveryMm": 36.956518654832124
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 57.17220024461986,
+              "recoveryMm": 13.768078442753184
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 91.4383441634917,
+              "recoveryMm": 9.420275999233452
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 93.89506591978136,
+              "recoveryMm": 32.608634253374014
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 133.14746201778829,
+              "recoveryMm": 55.79711171652857
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 135.6630159783149,
+              "recoveryMm": 78.98564676965947
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 175.4732456660704,
+              "recoveryMm": 102.17374999316542
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 179.4837678315947,
+              "recoveryMm": 125.36266328068547
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 221.8500279866943,
+              "recoveryMm": 148.55064567435238
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 225.86051154581125,
+              "recoveryMm": 171.7394798220697
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 268.2269441688228,
+              "recoveryMm": 194.92758304890145
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 75.03604539807317,
+            "worstMm": 82.20930750035288,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.9072987213591777,
+            "worstMm": 1.3501397542205686,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.3192529961402,
+              "recoveryMm": 0.9281053767001621
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.92690693177299,
+              "recoveryMm": 0.43037028555366136
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 82.20930750035288,
+              "recoveryMm": 0.1372288667729395
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 67.26018016668978,
+              "recoveryMm": 0.9666752752242493
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.90964022811826,
+              "recoveryMm": 0.5187666743243065
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 67.16507141100624,
+              "recoveryMm": 1.3501397542205686
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.70907863952179,
+              "recoveryMm": 0.8757104865216381
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 67.05555388471893,
+              "recoveryMm": 1.3189961771940404
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.52979408207294,
+              "recoveryMm": 0.9114702473926846
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.94199120686724,
+              "recoveryMm": 1.2870502941312607
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.3697223315437,
+              "recoveryMm": 1.2557724969154427
+            }
+          ]
+        }
+      },
+      "Brake": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 129.2037533898486,
+            "worstMm": 273.29966248244205,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 93.766824246397,
+            "worstMm": 200.00008861343522,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 273.29963082209224,
+              "recoveryMm": 199.99999920634085
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 254.12123877598603,
+              "recoveryMm": 199.99999324588669
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 273.29966248244205,
+              "recoveryMm": 200.00008861331708
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 254.12128097416274,
+              "recoveryMm": 200.00008861343522
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 77.29975828699733,
+              "recoveryMm": 31.434879919326697
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.10281915517813,
+              "recoveryMm": 33.333284525089546
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.263729694379116,
+              "recoveryMm": 33.333284525356
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.10300371758704,
+              "recoveryMm": 33.333546784633405
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.26360603887639,
+              "recoveryMm": 33.33333221405166
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.102948183275664,
+              "recoveryMm": 33.3332845315244
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.26360915735786,
+              "recoveryMm": 33.33328453140538
+            }
+          ]
+        },
+        "rc4": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 93.38259286054844,
+            "worstMm": 213.42938819538207,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 108.75277212124806,
+            "worstMm": 141.28631579611218,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 213.42938819538207,
+              "recoveryMm": 140.1297565796304
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 195.40116662610382,
+              "recoveryMm": 141.2799210960043
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 213.42450640714287,
+              "recoveryMm": 140.12493253801762
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 195.4075081568399,
+              "recoveryMm": 141.28631579611218
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 21.222989847332947,
+              "recoveryMm": 76.94987907980621
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 39.092987375147395,
+              "recoveryMm": 92.1329242761786
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 23.68094841554051,
+              "recoveryMm": 93.39055895554526
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 39.093004083681514,
+              "recoveryMm": 92.13316924162208
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 23.681154394712006,
+              "recoveryMm": 93.39093758478967
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 39.09376348711942,
+              "recoveryMm": 92.1333273196181
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 23.68110447703046,
+              "recoveryMm": 93.32877086640411
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 3.3880556999685747,
+            "worstMm": 5.283794826690428,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 75.41213045001378,
+            "worstMm": 83.02891201084712,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.321774261342565,
+              "recoveryMm": 82.97238000012523
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.142907784207789,
+              "recoveryMm": 67.0131201680322
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.341953657434666,
+              "recoveryMm": 83.02891201084712
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.14291734482875,
+              "recoveryMm": 67.01310777933747
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.116903441516299,
+              "recoveryMm": 82.31937407534532
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283794826690428,
+              "recoveryMm": 66.74272372104318
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1169694423952796,
+              "recoveryMm": 82.31937343021114
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.283774205178818,
+              "recoveryMm": 66.74265778086941
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.1168787176564505,
+              "recoveryMm": 82.31946842789822
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.2837500253313605,
+              "recoveryMm": 66.74284048902291
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.116988993071916,
+              "recoveryMm": 82.31947706741931
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 129.2037533898486,
+            "worstMm": 273.29966248244205,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 93.766824246397,
+            "worstMm": 200.00008861343522,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 273.29963082209224,
+              "recoveryMm": 199.99999920634085
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 254.12123877598603,
+              "recoveryMm": 199.99999324588669
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 273.29966248244205,
+              "recoveryMm": 200.00008861331708
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 254.12128097416274,
+              "recoveryMm": 200.00008861343522
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 77.29975828699733,
+              "recoveryMm": 31.434879919326697
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.10281915517813,
+              "recoveryMm": 33.333284525089546
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.263729694379116,
+              "recoveryMm": 33.333284525356
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.10300371758704,
+              "recoveryMm": 33.333546784633405
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.26360603887639,
+              "recoveryMm": 33.33333221405166
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 44.102948183275664,
+              "recoveryMm": 33.3332845315244
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.26360915735786,
+              "recoveryMm": 33.33328453140538
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 74.96151991763963,
+            "worstMm": 82.63363806325478,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 1.1450441219393868,
+            "worstMm": 2.301007706505533,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 82.57066196352007,
+              "recoveryMm": 1.4171374671003754
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.82669723246855,
+              "recoveryMm": 2.301007706505533
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 82.63363806325478,
+              "recoveryMm": 1.4176414063097187
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.86848188144099,
+              "recoveryMm": 1.3538915297499479
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.51737537212848,
+              "recoveryMm": 0.7306847094552191
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.7841699972609,
+              "recoveryMm": 0.8117465085171434
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.23993727503175,
+              "recoveryMm": 1.009321188531088
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.78413593923517,
+              "recoveryMm": 0.8118253612419326
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.23958530871431,
+              "recoveryMm": 1.0093980672030956
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 66.78387685049093,
+              "recoveryMm": 0.8119577516880954
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 81.32815921048996,
+              "recoveryMm": 0.9208736450311071
+            }
+          ]
+        }
+      },
+      "Corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 246.01484920309866,
+            "worstMm": 261.03387836719895,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 183.27765409276006,
+            "worstMm": 183.27797299289725,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.4992830189218,
+              "recoveryMm": 183.2776431528063
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03387836719895,
+              "recoveryMm": 183.27769999588256
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49911976720972,
+              "recoveryMm": 183.27749951647266
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03360048243866,
+              "recoveryMm": 183.27755899701634
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49928849762935,
+              "recoveryMm": 183.27779064996346
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.0336911374389,
+              "recoveryMm": 183.27758518230834
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49913520268316,
+              "recoveryMm": 183.27754282825796
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03357239827346,
+              "recoveryMm": 183.27766810420064
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.4991077897862,
+              "recoveryMm": 183.2776750699322
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.033642997303,
+              "recoveryMm": 183.27797299289725
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49902157520216,
+              "recoveryMm": 183.27755853062294
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 9.935674872977687,
+            "worstMm": 10.693914652663617,
+            "under10": 5
+          },
+          "recovery": {
+            "meanMm": 71.46221043394426,
+            "worstMm": 79.5866783509134,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.693914652663617,
+              "recoveryMm": 64.66460574731308
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 9.087114476688445,
+              "recoveryMm": 79.58406774136752
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.641388193516832,
+              "recoveryMm": 64.75425452880671
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 9.074947922864256,
+              "recoveryMm": 79.58654907261909
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.64244647408808,
+              "recoveryMm": 64.68359380258774
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 9.075282040980085,
+              "recoveryMm": 79.5866783509134
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.642331831335419,
+              "recoveryMm": 64.68360630144544
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 9.074993150357566,
+              "recoveryMm": 79.58634442951411
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.642364077172012,
+              "recoveryMm": 64.68402903855551
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 9.075287243296252,
+              "recoveryMm": 79.58666947086424
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 10.642353539791989,
+              "recoveryMm": 64.68391628940013
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 3.1524208024176334,
+            "worstMm": 4.097344524506153,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 73.91610341713614,
+            "worstMm": 87.73824271543025,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3614854480118144,
+              "recoveryMm": 62.385826832599186
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.097154332313488,
+              "recoveryMm": 87.7380828900556
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.383106284028996,
+              "recoveryMm": 62.457328395327345
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.097149373246154,
+              "recoveryMm": 87.7381236789646
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3614287631372024,
+              "recoveryMm": 62.38570158550909
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.0973144457764805,
+              "recoveryMm": 87.73824271543025
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3614085848057567,
+              "recoveryMm": 62.38569863075286
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.097344524506153,
+              "recoveryMm": 87.73786769562787
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3614377186062314,
+              "recoveryMm": 62.386101610851185
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 4.097326414133787,
+              "recoveryMm": 87.7381879543672
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.3614729380279056,
+              "recoveryMm": 62.3859755990126
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 246.01484920309866,
+            "worstMm": 261.03387836719895,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 183.27765409276006,
+            "worstMm": 183.27797299289725,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.4992830189218,
+              "recoveryMm": 183.2776431528063
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03387836719895,
+              "recoveryMm": 183.27769999588256
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49911976720972,
+              "recoveryMm": 183.27749951647266
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03360048243866,
+              "recoveryMm": 183.27755899701634
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49928849762935,
+              "recoveryMm": 183.27779064996346
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.0336911374389,
+              "recoveryMm": 183.27758518230834
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49913520268316,
+              "recoveryMm": 183.27754282825796
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.03357239827346,
+              "recoveryMm": 183.27766810420064
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.4991077897862,
+              "recoveryMm": 183.2776750699322
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 261.033642997303,
+              "recoveryMm": 183.27797299289725
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 233.49902157520216,
+              "recoveryMm": 183.27755853062294
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 72.65364586522806,
+            "worstMm": 86.1523976838992,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 1.2245302055445657,
+            "worstMm": 1.3104973021635002,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.43686046908764,
+              "recoveryMm": 1.168177884679006
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 86.1523976838992,
+              "recoveryMm": 1.3104973021635002
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.513356251675866,
+              "recoveryMm": 1.1727622535204916
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 86.15228998872152,
+              "recoveryMm": 1.3103082945525695
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.43664497206724,
+              "recoveryMm": 1.1727241030602422
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 86.1522455205699,
+              "recoveryMm": 1.310314585094432
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.436546647754525,
+              "recoveryMm": 1.172622152231973
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 86.15222871602506,
+              "recoveryMm": 1.310464957729997
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.43617878950401,
+              "recoveryMm": 1.1732541392258393
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 86.15186174023356,
+              "recoveryMm": 1.3104627149519692
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.169493737970086,
+              "recoveryMm": 1.0582438737802056
+            }
+          ]
+        }
+      },
+      "Unedited corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 72.64555734193955,
+            "worstMm": 85.51515655397006,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0,
+            "worstMm": 0,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90860832628268,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51511416655434,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.983622329333166,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51506479979223,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90848230335138,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51515655397006,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90859089561666,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51482931864685,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90845535178937,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51477076142667,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90843595457167,
+              "recoveryMm": 0
+            }
+          ]
+        },
+        "rc4": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 40.37853598544464,
+            "worstMm": 52.56608575909181,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 101.2697358581816,
+            "worstMm": 102.08424391428616,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.24241040243752,
+              "recoveryMm": 101.75608116398372
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 25.839052123832726,
+              "recoveryMm": 100.3784112565823
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.56526749744686,
+              "recoveryMm": 102.08357132899599
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 25.83916529125997,
+              "recoveryMm": 100.37857998833596
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.56556326720723,
+              "recoveryMm": 102.08375829253298
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 25.83911840919598,
+              "recoveryMm": 100.37853199868859
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.56552577216548,
+              "recoveryMm": 102.08382171008505
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 25.839047740986395,
+              "recoveryMm": 100.37848736172425
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.56608575909181,
+              "recoveryMm": 102.08424391428616
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 25.83974770065732,
+              "recoveryMm": 100.37896736778123
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 52.46291187560976,
+              "recoveryMm": 101.9826400570013
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 3.56505689167998,
+            "worstMm": 5.198446860646739,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 73.99198106437815,
+            "worstMm": 88.1738481964051,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.200461329829714,
+              "recoveryMm": 62.16153601504624
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.198309075393521,
+              "recoveryMm": 88.17372930858791
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2207144180095617,
+              "recoveryMm": 62.23526596386877
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.198307905274306,
+              "recoveryMm": 88.17373552253211
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2005940911403035,
+              "recoveryMm": 62.161505657287236
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.19842043239796,
+              "recoveryMm": 88.1738481964051
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2006581892160475,
+              "recoveryMm": 62.16161922600707
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.198441431413938,
+              "recoveryMm": 88.17349619514648
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2006094227758313,
+              "recoveryMm": 62.16166847552875
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 5.198446860646739,
+              "recoveryMm": 88.17367761208135
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 2.2006626523818578,
+              "recoveryMm": 62.16170953566887
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 72.64555734193955,
+            "worstMm": 85.51515655397006,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0,
+            "worstMm": 0,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90860832628268,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51511416655434,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.983622329333166,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51506479979223,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90848230335138,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51515655397006,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90859089561666,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51482931864685,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90845535178937,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51477076142667,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90843595457167,
+              "recoveryMm": 0
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 72.64544794285187,
+            "worstMm": 85.51520959171249,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0009519702512121478,
+            "worstMm": 0.0013177999518452655,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90854599497661,
+              "recoveryMm": 0.0007485067494608259
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51520959171249,
+              "recoveryMm": 0.0009681461812004391
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.9834572730409,
+              "recoveryMm": 0.0006571342716787652
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51511283134428,
+              "recoveryMm": 0.0010110720452531292
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.908305888784824,
+              "recoveryMm": 0.0007933827280570986
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51507864085612,
+              "recoveryMm": 0.0009992978985379015
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.908456070049425,
+              "recoveryMm": 0.0008216490847585094
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.51506941087486,
+              "recoveryMm": 0.0011904136979822284
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.90792987416957,
+              "recoveryMm": 0.0009409292905512868
+            },
+            {
+              "mesh": 5,
+              "vertex": 112,
+              "surfaceMm": 85.5147706476055,
+              "recoveryMm": 0.0013177999518452655
+            },
+            {
+              "mesh": 4,
+              "vertex": 112,
+              "surfaceMm": 61.907991147955904,
+              "recoveryMm": 0.0010233408640081762
+            }
+          ]
+        }
+      }
+    }
+  },
+  "walker": {
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/CesiumMan",
+    "artist": "Cesium",
+    "license": "CC BY 4.0",
+    "speed": 1,
+    "period": 2,
+    "duration": 11.5,
+    "windows": [
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.08152173913043478,
+        "to": 0.10869565217391304
+      },
+      {
+        "marker": "leg_joint_R_5",
+        "from": 0.16847826086956522,
+        "to": 0.1956521739130435
+      },
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.2554347826086957,
+        "to": 0.2826086956521739
+      },
+      {
+        "marker": "leg_joint_R_5",
+        "from": 0.3423913043478261,
+        "to": 0.3695652173913043
+      },
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.42934782608695654,
+        "to": 0.45652173913043476
+      },
+      {
+        "marker": "leg_joint_R_5",
+        "from": 0.5163043478260869,
+        "to": 0.5434782608695652
+      },
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.6032608695652174,
+        "to": 0.6304347826086957
+      },
+      {
+        "marker": "leg_joint_R_5",
+        "from": 0.6902173913043478,
+        "to": 0.717391304347826
+      },
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.7771739130434783,
+        "to": 0.8043478260869565
+      },
+      {
+        "marker": "leg_joint_R_5",
+        "from": 0.8641304347826086,
+        "to": 0.8913043478260869
+      },
+      {
+        "marker": "leg_joint_L_5",
+        "from": 0.9510869565217391,
+        "to": 0.9782608695652174
+      }
+    ],
+    "results": {
+      "Accelerate": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 131.24906362284221,
+            "worstMm": 232.36364843645617,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 90.0718027358109,
+            "worstMm": 194.29302215576172,
+            "under10": 1
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 22.610810258541306,
+              "recoveryMm": 23.098379373550415
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 73.2404976171642,
+              "recoveryMm": 1.6646677308658209
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 60.448948460625466,
+              "recoveryMm": 20.3799009323129
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 97.68961862378279,
+              "recoveryMm": 42.11890697479248
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 102.21857819178025,
+              "recoveryMm": 63.85779380798429
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 130.33520752131076,
+              "recoveryMm": 85.59727668762207
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 145.54263667106665,
+              "recoveryMm": 107.33628273010254
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 173.52402014688434,
+              "recoveryMm": 129.07552719116035
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 188.93694337341626,
+              "recoveryMm": 150.81405639648614
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 216.82879055023653,
+              "recoveryMm": 172.55401611328125
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 232.36364843645617,
+              "recoveryMm": 194.29302215576172
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 56.200374693586284,
+            "worstMm": 196.18029123633247,
+            "under10": 6
+          },
+          "recovery": {
+            "meanMm": 65.23823337553165,
+            "worstMm": 153.43963067111812,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224565616947466,
+              "recoveryMm": 43.39902890235872
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 52.67226926735987,
+              "recoveryMm": 31.82850697296314
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224484415399803,
+              "recoveryMm": 43.3988945103657
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 82.53909631118282,
+              "recoveryMm": 60.41148635696696
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224772832526349,
+              "recoveryMm": 43.399212935023904
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 111.3147292513057,
+              "recoveryMm": 89.25862687142688
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221189952131194,
+              "recoveryMm": 43.39475690217734
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 144.16174016123568,
+              "recoveryMm": 122.30151061238172
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220532034602123,
+              "recoveryMm": 43.3943101853576
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 196.18029123633247,
+              "recoveryMm": 153.43963067111812
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220450550425603,
+              "recoveryMm": 43.394602210707895
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 4.180335727908581,
+            "worstMm": 5.224772832526349,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 58.743454020247185,
+            "worstMm": 77.16868383706583,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224565616947466,
+              "recoveryMm": 43.39902890235872
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9293531469199223,
+              "recoveryMm": 77.15751478126893
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224484415399803,
+              "recoveryMm": 43.3988945103657
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.92941252999229,
+              "recoveryMm": 77.16868383706583
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224772832526349,
+              "recoveryMm": 43.399212935023904
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929392062511306,
+              "recoveryMm": 77.15688062157783
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221189952131194,
+              "recoveryMm": 43.39475690217734
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.92975230424168,
+              "recoveryMm": 77.15729899094838
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220532034602123,
+              "recoveryMm": 43.3943101853576
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929787561296659,
+              "recoveryMm": 77.15681034586683
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220450550425603,
+              "recoveryMm": 43.394602210707895
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 131.24906362284221,
+            "worstMm": 232.36364843645617,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 90.0718027358109,
+            "worstMm": 194.29302215576172,
+            "under10": 1
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 22.610810258541306,
+              "recoveryMm": 23.098379373550415
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 73.2404976171642,
+              "recoveryMm": 1.6646677308658209
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 60.448948460625466,
+              "recoveryMm": 20.3799009323129
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 97.68961862378279,
+              "recoveryMm": 42.11890697479248
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 102.21857819178025,
+              "recoveryMm": 63.85779380798429
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 130.33520752131076,
+              "recoveryMm": 85.59727668762207
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 145.54263667106665,
+              "recoveryMm": 107.33628273010254
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 173.52402014688434,
+              "recoveryMm": 129.07552719116035
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 188.93694337341626,
+              "recoveryMm": 150.81405639648614
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 216.82879055023653,
+              "recoveryMm": 172.55401611328125
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 232.36364843645617,
+              "recoveryMm": 194.29302215576172
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 56.70651601059087,
+            "worstMm": 74.71926198698412,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0014811620504086608,
+            "worstMm": 0.006037051176052386,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.704759720672236,
+              "recoveryMm": 0.0001752463679122504
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71916834575185,
+              "recoveryMm": 0.00042920622000004673
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.70476182600082,
+              "recoveryMm": 0.0002574355908178744
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71923549756345,
+              "recoveryMm": 0.0006925259868658085
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.70450441332765,
+              "recoveryMm": 0.0005293767773704734
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71926198698412,
+              "recoveryMm": 0.0007377349409851467
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68722758451697,
+              "recoveryMm": 0.000598859841626915
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71854335080764,
+              "recoveryMm": 0.0019563880843459567
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68788958423587,
+              "recoveryMm": 0.0017285433270239393
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71846262288774,
+              "recoveryMm": 0.003150414241494469
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68786118375123,
+              "recoveryMm": 0.006037051176052386
+            }
+          ]
+        }
+      },
+      "Brake": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 105.72197246207476,
+            "worstMm": 231.7303218087009,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 88.06812763214025,
+            "worstMm": 187.5002384185791,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 225.57749859009212,
+              "recoveryMm": 187.49999999999977
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 231.72999655127603,
+              "recoveryMm": 187.49988079071
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 225.5772260717054,
+              "recoveryMm": 187.49976158142002
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 231.7303218087009,
+              "recoveryMm": 187.5002384185791
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.993673470847106,
+              "recoveryMm": 31.249999999999112
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.12925102789864,
+              "recoveryMm": 31.249999999992006
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.981735191105386,
+              "recoveryMm": 31.249999999997335
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.1286662092255,
+              "recoveryMm": 31.250000000003553
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.981769212987224,
+              "recoveryMm": 31.25
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.12913878210635,
+              "recoveryMm": 31.249523162841797
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.982420166877695,
+              "recoveryMm": 31.25
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 37.3287394254053,
+            "worstMm": 185.2464683982738,
+            "under10": 9
+          },
+          "recovery": {
+            "meanMm": 70.27941173868227,
+            "worstMm": 140.61034997204843,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224610731264217,
+              "recoveryMm": 43.39899848628959
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 185.2451425254538,
+              "recoveryMm": 140.61034997204843
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224451121023292,
+              "recoveryMm": 43.39889556874495
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 185.2464683982738,
+              "recoveryMm": 140.61032803350656
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.22469312592223,
+              "recoveryMm": 43.3991376572988
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929294962054335,
+              "recoveryMm": 77.15719131922181
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221119055759725,
+              "recoveryMm": 43.39471959905755
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294924226477996,
+              "recoveryMm": 77.1575875606176
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220686175218971,
+              "recoveryMm": 43.394361721646945
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294752614782675,
+              "recoveryMm": 77.15759085139243
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220699900361909,
+              "recoveryMm": 43.39436835568025
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 4.180305700914167,
+            "worstMm": 5.22469312592223,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 58.74346445390065,
+            "worstMm": 77.1686301605977,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224610731264217,
+              "recoveryMm": 43.39899848628959
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9293810386251606,
+              "recoveryMm": 77.15662771235941
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224451121023292,
+              "recoveryMm": 43.39889556874495
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929458915699931,
+              "recoveryMm": 77.1686301605977
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.22469312592223,
+              "recoveryMm": 43.3991376572988
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929294962054335,
+              "recoveryMm": 77.15719131922181
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221119055759725,
+              "recoveryMm": 43.39471959905755
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294924226477996,
+              "recoveryMm": 77.1575875606176
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220686175218971,
+              "recoveryMm": 43.394361721646945
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294752614782675,
+              "recoveryMm": 77.15759085139243
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220699900361909,
+              "recoveryMm": 43.39436835568025
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 105.72197246207476,
+            "worstMm": 231.7303218087009,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 88.06812763214025,
+            "worstMm": 187.5002384185791,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 225.57749859009212,
+              "recoveryMm": 187.49999999999977
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 231.72999655127603,
+              "recoveryMm": 187.49988079071
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 225.5772260717054,
+              "recoveryMm": 187.49976158142002
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 231.7303218087009,
+              "recoveryMm": 187.5002384185791
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.993673470847106,
+              "recoveryMm": 31.249999999999112
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.12925102789864,
+              "recoveryMm": 31.249999999992006
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.981735191105386,
+              "recoveryMm": 31.249999999997335
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.1286662092255,
+              "recoveryMm": 31.250000000003553
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.981769212987224,
+              "recoveryMm": 31.25
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.12913878210635,
+              "recoveryMm": 31.249523162841797
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 16.982420166877695,
+              "recoveryMm": 31.25
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 56.70653212525322,
+            "worstMm": 74.7192803093931,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.002156440779524913,
+            "worstMm": 0.004870124968824146,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.7047301117727,
+              "recoveryMm": 0.004870124968824146
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71920695371806,
+              "recoveryMm": 0.004482034574084156
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.70478553829193,
+              "recoveryMm": 0.004725636679242175
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.7192803093931,
+              "recoveryMm": 0.00440594057908256
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.70450996490503,
+              "recoveryMm": 0.0004312611330282938
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71927474339252,
+              "recoveryMm": 0.0005961307070816522
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68721974784874,
+              "recoveryMm": 0.00043381657136257884
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.71874073670607,
+              "recoveryMm": 0.0011262493618802826
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68770279735939,
+              "recoveryMm": 0.0007692321484617919
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 74.7187297295999,
+              "recoveryMm": 0.0011132579708111278
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 41.68767274479797,
+              "recoveryMm": 0.0007671638809152716
+            }
+          ]
+        }
+      },
+      "Corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 213.1809193838908,
+            "worstMm": 220.93289613835276,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 171.86187057433474,
+            "worstMm": 171.86204950411707,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72113857118364,
+              "recoveryMm": 171.8619101552572
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93289613835276,
+              "recoveryMm": 171.86193108931616
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72102781366453,
+              "recoveryMm": 171.86178247040834
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93276309837356,
+              "recoveryMm": 171.86201199050493
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.7211193954351,
+              "recoveryMm": 171.86184066505055
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93277637095676,
+              "recoveryMm": 171.86199600545177
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72119271222613,
+              "recoveryMm": 171.8620437173041
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93275246094842,
+              "recoveryMm": 171.86184844359238
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.7210446624507,
+              "recoveryMm": 171.8618298881094
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93286422659935,
+              "recoveryMm": 171.86204950411707
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72053777260783,
+              "recoveryMm": 171.86133238857025
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 83.57455845341349,
+            "worstMm": 177.66340886729688,
+            "under10": 6
+          },
+          "recovery": {
+            "meanMm": 80.09855953917084,
+            "worstMm": 128.4728660573392,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.170012086332188,
+              "recoveryMm": 39.78978855512201
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 177.66258251558344,
+              "recoveryMm": 128.47257467337454
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.169862277380965,
+              "recoveryMm": 39.789702476454146
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 177.66340886729688,
+              "recoveryMm": 128.4727773509814
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.170237775638798,
+              "recoveryMm": 39.79032155919507
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 177.6619738340156,
+              "recoveryMm": 128.47252730541507
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.16579010534311,
+              "recoveryMm": 39.78403243283964
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 177.6630151195831,
+              "recoveryMm": 128.4727217674268
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.165068023266794,
+              "recoveryMm": 39.78350832442667
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 177.6631108399854,
+              "recoveryMm": 128.4728660573392
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.165081543122013,
+              "recoveryMm": 39.78333442830459
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 4.180371974622344,
+            "worstMm": 5.224793244132286,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 58.05308948714874,
+            "worstMm": 79.81412868294879,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224598162135007,
+              "recoveryMm": 39.92277206351929
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294038026677365,
+              "recoveryMm": 79.81254375137382
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224468473955112,
+              "recoveryMm": 39.92276996449404
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9294851542293543,
+              "recoveryMm": 79.81412868294879
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224793244132286,
+              "recoveryMm": 39.92330987021008
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929459873657123,
+              "recoveryMm": 79.81238618150202
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221232702234161,
+              "recoveryMm": 39.916903139732625
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.92980866869211,
+              "recoveryMm": 79.81310270158012
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.2205129079671355,
+              "recoveryMm": 39.91646115026911
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.92984562110677,
+              "recoveryMm": 79.81334111831742
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220483110068994,
+              "recoveryMm": 39.916265734688814
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 213.1809193838908,
+            "worstMm": 220.93289613835276,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 171.86187057433474,
+            "worstMm": 171.86204950411707,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72113857118364,
+              "recoveryMm": 171.8619101552572
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93289613835276,
+              "recoveryMm": 171.86193108931616
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72102781366453,
+              "recoveryMm": 171.86178247040834
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93276309837356,
+              "recoveryMm": 171.86201199050493
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.7211193954351,
+              "recoveryMm": 171.86184066505055
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93277637095676,
+              "recoveryMm": 171.86199600545177
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72119271222613,
+              "recoveryMm": 171.8620437173041
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93275246094842,
+              "recoveryMm": 171.86184844359238
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.7210446624507,
+              "recoveryMm": 171.8618298881094
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 220.93286422659935,
+              "recoveryMm": 171.86204950411707
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 206.72053777260783,
+              "recoveryMm": 171.86133238857025
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 56.037022545655056,
+            "worstMm": 77.49569119193993,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0031196813434572856,
+            "worstMm": 0.003363086662001737,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16495260883301,
+              "recoveryMm": 0.0032483949537126357
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49488889911737,
+              "recoveryMm": 0.0030993858712573563
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16496572771616,
+              "recoveryMm": 0.0031051090796345732
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49429733534895,
+              "recoveryMm": 0.0029052841846000732
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16457759345905,
+              "recoveryMm": 0.0031762726521864532
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49492801892038,
+              "recoveryMm": 0.002917121616169472
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.145304036928174,
+              "recoveryMm": 0.0031338126607235897
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49569119193993,
+              "recoveryMm": 0.0031210594847576917
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.145989981554884,
+              "recoveryMm": 0.003363086662001737
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49560300395109,
+              "recoveryMm": 0.002885566909962755
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14604960443662,
+              "recoveryMm": 0.0033614007030238094
+            }
+          ]
+        }
+      },
+      "Unedited corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 56.036914030728205,
+            "worstMm": 77.4950171848914,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0,
+            "worstMm": 0,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16494855879889,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.4950171848914,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16495850957597,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49426991325369,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16516423817449,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49496228493928,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14556718491707,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49474443014466,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14583458526232,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49492345744669,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14566399060584,
+              "recoveryMm": 0
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 30.080649256062337,
+            "worstMm": 61.31292422616778,
+            "under10": 6
+          },
+          "recovery": {
+            "meanMm": 36.540847094308894,
+            "worstMm": 39.790234616891986,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.170030685143666,
+              "recoveryMm": 39.78978574143312
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 58.258255891216166,
+              "recoveryMm": 31.013669895073544
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.169977817583965,
+              "recoveryMm": 39.789764908653034
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.01393612127546,
+              "recoveryMm": 32.579022507438175
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.1701437172785125,
+              "recoveryMm": 39.790234616891986
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 61.31292422616778,
+              "recoveryMm": 33.79777304208794
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.165719386445301,
+              "recoveryMm": 39.78367785281078
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 60.650860999025774,
+              "recoveryMm": 33.64516595248012
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.165280654360173,
+              "recoveryMm": 39.78348591236456
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 59.64475925920355,
+              "recoveryMm": 32.193456396013445
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.165253058985324,
+              "recoveryMm": 39.78328121215118
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 4.18030301691687,
+            "worstMm": 5.224704093975819,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 58.05330288497958,
+            "worstMm": 79.81410300811628,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224567827931262,
+              "recoveryMm": 39.92279774119268
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929311438843853,
+              "recoveryMm": 79.81323018048285
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224517395379707,
+              "recoveryMm": 39.92274603771746
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.929360061959635,
+              "recoveryMm": 79.81410300811628
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.224704093975819,
+              "recoveryMm": 39.92322048403896
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9293205949035506,
+              "recoveryMm": 79.81313431764173
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.221118193978075,
+              "recoveryMm": 39.91676316903343
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9295514603713544,
+              "recoveryMm": 79.81362677317566
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220654022375816,
+              "recoveryMm": 39.91654850007431
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 2.9295305226596677,
+              "recoveryMm": 79.81382682007265
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 5.220697573706824,
+              "recoveryMm": 39.9163347032294
+            }
+          ]
+        },
+        "style": {
+          "method": "bypass",
+          "surface": {
+            "meanMm": 56.036914030728205,
+            "worstMm": 77.4950171848914,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0,
+            "worstMm": 0,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16494855879889,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.4950171848914,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16495850957597,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49426991325369,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16516423817449,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49496228493928,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14556718491707,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49474443014466,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14583458526232,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49492345744669,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14566399060584,
+              "recoveryMm": 0
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 56.036973854777095,
+            "worstMm": 77.49545736980642,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0007653678903484927,
+            "worstMm": 0.0012387583116512408,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.16493971902551,
+              "recoveryMm": 0.00022094858801648893
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49494167774658,
+              "recoveryMm": 0.00040245802520934943
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.164962608830066,
+              "recoveryMm": 0.0003298789227390412
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49428606904799,
+              "recoveryMm": 0.0006912433037657949
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.164739807046736,
+              "recoveryMm": 0.0007749392854786208
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.4949580149715,
+              "recoveryMm": 0.0008605447403242497
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14534827224184,
+              "recoveryMm": 0.0006734349026404221
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49543471338293,
+              "recoveryMm": 0.0012387583116512408
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14582255147658,
+              "recoveryMm": 0.0010432966525151495
+            },
+            {
+              "mesh": 0,
+              "vertex": 1119,
+              "surfaceMm": 77.49545736980642,
+              "recoveryMm": 0.0011781950188928098
+            },
+            {
+              "mesh": 0,
+              "vertex": 1112,
+              "surfaceMm": 38.14582159897188,
+              "recoveryMm": 0.0010053490426002523
+            }
+          ]
+        }
+      }
+    }
+  },
+  "astronaut": {
+    "source": "https://github.com/Vuena/free-low-poly-characters-cc0/tree/2c7dcbfcbbc7ebd977e2713c8effc4a635acd363",
+    "artist": "Vuena",
+    "license": "CC0 1.0",
+    "speed": 1.2,
+    "period": 1,
+    "duration": 5.75,
+    "windows": [
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.07065217391304347,
+        "to": 0.10326086956521739
+      },
+      {
+        "marker": "mixamorigRightToeBase",
+        "from": 0.15760869565217392,
+        "to": 0.19021739130434784
+      },
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.24456521739130435,
+        "to": 0.27717391304347827
+      },
+      {
+        "marker": "mixamorigRightToeBase",
+        "from": 0.33152173913043476,
+        "to": 0.3641304347826087
+      },
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.41847826086956524,
+        "to": 0.45108695652173914
+      },
+      {
+        "marker": "mixamorigRightToeBase",
+        "from": 0.5054347826086957,
+        "to": 0.5380434782608695
+      },
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.592391304347826,
+        "to": 0.625
+      },
+      {
+        "marker": "mixamorigRightToeBase",
+        "from": 0.6793478260869565,
+        "to": 0.7119565217391305
+      },
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.7663043478260869,
+        "to": 0.7989130434782609
+      },
+      {
+        "marker": "mixamorigRightToeBase",
+        "from": 0.8532608695652174,
+        "to": 0.8858695652173914
+      },
+      {
+        "marker": "mixamorigLeftToeBase",
+        "from": 0.9402173913043478,
+        "to": 0.9728260869565217
+      }
+    ],
+    "results": {
+      "Accelerate": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 42.91035517607441,
+            "worstMm": 84.05870437671008,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 36.7604993421299,
+            "worstMm": 77.85332202911377,
+            "under10": 1
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 84.05870437671008,
+              "recoveryMm": 52.581515418044454
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 71.31921912628441,
+              "recoveryMm": 39.538112717154576
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 58.71327443033815,
+              "recoveryMm": 26.494613808032863
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 46.35009582412841,
+              "recoveryMm": 13.450947848778316
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.49191718087366,
+              "recoveryMm": 0.8329152951778163
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 24.017163942948866,
+              "recoveryMm": 12.635886669158936
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 17.123020758563705,
+              "recoveryMm": 25.67958831787287
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 18.850551656537576,
+              "recoveryMm": 38.722872734069824
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 27.527418935867797,
+              "recoveryMm": 51.766157150268555
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 38.735401146903314,
+              "recoveryMm": 64.80956077575684
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 50.82713955766256,
+              "recoveryMm": 77.85332202911377
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.0049694653475927195,
+            "worstMm": 0.004982778845903804,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 34.13097129119031,
+            "worstMm": 34.13118893255847,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004974965902648642,
+              "recoveryMm": 34.13098392608306
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004975332534345979,
+              "recoveryMm": 34.1309476433303
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004971574185308719,
+              "recoveryMm": 34.13091820049431
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004948923058273328,
+              "recoveryMm": 34.131026026705584
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004959286039510153,
+              "recoveryMm": 34.130873115067125
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.00498131594148967,
+              "recoveryMm": 34.131004622446646
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004955364526308469,
+              "recoveryMm": 34.13118893255847
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004982778845903804,
+              "recoveryMm": 34.13115975599785
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004964836560680483,
+              "recoveryMm": 34.130868242806486
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004977781464399387,
+              "recoveryMm": 34.130851717407396
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.0049719597646512795,
+              "recoveryMm": 34.130862020196254
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.0049694653475927195,
+            "worstMm": 0.004982778845903804,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 34.13097129119031,
+            "worstMm": 34.13118893255847,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004974965902648642,
+              "recoveryMm": 34.13098392608306
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004975332534345979,
+              "recoveryMm": 34.1309476433303
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004971574185308719,
+              "recoveryMm": 34.13091820049431
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004948923058273328,
+              "recoveryMm": 34.131026026705584
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004959286039510153,
+              "recoveryMm": 34.130873115067125
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.00498131594148967,
+              "recoveryMm": 34.131004622446646
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004955364526308469,
+              "recoveryMm": 34.13118893255847
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004982778845903804,
+              "recoveryMm": 34.13115975599785
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004964836560680483,
+              "recoveryMm": 34.130868242806486
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004977781464399387,
+              "recoveryMm": 34.130851717407396
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.0049719597646512795,
+              "recoveryMm": 34.130862020196254
+            }
+          ]
+        },
+        "style": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 28.172282918695693,
+            "worstMm": 28.2462038056192,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 7.067455706504378,
+            "worstMm": 7.0687634503038135,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.2462038056192,
+              "recoveryMm": 7.0677866851839
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.116065220008586,
+              "recoveryMm": 7.067337228364293
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.214057659522286,
+              "recoveryMm": 7.067083065202822
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.147700506522952,
+              "recoveryMm": 7.067124905181545
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.1819737842015,
+              "recoveryMm": 7.066815456958014
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.17966499775066,
+              "recoveryMm": 7.066949840024255
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.150002740699325,
+              "recoveryMm": 7.067328108945272
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.21168729519265,
+              "recoveryMm": 7.067372341526122
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.11809913367083,
+              "recoveryMm": 7.067540899709294
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.243585677749984,
+              "recoveryMm": 7.0679107901488285
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.086071284714645,
+              "recoveryMm": 7.0687634503038135
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 34.135317779343154,
+            "worstMm": 34.135324077763244,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0005102891006515297,
+            "worstMm": 0.0009646070253666039,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531237180435,
+              "recoveryMm": 0.00013105200169505338
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.13531051255206,
+              "recoveryMm": 0.00015056473556818162
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13532086736758,
+              "recoveryMm": 0.00018171768711994218
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.13532074371553,
+              "recoveryMm": 0.000344130890006511
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.135311824748136,
+              "recoveryMm": 0.00041769980008155017
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.135315118070885,
+              "recoveryMm": 0.00043952010342351855
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531901701798,
+              "recoveryMm": 0.0005943264325125597
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.135324077763244,
+              "recoveryMm": 0.0008086069369639404
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531677094944,
+              "recoveryMm": 0.0008673564080297069
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.13532328149263,
+              "recoveryMm": 0.0007135980863992586
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.135320987292886,
+              "recoveryMm": 0.0009646070253666039
+            }
+          ]
+        }
+      },
+      "Brake": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 73.28751228749894,
+            "worstMm": 87.65788096049353,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 63.06818750771793,
+            "worstMm": 75.00009536743191,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 48.13948911353537,
+              "recoveryMm": 75.00000894076064
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 48.139445932887384,
+              "recoveryMm": 74.99992251391951
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 48.13935268104907,
+              "recoveryMm": 74.99978542327935
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 48.13954921297255,
+              "recoveryMm": 75.00009536743191
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 87.65788096049222,
+              "recoveryMm": 56.25021457672119
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 87.65787517493644,
+              "recoveryMm": 56.25003576278465
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 87.65788096049353,
+              "recoveryMm": 56.24985694885254
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 87.6578751749382,
+              "recoveryMm": 56.24985694885254
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 87.65752981575194,
+              "recoveryMm": 56.24985694885254
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 87.6578751749382,
+              "recoveryMm": 56.25021457672119
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 87.65788096049353,
+              "recoveryMm": 56.25021457672119
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.004973003658267387,
+            "worstMm": 0.004984330153670047,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 34.13096819705921,
+            "worstMm": 34.1311834359271,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004976633280049615,
+              "recoveryMm": 34.13098246633654
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004984330153670047,
+              "recoveryMm": 34.13093978034626
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004982898248035061,
+              "recoveryMm": 34.130908305687385
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004973567371366981,
+              "recoveryMm": 34.13100449586004
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004961112572191994,
+              "recoveryMm": 34.1308715163173
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004975230252888602,
+              "recoveryMm": 34.13100993555984
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004961653096650804,
+              "recoveryMm": 34.1311834359271
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004969742319520046,
+              "recoveryMm": 34.13117113971903
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004973836078102479,
+              "recoveryMm": 34.13086037785274
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.00497873921546281,
+              "recoveryMm": 34.13085087688287
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004965297653002818,
+              "recoveryMm": 34.130867837162235
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.004973003658267387,
+            "worstMm": 0.004984330153670047,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 34.13096819705921,
+            "worstMm": 34.1311834359271,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004976633280049615,
+              "recoveryMm": 34.13098246633654
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004984330153670047,
+              "recoveryMm": 34.13093978034626
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004982898248035061,
+              "recoveryMm": 34.130908305687385
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004973567371366981,
+              "recoveryMm": 34.13100449586004
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004961112572191994,
+              "recoveryMm": 34.1308715163173
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004975230252888602,
+              "recoveryMm": 34.13100993555984
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004961653096650804,
+              "recoveryMm": 34.1311834359271
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.004969742319520046,
+              "recoveryMm": 34.13117113971903
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004973836078102479,
+              "recoveryMm": 34.13086037785274
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.00497873921546281,
+              "recoveryMm": 34.13085087688287
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.004965297653002818,
+              "recoveryMm": 34.130867837162235
+            }
+          ]
+        },
+        "style": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 28.180044744272053,
+            "worstMm": 28.261413611669784,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 7.069125199984473,
+            "worstMm": 7.069842744585465,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.082896565356112,
+              "recoveryMm": 7.069739114781635
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.261413611669784,
+              "recoveryMm": 7.069647856916642
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.083016970195178,
+              "recoveryMm": 7.069511806641209
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.2613074194553,
+              "recoveryMm": 7.069842744585465
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.255882653825207,
+              "recoveryMm": 7.0686317023016985
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.089538320952055,
+              "recoveryMm": 7.068797918107475
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.255882653824845,
+              "recoveryMm": 7.0689892589878625
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.089538320952055,
+              "recoveryMm": 7.06897669645
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.25559469598513,
+              "recoveryMm": 7.0689892589878625
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 28.089538320952055,
+              "recoveryMm": 7.0686191397658655
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 28.255882653824845,
+              "recoveryMm": 7.068631702303475
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 34.13531847137478,
+            "worstMm": 34.1353281806209,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0004246128712273841,
+            "worstMm": 0.0006574090072319905,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.135318688734955,
+              "recoveryMm": 0.00015767257677268276
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.13531337503032,
+              "recoveryMm": 0.0002004636883157218
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531600713237,
+              "recoveryMm": 0.00022111254005530157
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.135317615621325,
+              "recoveryMm": 0.0004252105565427655
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.135322582846975,
+              "recoveryMm": 0.00035649081775446234
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.1353281806209,
+              "recoveryMm": 0.000367176647753098
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531472602402,
+              "recoveryMm": 0.0005432986212028368
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.135321827513565,
+              "recoveryMm": 0.000624052130859809
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.1353080100535,
+              "recoveryMm": 0.000619835318182993
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 34.135326613627555,
+              "recoveryMm": 0.0004980196788295643
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 34.13531555791704,
+              "recoveryMm": 0.0006574090072319905
+            }
+          ]
+        }
+      },
+      "Corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 37.98076267569487,
+            "worstMm": 57.05243269275117,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 65.61775222679438,
+            "worstMm": 65.61802146543565,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.087783444550986,
+              "recoveryMm": 65.61779411540776
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 57.05235308343658,
+              "recoveryMm": 65.61775318853253
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.087783595990054,
+              "recoveryMm": 65.61775565852456
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 57.05243269275117,
+              "recoveryMm": 65.61781768186059
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.0877032234041,
+              "recoveryMm": 65.61779697780621
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 57.05240635504042,
+              "recoveryMm": 65.61788264376986
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.088002192307002,
+              "recoveryMm": 65.61802146543565
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 57.052280109422625,
+              "recoveryMm": 65.61765397901476
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.087560719765033,
+              "recoveryMm": 65.61765687423829
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 57.05235395133138,
+              "recoveryMm": 65.61771333481639
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 22.08773006464423,
+              "recoveryMm": 65.61742857533174
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 6.46587332914259,
+            "worstMm": 6.470391263420206,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 36.86223737092906,
+            "worstMm": 39.06071491707093,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.4703866396398535,
+              "recoveryMm": 39.060651477859004
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460462961483753,
+              "recoveryMm": 34.22416822614723
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470391263420206,
+              "recoveryMm": 39.06060248928039
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460493833006749,
+              "recoveryMm": 34.22410535197527
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470378343481482,
+              "recoveryMm": 39.060712837547875
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460452966509857,
+              "recoveryMm": 34.22420763523865
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470365104207528,
+              "recoveryMm": 39.06071491707093
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460463272184686,
+              "recoveryMm": 34.22407489117044
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470365802682645,
+              "recoveryMm": 39.060652447696256
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460461841338481,
+              "recoveryMm": 34.22426094450815
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.47038459261324,
+              "recoveryMm": 39.060459861725384
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.005094430283642424,
+            "worstMm": 0.005105807452998213,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 38.236519624240515,
+            "worstMm": 45.512914304776004,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005087546901857865,
+              "recoveryMm": 45.51286368285353
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005099499109179484,
+              "recoveryMm": 29.504947220063933
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005103401404286494,
+              "recoveryMm": 45.512804070659826
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005069185163257753,
+              "recoveryMm": 29.504882746427874
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005088522806065523,
+              "recoveryMm": 45.512914304776004
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.0051056502556342045,
+              "recoveryMm": 29.504991312038644
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005093908372443303,
+              "recoveryMm": 45.512897898904185
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005092476063277064,
+              "recoveryMm": 29.50486331239695
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005096424499882093,
+              "recoveryMm": 45.51283289041391
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005105807452998213,
+              "recoveryMm": 29.505057047786444
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005096311091184671,
+              "recoveryMm": 45.512661380324346
+            }
+          ]
+        },
+        "style": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 33.16062148849901,
+            "worstMm": 38.528999411987115,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 7.109881880132132,
+            "worstMm": 7.110141525681572,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.528999411987115,
+              "recoveryMm": 7.109838382564038
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 26.69708218672384,
+              "recoveryMm": 7.109778220637985
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.52579242359504,
+              "recoveryMm": 7.109777200798112
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 26.712525611352394,
+              "recoveryMm": 7.109864595973367
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.522664891947464,
+              "recoveryMm": 7.109854191709084
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 26.72807295748037,
+              "recoveryMm": 7.1099512326612535
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.51928150622771,
+              "recoveryMm": 7.110141525681572
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 26.743601711468195,
+              "recoveryMm": 7.109805711416768
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.51631933491288,
+              "recoveryMm": 7.109887542830719
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 26.759234815568604,
+              "recoveryMm": 7.109994886797899
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 38.51326152222552,
+              "recoveryMm": 7.109807190382651
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 38.24034251781928,
+            "worstMm": 45.51784673301184,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0005388037859783354,
+            "worstMm": 0.0010171467820818078,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51782154189229,
+              "recoveryMm": 0.00013652912570531417
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50741293867737,
+              "recoveryMm": 0.0002483498047458512
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51782341628737,
+              "recoveryMm": 0.0002701363233709619
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50736980038964,
+              "recoveryMm": 0.00038351309099096394
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.517812715983155,
+              "recoveryMm": 0.0004848322693092968
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507361992523073,
+              "recoveryMm": 0.0004677603727618023
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.517826825252385,
+              "recoveryMm": 0.0004618329002611878
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50732373179914,
+              "recoveryMm": 0.0007424221784929337
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.517775968548804,
+              "recoveryMm": 0.0008671508176608232
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507392031647026,
+              "recoveryMm": 0.0008471679803807471
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51784673301184,
+              "recoveryMm": 0.0010171467820818078
+            }
+          ]
+        }
+      },
+      "Unedited corner": {
+        "raw": {
+          "method": "raw",
+          "surface": {
+            "meanMm": 38.2403950287472,
+            "worstMm": 45.51794226783704,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0,
+            "worstMm": 0,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51789061328858,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507435232877626,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.517846623142134,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507356382905172,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51794226783704,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50748139308994,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51793130875522,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507347439604626,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51786873800506,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507548114957856,
+              "recoveryMm": 0
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51769720175591,
+              "recoveryMm": 0
+            }
+          ]
+        },
+        "rc4": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 6.465876407659478,
+            "worstMm": 6.470392733086885,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 36.862236559649666,
+            "worstMm": 39.060710347300734,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470390489812004,
+              "recoveryMm": 39.060647559356106
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460467745263991,
+              "recoveryMm": 34.224171165236065
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470385927771983,
+              "recoveryMm": 39.06060789508021
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460485960782592,
+              "recoveryMm": 34.22410109629141
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470392733086885,
+              "recoveryMm": 39.060698196559166
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460469312993614,
+              "recoveryMm": 34.224218464110294
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470369573518859,
+              "recoveryMm": 39.060710347300734
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.460466706905472,
+              "recoveryMm": 34.224076568389144
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.47037012797526,
+              "recoveryMm": 39.06064808739424
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 6.46046000586582,
+              "recoveryMm": 34.22426019023989
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 6.470381900277778,
+              "recoveryMm": 39.06046258618914
+            }
+          ]
+        },
+        "auto": {
+          "method": "plant",
+          "surface": {
+            "meanMm": 0.005092897305701406,
+            "worstMm": 0.005110830921581636,
+            "under10": 11
+          },
+          "recovery": {
+            "meanMm": 38.236520875703285,
+            "worstMm": 45.51290936058899,
+            "under10": 0
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005095652720896644,
+              "recoveryMm": 45.51285566472038
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005090177059217783,
+              "recoveryMm": 29.504951960398543
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005097867798013724,
+              "recoveryMm": 45.51280954698621
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005071822641300688,
+              "recoveryMm": 29.504882285937914
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005093515853299281,
+              "recoveryMm": 45.51290936058899
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005092431993213167,
+              "recoveryMm": 29.504997117487196
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005093956128462065,
+              "recoveryMm": 45.51289789240562
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005101792123441176,
+              "recoveryMm": 29.504858105597197
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005089295502260234,
+              "recoveryMm": 45.512840080165724
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 0.005110830921581636,
+              "recoveryMm": 29.505054484933435
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 0.005084527621029069,
+              "recoveryMm": 45.512673133514916
+            }
+          ]
+        },
+        "style": {
+          "method": "drift",
+          "surface": {
+            "meanMm": 38.240380573604504,
+            "worstMm": 45.51791772962386,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0003676746094081467,
+            "worstMm": 0.0006126843615403714,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51787653928693,
+              "recoveryMm": 0.00010071761212703472
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507430339023706,
+              "recoveryMm": 0.00014100270661734029
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51783632206831,
+              "recoveryMm": 0.0001495303887556553
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507341002761816,
+              "recoveryMm": 0.00027575527770285727
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51791772962386,
+              "recoveryMm": 0.0003333404319387473
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50747599151323,
+              "recoveryMm": 0.00032943225636569386
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51790677054606,
+              "recoveryMm": 0.0002905591262141627
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507342038049394,
+              "recoveryMm": 0.0005867806983987617
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.517844199787,
+              "recoveryMm": 0.0006126843615403714
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507542713431828,
+              "recoveryMm": 0.0006119334831018055
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.5176726635574,
+              "recoveryMm": 0.0006126843607271841
+            }
+          ]
+        },
+        "carrier": {
+          "method": "carrier",
+          "surface": {
+            "meanMm": 38.24035716606662,
+            "worstMm": 45.51784024962392,
+            "under10": 0
+          },
+          "recovery": {
+            "meanMm": 0.0004459499704550966,
+            "worstMm": 0.0008642252738717163,
+            "under10": 11
+          },
+          "probes": [
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51781817808876,
+              "recoveryMm": 0.00012832342731613653
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507399417223013,
+              "recoveryMm": 0.00021781430738680642
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51784024962392,
+              "recoveryMm": 0.00022640031052939717
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507352974904144,
+              "recoveryMm": 0.00032040649198300487
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51779522268645,
+              "recoveryMm": 0.00038465350954802106
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.50743867006973,
+              "recoveryMm": 0.00035347844888842253
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51778623949846,
+              "recoveryMm": 0.0003818815435126446
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507359166232067,
+              "recoveryMm": 0.0006060730147650562
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51778396590893,
+              "recoveryMm": 0.0007385217011355833
+            },
+            {
+              "mesh": 0,
+              "vertex": 195,
+              "surfaceMm": 29.507542189924553,
+              "recoveryMm": 0.0006836716460692736
+            },
+            {
+              "mesh": 0,
+              "vertex": 754,
+              "surfaceMm": 45.51781255257277,
+              "recoveryMm": 0.0008642252738717163
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+/* Deney 08 · extensions to the instrument styles of Deney 01, 03, 05 and 06. */
+:root { --torque: #7b3fa0; --near: #b97a10 }
+
+/* Controls: force presets and the force window sit beside the slider. */
+#trial button, #layout button { white-space: nowrap }
+#kicks { margin-right: 0 }
+#kicks button { min-width: 0; padding: 0 8px; font: 600 12px var(--mono) }
+#window { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap }
+#window input { width: 46px; height: 29px; padding: 0 2px; font: 600 12px var(--mono); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; appearance: textfield }
+#window input::-webkit-inner-spin-button { appearance: none }
+#window.idle :is(input, #kickWindow) { color: var(--muted) }
+#kickWindow { cursor: default }
+/* The request on screen is chosen in the header, beside the body type. */
+#examples { flex: 0 1 290px; min-height: 34px; padding: 0 8px; font-size: 13px }
+#substeps { min-height: 29px; padding: 0 6px; font: 600 12px var(--mono) }
+optgroup { font-weight: 650 }
+
+/* Stage: the 3D bench and, beside it, the flat torque and contact lens. */
+/* The stage keeps a floor: a short window scrolls instead of flattening it. */
+.bench { grid-template-rows: auto minmax(min-content, 1fr) auto }
+.stage { grid-template-rows: minmax(min-content, 1fr) auto }
+.views { display: grid; grid-template-columns: minmax(0, 1fr) }
+.lensed .views { grid-template-columns: minmax(0, 1fr) clamp(240px, 33%, 400px) }
+.pane { display: grid; grid-template-rows: auto minmax(clamp(176px, 25vh, 240px), 1fr); min-width: 0 }
+.alone #aReading .label b { background: #9fb0ae }
+#bMethod:empty { display: none }
+#lens { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; margin: 0; border-left: 1px solid var(--line); background: #fcfdfb99 }
+#lens figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; padding: 12px 12px 0; font-size: 13px }
+#lens strong { white-space: nowrap }
+#lens small { margin-left: 4px; font: 500 11px var(--mono); color: var(--muted) }
+#lensOf { text-transform: none; letter-spacing: 0; white-space: nowrap }
+.lensView { position: relative; min-height: 0 }
+#lensCanvas { position: absolute; inset: 0; display: block; width: 100%; height: 100% }
+#lensNote { min-height: 3.1em; padding: 2px 12px 8px; font: 11px/1.45 var(--mono); color: var(--ink); overflow-wrap: anywhere }
+#lensToggle svg { width: 16px; height: 16px }
+.key .arc { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #18292d2b; border-top-color: var(--ink); border-left-color: var(--ink) }
+#stamp.refused { color: var(--indigo); border-color: #c5cbe0 }
+
+/* Chart: lanes for gates, contact, motors and the rail under the curves. */
+.chart { height: clamp(168px, 21vh, 230px) }
+.railed .chart { height: clamp(240px, 27vh, 320px) }
+#legend .sat { --c: var(--torque) }
+#legend .sat::before { width: 10px; height: 10px; border: 0; border-radius: 2px; background: var(--c) }
+
+/* Result: three separate facts, top to bottom. A plan decision is indigo, a
+   measured pass teal, a measured failure red; nothing measured stays grey. */
+#radius.refused { font: 650 22px/1.85 system-ui, sans-serif; letter-spacing: -.025em; color: var(--indigo) }
+#path { display: grid; margin: 4px 0 10px; padding: 0; list-style: none }
+#path li { position: relative; display: grid; gap: 1px; margin-left: 6px; padding: 0 0 9px 17px; border-left: 2px solid var(--line) }
+#path li:last-child { padding-bottom: 0; border-left-color: transparent }
+#path li::before { content: ''; position: absolute; left: -7px; top: 2px; width: 12px; height: 12px; box-sizing: border-box; border: 2.5px solid var(--c, #9fb0ae); border-radius: 50%; background: var(--paper) }
+#path small { font: 600 10px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+#path b { font: 650 14px/1.35 system-ui, sans-serif; letter-spacing: -.015em; color: var(--c, var(--ink)); overflow-wrap: anywhere }
+#path span { font-size: 12px; line-height: 1.45; color: var(--muted) }
+#path [data-state=ok] { --c: var(--teal) }
+#path :is([data-state=was], [data-state=refused]) { --c: var(--indigo) }
+#path :is([data-state=guard], [data-state=projection], [data-state=overload]) { --c: var(--ink) }
+#path [data-state=pass] { --c: var(--teal) }
+#path [data-state=fail] { --c: var(--alert) }
+#path :is([data-state=pass], [data-state=fail], [data-state=refused])::before { background: var(--c) }
+#path [data-state=none] b { color: var(--muted) }
+#verdicts td { padding-left: 4px }
+#verdicts td[data-pass=refused] { color: var(--indigo); font-size: 11px }
+#verdicts td[data-pass=none] { color: var(--muted); font-weight: 400 }
+#verdicts tr.plan :is(th, td) { padding-bottom: 5px }
+#verdicts tr.plan + tr :is(th, td) { padding-top: 5px; border-top: 1px dashed var(--line) }
+#mismatch { margin: -3px 0 9px; padding-left: 8px; border-left: 2px solid var(--alert); color: var(--alert) }
+:is(#gates, #now) td.full { color: var(--torque) }
+
+/* Motor table: signed value over its share of the limit. */
+#loads th:first-child { width: 27% }
+#loads th:last-child { width: 25% }
+#loads tbody th { font-weight: 500; vertical-align: top; padding-top: 4px }
+#loads td span { display: block }
+#loads td i.near::before { background: var(--near) }
+#loads td i.full::before { background: var(--torque) }
+#loadsOf { text-transform: none; letter-spacing: 0 }
+
+.pending :is(#path, #lens canvas, #lensNote, #loads) { opacity: .45; transition: opacity .12s .3s }
+
+/* The header wraps here: the request list shares the second row with the body type. */
+@media (max-width: 1160px) {
+  #solver { flex: 1 1 240px }
+  #examples { order: 1; flex: 1 1 240px }
+}
+@media (min-width: 881px) and (max-width: 1400px) {
+  .lensed .views { grid-template-columns: minmax(0, 1fr) clamp(220px, 31%, 300px) }
+  #cameraTip { display: none }
+}
+/* Two control rows still fit beside the result column. */
+@media (min-width: 881px) and (max-width: 1160px) {
+  #camera, #kickWindow { display: none }
+  .experiment { gap: 8px }
+  #kickValue { min-width: 54px }
+  #quantity { max-width: 150px }
+}
+@media (min-width: 881px) and (max-height: 780px) {
+  .chart { height: 146px }
+  .railed .chart { height: 200px }
+  #lens figcaption { padding-top: 7px }
+}
+@media (max-width: 880px) {
+  .pane { grid-template-rows: auto auto }
+  .chart { height: 176px }
+  .railed .chart { height: 256px }
+}
+/* The lens moves under the stage; both keep a height of their own. */
+@media (max-width: 680px) {
+  /* Nine study links fill the first header row: the program button joins the body switch. */
+  #solver { flex: 1 1 0 }
+  #json { order: 2 }
+  #examples { order: 3; flex-basis: 100%; font-size: 12px }
+  .lensed .views { grid-template-columns: minmax(0, 1fr) }
+  .lensed #viewport { height: clamp(270px, 42svh, 400px) }
+  #lens { border-left: 0; border-top: 1px solid var(--line) }
+  #lens figcaption { padding-top: 8px }
+  .lensView { height: 230px }
+  #window { margin-right: auto }
+  #torqueKey { display: none }
+  .chart { height: 170px }
+  .railed .chart { height: 246px }
+  #path b { font-size: 15px }
+  #path span { font-size: 13px }
+}

@@ -1,0 +1,1642 @@
+{
+  "rows": [
+    {
+      "id": "caution",
+      "scale": 0.8,
+      "lengthM": 0.3359999456405664,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 39.894212273079994,
+        "heightMm": 153.86459547222256,
+        "denseMm": 39.894212273079994,
+        "denseHeightMm": 153.86459547222256,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 30.772255583491255,
+        "heightMm": 94.07711126342369,
+        "denseMm": 30.772255583491255,
+        "denseHeightMm": 94.07711126342369,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ik": {
+        "slipMm": 31.967529973974834,
+        "heightMm": 98.63990677526412,
+        "denseMm": 31.967529973974834,
+        "denseHeightMm": 98.63990677526412,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ground": {
+        "slipMm": 13.214718028174142,
+        "heightMm": 38.778114207343116,
+        "denseMm": 13.214718028174142,
+        "denseHeightMm": 38.778114207343116,
+        "contacts": 4,
+        "clamped": 460
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.8,
+      "lengthM": 0.3359999456405664,
+      "aligned": true,
+      "restOffsetM": -0.16799999999999995,
+      "raw": {
+        "slipMm": 39.894212273079994,
+        "heightMm": 33.92640795791901,
+        "denseMm": 39.894212273079994,
+        "denseHeightMm": 33.92640795791901,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 17.346108767208676,
+        "heightMm": 6.147214493222183,
+        "denseMm": 17.346771955787897,
+        "denseHeightMm": 6.147214493222183,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000005017498324238917,
+        "heightMm": 0.0000242163592373279,
+        "denseMm": 0.0025133382713471196,
+        "denseHeightMm": 0.005566781179799918,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000017355614608614002,
+        "heightMm": 0.000020305580411550395,
+        "denseMm": 0.003020830816672539,
+        "denseHeightMm": 0.006670388878596278,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.85,
+      "lengthM": 0.3569999422431017,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 33.45962039804455,
+        "heightMm": 115.39856088337943,
+        "denseMm": 33.45962039804455,
+        "denseHeightMm": 115.39856088337943,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 15.94887377224059,
+        "heightMm": 55.65424590520476,
+        "denseMm": 15.94887377224059,
+        "denseHeightMm": 55.65424590520476,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ik": {
+        "slipMm": 15.567292483263058,
+        "heightMm": 56.73079189349595,
+        "denseMm": 15.567292483263058,
+        "denseHeightMm": 56.73079189349595,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ground": {
+        "slipMm": 0.000018465887272170815,
+        "heightMm": 0.0000423307657954064,
+        "denseMm": 0.013913509518676207,
+        "denseHeightMm": 0.028130250561371473,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.85,
+      "lengthM": 0.3569999422431017,
+      "aligned": true,
+      "restOffsetM": -0.126,
+      "raw": {
+        "slipMm": 33.45962039804455,
+        "heightMm": 25.460451447271964,
+        "denseMm": 33.45962039804455,
+        "denseHeightMm": 25.460451447271964,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 5.2260277662729235,
+        "heightMm": 4.6080049559114595,
+        "denseMm": 5.226756044716621,
+        "denseHeightMm": 4.6080049559114595,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000006761301687754043,
+        "heightMm": 0.000023264327950189845,
+        "denseMm": 0.0022917062917043175,
+        "denseHeightMm": 0.004938683460034565,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 9.351646808517107e-7,
+        "heightMm": 0.000020309096834814078,
+        "denseMm": 0.0026484577760645064,
+        "denseHeightMm": 0.005976551221621718,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.9,
+      "lengthM": 0.3779999388456372,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 48.24017455372174,
+        "heightMm": 76.93252629453632,
+        "denseMm": 48.24017455372174,
+        "denseHeightMm": 76.93252629453632,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 18.55907428661525,
+        "heightMm": 19.260428254134002,
+        "denseMm": 18.55907428661525,
+        "denseHeightMm": 19.260428254134002,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ik": {
+        "slipMm": 2.2037803534909877,
+        "heightMm": 15.291828029834212,
+        "denseMm": 2.261993942412516,
+        "denseHeightMm": 15.291828029834212,
+        "contacts": 4,
+        "clamped": 170
+      },
+      "ground": {
+        "slipMm": 0.000004347465281943617,
+        "heightMm": 0.00002643748280017899,
+        "denseMm": 0.002864626250946285,
+        "denseHeightMm": 0.006721347357172003,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.9,
+      "lengthM": 0.3779999388456372,
+      "aligned": true,
+      "restOffsetM": -0.08399999999999998,
+      "raw": {
+        "slipMm": 48.24017455372174,
+        "heightMm": 16.994494936624776,
+        "denseMm": 48.24017455372174,
+        "denseHeightMm": 16.994494936624776,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 11.992907438908679,
+        "heightMm": 3.068942923488402,
+        "denseMm": 11.993061489364457,
+        "denseHeightMm": 3.068942923488402,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.00000756510754234967,
+        "heightMm": 0.000022268128278823962,
+        "denseMm": 0.002295892030518832,
+        "denseHeightMm": 0.004655046411949915,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000003180970413137853,
+        "heightMm": 0.000020312606541228462,
+        "denseMm": 0.0025384435442714374,
+        "denseHeightMm": 0.005701919799851185,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.95,
+      "lengthM": 0.39899993544817264,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 64.88406822908598,
+        "heightMm": 38.46649170569319,
+        "denseMm": 64.88406822908598,
+        "denseHeightMm": 38.46649170569319,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 25.623466049068757,
+        "heightMm": 1.538244221347497,
+        "denseMm": 25.623592744267413,
+        "denseHeightMm": 1.5427717387104662,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000009215094331041124,
+        "heightMm": 0.000034323342390507605,
+        "denseMm": 0.0028432480186163125,
+        "denseHeightMm": 0.006898450171329007,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000005089660780261396,
+        "heightMm": 0.000020316111196128084,
+        "denseMm": 0.0024564411010369177,
+        "denseHeightMm": 0.00548271636542641,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 0.95,
+      "lengthM": 0.39899993544817264,
+      "aligned": true,
+      "restOffsetM": -0.04200000000000004,
+      "raw": {
+        "slipMm": 64.88406822908598,
+        "heightMm": 8.528538425977727,
+        "denseMm": 64.88406822908598,
+        "denseHeightMm": 8.528538425977727,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 25.623466049068757,
+        "heightMm": 1.538244221347497,
+        "denseMm": 25.623592744267413,
+        "denseHeightMm": 1.5427717387104662,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000008639610761193195,
+        "heightMm": 0.000021276712940110354,
+        "denseMm": 0.002245592584677933,
+        "denseHeightMm": 0.004317460659639116,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.00000508966072401531,
+        "heightMm": 0.000020316111237761447,
+        "denseMm": 0.0024564411010369177,
+        "denseHeightMm": 0.00548271636542641,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1,
+      "lengthM": 0.419999932050708,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 82.71655799828959,
+        "heightMm": 0.11273533739154101,
+        "denseMm": 82.71655799828959,
+        "denseHeightMm": 0.11273533739154101,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 38.81813593249233,
+        "heightMm": 0.04243120461925459,
+        "denseMm": 38.81825798441738,
+        "denseHeightMm": 0.044198399847830694,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000009612864062818456,
+        "heightMm": 0.000020912655385174617,
+        "denseMm": 0.002206412150271238,
+        "denseHeightMm": 0.004009583872928435,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000006739218529619604,
+        "heightMm": 0.000020319611403196713,
+        "denseMm": 0.002427174304687372,
+        "denseHeightMm": 0.00541246473099305,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1,
+      "lengthM": 0.419999932050708,
+      "aligned": true,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 82.71655799828959,
+        "heightMm": 0.11273533739154101,
+        "denseMm": 82.71655799828959,
+        "denseHeightMm": 0.11273533739154101,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 38.81813593249233,
+        "heightMm": 0.04243120461925459,
+        "denseMm": 38.81825798441738,
+        "denseHeightMm": 0.044198399847830694,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000009612864062818456,
+        "heightMm": 0.000020912655385174617,
+        "denseMm": 0.002206412150271238,
+        "denseHeightMm": 0.004009583872928435,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000006739218529619604,
+        "heightMm": 0.000020319611403196713,
+        "denseMm": 0.002427174304687372,
+        "denseHeightMm": 0.00541246473099305,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1.05,
+      "lengthM": 0.44099992865324333,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 100.79861144235252,
+        "heightMm": 38.47813252057077,
+        "denseMm": 100.79861144235252,
+        "denseHeightMm": 38.478414479603885,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 52.16572933240957,
+        "heightMm": 1.550308898275371,
+        "denseMm": 52.16673124263179,
+        "denseHeightMm": 1.5516699691245361,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000012711731403094003,
+        "heightMm": 0.0000302619726222364,
+        "denseMm": 0.002128951759856822,
+        "denseHeightMm": 0.0031098452748651306,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000008245968360902796,
+        "heightMm": 0.000020323107668973606,
+        "denseMm": 0.002445699226016865,
+        "denseHeightMm": 0.005390957603199076,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1.05,
+      "lengthM": 0.44099992865324333,
+      "aligned": true,
+      "restOffsetM": 0.04200000000000004,
+      "raw": {
+        "slipMm": 100.79861144235252,
+        "heightMm": 8.471775327552042,
+        "denseMm": 100.79861144235252,
+        "denseHeightMm": 8.471775327552042,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 52.16572933240957,
+        "heightMm": 1.550308898275371,
+        "denseMm": 52.16673124263179,
+        "denseHeightMm": 1.551669969124772,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000010502033093651916,
+        "heightMm": 0.000022043637276647488,
+        "denseMm": 0.002179976855563819,
+        "denseHeightMm": 0.003745354768040776,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000008245968360902796,
+        "heightMm": 0.000020323107668973606,
+        "denseMm": 0.002445699226016865,
+        "denseHeightMm": 0.005390957603199076,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1.1,
+      "lengthM": 0.4619999252557788,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 118.96824957463446,
+        "heightMm": 76.94023701974209,
+        "denseMm": 118.96824957463446,
+        "denseHeightMm": 76.94096561544923,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 76.03206908099206,
+        "heightMm": 21.281025727601392,
+        "denseMm": 76.03206908099206,
+        "denseHeightMm": 21.281134247047223,
+        "contacts": 4,
+        "clamped": 460
+      },
+      "ik": {
+        "slipMm": 0.00001587808998009637,
+        "heightMm": 0.00003914315401670754,
+        "denseMm": 0.002108068609493308,
+        "denseHeightMm": 0.0026743491281164267,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.00001093633454530207,
+        "heightMm": 0.000025278999706002114,
+        "denseMm": 0.0023484739727850966,
+        "denseHeightMm": 0.003907976250452916,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "caution",
+      "scale": 1.1,
+      "lengthM": 0.4619999252557788,
+      "aligned": true,
+      "restOffsetM": 0.08400000000000007,
+      "raw": {
+        "slipMm": 118.96824957463446,
+        "heightMm": 16.943228187093414,
+        "denseMm": 118.96824957463446,
+        "denseHeightMm": 16.943228187093414,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 65.51929406448241,
+        "heightMm": 3.0886492272404475,
+        "denseMm": 65.52022753861873,
+        "denseHeightMm": 3.0896885606407216,
+        "contacts": 4,
+        "clamped": 294
+      },
+      "ik": {
+        "slipMm": 0.000011322157130892444,
+        "heightMm": 0.00002317564591625132,
+        "denseMm": 0.002160662964738777,
+        "denseHeightMm": 0.0035158797778364614,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000009634827162095337,
+        "heightMm": 0.000020326600978781695,
+        "denseMm": 0.0024889579911655285,
+        "denseHeightMm": 0.005399444677652021,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.8,
+      "lengthM": 0.33599998569488104,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 147.6355418085189,
+        "heightMm": 163.46178523878464,
+        "denseMm": 147.6355418085189,
+        "denseHeightMm": 163.46178523878464,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 133.86079755069068,
+        "heightMm": 103.93338121605511,
+        "denseMm": 133.86079755069068,
+        "denseHeightMm": 103.93338121605511,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ik": {
+        "slipMm": 83.93642291109882,
+        "heightMm": 147.5598568865771,
+        "denseMm": 83.93642291109882,
+        "denseHeightMm": 147.5598568865771,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ground": {
+        "slipMm": 62.15634385360213,
+        "heightMm": 101.35180463629625,
+        "denseMm": 62.15634385360213,
+        "denseHeightMm": 101.35180463629625,
+        "contacts": 4,
+        "clamped": 348
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.8,
+      "lengthM": 0.335999985694881,
+      "aligned": true,
+      "restOffsetM": -0.16799999999999995,
+      "raw": {
+        "slipMm": 147.6355418085189,
+        "heightMm": 29.328132435550497,
+        "denseMm": 147.6355418085189,
+        "denseHeightMm": 29.328132435550497,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 113.36225190148497,
+        "heightMm": 7.300831127787941,
+        "denseMm": 113.36319495779262,
+        "denseHeightMm": 7.300831127787941,
+        "contacts": 4,
+        "clamped": 227
+      },
+      "ik": {
+        "slipMm": 12.102388520327226,
+        "heightMm": 15.818345392767357,
+        "denseMm": 12.204548646617058,
+        "denseHeightMm": 15.818345392767357,
+        "contacts": 4,
+        "clamped": 27
+      },
+      "ground": {
+        "slipMm": 0.000005436259488057586,
+        "heightMm": 0.00003464582891410384,
+        "denseMm": 0.1803321682566395,
+        "denseHeightMm": 0.3046613509586349,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.85,
+      "lengthM": 0.3569999848008111,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 129.95782027914575,
+        "heightMm": 122.59639098836874,
+        "denseMm": 129.95782027914575,
+        "denseHeightMm": 122.59639098836874,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 113.27089813642002,
+        "heightMm": 65.21545146878263,
+        "denseMm": 113.27089813642002,
+        "denseHeightMm": 65.21545146878263,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ik": {
+        "slipMm": 61.870605282709064,
+        "heightMm": 109.26161216629649,
+        "denseMm": 61.870605282709064,
+        "denseHeightMm": 109.26161216629649,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ground": {
+        "slipMm": 35.4967832080774,
+        "heightMm": 59.91850088603059,
+        "denseMm": 35.4967832080774,
+        "denseHeightMm": 59.91850088603059,
+        "contacts": 4,
+        "clamped": 348
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.85,
+      "lengthM": 0.3569999848008111,
+      "aligned": true,
+      "restOffsetM": -0.126,
+      "raw": {
+        "slipMm": 129.95782027914575,
+        "heightMm": 22.028210597848464,
+        "denseMm": 129.95782027914575,
+        "denseHeightMm": 22.028210597848464,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 98.77120017547942,
+        "heightMm": 5.475638367314198,
+        "denseMm": 98.77263138490093,
+        "denseHeightMm": 5.475638367314198,
+        "contacts": 4,
+        "clamped": 218
+      },
+      "ik": {
+        "slipMm": 6.640226826946803,
+        "heightMm": 9.759251487221384,
+        "denseMm": 7.110884287851288,
+        "denseHeightMm": 9.759251487221384,
+        "contacts": 4,
+        "clamped": 17
+      },
+      "ground": {
+        "slipMm": 0.000005048553354678772,
+        "heightMm": 0.00003464582899043167,
+        "denseMm": 0.07105379610687024,
+        "denseHeightMm": 0.08948583642692798,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.9,
+      "lengthM": 0.3779999839067411,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 112.28895889285467,
+        "heightMm": 81.73099673795255,
+        "denseMm": 112.28895889285467,
+        "denseHeightMm": 81.73099673795255,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 89.90622279122516,
+        "heightMm": 29.85718770919455,
+        "denseMm": 89.90622279122516,
+        "denseHeightMm": 29.85718770919455,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ik": {
+        "slipMm": 39.768746015747276,
+        "heightMm": 70.8809797029788,
+        "denseMm": 39.768746015747276,
+        "denseHeightMm": 70.8809797029788,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ground": {
+        "slipMm": 8.792226325853235,
+        "heightMm": 17.09361364730208,
+        "denseMm": 8.792226325853235,
+        "denseHeightMm": 17.09361364730208,
+        "contacts": 4,
+        "clamped": 145
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.9,
+      "lengthM": 0.3779999839067411,
+      "aligned": true,
+      "restOffsetM": -0.08399999999999998,
+      "raw": {
+        "slipMm": 112.28895889285467,
+        "heightMm": 14.728288760146375,
+        "denseMm": 112.28895889285467,
+        "denseHeightMm": 14.730497383078022,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 84.18075058563801,
+        "heightMm": 3.650445606840566,
+        "denseMm": 84.18253393758388,
+        "denseHeightMm": 3.650445606840566,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 2.275854791549083,
+        "heightMm": 4.0872637015021835,
+        "denseMm": 2.5499749179703106,
+        "denseHeightMm": 4.0872637015021835,
+        "contacts": 4,
+        "clamped": 8
+      },
+      "ground": {
+        "slipMm": 0.0000048950059761758985,
+        "heightMm": 0.00003464582942064309,
+        "denseMm": 0.10861235597500515,
+        "denseHeightMm": 0.15569483092851139,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.95,
+      "lengthM": 0.39899998301267126,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 94.63392054489859,
+        "heightMm": 40.86560248753653,
+        "denseMm": 94.63392054489859,
+        "denseHeightMm": 40.86560248753653,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 69.59128247925531,
+        "heightMm": 2.3822150345083544,
+        "denseMm": 69.59238616785017,
+        "denseHeightMm": 2.3822150345083544,
+        "contacts": 4,
+        "clamped": 222
+      },
+      "ik": {
+        "slipMm": 17.636715314748713,
+        "heightMm": 32.41866299480023,
+        "denseMm": 17.636715314748713,
+        "denseHeightMm": 32.41866299480023,
+        "contacts": 4,
+        "clamped": 299
+      },
+      "ground": {
+        "slipMm": 0.00000403767520640397,
+        "heightMm": 0.000034645829462276456,
+        "denseMm": 0.21091410139306677,
+        "denseHeightMm": 0.429995604817629,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 0.95,
+      "lengthM": 0.39899998301267126,
+      "aligned": true,
+      "restOffsetM": -0.04200000000000004,
+      "raw": {
+        "slipMm": 94.63392054489859,
+        "heightMm": 7.46119288433024,
+        "denseMm": 94.63392054489859,
+        "denseHeightMm": 7.46119288433024,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 69.59128247925531,
+        "heightMm": 1.8252528463668232,
+        "denseMm": 69.59320347291055,
+        "denseHeightMm": 1.8252528463668232,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.000003818160515193172,
+        "heightMm": 0.00003464582875450928,
+        "denseMm": 0.08572553253567419,
+        "denseHeightMm": 0.15560962382338284,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000004037675196104428,
+        "heightMm": 0.000034645829462276456,
+        "denseMm": 0.21091410139306677,
+        "denseHeightMm": 0.429995604817629,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1,
+      "lengthM": 0.41999998211860123,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 77.0022138453039,
+        "heightMm": 0.20131446381134455,
+        "denseMm": 77.0022138453039,
+        "denseHeightMm": 0.20131446381134455,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 55.01215218343706,
+        "heightMm": 0.07225658819962066,
+        "denseMm": 55.01421044799602,
+        "denseHeightMm": 0.07589863764907723,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.0000032953434647800497,
+        "heightMm": 0.00003464582967044327,
+        "denseMm": 0.032536218436962534,
+        "denseHeightMm": 0.056258682214288536,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000030390348238228627,
+        "heightMm": 0.00003464582923329296,
+        "denseMm": 0.025384106606565253,
+        "denseHeightMm": 0.044490135685124055,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1,
+      "lengthM": 0.41999998211860123,
+      "aligned": true,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 77.0022138453039,
+        "heightMm": 0.20131446381134455,
+        "denseMm": 77.0022138453039,
+        "denseHeightMm": 0.20131446381134455,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 55.01215218343706,
+        "heightMm": 0.07225658819962066,
+        "denseMm": 55.01421044799602,
+        "denseHeightMm": 0.07589863764907723,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.0000032953434647800497,
+        "heightMm": 0.00003464582967044327,
+        "denseMm": 0.032536218436962534,
+        "denseHeightMm": 0.056258682214288536,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000030390348238228627,
+        "heightMm": 0.00003464582923329296,
+        "denseMm": 0.025384106606565253,
+        "denseHeightMm": 0.044490135685124055,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1.05,
+      "lengthM": 0.44099998122453127,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 59.41461392098896,
+        "heightMm": 40.89940681939769,
+        "denseMm": 59.41461392098896,
+        "denseHeightMm": 40.89940681939769,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 40.47227999942811,
+        "heightMm": 1.842533816064737,
+        "denseMm": 40.47447471635492,
+        "denseHeightMm": 1.8436318431580418,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.0000031583090830496212,
+        "heightMm": 0.00003464582959411544,
+        "denseMm": 0.00678859782561321,
+        "denseHeightMm": 0.014774503762984836,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000025924550113132672,
+        "heightMm": 0.00003464582892104273,
+        "denseMm": 0.01439812077248415,
+        "denseHeightMm": 0.02832676391029132,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1.05,
+      "lengthM": 0.44099998122453127,
+      "aligned": true,
+      "restOffsetM": 0.04200000000000004,
+      "raw": {
+        "slipMm": 59.41461392098896,
+        "heightMm": 7.311460642764208,
+        "denseMm": 59.41461392098896,
+        "denseHeightMm": 7.311460642764208,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 40.47227999942811,
+        "heightMm": 1.842533816064737,
+        "denseMm": 40.47447471635492,
+        "denseHeightMm": 1.8436318431580418,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.0000030034508710183975,
+        "heightMm": 0.00003464582913614844,
+        "denseMm": 0.01920344692444899,
+        "denseHeightMm": 0.0367867048481213,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000025924550113132672,
+        "heightMm": 0.00003464582939288752,
+        "denseMm": 0.01439812077248415,
+        "denseHeightMm": 0.02832676391029132,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1.1,
+      "lengthM": 0.46199998033046136,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 43.338060875297806,
+        "heightMm": 81.75971012452754,
+        "denseMm": 43.338060875297806,
+        "denseHeightMm": 81.76054715077797,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 31.30165613944877,
+        "heightMm": 23.38037114118328,
+        "denseMm": 31.30165613944877,
+        "denseHeightMm": 23.38037114118328,
+        "contacts": 4,
+        "clamped": 348
+      },
+      "ik": {
+        "slipMm": 0.0000037376825756573177,
+        "heightMm": 0.000034645829587176546,
+        "denseMm": 0.004817731085088285,
+        "denseHeightMm": 0.01008343656955929,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000028453056278399664,
+        "heightMm": 0.00003464582937900973,
+        "denseMm": 0.006863632722322097,
+        "denseHeightMm": 0.01610490398714498,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "patrol",
+      "scale": 1.1,
+      "lengthM": 0.46199998033046136,
+      "aligned": true,
+      "restOffsetM": 0.08400000000000007,
+      "raw": {
+        "slipMm": 43.338060875297806,
+        "heightMm": 14.622642389499104,
+        "denseMm": 43.338060875297806,
+        "denseHeightMm": 14.622642389499104,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 26.744668678973234,
+        "heightMm": 3.6650177681172846,
+        "denseMm": 26.74696782700799,
+        "denseHeightMm": 3.6650177681172846,
+        "contacts": 4,
+        "clamped": 214
+      },
+      "ik": {
+        "slipMm": 0.0000028436104934586184,
+        "heightMm": 0.000034645829462276456,
+        "denseMm": 0.01319294352110486,
+        "denseHeightMm": 0.02764009578564569,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000023302460726603736,
+        "heightMm": 0.00003464582942064309,
+        "denseMm": 0.009532864007832147,
+        "denseHeightMm": 0.021140986853095123,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.8,
+      "lengthM": 0.3359999456405662,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 149.6798822078933,
+        "heightMm": 163.24044162839854,
+        "denseMm": 149.6798822078933,
+        "denseHeightMm": 163.24044162839854,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 137.42395907310816,
+        "heightMm": 103.86477674633338,
+        "denseMm": 137.42395907310816,
+        "denseHeightMm": 103.86477674633338,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ik": {
+        "slipMm": 86.09880079879368,
+        "heightMm": 146.672197079609,
+        "denseMm": 86.09880079879368,
+        "denseHeightMm": 146.672197079609,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ground": {
+        "slipMm": 62.912024213733126,
+        "heightMm": 96.01191631986018,
+        "denseMm": 62.912024213733126,
+        "denseHeightMm": 96.01191631986018,
+        "contacts": 4,
+        "clamped": 252
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.8,
+      "lengthM": 0.3359999456405662,
+      "aligned": true,
+      "restOffsetM": -0.16799999999999995,
+      "raw": {
+        "slipMm": 149.6798822078933,
+        "heightMm": 34.84414091931467,
+        "denseMm": 149.6798822078933,
+        "denseHeightMm": 34.84414091931467,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 119.41370857871159,
+        "heightMm": 8.001745008943795,
+        "denseMm": 119.41613741239577,
+        "denseHeightMm": 8.001745008943795,
+        "contacts": 4,
+        "clamped": 169
+      },
+      "ik": {
+        "slipMm": 10.50717247463255,
+        "heightMm": 14.909589770794929,
+        "denseMm": 10.767971790568932,
+        "denseHeightMm": 14.909589770794929,
+        "contacts": 4,
+        "clamped": 10
+      },
+      "ground": {
+        "slipMm": 0.0000030266072147127232,
+        "heightMm": 0.000012605388323427835,
+        "denseMm": 0.473365207255472,
+        "denseHeightMm": 0.5918001104856102,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.85,
+      "lengthM": 0.3569999422431016,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 130.98941006833235,
+        "heightMm": 122.43041493103493,
+        "denseMm": 130.98941006833235,
+        "denseHeightMm": 122.43041493103493,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 116.31927968916906,
+        "heightMm": 64.9561906579856,
+        "denseMm": 116.31927968916906,
+        "denseHeightMm": 64.9561906579856,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ik": {
+        "slipMm": 63.17949483486823,
+        "heightMm": 105.09916513306081,
+        "denseMm": 63.17949483486823,
+        "denseHeightMm": 105.09916513306081,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ground": {
+        "slipMm": 33.867661291180184,
+        "heightMm": 53.96615487181157,
+        "denseMm": 33.867661291180184,
+        "denseHeightMm": 53.96615487181157,
+        "contacts": 4,
+        "clamped": 252
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.85,
+      "lengthM": 0.3569999422431016,
+      "aligned": true,
+      "restOffsetM": -0.126,
+      "raw": {
+        "slipMm": 130.98941006833235,
+        "heightMm": 26.194861354310866,
+        "denseMm": 130.98941006833235,
+        "denseHeightMm": 26.194861354310866,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 103.81793517618613,
+        "heightMm": 5.992699032191892,
+        "denseMm": 103.82050976679126,
+        "denseHeightMm": 5.992699032191892,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 5.646007095915832,
+        "heightMm": 8.634139655663272,
+        "denseMm": 5.771125536691041,
+        "denseHeightMm": 8.634139655663272,
+        "contacts": 4,
+        "clamped": 7
+      },
+      "ground": {
+        "slipMm": 0.0000028509128426334556,
+        "heightMm": 0.000012604313287534197,
+        "denseMm": 0.07918557959661757,
+        "denseHeightMm": 0.0851947132152267,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.9,
+      "lengthM": 0.377999938845637,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 112.30420876330037,
+        "heightMm": 81.62038823367126,
+        "denseMm": 112.30420876330037,
+        "denseHeightMm": 81.62038823367126,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 92.87701656749682,
+        "heightMm": 28.94037423684992,
+        "denseMm": 92.87701656749682,
+        "denseHeightMm": 28.94037423684992,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ik": {
+        "slipMm": 40.2359367462363,
+        "heightMm": 66.93435292093739,
+        "denseMm": 40.2359367462363,
+        "denseHeightMm": 66.93435292093739,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ground": {
+        "slipMm": 7.872673038361281,
+        "heightMm": 14.14705472622775,
+        "denseMm": 7.872673038361281,
+        "denseHeightMm": 14.14705472622775,
+        "contacts": 4,
+        "clamped": 71
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.9,
+      "lengthM": 0.377999938845637,
+      "aligned": true,
+      "restOffsetM": -0.08399999999999998,
+      "raw": {
+        "slipMm": 112.30420876330037,
+        "heightMm": 17.545581789306894,
+        "denseMm": 112.30420876330037,
+        "denseHeightMm": 17.545581789306894,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 88.22269151852272,
+        "heightMm": 3.995157997073548,
+        "denseMm": 88.22540831930843,
+        "denseHeightMm": 3.995157997073548,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 1.6614715464284058,
+        "heightMm": 2.7250672837219185,
+        "denseMm": 1.861472132709048,
+        "denseHeightMm": 2.7250672837219185,
+        "contacts": 4,
+        "clamped": 3
+      },
+      "ground": {
+        "slipMm": 0.000002465829696173029,
+        "heightMm": 0.00001260335839164961,
+        "denseMm": 0.05215599451085103,
+        "denseHeightMm": 0.10397647440398006,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.95,
+      "lengthM": 0.39899993544817236,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 93.6274340429798,
+        "heightMm": 40.81036153630766,
+        "denseMm": 93.6274340429798,
+        "denseHeightMm": 40.81036153630766,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 72.62831885772174,
+        "heightMm": 1.9976169619552593,
+        "denseMm": 72.63117202078978,
+        "denseHeightMm": 1.9976169619552593,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 17.272135575832568,
+        "heightMm": 29.496855671801644,
+        "denseMm": 17.272135575832568,
+        "denseHeightMm": 29.496855671801644,
+        "contacts": 4,
+        "clamped": 149
+      },
+      "ground": {
+        "slipMm": 0.000002219484786023072,
+        "heightMm": 0.000012602503228487105,
+        "denseMm": 0.17149020741374824,
+        "denseHeightMm": 0.32726594656409813,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 0.95,
+      "lengthM": 0.39899993544817236,
+      "aligned": true,
+      "restOffsetM": -0.04200000000000004,
+      "raw": {
+        "slipMm": 93.6274340429798,
+        "heightMm": 8.896302224303037,
+        "denseMm": 93.6274340429798,
+        "denseHeightMm": 8.896302224303037,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 72.62831885772174,
+        "heightMm": 1.9976169619552593,
+        "denseMm": 72.63117202078978,
+        "denseHeightMm": 1.9976169619552593,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.000001963185329280019,
+        "heightMm": 0.00001262085372322197,
+        "denseMm": 0.09141404136056802,
+        "denseHeightMm": 0.17886034120567773,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000002219484786023072,
+        "heightMm": 0.000012602503249303787,
+        "denseMm": 0.17149020741330367,
+        "denseHeightMm": 0.32726594656409813,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1,
+      "lengthM": 0.41999993205070774,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 74.96538433580224,
+        "heightMm": 0.3350526971289264,
+        "denseMm": 74.96538433580224,
+        "denseHeightMm": 0.3350526971289264,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 57.05237516521727,
+        "heightMm": 0.11557386154673055,
+        "denseMm": 57.05535329851438,
+        "denseHeightMm": 0.11797771547234631,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.0000014619877784196386,
+        "heightMm": 0.000012594350451422542,
+        "denseMm": 0.03504654484467214,
+        "denseHeightMm": 0.08168833161976974,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000001430898190849118,
+        "heightMm": 0.00001260173302514156,
+        "denseMm": 0.02632792280164613,
+        "denseHeightMm": 0.06451910291585539,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1,
+      "lengthM": 0.41999993205070774,
+      "aligned": true,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 74.96538433580224,
+        "heightMm": 0.3350526971289264,
+        "denseMm": 74.96538433580224,
+        "denseHeightMm": 0.3350526971289264,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 57.05237516521727,
+        "heightMm": 0.11557386154673055,
+        "denseMm": 57.05535329851438,
+        "denseHeightMm": 0.11797771547234631,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.0000014619877784196386,
+        "heightMm": 0.000012594350451422542,
+        "denseMm": 0.03504654484467214,
+        "denseHeightMm": 0.08168833161976974,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000001430898190849118,
+        "heightMm": 0.00001260173302514156,
+        "denseMm": 0.02632792280164613,
+        "denseHeightMm": 0.06451910291585539,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1.05,
+      "lengthM": 0.4409999286532431,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 56.33269597113926,
+        "heightMm": 40.89752018433056,
+        "denseMm": 56.33269597113926,
+        "denseHeightMm": 40.89752018433056,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 41.75997937806727,
+        "heightMm": 2.064528216844455,
+        "denseMm": 41.763737760958975,
+        "denseHeightMm": 2.0655123363676613,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.000001774462628267195,
+        "heightMm": 0.000014175259674398255,
+        "denseMm": 0.007957806932278886,
+        "denseHeightMm": 0.023254413263229523,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000013196832278769087,
+        "heightMm": 0.000012601036165904578,
+        "denseMm": 0.013287408692307502,
+        "denseHeightMm": 0.041032295144544095,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1.05,
+      "lengthM": 0.4409999286532431,
+      "aligned": true,
+      "restOffsetM": 0.04200000000000004,
+      "raw": {
+        "slipMm": 56.33269597113926,
+        "heightMm": 8.669145482674265,
+        "denseMm": 56.33269597113926,
+        "denseHeightMm": 8.669145482674265,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 41.75997937806727,
+        "heightMm": 2.064528216844455,
+        "denseMm": 41.763737760958975,
+        "denseHeightMm": 2.0655123363676613,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.0000013817954482913658,
+        "heightMm": 0.000012597723406115868,
+        "denseMm": 0.01967069943903197,
+        "denseHeightMm": 0.05419724613509036,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000013196832553602136,
+        "heightMm": 0.000012601036165904578,
+        "denseMm": 0.013287408692307502,
+        "denseHeightMm": 0.041032295144544095,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1.1,
+      "lengthM": 0.4619999252557786,
+      "aligned": false,
+      "restOffsetM": 0,
+      "raw": {
+        "slipMm": 37.91961692828026,
+        "heightMm": 81.70513493395546,
+        "denseMm": 37.91961692828026,
+        "denseHeightMm": 81.70513493395546,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 28.916281028410758,
+        "heightMm": 22.70762171983156,
+        "denseMm": 28.916281028410758,
+        "denseHeightMm": 22.714730496263094,
+        "contacts": 4,
+        "clamped": 252
+      },
+      "ik": {
+        "slipMm": 0.000002127880199019244,
+        "heightMm": 0.000015192347234405101,
+        "denseMm": 0.007001079126817951,
+        "denseHeightMm": 0.016587540890469765,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.0000015816648969799802,
+        "heightMm": 0.000013431645878858589,
+        "denseMm": 0.00725737855518676,
+        "denseHeightMm": 0.025385932536647893,
+        "contacts": 4,
+        "clamped": 0
+      }
+    },
+    {
+      "id": "march",
+      "scale": 1.1,
+      "lengthM": 0.4619999252557786,
+      "aligned": true,
+      "restOffsetM": 0.08400000000000007,
+      "raw": {
+        "slipMm": 37.91961692828026,
+        "heightMm": 17.33800926946043,
+        "denseMm": 37.91961692828026,
+        "denseHeightMm": 17.33800926946043,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "root": {
+        "slipMm": 25.702705365779437,
+        "heightMm": 4.075595199451068,
+        "denseMm": 25.705817895730835,
+        "denseHeightMm": 4.0765288432265265,
+        "contacts": 4,
+        "clamped": 166
+      },
+      "ik": {
+        "slipMm": 0.000001353117459301289,
+        "heightMm": 0.000012610320489214732,
+        "denseMm": 0.012386352189405016,
+        "denseHeightMm": 0.04026274074617198,
+        "contacts": 4,
+        "clamped": 0
+      },
+      "ground": {
+        "slipMm": 0.000001223714089804177,
+        "heightMm": 0.000012600402103657427,
+        "denseMm": 0.009139682839744494,
+        "denseHeightMm": 0.031887210399234034,
+        "contacts": 4,
+        "clamped": 0
+      }
+    }
+  ]
+}

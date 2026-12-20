@@ -1,0 +1,80 @@
+{
+  "mesh": "Safety_boots_1",
+  "vertices": {
+    "Heel_L": {
+      "index": 538,
+      "restMm": 0.00010401415133790487
+    },
+    "Ball_L": {
+      "index": 1258,
+      "restMm": 0.00009253620182538745
+    },
+    "Heel_R": {
+      "index": 3718,
+      "restMm": 0.0001060951068429742
+    },
+    "Ball_R": {
+      "index": 4438,
+      "restMm": 0.0000925361958582057
+    }
+  },
+  "hz": 480,
+  "rows": [
+    {
+      "name": "Caution",
+      "speed": 0.68,
+      "raw": {
+        "slideMm": 82.71655018605485,
+        "heightMm": 0.11277863594842569,
+        "vertexVsMarkerMm": 0.00010609511260904335
+      },
+      "ground": {
+        "slideMm": 0.0024108112274569657,
+        "heightMm": 0.005395606008557007,
+        "vertexVsMarkerMm": 0.00010609511260153359
+      }
+    },
+    {
+      "name": "Patrol",
+      "speed": 1.28,
+      "raw": {
+        "slideMm": 77.00218579140348,
+        "heightMm": 0.20129933555484844,
+        "vertexVsMarkerMm": 0.00010609511262875292
+      },
+      "ground": {
+        "slideMm": 0.025369426267150216,
+        "heightMm": 0.04441462339820984,
+        "vertexVsMarkerMm": 0.00010609511263953558
+      }
+    },
+    {
+      "name": "March",
+      "speed": 1.85,
+      "raw": {
+        "slideMm": 74.96534253987372,
+        "heightMm": 0.33511036329449473,
+        "vertexVsMarkerMm": 0.00010609511262247724
+      },
+      "ground": {
+        "slideMm": 0.02634346181874251,
+        "heightMm": 0.06450325480438293,
+        "vertexVsMarkerMm": 0.0001060951126565239
+      }
+    },
+    {
+      "name": "Caution",
+      "speed": 0.78,
+      "raw": {
+        "slideMm": 39.01931394071255,
+        "heightMm": 0.11277863594842569,
+        "vertexVsMarkerMm": 0.00010609511260904335
+      },
+      "ground": {
+        "slideMm": 0.003174821515490109,
+        "heightMm": 0.007223762819612092,
+        "vertexVsMarkerMm": 0.00010609511261201746
+      }
+    }
+  ]
+}

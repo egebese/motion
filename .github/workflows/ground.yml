@@ -1,0 +1,28 @@
+name: Motion Ground
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: cargo test --locked --offline --manifest-path ground/Cargo.toml
+      - run: cargo run --locked --offline --manifest-path ground/Cargo.toml --example contact
+      - name: Test the distributed Wasm and actual GLBs
+        run: node --test --test-concurrency=1 tests/ground*.test.mjs research/ground-force/bench.test.mjs
+      - name: Rebuild the kernel from source and exercise the same API
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --locked --offline --manifest-path ground/Cargo.toml --release --target wasm32-unknown-unknown
+          cp ground/target/wasm32-unknown-unknown/release/motion_ground.wasm ground/
+          node --test --test-concurrency=1 tests/ground*.test.mjs research/ground-force/bench.test.mjs

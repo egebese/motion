@@ -1,0 +1,20 @@
+[package]
+name = "motion-ground"
+version = "0.3.0-rc.8"
+edition = "2024"
+rust-version = "1.88"
+readme = "GETTING_STARTED.md"
+keywords = ["animation", "gamedev", "kinematics", "gltf", "wasm"]
+categories = ["game-development", "graphics", "wasm"]
+include = ["src/**", "tests/**", "examples/*.rs", "GETTING_STARTED.md", "motion_ground.h", "ABI.md", "LICENSE", "Cargo.lock"]
+license = "MIT"
+description = "Offline multi-contact repair for articulated game animation"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
