@@ -2,9 +2,9 @@
 
 **Find a sliding foot in a GLB, try a correction, and inspect what changed.** Motion Ground is an offline editor for game animation. It pairs the original with a baked take, reports which foot moved and when, and can reject a bad edit without overwriting the input. Playback does not need our solver.
 
-**Private research preview · JavaScript RC9 / Rust RC8.** The [external test](research/ground-external/README.md) failed the general release gate. Use this with a known game speed or a reported stance, not as unattended cleanup for an animation library.
+**Open-source research preview · JavaScript RC9 / Rust RC8.** The [external test](research/ground-external/README.md) failed the general release gate. Use this with a known game speed or a reported stance, not as unattended cleanup for an animation library. The original code is [MIT-licensed](LICENSE); [third-party terms](ground/THIRD_PARTY.md) apply to the corresponding assets and dependencies.
 
-[Installation](ground/GETTING_STARTED.md) · [Source kit](exports/motion-ground.zip) · [Offline site](exports/motion-ground-site.zip) · [29-second film](exports/motion-ground.mp4) · [Evidence](ground/RESULTS.md) · [Credits](ground/THIRD_PARTY.md)
+[Watch the 29-second demo · 1080p](https://raw.githubusercontent.com/egebese/motion/main/exports/motion-ground.mp4) · [Installation](ground/GETTING_STARTED.md) · [Source kit](exports/motion-ground.zip) · [Offline site](exports/motion-ground-site.zip) · [Evidence](ground/RESULTS.md)
 
 ## Try a real bug
 

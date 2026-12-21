@@ -4,7 +4,7 @@
 
 **Practical result:** for an offline clip with known supports, the player can keep the requested gameplay travel and tempo without allowing a planted foot to follow a slipping root. In this experiment a root correction helped where the IK-only ablation ran out of reach. In most of the other cases it made little or no practical difference against IK alone. The result is a reusable engineering tool, not evidence that foot locking or combining IK and root adjustment is a new discovery.
 
-## Editor package checks · private preview
+## Editor package checks · RC9 preview
 
 The same 73-frame, two-chain distributed numerical fixture ran on Apple Silicon. The comparisons below concern ABI compatibility and installation, not artist preference or the external gait gate.
 

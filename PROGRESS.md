@@ -1,6 +1,6 @@
 # Motion · research checkpoint · 2026-12-20
 
-**[12 · private research preview](BETA.md).** Local GLB inspection, guarded repair, file comparison and MCP are available. The [external gate](research/ground-external/README.md) failed; known gameplay edits are a separate task. [Three games](studies/12-ground/scenarios.html) expose contact labels and failures. [Prior art](research/ground-release/PRIOR_ART.md) rules out a first-of-kind claim for measured rollback.
+**[12 · open-source research preview](BETA.md).** Local GLB inspection, guarded repair, file comparison and MCP are available. The [external gate](research/ground-external/README.md) failed; known gameplay edits are a separate task. [Three games](studies/12-ground/scenarios.html) expose contact labels and failures. [Prior art](research/ground-release/PRIOR_ART.md) rules out a first-of-kind claim for measured rollback.
 
 **[12 · RC8 regression](research/ground-blind/rc8.json).** Same 14 clips and 8 characters, 14 lower peaks below 10 mm. The largest was 3.21 mm. Not a new blind test. See [whole-step regressions](research/ground-blind/flow-rc8.json) and [native paired scenes](BETA.md#native-comparisons).
 

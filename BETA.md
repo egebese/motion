@@ -1,6 +1,6 @@
 # Motion Ground
 
-**Private research preview.** The [external gate](research/ground-external/README.md) failed: 107/576 native and 71/576 transfer passes. Try the [guarded CLI](ground/GETTING_STARTED.md#diagnose-and-repair-a-file) on a copy and check the output. No registry publication or universal repair claim.
+**Open-source research preview.** The [external gate](research/ground-external/README.md) failed: 107/576 native and 71/576 transfer passes. Try the [guarded CLI](ground/GETTING_STARTED.md#diagnose-and-repair-a-file) on a copy and check the output. No registry publication or universal repair claim.
 
 **Fix foot sliding without reauthoring your walk cycle.** Give the Three.js adapter a compatible character, a clip and optionally the game's travel. Get a baked clip and a matched untreated clip. Keep the rig, clock and requested path. The rigid-chain solver uses Rust or WebAssembly. A separate geometry-aware Three.js adapter supports additional cyclic rigs. Neither requires a solver during playback.
 
